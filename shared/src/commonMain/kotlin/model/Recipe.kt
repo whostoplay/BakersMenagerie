@@ -15,6 +15,7 @@ data class Recipe @OptIn(ExperimentalResourceApi::class) constructor(
     val description: String,
     val ingredients: List<String>,
     val instructions: List<String>,
+    val tags: List<String>,
     val image: DrawableResource,
     val bgImage: DrawableResource? = null,
     val bgImageLarge: DrawableResource? = null,

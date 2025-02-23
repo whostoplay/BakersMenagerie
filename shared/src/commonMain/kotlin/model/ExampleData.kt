@@ -16,8 +16,14 @@ import yellow
  * Created by abdulbasit on 18/06/2023.
  */
 
+val exampleTags = listOf(
+    "Dessert",
+    "Example",
+    "Sweet",
+)
+
 @OptIn(ExperimentalResourceApi::class)
-val recipesList = listOf(
+val exampleList = listOf(
     Recipe(
         id = 1,
         title = "Lemon Cheesecake",
@@ -40,6 +46,9 @@ val recipesList = listOf(
         bgImage = Res.drawable._01_lemon_cheesecake_bg,
         bgImageLarge = Res.drawable._01_lemon_cheesecake_bg_lg,
         bgColor = Color(0xffFFEF7D),
+        tags = listOf(
+            "Example",
+        )
     ),
     Recipe(
         id = 2,
@@ -76,6 +85,11 @@ val recipesList = listOf(
         image = Res.drawable._05_macaroons,
         bgImage = null,
         bgColor = primary,
+        tags = listOf(
+            "Dessert",
+            "Example",
+            "Sweet",
+        )
     ),
     Recipe(
         id = 3,
@@ -88,6 +102,10 @@ val recipesList = listOf(
         instructions = listOf(),
         image = Res.drawable._08_cream_cupcakes,
         bgColor = pinkLight,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 4,
@@ -111,6 +129,10 @@ val recipesList = listOf(
         ),
         image = Res.drawable._02_chocolate_cake_1,
         bgColor = orangeDark,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 5,
@@ -120,6 +142,9 @@ val recipesList = listOf(
         instructions = listOf(""),
         image = Res.drawable._09_fruit_plate,
         bgColor = green,
+        tags = listOf(
+            "Dessert",
+            )
     ),
     Recipe(
         id = 6,
@@ -151,6 +176,10 @@ val recipesList = listOf(
         image = Res.drawable._03_chocolate_donuts,
         bgImage = null,
         bgColor = sugar,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 7,
@@ -165,6 +194,10 @@ val recipesList = listOf(
         ),
         image = Res.drawable._13_strawberry_powdered_cake,
         bgColor = red,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 8,
@@ -196,6 +229,10 @@ val recipesList = listOf(
         image = Res.drawable._04_fluffy_cake,
         bgImage = null,
         bgColor = orangeDark,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 9,
@@ -231,6 +268,10 @@ val recipesList = listOf(
         image = Res.drawable._06_white_cream_cake,
         bgImage = null,
         bgColor = sugar,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 10,
@@ -246,6 +287,10 @@ val recipesList = listOf(
         image = Res.drawable._14_fruit_pie,
         bgImage = null,
         bgColor = yellow,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 11,
@@ -282,6 +327,10 @@ val recipesList = listOf(
         image = Res.drawable._07_honey_cake,
         bgImage = null,
         bgColor = honey,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 12,
@@ -296,6 +345,10 @@ val recipesList = listOf(
         ),
         image = Res.drawable._11_powdered_cake,
         bgColor = sugar,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 13,
@@ -310,6 +363,10 @@ val recipesList = listOf(
         ),
         image = Res.drawable._10_strawberries,
         bgColor = red,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 14,
@@ -324,6 +381,10 @@ val recipesList = listOf(
         ),
         image = Res.drawable._12_chocolate_cake_2,
         bgColor = orangeDark,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     ),
     Recipe(
         id = 15,
@@ -338,5 +399,9 @@ val recipesList = listOf(
         ),
         image = Res.drawable._15_apple_pie,
         bgColor = sugar,
+        tags = listOf(
+            "Dessert",
+            "Example",
+        )
     )
 )
