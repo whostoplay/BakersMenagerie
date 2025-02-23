@@ -2,26 +2,30 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material.Button
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FilterChip
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
+import androidx.compose.material.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.navigation.compose.NavHost
@@ -45,7 +49,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
         var show by remember { mutableStateOf(false) }
         var tags = remember { mutableStateListOf<String>() }
-
+        var search by remember { mutableStateOf("") }
 
         if(show){
             filterCard {
@@ -55,8 +59,12 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                 show = false }
         }
 
-        val filteredItems = getFilteredRecipeList(tags)
-        var currentRecipe = filteredItems.first()
+        val filteredItems = getFilteredRecipeList(tags, search)
+        var currentRecipe = getRecipeList().first()
+
+        if(filteredItems.isNotEmpty())
+            currentRecipe = filteredItems.first()
+
 
         Scaffold {
             Column {
@@ -67,6 +75,14 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                         },
                     ) {
                         Text(text = "Filter")
+                    }
+                    InputFieldState(
+                        value = search,
+                        label = "Search",
+                        modifier = Modifier
+                            .width(300.dp)
+                    ) {
+                        search = it
                     }
                 }
 
@@ -147,13 +163,16 @@ enum class RecipeAppScreen {
 
 @Composable
 fun getFilteredRecipeList(
-    tags: List<String>
+    tags : List<String>,
+    search : String,
 ) : List<Recipe> {
     val exampleRecipes by remember { mutableStateOf(exampleList) }
     val items : MutableList<Recipe> = mutableListOf()
 
     items.addAll(exampleRecipes)
-    val recipes = items.filter { it.tags.containsAll(tags)}
+    var recipes = items.filter { it.tags.containsAll(tags)}
+
+    recipes = recipes.filter { it.title.contains(search) }
 
     return recipes
 }
@@ -166,4 +185,60 @@ fun getRecipeList() : List<Recipe> {
     items.addAll(exampleRecipes)
 
     return items
+}
+
+@Composable
+fun InputFieldComponent(
+    text: String,
+    onChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    singleLine: Boolean = true,
+    label: String = "Some val",
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) {
+    OutlinedTextField(
+        value = text,
+        onValueChange = onChange,
+        label = { Text(text = label)},
+        modifier = modifier,
+        singleLine = singleLine,
+        keyboardActions = keyboardActions,
+    )
+}
+
+
+@Composable
+fun InputFieldState(
+    value: String,
+    label: String,
+    modifier: Modifier,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    onVal: (String) -> Unit,
+) {
+
+    Column(
+        modifier = Modifier
+    ) {
+        InputField(value, label, modifier, onVal, keyboardActions)
+        Spacer(modifier = Modifier.padding(10.dp))
+    }
+}
+
+@Composable
+fun InputField(
+    text: String,
+    label: String,
+    modifier: Modifier,
+    onValChange: ((String) -> Unit)?,
+    keyboardActions: KeyboardActions,
+) {
+    if (onValChange != null) {
+        InputFieldComponent(
+            text = text,
+            onChange = onValChange,
+            label = label,
+            modifier = modifier,
+            keyboardActions = keyboardActions,
+        )
+    }
 }

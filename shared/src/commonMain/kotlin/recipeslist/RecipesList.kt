@@ -9,6 +9,8 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material.Card
+import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import model.Recipe
@@ -32,26 +34,31 @@ fun RecipesListScreen(
         modifier = Modifier.fillMaxSize().background(sugar)
     ) {
         val listState = rememberLazyGridState()
-        LazyVerticalGrid(
-            state = listState, columns = GridCells.Fixed(if (isLarge) 3 else 1)
-        ) {
-            if (isLarge.not())
-                item {
-                    Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
-                }
-            items(items.size) { item ->
-                val recipe = items[item]
-                RecipeListItemWrapper(
-                    scrollDirection = listState.isScrollingUp(),
-                    child = {
-                        RecipeListItem(
-                            recipe = recipe,
-                            onClick = onClick,
-                            sharedTransitionScope = sharedTransactionScope,
-                            animatedVisibilityScope = animatedVisibilityScope,
-                        )
+        if (items.isEmpty()) {
+            Card { Text("NO RECIPE FOUND") }
+        }
+        else {
+            LazyVerticalGrid(
+                state = listState, columns = GridCells.Fixed(if (isLarge) 3 else 1)
+            ) {
+                if (isLarge.not())
+                    item {
+                        Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
                     }
-                )
+                items(items.size) { item ->
+                    val recipe = items[item]
+                    RecipeListItemWrapper(
+                        scrollDirection = listState.isScrollingUp(),
+                        child = {
+                            RecipeListItem(
+                                recipe = recipe,
+                                onClick = onClick,
+                                sharedTransitionScope = sharedTransactionScope,
+                                animatedVisibilityScope = animatedVisibilityScope,
+                            )
+                        }
+                    )
+                }
             }
         }
     }
