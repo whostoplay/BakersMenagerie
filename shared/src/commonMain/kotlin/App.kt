@@ -161,6 +161,10 @@ enum class RecipeAppScreen {
     List, Details,
 }
 
+fun List<String>.containsPartial(text:String) : Boolean {
+    return  this.any {it.contains(text)}
+}
+
 @Composable
 fun getFilteredRecipeList(
     tags : List<String>,
@@ -172,7 +176,9 @@ fun getFilteredRecipeList(
     items.addAll(exampleRecipes)
     var recipes = items.filter { it.tags.containsAll(tags)}
 
-    recipes = recipes.filter { it.title.contains(search) }
+    recipes = recipes.filter {
+        it.title.contains(search) || it.ingredients.containsPartial(search)
+    }
 
     return recipes
 }
