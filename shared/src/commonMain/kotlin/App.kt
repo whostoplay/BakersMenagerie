@@ -69,6 +69,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
     MainTheme(isDarkTheme ?: isSystemInDarkTheme()) {
 
         var show by remember { mutableStateOf(false) }
+        var searchBar by remember {mutableStateOf(true)}
         val tags = remember { mutableStateListOf<String>() }
         var search by remember { mutableStateOf("") }
 
@@ -87,28 +88,30 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
         Scaffold {
             Column {
-                Row {
-                    Button(
-                        onClick = {
-                            onThemeToggle.invoke()
+                if(searchBar) {
+                    Row {
+                        Button(
+                            onClick = {
+                                onThemeToggle.invoke()
+                            }
+                        ) {
+                            Text(text = theme.name)
                         }
-                    ) {
-                        Text(text = theme.name)
-                    }
-                    Button(
-                        onClick = {
-                            show = true
-                        },
-                    ) {
-                        Text(text = "Filter")
-                    }
-                    InputFieldState(
-                        value = search,
-                        label = "Search",
-                        modifier = Modifier
-                            .width(300.dp)
-                    ) {
-                        search = it
+                        Button(
+                            onClick = {
+                                show = true
+                            },
+                        ) {
+                            Text(text = "Filter")
+                        }
+                        InputFieldState(
+                            value = search,
+                            label = "Search",
+                            modifier = Modifier
+                                .width(300.dp)
+                        ) {
+                            search = it
+                        }
                     }
                 }
 
@@ -125,6 +128,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                                 isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
+                                    searchBar = false
                                     currentRecipe = recipe
                                     navController.navigate(RecipeAppScreen.Details.name)
                                 })
@@ -135,7 +139,10 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                                 isLarge = isLarge,
                                 sensorManager = sensorManager,
                                 recipe = currentRecipe,
-                                goBack = { navController.popBackStack() })
+                                goBack = {
+                                   searchBar = true
+                                   navController.popBackStack()
+                                })
                         }
                     }
                 }

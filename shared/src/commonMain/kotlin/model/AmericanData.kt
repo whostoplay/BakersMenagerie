@@ -3,6 +3,7 @@ package model
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._05_macaroons
 
@@ -40,10 +41,9 @@ val americanList = listOf(
             "Make the Belgian Waffles and serve the chicken on top of the waffles, then drizzle generously with spicy honey butter sauce or maple syrup.",
             "In a small saucepan, melt butter over medium heat with honey, chili powder, and kosher salt. Whisk well until the mixture is incorporated and homogenized.",
             "Lower the temperature to 'warm/low' heat and keep for serving. [Make sure to keep warm, as sauce will solidify very quickly]",
-
             ),
         tags = listOf(),
-        image = Res.drawable._05_macaroons,
+        image = Res.drawable.Chicken_And_Waffles,
         bgImage = null,
         bgImageLarge = null,
         bgColor = lightColorScheme().primary
