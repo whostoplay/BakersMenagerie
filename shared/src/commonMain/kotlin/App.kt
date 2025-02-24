@@ -1,10 +1,13 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -15,6 +18,7 @@ import androidx.compose.material.Button
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FilterChip
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
@@ -24,6 +28,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -69,7 +74,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
     MainTheme(isDarkTheme ?: isSystemInDarkTheme()) {
 
         var show by remember { mutableStateOf(false) }
-        var searchBar by remember {mutableStateOf(true)}
+        var searchBar by remember {mutableStateOf(false)}
         var search by remember { mutableStateOf("") }
         val tags = remember { mutableStateListOf<String>() }
         var recipeTags by remember {mutableStateOf(mutableListOf<String>())}
@@ -82,7 +87,6 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                     recipeTags.add(tag)
             }
         }
-
 
         if(show){
             filterCard(recipeTags) {
@@ -130,9 +134,17 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                     val sharedTransitionScope = this
                     NavHost(
                         navController = navController,
-                        startDestination = RecipeAppScreen.List.name,
+                        startDestination = "Home",
                         modifier = Modifier.fillMaxSize()
                     ) {
+                        composable(route = "Home")
+                        {
+                            HomeScreen {
+                                searchBar = true
+                                navController.navigate(RecipeAppScreen.List.name)
+
+                            }
+                        }
                         composable(route = RecipeAppScreen.List.name) {
                             RecipesListScreen(animatedVisibilityScope = this,
                                 sharedTransactionScope = sharedTransitionScope,
@@ -157,6 +169,50 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun HomeScreen(
+    onClick: () -> Unit,
+) {
+    val text = "Recipes"
+    HeaderText(text, onClick)
+}
+
+@Composable
+fun HeaderText(
+    text: String,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp)
+                .align(Alignment.Center),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Spacer(modifier = Modifier.weight(1f))
+            androidx.compose.material3.Text (
+                text = "Baker's Menagerie",
+                style = MaterialTheme.typography.h1
+            )
+            androidx.compose.material3.Text (
+                text = "An Allbright Family Cookbook"
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            androidx.compose.material3.Button(
+                modifier = Modifier.padding(12.dp),
+                onClick = onClick
+            ) {
+                androidx.compose.material3.Text(text = text)
             }
         }
     }
