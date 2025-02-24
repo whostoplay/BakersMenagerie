@@ -26,6 +26,7 @@ import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -118,7 +119,7 @@ fun RecipeDetailsLarge(
         sharedTransactionScope.isTransitionActive
         Box(
             modifier = Modifier.fillMaxSize()
-                .background(if (recipe.bgColor == sugar) yellow else sugar)
+                .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
         ) {
             val size = mutableStateOf(IntSize(0, 0))
             Row {
@@ -172,7 +173,7 @@ fun RecipeDetailsLarge(
                                         scaleY = 1.050f
                                     }.blur(radius = 8.dp),
                                     colorFilter = ColorFilter.tint(
-                                        orangeDark.copy(alpha = 0.3f)
+                                        lightColorScheme().background.copy(alpha = 0.3f)
                                     )
                                 )
 
@@ -226,7 +227,7 @@ fun RecipeDetailsLarge(
 
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .background(if (recipe.bgColor == sugar) yellow else sugar)
+                        .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
                         .pointerInput(Unit) {
                             awaitPointerEventScope {
                                 while (true) {

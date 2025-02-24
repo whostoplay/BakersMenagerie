@@ -1,0 +1,42 @@
+package view
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import model.Recipe
+import model.americanList
+import model.exampleList
+
+fun List<String>.containsPartial(text:String) : Boolean {
+    return  this.any {it.contains(text)}
+}
+
+@Composable
+fun getFilteredRecipeList(
+    tags : List<String>,
+    search : String,
+) : List<Recipe> {
+    val items = getRecipeList()
+
+    var recipes = items.filter { it.tags.containsAll(tags)}
+
+    recipes = recipes.filter {
+        it.title.contains(search) || it.ingredients.containsPartial(search)
+    }
+
+    return recipes
+}
+
+@Composable
+fun getRecipeList() : List<Recipe> {
+    val exampleRecipes by remember { mutableStateOf(exampleList) }
+    val americanRecipes by remember { mutableStateOf(americanList) }
+    val items : MutableList<Recipe> = mutableListOf()
+
+
+    items.addAll(exampleRecipes)
+    items.addAll(americanRecipes)
+
+    return items
+}

@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -110,7 +111,7 @@ fun RecipeDetailsSmall(
 
         Box(
             modifier = Modifier.fillMaxSize()
-                .background(color = if (recipe.bgColor == sugar) yellow else sugar)
+                .background(color = if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
@@ -158,7 +159,7 @@ fun RecipeDetailsSmall(
                                         scaleY = 1.050f
                                     }.blur(radius = 8.dp),
                                     colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(
-                                        orangeDark.copy(alpha = 0.3f)
+                                        lightColorScheme().background.copy(alpha = 0.3f)
                                     )
                                 )
                                 Image(painter = painterResource(it),

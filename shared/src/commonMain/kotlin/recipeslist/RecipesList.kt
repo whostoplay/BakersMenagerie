@@ -11,10 +11,10 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.Card
 import androidx.compose.material.Text
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import model.Recipe
-import sugar
 
 
 /**
@@ -31,7 +31,7 @@ fun RecipesListScreen(
     animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
     Box(
-        modifier = Modifier.fillMaxSize().background(sugar)
+        modifier = Modifier.fillMaxSize().background(lightColorScheme().background)
     ) {
         val listState = rememberLazyGridState()
         if (items.isEmpty()) {

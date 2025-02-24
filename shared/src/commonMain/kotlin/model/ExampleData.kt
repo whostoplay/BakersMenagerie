@@ -1,28 +1,22 @@
 package model
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
-import green
-import honey
-import orangeDark
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import pinkLight
-import primary
-import recipeappkmp.shared.generated.resources.*
-import red
-import sugar
-import yellow
+import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources._01_lemon_cheesecake
+import recipeappkmp.shared.generated.resources._01_lemon_cheesecake_bg
+import recipeappkmp.shared.generated.resources._01_lemon_cheesecake_bg_lg
+import recipeappkmp.shared.generated.resources._02_chocolate_cake_1
+import recipeappkmp.shared.generated.resources._03_chocolate_donuts
+import recipeappkmp.shared.generated.resources._04_fluffy_cake
+import recipeappkmp.shared.generated.resources._05_macaroons
+import recipeappkmp.shared.generated.resources._06_white_cream_cake
+import recipeappkmp.shared.generated.resources._07_honey_cake
 
 /**
  * Created by abdulbasit on 18/06/2023.
  */
-
-val exampleTags = listOf(
-    "Dessert",
-    "Example",
-    "Sweet",
-)
-
-@OptIn(ExperimentalResourceApi::class)
 val exampleList = listOf(
     Recipe(
         id = 1,
@@ -85,7 +79,7 @@ val exampleList = listOf(
         ),
         image = Res.drawable._05_macaroons,
         bgImage = null,
-        bgColor = primary,
+        bgColor = lightColorScheme().primary,
         tags = listOf(
             "Dessert",
             "Example",
@@ -112,7 +106,7 @@ val exampleList = listOf(
             "Spoon the cheesecake mixture over the biscuit base, levelling it out with the back of a spoon. Transfer to the freezer and freeze for 2 hrs, or until set. Remove from the tin and leave at room temperature to soften for about 20 mins before serving.",
         ),
         image = Res.drawable._02_chocolate_cake_1,
-        bgColor = orangeDark,
+        bgColor = lightColorScheme().secondary,
         tags = listOf(
             "Dessert",
             "Example",
@@ -147,7 +141,7 @@ val exampleList = listOf(
         ),
         image = Res.drawable._03_chocolate_donuts,
         bgImage = null,
-        bgColor = sugar,
+        bgColor = lightColorScheme().primary,
         tags = listOf(
             "Dessert",
             "Example",
@@ -182,7 +176,7 @@ val exampleList = listOf(
         ),
         image = Res.drawable._04_fluffy_cake,
         bgImage = null,
-        bgColor = orangeDark,
+        bgColor = lightColorScheme().secondary,
         tags = listOf(
             "Dessert",
             "Example",
@@ -221,7 +215,7 @@ val exampleList = listOf(
         ),
         image = Res.drawable._06_white_cream_cake,
         bgImage = null,
-        bgColor = sugar,
+        bgColor = lightColorScheme().primary,
         tags = listOf(
             "Dessert",
             "Example",
@@ -261,7 +255,7 @@ val exampleList = listOf(
         ),
         image = Res.drawable._07_honey_cake,
         bgImage = null,
-        bgColor = honey,
+        bgColor = darkColorScheme().primary,
         tags = listOf(
             "Dessert",
             "Example",
