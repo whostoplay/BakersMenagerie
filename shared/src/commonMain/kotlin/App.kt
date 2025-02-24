@@ -1,5 +1,6 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,11 +15,9 @@ import androidx.compose.material.Button
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FilterChip
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
-import androidx.compose.material.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -33,29 +32,50 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import details.RecipeDetails
 import model.Recipe
+import model.americanList
 import model.exampleList
 import model.exampleTags
 import recipeslist.RecipesListScreen
 import sensor.SensorManager
+import ui.theme.MainTheme
+
+
+enum class Theme {
+    Auto,
+    Light,
+    Dark
+}
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
-    val fontFamily = getFontFamily()
     val navController = rememberNavController()
+    var theme by remember { mutableStateOf(Theme.Auto) }
 
-    MaterialTheme(typography = getTypography(fontFamily)) {
+    val onThemeToggle = {
+        theme = when (theme) {
+            Theme.Auto -> Theme.Light
+            Theme.Light -> Theme.Dark
+            Theme.Dark -> Theme.Auto
+        }
+    }
+    val isDarkTheme: Boolean? = when (theme) {
+        Theme.Dark -> true
+        Theme.Light -> false
+        Theme.Auto -> null
+    }
+
+    MainTheme(isDarkTheme ?: isSystemInDarkTheme()) {
 
         var show by remember { mutableStateOf(false) }
-        var tags = remember { mutableStateListOf<String>() }
+        val tags = remember { mutableStateListOf<String>() }
         var search by remember { mutableStateOf("") }
 
         if(show){
             filterCard {
                 tags.removeAll(tags)
                 tags.addAll(it)
-                print(tags)
                 show = false }
         }
 
@@ -65,10 +85,16 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
         if(filteredItems.isNotEmpty())
             currentRecipe = filteredItems.first()
 
-
         Scaffold {
             Column {
                 Row {
+                    Button(
+                        onClick = {
+                            onThemeToggle.invoke()
+                        }
+                    ) {
+                        Text(text = theme.name)
+                    }
                     Button(
                         onClick = {
                             show = true
@@ -170,10 +196,8 @@ fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
 ) : List<Recipe> {
-    val exampleRecipes by remember { mutableStateOf(exampleList) }
-    val items : MutableList<Recipe> = mutableListOf()
+    val items = getRecipeList()
 
-    items.addAll(exampleRecipes)
     var recipes = items.filter { it.tags.containsAll(tags)}
 
     recipes = recipes.filter {
@@ -186,9 +210,12 @@ fun getFilteredRecipeList(
 @Composable
 fun getRecipeList() : List<Recipe> {
     val exampleRecipes by remember { mutableStateOf(exampleList) }
+    val americanRecipes by remember { mutableStateOf(americanList) }
     val items : MutableList<Recipe> = mutableListOf()
 
+
     items.addAll(exampleRecipes)
+    items.addAll(americanRecipes)
 
     return items
 }
