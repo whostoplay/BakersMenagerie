@@ -70,11 +70,22 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
         var show by remember { mutableStateOf(false) }
         var searchBar by remember {mutableStateOf(true)}
-        val tags = remember { mutableStateListOf<String>() }
         var search by remember { mutableStateOf("") }
+        val tags = remember { mutableStateListOf<String>() }
+        var recipeTags by remember {mutableStateOf(mutableListOf<String>())}
+
+        for (recipe in getRecipeList())
+        {
+            for(tag in recipe.tags)
+            {
+                if(!recipeTags.contains(tag))
+                    recipeTags.add(tag)
+            }
+        }
+
 
         if(show){
-            filterCard {
+            filterCard(recipeTags) {
                 tags.removeAll(tags)
                 tags.addAll(it)
                 show = false }
@@ -90,13 +101,13 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
             Column {
                 if(searchBar) {
                     Row {
-                        Button(
-                            onClick = {
-                                onThemeToggle.invoke()
-                            }
-                        ) {
-                            Text(text = theme.name)
-                        }
+//                        Button(
+//                            onClick = {
+//                                onThemeToggle.invoke()
+//                            }
+//                        ) {
+//                            Text(text = theme.name)
+//                        }
                         Button(
                             onClick = {
                                 show = true
@@ -155,10 +166,11 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun filterCard(
+    recipeTags: List<String>,
     onDismissRequest : (List<String>) -> Unit,
 ) {
 
-    val tags by remember { mutableStateOf(exampleTags) }
+    val tags by remember { mutableStateOf(recipeTags) }
     var tagsFiltered: List<String> = listOf()
 
     Dialog(onDismissRequest = {
