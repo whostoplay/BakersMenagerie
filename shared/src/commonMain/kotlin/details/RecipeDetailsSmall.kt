@@ -41,14 +41,12 @@ import sensor.SensorManager
 import kotlin.math.PI
 
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun RecipeDetailsSmall(
     recipe: Recipe,
     goBack: () -> Unit,
     sensorManager: SensorManager?,
-    animatedVisibilityScope: AnimatedContentScope,
-    sharedTransactionScope: SharedTransitionScope
 ) {
     val imageRotation = remember { mutableStateOf(0) }
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
@@ -103,12 +101,6 @@ fun RecipeDetailsSmall(
     val listState = rememberLazyListState()
     val (fraction, setFraction) = remember { mutableStateOf(1f) }
 
-    with(sharedTransactionScope) {
-
-        if (sharedTransactionScope.isTransitionActive.not()) {
-            setFraction(0f)
-        }
-
         Box(
             modifier = Modifier.fillMaxSize()
                 .background(color = if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
@@ -134,14 +126,7 @@ fun RecipeDetailsSmall(
                                     bottomEnd = 35.dp, bottomStart = 35.dp
                                 ),
                             ).clip(RoundedCornerShape(bottomEnd = 35.dp, bottomStart = 35.dp))
-                            .height(candidateHeight.dp).then(
-                                Modifier.sharedElement(
-                                    rememberSharedContentState(
-                                        key = "item-container-${recipe.id}"
-                                    ),
-                                    animatedVisibilityScope,
-                                )
-                            ),
+                            .height(candidateHeight.dp),
                     ) {
                         Box(
                             modifier = Modifier.fillMaxSize()
@@ -185,31 +170,6 @@ fun RecipeDetailsSmall(
                                 modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
                             ) {
                                 Box {
-                                    //image rounded shadow
-//                                    Box(modifier = Modifier.offset {
-//                                        IntOffset(
-//                                            x = (roll * 2).dp.roundToPx(),
-//                                            y = -(pitch * 2).dp.roundToPx()
-//                                        )
-//                                    }) {
-//
-//                                        Image(
-//                                            painter = painterResource(recipe.image),
-//                                            contentDescription = null,
-//                                            modifier = Modifier.aspectRatio(1f)
-//                                                .align(Alignment.Center).padding(16.dp).shadow(
-//                                                    elevation = 16.dp,
-//                                                    shape = CircleShape,
-//                                                    clip = false,
-//                                                    ambientColor = Color.Red,
-//                                                    spotColor = Color.Red,
-//                                                ),
-//                                            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(
-//                                                orangeDark.copy(alpha = 0.0f)
-//                                            )
-//                                        )
-//                                    }
-
                                     Image(
                                         painter = painterResource(recipe.image),
                                         contentDescription = null,
@@ -219,12 +179,6 @@ fun RecipeDetailsSmall(
                                             .background(
                                                 Color.Transparent,
                                                 CircleShape,
-                                            ).sharedBounds(
-                                                rememberSharedContentState(key = "item-image-${recipe.id}"),
-                                                animatedVisibilityScope = animatedVisibilityScope,
-                                                enter = fadeIn(),
-                                                exit = fadeOut(),
-                                                resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds()
                                             )
                                     )
                                 }
@@ -234,8 +188,6 @@ fun RecipeDetailsSmall(
                 }
 
                 StepsAndDetails(
-                    sharedTransactionScope = sharedTransactionScope,
-                    animatedVisibilityScope = animatedVisibilityScope,
                     recipe = recipe
                 )
             }
@@ -256,5 +208,4 @@ fun RecipeDetailsSmall(
                 )
             }
         }
-    }
 }

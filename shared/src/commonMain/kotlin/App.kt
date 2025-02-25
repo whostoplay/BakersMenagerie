@@ -134,8 +134,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                             }
                         }
                         composable(route = RecipeAppScreen.List.name) {
-                            RecipesListScreen(animatedVisibilityScope = this,
-                                sharedTransactionScope = sharedTransitionScope,
+                            RecipesListScreen(
                                 isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
@@ -145,8 +144,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                                 })
                         }
                         composable(route = RecipeAppScreen.Details.name) {
-                            RecipeDetails(animatedVisibilityScope = this,
-                                sharedTransactionScope = sharedTransitionScope,
+                            RecipeDetails(
                                 isLarge = isLarge,
                                 sensorManager = sensorManager,
                                 recipe = currentRecipe,

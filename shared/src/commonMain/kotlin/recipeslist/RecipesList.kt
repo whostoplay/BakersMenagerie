@@ -27,8 +27,6 @@ fun RecipesListScreen(
     items: List<Recipe>,
     onClick: (recipe: Recipe) -> Unit,
     isLarge: Boolean,
-    sharedTransactionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
     Box(
         modifier = Modifier.fillMaxSize().background(lightColorScheme().background)
@@ -53,8 +51,6 @@ fun RecipesListScreen(
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
-                                sharedTransitionScope = sharedTransactionScope,
-                                animatedVisibilityScope = animatedVisibilityScope,
                             )
                         }
                     )

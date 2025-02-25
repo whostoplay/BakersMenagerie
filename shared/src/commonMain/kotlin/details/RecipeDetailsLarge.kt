@@ -67,8 +67,6 @@ fun RecipeDetailsLarge(
     recipe: Recipe,
     goBack: () -> Unit,
     sensorManager: SensorManager?,
-    animatedVisibilityScope: AnimatedContentScope,
-    sharedTransactionScope: SharedTransitionScope,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
@@ -115,160 +113,135 @@ fun RecipeDetailsLarge(
         }
     }
 
-    with(sharedTransactionScope) {
-        sharedTransactionScope.isTransitionActive
-        Box(
-            modifier = Modifier.fillMaxSize()
-                .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
-        ) {
-            val size = mutableStateOf(IntSize(0, 0))
-            Row {
-                Box(modifier = Modifier.fillMaxSize().onGloballyPositioned {
-                    size.value = it.size
-                }.weight(1f).pointerInput(Unit) {
-                    awaitPointerEventScope {
-                        while (true) {
-                            val event = awaitPointerEvent()
-                            // on every relayout Compose will send synthetic Move event,
-                            // so we skip it to avoid event spam
-                            if (event.type == PointerEventType.Move) {
-                                val position = event.changes.first().position
-                                sensorDataLive.value = SensorData(
-                                    roll = position.x - size.value.height / 4,
-                                    pitch = (position.y - size.value.width / 4)
-                                )
-                            }
-                        }
-
-                    }
-                }) {
-                    Card(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(topEnd = 35.dp, bottomEnd = 35.dp)).then(
-                                Modifier.sharedElement(
-                                    rememberSharedContentState(
-                                        key = "item-container-${recipe.id}"
-                                    ),
-                                    animatedVisibilityScope,
-                                )
-                            ),
-                        shape = RoundedCornerShape(
-                            topEnd = 35.dp,
-                            bottomEnd = 35.dp,
-//                            topStart = if (sharedTransactionScope.isTransitionActive) 35.dp else 0.dp,
-//                            bottomStart = if (sharedTransactionScope.isTransitionActive) 35.dp else 0.dp
-                        ),
-                    ) {
-                        // background image + its shadow
-                        Box(modifier = Modifier.fillMaxSize().background(recipe.bgColor)) {
-                            if (recipe.bgImageLarge != null) {
-                                val painter = painterResource(recipe.bgImageLarge)
-                                Image(painter = painter,
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.offset {
-                                        backgroundShadowOffset.value
-                                    }.graphicsLayer {
-                                        scaleX = 1.050f
-                                        scaleY = 1.050f
-                                    }.blur(radius = 8.dp),
-                                    colorFilter = ColorFilter.tint(
-                                        lightColorScheme().background.copy(alpha = 0.3f)
-                                    )
-                                )
-
-                                Image(
-                                    painter = painter,
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.background(
-                                        Color.Transparent,
-                                        RoundedCornerShape(
-                                            bottomEnd = 35.dp, bottomStart = 35.dp
-                                        ),
-                                    ).offset {
-                                        backgroundImageOffset.value
-                                    }.graphicsLayer {
-                                        shadowElevation = 8f
-                                        scaleX = 1.050f
-                                        scaleY = 1.050f
-                                    },
-                                )
-                            }
-
-                            // image shadows and image
-                            Box(
-                                modifier = Modifier.aspectRatio(1f).padding(32.dp)
-                                    .align(Alignment.Center)
-                            ) {
-                                Box(modifier = Modifier.padding(32.dp)) {
-                                    Image(
-                                        painter = painterResource(recipe.image),
-                                        contentDescription = null,
-                                        modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
-                                            .padding(16.dp).rotate(imageRotation.value.toFloat())
-                                            .sharedBounds(
-                                                rememberSharedContentState(key = "item-image-${recipe.id}"),
-                                                animatedVisibilityScope = animatedVisibilityScope,
-                                            )
-//                                                .shadow(
-//                                                    elevation = 16.dp,
-//                                                    shape = CircleShape,
-//                                                    clip = false,
-//                                                    ambientColor = orangeDark.copy(alpha = 0.5f),
-//                                                    spotColor = Color.Red,
-//                                                )
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Box(
-                    modifier = Modifier.fillMaxSize()
-                        .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
-                        .pointerInput(Unit) {
-                            awaitPointerEventScope {
-                                while (true) {
-                                    val event = awaitPointerEvent()
-                                    if (event.type == PointerEventType.Scroll) {
-                                        val position = event.changes.first().position
-                                        // on every relayout Compose will send synthetic Move event,
-                                        // so we skip it to avoid event spam
-                                        imageRotation.value =
-                                            (imageRotation.value + position.getDistance()
-                                                .toInt() * 0.010).toInt()
-                                    }
-                                }
-                            }
-                        }.weight(1f)
-                ) {
-                    val listState = rememberLazyListState()
-
-                    Box(
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        LazyColumn(
-                            contentPadding = PaddingValues(64.dp),
-                            userScrollEnabled = true,
-                            verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
-                            modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
-                            state = listState
-                        ) {
-                            StepsAndDetails(
-                                animatedVisibilityScope = animatedVisibilityScope,
-                                sharedTransactionScope = sharedTransactionScope,
-                                recipe = recipe
+    Box(
+        modifier = Modifier.fillMaxSize()
+            .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
+    ) {
+        val size = mutableStateOf(IntSize(0, 0))
+        Row {
+            Box(modifier = Modifier.fillMaxSize().onGloballyPositioned {
+                size.value = it.size
+            }.weight(1f).pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        // on every relayout Compose will send synthetic Move event,
+                        // so we skip it to avoid event spam
+                        if (event.type == PointerEventType.Move) {
+                            val position = event.changes.first().position
+                            sensorDataLive.value = SensorData(
+                                roll = position.x - size.value.height / 4,
+                                pitch = (position.y - size.value.width / 4)
                             )
+                        }
+                    }
+
+                }
+            }) {
+                Card(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(topEnd = 35.dp, bottomEnd = 35.dp)),
+                    shape = RoundedCornerShape(
+                        topEnd = 35.dp,
+                        bottomEnd = 35.dp,
+                    ),
+                ) {
+                    // background image + its shadow
+                    Box(modifier = Modifier.fillMaxSize().background(recipe.bgColor)) {
+                        if (recipe.bgImageLarge != null) {
+                            val painter = painterResource(recipe.bgImageLarge)
+                            Image(painter = painter,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.offset {
+                                    backgroundShadowOffset.value
+                                }.graphicsLayer {
+                                    scaleX = 1.050f
+                                    scaleY = 1.050f
+                                }.blur(radius = 8.dp),
+                                colorFilter = ColorFilter.tint(
+                                    lightColorScheme().background.copy(alpha = 0.3f)
+                                )
+                            )
+
+                            Image(
+                                painter = painter,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.background(
+                                    Color.Transparent,
+                                    RoundedCornerShape(
+                                        bottomEnd = 35.dp, bottomStart = 35.dp
+                                    ),
+                                ).offset {
+                                    backgroundImageOffset.value
+                                }.graphicsLayer {
+                                    shadowElevation = 8f
+                                    scaleX = 1.050f
+                                    scaleY = 1.050f
+                                },
+                            )
+                        }
+
+                        // image shadows and image
+                        Box(
+                            modifier = Modifier.aspectRatio(1f).padding(32.dp)
+                                .align(Alignment.Center)
+                        ) {
+                            Box(modifier = Modifier.padding(32.dp)) {
+                                Image(
+                                    painter = painterResource(recipe.image),
+                                    contentDescription = null,
+                                    modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
+                                        .padding(16.dp).rotate(imageRotation.value.toFloat())
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            BackButton(goBack)
+            Box(
+                modifier = Modifier.fillMaxSize()
+                    .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                if (event.type == PointerEventType.Scroll) {
+                                    val position = event.changes.first().position
+                                    // on every relayout Compose will send synthetic Move event,
+                                    // so we skip it to avoid event spam
+                                    imageRotation.value =
+                                        (imageRotation.value + position.getDistance()
+                                            .toInt() * 0.010).toInt()
+                                }
+                            }
+                        }
+                    }.weight(1f)
+            ) {
+                val listState = rememberLazyListState()
 
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    LazyColumn(
+                        contentPadding = PaddingValues(64.dp),
+                        userScrollEnabled = true,
+                        verticalArrangement = Arrangement.Absolute.spacedBy(16.dp),
+                        modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
+                        state = listState
+                    ) {
+                        StepsAndDetails(
+                            recipe = recipe
+                        )
+                    }
+                }
+            }
         }
+
+        BackButton(goBack)
+
     }
 }
 
