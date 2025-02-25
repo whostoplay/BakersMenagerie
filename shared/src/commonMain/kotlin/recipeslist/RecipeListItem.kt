@@ -34,8 +34,6 @@ import model.Recipe
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun RecipeListItem(
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope,
     recipe: Recipe,
     onClick: (recipe: Recipe) -> Unit,
 ) {
@@ -52,62 +50,41 @@ fun RecipeListItem(
             .background(recipe.bgColor, RoundedCornerShape(35.dp)).fillMaxHeight().clickable {
                 onClick(recipe)
             }) {
-            with(sharedTransitionScope) {
-                Card(
-                    backgroundColor = recipe.bgColor,
-                    shape = RoundedCornerShape(35.dp),
-                    modifier = Modifier.clip(RoundedCornerShape(35.dp)).sharedElement(
-                        state = rememberSharedContentState(
-                            key = "item-container-${recipe.id}"
-                        ),
-                        animatedVisibilityScope = animatedVisibilityScope,
-                    )
+            Card(
+                backgroundColor = recipe.bgColor,
+                shape = RoundedCornerShape(35.dp),
+                modifier = Modifier.clip(RoundedCornerShape(35.dp)),
+            )
+            {
+                Box(
+                    modifier = Modifier.fillMaxWidth().aspectRatio(1.5f)
                 ) {
-                    Box(
-                        modifier = Modifier.fillMaxWidth().aspectRatio(1.5f)
+                    Row(
+                        modifier = Modifier.fillMaxHeight().padding(16.dp).fillMaxWidth(0.55f),
+                        verticalAlignment = Alignment.Bottom
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxHeight().padding(16.dp).fillMaxWidth(0.55f),
-                            verticalAlignment = Alignment.Bottom
-                        ) {
-                            Column(modifier = Modifier.align(Alignment.Bottom)) {
-                                Text(
-                                    text = recipe.title,
-                                    style = MaterialTheme.typography.h4,
-                                    modifier = Modifier.sharedElement(
-                                        state = rememberSharedContentState(
-                                            key = "item-title-${recipe.id}"
-                                        ),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                    )
-                                )
-
-                                Text(
-                                    recipe.description,
-                                    style = MaterialTheme.typography.subtitle1,
-                                    maxLines = 3,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(top = 8.dp).sharedElement(
-                                        state = rememberSharedContentState(
-                                            key = "recipe-description-${recipe.id}"
-                                        ),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                    )
-                                )
-                            }
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                    RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
-                        .fillMaxWidth(0.45f).aspectRatio(1f), child = {
-                        RecipeImage(
-                            imageBitmap = recipe.image, modifier = Modifier.sharedElement(
-                                state = rememberSharedContentState(key = "item-image-${recipe.id}"),
-                                animatedVisibilityScope = animatedVisibilityScope,
+                        Column(modifier = Modifier.align(Alignment.Bottom)) {
+                            Text(
+                                text = recipe.title,
+                                style = MaterialTheme.typography.h4,
                             )
-                        )
-                    })
+
+                            Text(
+                                recipe.description,
+                                style = MaterialTheme.typography.subtitle1,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
+                RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
+                    .fillMaxWidth(0.45f).aspectRatio(1f), child = {
+                    RecipeImage(
+                        imageBitmap = recipe.image, modifier = Modifier
+                    )
+                })
             }
         }
     }
