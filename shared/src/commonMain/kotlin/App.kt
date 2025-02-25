@@ -192,6 +192,8 @@ fun BookShelf(
     tags: List<String>
 ) {
 
+    val sorted = tags.sorted()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -199,6 +201,7 @@ fun BookShelf(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .fillMaxSize()
                 .padding(top = 10.dp)
                 .align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -208,27 +211,26 @@ fun BookShelf(
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
             Button(onClick = { onClick("") }) {
-                Text("ANYTHING!")
+                Text("Anything")
             }
 
             val listState = rememberLazyGridState()
             LazyVerticalGrid(
-                columns = GridCells.Fixed(if(isLarge) 4 else 2),
+                columns = GridCells.Fixed(if (isLarge) 2 else 2),
                 state = listState
             )
             {
-                if(isLarge.not()) {
+                if (isLarge.not()) {
                     item {
                         Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
                     }
-                    items(tags.size) {item ->
-                        val tag = tags[item]
-                        Button(onClick = {onClick(tag) }) {
-                            Text(tag)
-                        }
+                }
+                items(sorted.size) { item ->
+                    val tag = sorted[item]
+                    Button(onClick = { onClick(tag) }) {
+                        Text(tag)
                     }
                 }
-
             }
 
         }
