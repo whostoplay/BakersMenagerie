@@ -16,13 +16,19 @@ fun List<String>.containsPartial(text:String) : Boolean {
 fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
+    lockTag : String,
 ) : List<Recipe> {
     val items = getRecipeList()
 
-    var recipes = items.filter { it.tags.containsAll(tags)}
+    var recipes = items.filter { it.tags.containsAll(tags) }
 
     recipes = recipes.filter {
         it.title.contains(search) || it.ingredients.containsPartial(search)
+    }
+
+    if (lockTag != "")
+    {
+        recipes = recipes.filter { it.tags.contains(lockTag)}
     }
 
     return recipes
