@@ -5,10 +5,10 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 enum class TagType {
-    CUISINE,        // Country or Ethnicity of Origin
     COURSE,         // Breads, Apps, Desserts, Entrees, etc
+    CUISINE,        // Country or Ethnicity of Origin
     FLAVOUR,        // Spicy, Sweet, Sour, Umami, Delicious
-    COOKING,        // Fried, Baked, Boiled, Poached, etc
+    TECHNIQUE,        // Fried, Baked, Boiled, Poached, etc
     EXAMPLES,       // Example Recipes that might only appear in debug mode?
 }
 

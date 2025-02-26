@@ -46,7 +46,7 @@ val americanList = listOf(
                 "American" to TagType.CUISINE,
                 "Entree" to TagType.COURSE,
                 "Spicy" to TagType.FLAVOUR,
-                "Fried" to TagType.COOKING
+                "Fried" to TagType.TECHNIQUE
         ),
         image = Res.drawable.Chicken_And_Waffles,
         bgImage = null,
