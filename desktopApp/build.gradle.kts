@@ -24,7 +24,7 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "Allbright_Cookbook"
+            packageName = "Baker's Menagerie"
             packageVersion = "1.0.0"
         }
     }

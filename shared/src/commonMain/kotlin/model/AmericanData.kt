@@ -42,12 +42,11 @@ val americanList = listOf(
             "In a small saucepan, melt butter over medium heat with honey, chili powder, and kosher salt. Whisk well until the mixture is incorporated and homogenized.",
             "Lower the temperature to 'warm/low' heat and keep for serving. [Make sure to keep warm, as sauce will solidify very quickly]",
             ),
-        tags = listOf(
-            "American",
-            "Dinner",
-            "Spicy",
-            "Fried",
-
+        tags = mapOf(
+                "American" to TagType.CUISINE,
+                "Entree" to TagType.COURSE,
+                "Spicy" to TagType.FLAVOUR,
+                "Fried" to TagType.COOKING
         ),
         image = Res.drawable.Chicken_And_Waffles,
         bgImage = null,

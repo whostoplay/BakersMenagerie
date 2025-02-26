@@ -86,8 +86,8 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
-                if (!recipeTags.contains(tag))
-                    recipeTags.add(tag)
+                if (!recipeTags.contains(tag.key))
+                    recipeTags.add(tag.key)
             }
         }
 
