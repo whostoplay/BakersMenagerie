@@ -20,7 +20,7 @@ fun getFilteredRecipeList(
 ) : List<Recipe> {
     val items = getRecipeList()
 
-    var recipes = items.filter { it.tags.containsAll(tags) }
+    var recipes = items.filter { it.tags.keys.containsAll(tags) }
 
     recipes = recipes.filter {
         it.title.contains(search) || it.ingredients.containsPartial(search)

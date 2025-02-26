@@ -1,21 +1,10 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.Button
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
@@ -25,19 +14,17 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import details.RecipeDetails
+import model.TagType
 import recipeslist.RecipesListScreen
 import sensor.SensorManager
 import ui.theme.MainTheme
+import view.BookShelf
 import view.FilterCard
 import view.HomeScreen
 import view.InputFieldState
@@ -81,18 +68,18 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
         var searchBar by remember { mutableStateOf(false) }
         var search by remember { mutableStateOf("") }
         val tags = remember { mutableStateListOf<String>() }
-        val recipeTags by remember { mutableStateOf(mutableListOf<String>()) }
+        val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
-                if (!recipeTags.contains(tag))
-                    recipeTags.add(tag)
+                if (!recipeTags.contains(tag.key))
+                    recipeTags[tag.key] = tag.value
             }
         }
 
         if (show) {
-            FilterCard(recipeTags) {
+            FilterCard(recipeTags.keys.toList()) {
                 tags.removeAll(tags)
                 tags.addAll(it)
                 show = false
@@ -181,58 +168,6 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun BookShelf(
-    onClick: (String) -> Unit,
-    isLarge: Boolean,
-    tags: List<String>
-) {
-
-    val sorted = tags.sorted()
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxSize()
-                .padding(top = 10.dp)
-                .align(Alignment.Center),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-
-            Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
-
-            Button(onClick = { onClick("") }) {
-                Text("Anything")
-            }
-
-            val listState = rememberLazyGridState()
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(if (isLarge) 2 else 2),
-                state = listState
-            )
-            {
-                if (isLarge.not()) {
-                    item {
-                        Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
-                    }
-                }
-                items(sorted.size) { item ->
-                    val tag = sorted[item]
-                    Button(onClick = { onClick(tag) }) {
-                        Text(tag)
-                    }
-                }
-            }
-
         }
     }
 }

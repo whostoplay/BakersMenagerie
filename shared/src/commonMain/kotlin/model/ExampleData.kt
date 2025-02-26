@@ -40,9 +40,9 @@ val exampleList = listOf(
         bgImage = Res.drawable._01_lemon_cheesecake_bg,
         bgImageLarge = Res.drawable._01_lemon_cheesecake_bg_lg,
         bgColor = Color(0xffFFEF7D),
-        tags = listOf(
-            "Dessert",
-            "Example",
+        tags = mapOf(
+            "Dessert" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES
         )
     ),
     Recipe(
@@ -80,9 +80,9 @@ val exampleList = listOf(
         image = Res.drawable._05_macaroons,
         bgImage = null,
         bgColor = lightColorScheme().primary,
-        tags = listOf(
-            "Dessert",
-            "Example",
+        tags = mapOf(
+            "Dessert" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES
         )
     ),
     Recipe(
@@ -107,9 +107,9 @@ val exampleList = listOf(
         ),
         image = Res.drawable._02_chocolate_cake_1,
         bgColor = lightColorScheme().secondary,
-        tags = listOf(
-            "Dessert",
-            "Example",
+        tags = mapOf(
+            "Dessert" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES
         )
     ),
     Recipe(
@@ -142,9 +142,9 @@ val exampleList = listOf(
         image = Res.drawable._03_chocolate_donuts,
         bgImage = null,
         bgColor = lightColorScheme().primary,
-        tags = listOf(
-            "Dessert",
-            "Example",
+        tags = mapOf(
+            "Dessert" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES
         )
     ),
     Recipe(
@@ -177,9 +177,9 @@ val exampleList = listOf(
         image = Res.drawable._04_fluffy_cake,
         bgImage = null,
         bgColor = lightColorScheme().secondary,
-        tags = listOf(
-            "Dessert",
-            "Example",
+        tags = mapOf(
+            "Dessert" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES
         )
     ),
     Recipe(
@@ -216,9 +216,9 @@ val exampleList = listOf(
         image = Res.drawable._06_white_cream_cake,
         bgImage = null,
         bgColor = lightColorScheme().primary,
-        tags = listOf(
-            "Dessert",
-            "Example",
+        tags = mapOf(
+            "Dessert" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES
         )
     ),
     Recipe(
@@ -256,9 +256,9 @@ val exampleList = listOf(
         image = Res.drawable._07_honey_cake,
         bgImage = null,
         bgColor = darkColorScheme().primary,
-        tags = listOf(
-            "Dessert",
-            "Example",
-        )
+        tags = mapOf(
+                "Dessert" to TagType.COURSE,
+                "Example" to TagType.EXAMPLES
+            )
     ),
 )
