@@ -1,4 +1,4 @@
-import androidx.compose.material.Typography
+import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -30,83 +30,65 @@ fun getFontFamily(): FontFamily {
 
 fun getTypography(fontFamily: FontFamily): Typography {
     return Typography(
-        h1 = TextStyle(
+        headlineLarge = TextStyle(
             fontWeight = FontWeight.Light,
             fontSize = 45.sp,
             letterSpacing = (-1.5).sp,
             fontFamily = fontFamily
         ),
-        h2 = TextStyle(
+        headlineMedium = TextStyle(
             fontWeight = FontWeight.Light,
             fontSize = 35.sp,
             letterSpacing = (-0.5).sp,
             fontFamily = fontFamily
         ),
-        h3 = TextStyle(
+        headlineSmall = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 30.sp,
             letterSpacing = 0.sp,
             fontFamily = fontFamily
         ),
-        h4 = TextStyle(
+        displayLarge = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 25.sp,
             letterSpacing = 0.25.sp,
             fontFamily = fontFamily
         ),
-        h5 = TextStyle(
+        displayMedium = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 20.sp,
             letterSpacing = 0.sp,
             fontFamily = fontFamily
         ),
-        h6 = TextStyle(
+        displaySmall = TextStyle(
             fontWeight = FontWeight.Medium,
             fontSize = 20.sp,
             letterSpacing = 0.15.sp,
             fontFamily = fontFamily
         ),
-        subtitle1 = TextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = 16.sp,
-            letterSpacing = 0.15.sp,
-            fontFamily = fontFamily
-        ),
-        subtitle2 = TextStyle(
-            fontWeight = FontWeight.Medium,
-            fontSize = 14.sp,
-            letterSpacing = 0.1.sp,
-            fontFamily = fontFamily
-        ),
-        body1 = TextStyle(
+         bodyLarge = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 16.sp,
             letterSpacing = 0.5.sp,
             fontFamily = fontFamily
         ),
-        body2 = TextStyle(
+        bodyMedium = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 14.sp,
             letterSpacing = 0.25.sp,
             fontFamily = fontFamily
         ),
-        button = TextStyle(
+        bodySmall = TextStyle(
             fontWeight = FontWeight.Medium,
             fontSize = 14.sp,
             letterSpacing = 1.25.sp,
             fontFamily = fontFamily
         ),
-        caption = TextStyle(
+        labelSmall = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 12.sp,
             letterSpacing = 0.4.sp,
             fontFamily = fontFamily
         ),
-        overline = TextStyle(
-            fontWeight = FontWeight.Normal,
-            fontSize = 10.sp,
-            letterSpacing = 1.5.sp,
-            fontFamily = fontFamily
-        )
     )
 }

@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,22 +49,22 @@ fun HeaderText(
             verticalArrangement = Arrangement.Center,
         ) {
             Spacer(modifier = Modifier.weight(1f))
-            androidx.compose.material3.Text (
+            Text (
                 text = "Baker's Menagerie",
                 style = header,
                 textAlign = TextAlign.Center
             )
-            androidx.compose.material3.Text (
+           Text (
                 text = "An Allbright Family Cookbook",
                 style = lowHead,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.weight(1f))
-            androidx.compose.material3.Button(
+           Button(
                 modifier = Modifier.padding(12.dp),
                 onClick = onClick
             ) {
-                androidx.compose.material3.Text(text = text)
+                Text(text = text)
             }
         }
     }

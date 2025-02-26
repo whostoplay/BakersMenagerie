@@ -5,9 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.Button
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -47,7 +47,7 @@ enum class RecipeAppScreen {
 fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
     val navController = rememberNavController()
-    var theme by remember { mutableStateOf(Theme.Auto) }
+    var theme by remember { mutableStateOf(Theme.Dark) }
 
     val onThemeToggle = {
         theme = when (theme) {
@@ -96,6 +96,13 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
             Column {
                 if (searchBar) {
                     Row {
+
+                        Button(
+                            onClick = {onThemeToggle.invoke()}
+                        ){
+                            Text(text = theme.name)
+                        }
+
                         Button(
                             onClick = {
                                 show = true

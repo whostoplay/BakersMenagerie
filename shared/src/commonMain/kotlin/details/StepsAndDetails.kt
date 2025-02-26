@@ -1,14 +1,12 @@
 package details
 
 import AnimateInEffect
-import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -27,14 +25,14 @@ internal fun LazyListScope.StepsAndDetails(
 
         Text(
             text = recipe.title,
-            style = MaterialTheme.typography.h5,
+            style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.W700,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
 
         Text(
             text = recipe.description,
-            style = MaterialTheme.typography.body2,
+            style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
 
@@ -44,7 +42,7 @@ internal fun LazyListScope.StepsAndDetails(
             content = {
                 Text(
                     text = "INGREDIENTS",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.W700,
                     modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )
@@ -68,7 +66,7 @@ internal fun LazyListScope.StepsAndDetails(
             content = {
                 Text(
                     text = "STEPS",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.W700,
                     modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )
