@@ -32,6 +32,8 @@ fun getFilteredRecipeList(
         recipes = recipes.filter { it.tags.contains(lockTag)}
     }
 
+    recipes = recipes.sortedBy { it.title }
+
     return recipes
 }
 
