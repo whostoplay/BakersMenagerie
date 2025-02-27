@@ -13,6 +13,7 @@ import recipeappkmp.shared.generated.resources._04_fluffy_cake
 import recipeappkmp.shared.generated.resources._05_macaroons
 import recipeappkmp.shared.generated.resources._06_white_cream_cake
 import recipeappkmp.shared.generated.resources._07_honey_cake
+import kotlin.time.Duration
 
 /**
  * Created by abdulbasit on 18/06/2023.
@@ -37,9 +38,9 @@ val exampleList = listOf(
             " Beat together the mascarpone, caster sugar, lemon zest and juice, until smooth and creamy . Spread over the base and chillfor a couple of hours .",
         ),
         image = Res.drawable._01_lemon_cheesecake,
-        bgImage = Res.drawable._01_lemon_cheesecake_bg,
-        bgImageLarge = Res.drawable._01_lemon_cheesecake_bg_lg,
         bgColor = Color(0xffFFEF7D),
+        cookTime = Duration.parse("20m"),
+        prepTime = Duration.parse("2h"),
         tags = mapOf(
             "Dessert" to TagType.COURSE,
             "Example" to TagType.EXAMPLES,
@@ -80,8 +81,9 @@ val exampleList = listOf(
             "Place in an airtight container for 24 hours to “bloom”.",
         ),
         image = Res.drawable._05_macaroons,
-        bgImage = null,
         bgColor = lightColorScheme().primary,
+        cookTime = Duration.ZERO,
+        prepTime = Duration.parse("1d"),
         tags = mapOf(
             "Dessert" to TagType.COURSE,
             "Example" to TagType.EXAMPLES,
@@ -111,6 +113,8 @@ val exampleList = listOf(
         ),
         image = Res.drawable._02_chocolate_cake_1,
         bgColor = lightColorScheme().secondary,
+        cookTime = Duration.ZERO,
+        prepTime = Duration.parse("3h"),
         tags = mapOf(
             "Dessert" to TagType.COURSE,
             "Breakfast" to TagType.COURSE,
@@ -147,11 +151,11 @@ val exampleList = listOf(
             "Donuts are best eaten the same day or keep them for up to 3 days in the refrigerator.",
         ),
         image = Res.drawable._03_chocolate_donuts,
-        bgImage = null,
         bgColor = lightColorScheme().primary,
+        cookTime = Duration.parse("10m"),
+        prepTime = Duration.parse("20m"),
         tags = mapOf(
             "Breakfast" to TagType.COURSE,
-            "Dinner" to TagType.COURSE,
             "Example" to TagType.EXAMPLES,
             "Sweet" to TagType.FLAVOUR,
             "Baked" to TagType.TECHNIQUE,
@@ -185,8 +189,9 @@ val exampleList = listOf(
             "Frost with your choice of frosting and enjoy.",
         ),
         image = Res.drawable._04_fluffy_cake,
-        bgImage = null,
         bgColor = lightColorScheme().secondary,
+        cookTime = Duration.parse("30m"),
+        prepTime = Duration.parse("30m"),
         tags = mapOf(
             "Dessert" to TagType.COURSE,
             "Example" to TagType.EXAMPLES,
@@ -226,8 +231,9 @@ val exampleList = listOf(
             "In large bowl, cream 1 cup butter, 1 cup sugar and 1 teaspoon vanilla; beat until light and fluffy. Gradually add cooled white chocolate mixture. Beat at high speed until it is the consistency of whipped cream. Spread between layers, on top and sides of cake.",
         ),
         image = Res.drawable._06_white_cream_cake,
-        bgImage = null,
         bgColor = lightColorScheme().primary,
+        cookTime = Duration.parse("35m"),
+        prepTime = Duration.parse("30m"),
         tags = mapOf(
             "Dessert" to TagType.COURSE,
             "Example" to TagType.EXAMPLES,
@@ -268,8 +274,9 @@ val exampleList = listOf(
             "Cover with plastic wrap and refrigerate for at least 8 hours to overnight. Transfer to a cake stand using 2 spatulas. Cut and serve.",
         ),
         image = Res.drawable._07_honey_cake,
-        bgImage = null,
         bgColor = darkColorScheme().primary,
+        cookTime = Duration.parse("20m"),
+        prepTime = Duration.parse("8h"),
         tags = mapOf(
                 "Dessert" to TagType.COURSE,
                 "Example" to TagType.EXAMPLES,

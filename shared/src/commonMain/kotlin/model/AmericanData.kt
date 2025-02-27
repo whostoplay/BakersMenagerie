@@ -1,11 +1,13 @@
 package model
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._05_macaroons
+import kotlin.time.Duration
 
 val americanList = listOf(
     Recipe(
@@ -49,8 +51,7 @@ val americanList = listOf(
                 "Fried" to TagType.TECHNIQUE
         ),
         image = Res.drawable.Chicken_And_Waffles,
-        bgImage = null,
-        bgImageLarge = null,
-        bgColor = lightColorScheme().primary
+        cookTime = Duration.parse("20m"),
+        prepTime = Duration.parse("20m"),
     )
 )
