@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -38,8 +39,11 @@ fun RecipesListScreen(
             Card { Text("NO RECIPE FOUND") }
         }
         else {
+
+            val columns = if (isLarge) 3 else 1
+
             LazyVerticalGrid(
-                state = listState, columns = GridCells.Fixed(if (isLarge) 3 else 1)
+                state = listState, columns = GridCells.Fixed(columns)
             ) {
                 if (isLarge.not())
                     item {
@@ -47,6 +51,7 @@ fun RecipesListScreen(
                     }
                 items(items.size) { item ->
                     val recipe = items[item]
+                    recipe.bgColor = (if(item % 2 == 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer)
                     RecipeListItemWrapper(
                         scrollDirection = listState.isScrollingUp(),
                         child = {

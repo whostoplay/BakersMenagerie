@@ -2,6 +2,7 @@ package details
 
 import AnimateInEffect
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,7 +26,7 @@ internal fun LazyListScope.StepsAndDetails(
 
         Text(
             text = recipe.title,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.W700,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
@@ -36,13 +37,38 @@ internal fun LazyListScope.StepsAndDetails(
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
 
+        Row {
+            Text(
+                text = "Prep Time: ".plus(recipe.prepTime.toString()),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+            Text(
+                text = "Cook Time: ".plus(recipe.cookTime.toString()),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+        }
+        Row {
+            Text(
+                text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+            Text(
+                text = "Serving Size: ".plus(recipe.servings),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+        }
+
         AnimateInEffect(
             recipe = recipe,
             intervalStart = 0 / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
             content = {
                 Text(
                     text = "INGREDIENTS",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.W700,
                     modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )
@@ -66,7 +92,7 @@ internal fun LazyListScope.StepsAndDetails(
             content = {
                 Text(
                     text = "STEPS",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.W700,
                     modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )

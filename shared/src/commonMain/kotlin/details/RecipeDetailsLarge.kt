@@ -69,24 +69,12 @@ fun RecipeDetailsLarge(
 ) {
     val imageRotation = remember { mutableStateOf(0) }
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
-    val roll by derivedStateOf { (sensorDataLive.value.roll * 20).coerceIn(-4f, 4f) }
-    val pitch by derivedStateOf { (sensorDataLive.value.pitch * 20).coerceIn(-4f, 4f) }
-
-    val tweenDuration = 300
 
     sensorManager?.registerListener(object : Listener {
         override fun onUpdate(sensorData: SensorData) {
             sensorDataLive.value = sensorData
         }
     })
-
-    val backgroundShadowOffset = animateIntOffsetAsState(
-        targetValue = IntOffset((roll * 6f).toInt(), (pitch * 6f).toInt()),
-        animationSpec = tween(tweenDuration)
-    )
-    val backgroundImageOffset = animateIntOffsetAsState(
-        targetValue = IntOffset(-roll.toInt(), pitch.toInt()), animationSpec = tween(tweenDuration)
-    )
 
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
@@ -114,7 +102,7 @@ fun RecipeDetailsLarge(
 
     Box(
         modifier = Modifier.fillMaxSize()
-            .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
+            .background(if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
     ) {
         val size = mutableStateOf(IntSize(0, 0))
         Row {
@@ -147,41 +135,6 @@ fun RecipeDetailsLarge(
                 ) {
                     // background image + its shadow
                     Box(modifier = Modifier.fillMaxSize().background(recipe.bgColor)) {
-                        if (recipe.bgImageLarge != null) {
-                            val painter = painterResource(recipe.bgImageLarge)
-                            Image(painter = painter,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.offset {
-                                    backgroundShadowOffset.value
-                                }.graphicsLayer {
-                                    scaleX = 1.050f
-                                    scaleY = 1.050f
-                                }.blur(radius = 8.dp),
-                                colorFilter = ColorFilter.tint(
-                                    lightColorScheme().background.copy(alpha = 0.3f)
-                                )
-                            )
-
-                            Image(
-                                painter = painter,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.background(
-                                    Color.Transparent,
-                                    RoundedCornerShape(
-                                        bottomEnd = 35.dp, bottomStart = 35.dp
-                                    ),
-                                ).offset {
-                                    backgroundImageOffset.value
-                                }.graphicsLayer {
-                                    shadowElevation = 8f
-                                    scaleX = 1.050f
-                                    scaleY = 1.050f
-                                },
-                            )
-                        }
-
                         // image shadows and image
                         Box(
                             modifier = Modifier.aspectRatio(1f).padding(32.dp)
@@ -202,7 +155,7 @@ fun RecipeDetailsLarge(
 
             Box(
                 modifier = Modifier.fillMaxSize()
-                    .background(if (recipe.bgColor == lightColorScheme().primary) lightColorScheme().secondary else lightColorScheme().primary)
+                    .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
                     .pointerInput(Unit) {
                         awaitPointerEventScope {
                             while (true) {
