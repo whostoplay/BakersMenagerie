@@ -142,22 +142,22 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                     ) {
                         composable(route = "Home")
                         {
+                            searchBar = false
                             HomeScreen(
                                 isLarge = isLarge,
                                 onClick = {
-                                    searchBar = false
                                     navController.navigate("BookShelf")
                                 }
                             )
                         }
                         composable(route = "BookShelf")
                         {
+                            searchBar = false
                             BookShelf(
                                 isLarge = isLarge,
                                 tags = recipeTags,
                                 onClick = { lockedTag ->
                                     book = lockedTag
-                                    searchBar = true
                                     navController.navigate(RecipeAppScreen.List.name)
 
                                 }
@@ -166,22 +166,22 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                         composable(
                             route = RecipeAppScreen.List.name
                             ) {
+                            searchBar = true
                             RecipesListScreen(
                                 isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
-                                    searchBar = false
                                     currentRecipe = recipe
                                     navController.navigate(RecipeAppScreen.Details.name)
                                 })
                         }
                         composable(route = RecipeAppScreen.Details.name) {
+                            searchBar = false
                             RecipeDetails(
                                 isLarge = isLarge,
                                 sensorManager = sensorManager,
                                 recipe = currentRecipe,
                                 goBack = {
-                                    searchBar = true
                                     navController.popBackStack()
                                 })
                         }
