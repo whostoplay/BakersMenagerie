@@ -42,7 +42,9 @@ val exampleList = listOf(
         bgColor = Color(0xffFFEF7D),
         tags = mapOf(
             "Dessert" to TagType.COURSE,
-            "Example" to TagType.EXAMPLES
+            "Example" to TagType.EXAMPLES,
+            "Chilled" to TagType.TECHNIQUE,
+            "Sweet" to TagType.FLAVOUR,
         )
     ),
     Recipe(
@@ -82,7 +84,9 @@ val exampleList = listOf(
         bgColor = lightColorScheme().primary,
         tags = mapOf(
             "Dessert" to TagType.COURSE,
-            "Example" to TagType.EXAMPLES
+            "Example" to TagType.EXAMPLES,
+            "Baked" to TagType.TECHNIQUE,
+            "Sweet" to TagType.FLAVOUR,
         )
     ),
     Recipe(
@@ -109,7 +113,10 @@ val exampleList = listOf(
         bgColor = lightColorScheme().secondary,
         tags = mapOf(
             "Dessert" to TagType.COURSE,
-            "Example" to TagType.EXAMPLES
+            "Breakfast" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES,
+            "Chilled" to TagType.TECHNIQUE,
+            "Sweet" to TagType.FLAVOUR,
         )
     ),
     Recipe(
@@ -143,8 +150,11 @@ val exampleList = listOf(
         bgImage = null,
         bgColor = lightColorScheme().primary,
         tags = mapOf(
-            "Dessert" to TagType.COURSE,
-            "Example" to TagType.EXAMPLES
+            "Breakfast" to TagType.COURSE,
+            "Dinner" to TagType.COURSE,
+            "Example" to TagType.EXAMPLES,
+            "Sweet" to TagType.FLAVOUR,
+            "Baked" to TagType.TECHNIQUE,
         )
     ),
     Recipe(
@@ -179,7 +189,9 @@ val exampleList = listOf(
         bgColor = lightColorScheme().secondary,
         tags = mapOf(
             "Dessert" to TagType.COURSE,
-            "Example" to TagType.EXAMPLES
+            "Example" to TagType.EXAMPLES,
+            "Baked" to TagType.TECHNIQUE,
+            "Sweet" to TagType.FLAVOUR,
         )
     ),
     Recipe(
@@ -218,7 +230,9 @@ val exampleList = listOf(
         bgColor = lightColorScheme().primary,
         tags = mapOf(
             "Dessert" to TagType.COURSE,
-            "Example" to TagType.EXAMPLES
+            "Example" to TagType.EXAMPLES,
+            "Baked" to TagType.TECHNIQUE,
+            "Sweet" to TagType.FLAVOUR,
         )
     ),
     Recipe(
@@ -258,7 +272,9 @@ val exampleList = listOf(
         bgColor = darkColorScheme().primary,
         tags = mapOf(
                 "Dessert" to TagType.COURSE,
-                "Example" to TagType.EXAMPLES
+                "Example" to TagType.EXAMPLES,
+                "Baked" to TagType.TECHNIQUE,
+                "Sweet" to TagType.FLAVOUR,
             )
     ),
 )

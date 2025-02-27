@@ -33,12 +33,9 @@ fun BookShelf(
 
     Box(
         modifier = Modifier
-            .fillMaxSize()
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxSize()
                 .padding(top = 10.dp)
                 .align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -63,16 +60,13 @@ fun BookShelf(
 
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(if (isLarge) 4 else 2),
-                    state = listState
+                    state = listState,
+                    modifier = Modifier.width(if(isLarge) 600.dp else 350.dp)
                 ) {
-                    if (isLarge.not()) {
-                        item {
-                            Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
-                        }
-                    }
                     items(list.size) { item ->
                         val tag = list[item]
-                        Button(onClick = { onClick(tag) }) {
+                        Button(onClick = { onClick(tag) },
+                            modifier = Modifier.width(30.dp)) {
                             Text(tag)
                         }
                     }

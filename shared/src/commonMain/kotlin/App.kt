@@ -3,7 +3,9 @@ import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
@@ -14,6 +16,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
@@ -97,10 +100,11 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                 if (searchBar) {
                     Row {
 
-                        Button(
-                            onClick = {onThemeToggle.invoke()}
-                        ){
-                            Text(text = theme.name)
+                        if(isLarge)
+                        {
+                            Button(onClick = {navController.navigateUp()}){
+                                Text("Back")
+                            }
                         }
 
                         Button(
@@ -114,10 +118,19 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                             value = search,
                             label = "Search",
                             modifier = Modifier
-                                .width(300.dp)
+                                .width(if(isLarge) 400.dp else 200.dp)
                         ) {
                             search = it
                         }
+
+                        Spacer(modifier = Modifier.weight(1f))
+
+                        Button(
+                            onClick = {onThemeToggle.invoke()}
+                        ){
+                            Text(text = theme.name)
+                        }
+
                     }
                 }
 
