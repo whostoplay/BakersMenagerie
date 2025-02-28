@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -98,37 +101,46 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
         Scaffold {
             Column {
                 if (searchBar) {
-                    Row {
+                    Column {
+                        Row {
+                            if (isLarge) {
+                                Button(onClick = { navController.navigateUp() }) {
+                                    Text("Back")
+                                }
+                            }
+                            Button(
+                                onClick = {
+                                    show = true
+                                },
+                            ) {
+                                Text(text = "Filter")
+                            }
+                            InputFieldState(
+                                value = search,
+                                label = "Search",
+                                modifier = Modifier
+                                    .width(if (isLarge) 400.dp else 200.dp)
+                            ) {
+                                search = it
+                            }
 
-                        if(isLarge)
-                        {
-                            Button(onClick = {navController.navigateUp()}){
-                                Text("Back")
+                            Spacer(modifier = Modifier.weight(1f))
+
+                            Button(
+                                onClick = { onThemeToggle.invoke() }
+                            ) {
+                                Text(text = theme.name)
                             }
                         }
-
-                        Button(
-                            onClick = {
-                                show = true
-                            },
-                        ) {
-                            Text(text = "Filter")
-                        }
-                        InputFieldState(
-                            value = search,
-                            label = "Search",
-                            modifier = Modifier
-                                .width(if(isLarge) 400.dp else 200.dp)
-                        ) {
-                            search = it
-                        }
-
-                        Spacer(modifier = Modifier.weight(1f))
-
-                        Button(
-                            onClick = {onThemeToggle.invoke()}
-                        ){
-                            Text(text = theme.name)
+                        val listState = rememberLazyGridState()
+                        LazyVerticalGrid(
+                            state = listState, columns = GridCells.Fixed(if(isLarge) 10 else 4))
+                        {
+                            items(tags.size) {
+                                Button(onClick = {tags.remove(tags[it])}) {
+                                    Text(text = tags[it])
+                                }
+                            }
                         }
 
                     }
