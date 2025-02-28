@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -64,14 +64,17 @@ fun RecipeListItem(
                         Column(modifier = Modifier.align(Alignment.Bottom)) {
                             Text(
                                 text = recipe.title,
-                                style = MaterialTheme.typography.h4,
+                                style = MaterialTheme.typography.headlineMedium,
+                                overflow = TextOverflow.Clip,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
 
                             Text(
                                 recipe.description,
-                                style = MaterialTheme.typography.subtitle1,
+                                style = MaterialTheme.typography.displayMedium,
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
                         }
                         Spacer(modifier = Modifier.weight(1f))
