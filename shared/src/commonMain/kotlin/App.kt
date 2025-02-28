@@ -1,101 +1,185 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.material.Button
-import androidx.compose.material.Card
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.FilterChip
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedTextField
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.TextField
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import details.RecipeDetails
-import model.Recipe
-import model.exampleList
-import model.exampleTags
+import model.TagType
 import recipeslist.RecipesListScreen
 import sensor.SensorManager
+import ui.theme.MainTheme
+import view.BookShelf
+import view.FilterCard
+import view.HomeScreen
+import view.InputFieldState
+import view.getFilteredRecipeList
+import view.getRecipeList
+
+
+enum class Theme {
+    Auto,
+    Light,
+    Dark
+}
+
+enum class RecipeAppScreen {
+    List, Details,
+}
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
-    val fontFamily = getFontFamily()
     val navController = rememberNavController()
+    var theme by remember { mutableStateOf(Theme.Dark) }
 
-    MaterialTheme(typography = getTypography(fontFamily)) {
+    val onThemeToggle = {
+        theme = when (theme) {
+            Theme.Auto -> Theme.Light
+            Theme.Light -> Theme.Dark
+            Theme.Dark -> Theme.Auto
+        }
+    }
+    val isDarkTheme: Boolean? = when (theme) {
+        Theme.Dark -> true
+        Theme.Light -> false
+        Theme.Auto -> null
+    }
+
+    MainTheme(isDarkTheme ?: isSystemInDarkTheme()) {
 
         var show by remember { mutableStateOf(false) }
-        var tags = remember { mutableStateListOf<String>() }
+        var searchBar by remember { mutableStateOf(false) }
         var search by remember { mutableStateOf("") }
+        val tags = remember { mutableStateListOf<String>() }
+        val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
+        var book by remember { mutableStateOf("") }
 
-        if(show){
-            filterCard {
-                tags.removeAll(tags)
-                tags.addAll(it)
-                print(tags)
-                show = false }
+        for (recipe in getRecipeList()) {
+            for (tag in recipe.tags) {
+                if (!recipeTags.contains(tag.key))
+                    recipeTags[tag.key] = tag.value
+            }
         }
 
-        val filteredItems = getFilteredRecipeList(tags, search)
+        if (show) {
+            FilterCard(recipeTags.keys.toList()) {
+                tags.removeAll(tags)
+                tags.addAll(it)
+                show = false
+            }
+        }
+
+        val filteredItems = getFilteredRecipeList(tags, search, book)
         var currentRecipe = getRecipeList().first()
 
-        if(filteredItems.isNotEmpty())
+        if (filteredItems.isNotEmpty())
             currentRecipe = filteredItems.first()
-
 
         Scaffold {
             Column {
-                Row {
-                    Button(
-                        onClick = {
-                            show = true
-                        },
-                    ) {
-                        Text(text = "Filter")
-                    }
-                    InputFieldState(
-                        value = search,
-                        label = "Search",
-                        modifier = Modifier
-                            .width(300.dp)
-                    ) {
-                        search = it
+                if (searchBar) {
+                    Column {
+                        Row {
+                            if (isLarge) {
+                                Button(onClick = { navController.navigateUp() }) {
+                                    Text("Back")
+                                }
+                            }
+                            Button(
+                                onClick = {
+                                    show = true
+                                },
+                            ) {
+                                Text(text = "Filter")
+                            }
+                            InputFieldState(
+                                value = search,
+                                label = "Search",
+                                modifier = Modifier
+                                    .width(if (isLarge) 400.dp else 200.dp)
+                            ) {
+                                search = it
+                            }
+
+                            Spacer(modifier = Modifier.weight(1f))
+
+                            Button(
+                                onClick = { onThemeToggle.invoke() }
+                            ) {
+                                Text(text = theme.name)
+                            }
+                        }
+                        val listState = rememberLazyGridState()
+                        LazyVerticalGrid(
+                            state = listState, columns = GridCells.Fixed(if(isLarge) 10 else 4))
+                        {
+                            items(tags.size) {
+                                Button(onClick = {tags.remove(tags[it])}) {
+                                    Text(text = tags[it])
+                                }
+                            }
+                        }
+
                     }
                 }
 
                 SharedTransitionLayout {
-                    val sharedTransitionScope = this
                     NavHost(
                         navController = navController,
-                        startDestination = RecipeAppScreen.List.name,
+                        startDestination = "Home",
                         modifier = Modifier.fillMaxSize()
                     ) {
-                        composable(route = RecipeAppScreen.List.name) {
-                            RecipesListScreen(animatedVisibilityScope = this,
-                                sharedTransactionScope = sharedTransitionScope,
+                        composable(route = "Home")
+                        {
+                            searchBar = false
+                            HomeScreen(
+                                isLarge = isLarge,
+                                onClick = {
+                                    navController.navigate("BookShelf")
+                                }
+                            )
+                        }
+                        composable(route = "BookShelf")
+                        {
+                            searchBar = false
+                            BookShelf(
+                                isLarge = isLarge,
+                                tags = recipeTags,
+                                onClick = { lockedTag ->
+                                    book = lockedTag
+                                    navController.navigate(RecipeAppScreen.List.name)
+
+                                }
+                            )
+                        }
+                        composable(
+                            route = RecipeAppScreen.List.name
+                            ) {
+                            searchBar = true
+                            RecipesListScreen(
                                 isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
@@ -104,141 +188,18 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                                 })
                         }
                         composable(route = RecipeAppScreen.Details.name) {
-                            RecipeDetails(animatedVisibilityScope = this,
-                                sharedTransactionScope = sharedTransitionScope,
+                            searchBar = false
+                            RecipeDetails(
                                 isLarge = isLarge,
                                 sensorManager = sensorManager,
                                 recipe = currentRecipe,
-                                goBack = { navController.popBackStack() })
+                                goBack = {
+                                    navController.popBackStack()
+                                })
                         }
                     }
                 }
             }
         }
-    }
-}
-
-
-@OptIn(ExperimentalMaterialApi::class)
-@Composable
-fun filterCard(
-    onDismissRequest : (List<String>) -> Unit,
-) {
-
-    val tags by remember { mutableStateOf(exampleTags) }
-    var tagsFiltered: List<String> = listOf()
-
-    Dialog(onDismissRequest = {
-
-        onDismissRequest(tagsFiltered)
-
-    }) {
-        Card {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 128.dp)
-            ) {
-                items(tags) { tag ->
-                    var selected by remember { mutableStateOf(false) }
-                    FilterChip(
-                        selected = selected,
-                        onClick = {
-                            selected = !selected
-                            tagsFiltered = if(selected) {
-                                tagsFiltered.plus(tag)
-                            } else{
-                                tagsFiltered.minus(tag)
-                            }
-                                  },
-                        content = { Text(tag) }
-                    )
-                }
-            }
-        }
-    }
-}
-
-enum class RecipeAppScreen {
-    List, Details,
-}
-
-@Composable
-fun getFilteredRecipeList(
-    tags : List<String>,
-    search : String,
-) : List<Recipe> {
-    val exampleRecipes by remember { mutableStateOf(exampleList) }
-    val items : MutableList<Recipe> = mutableListOf()
-
-    items.addAll(exampleRecipes)
-    var recipes = items.filter { it.tags.containsAll(tags)}
-
-    recipes = recipes.filter { it.title.contains(search) }
-
-    return recipes
-}
-
-@Composable
-fun getRecipeList() : List<Recipe> {
-    val exampleRecipes by remember { mutableStateOf(exampleList) }
-    val items : MutableList<Recipe> = mutableListOf()
-
-    items.addAll(exampleRecipes)
-
-    return items
-}
-
-@Composable
-fun InputFieldComponent(
-    text: String,
-    onChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    singleLine: Boolean = true,
-    label: String = "Some val",
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-) {
-    OutlinedTextField(
-        value = text,
-        onValueChange = onChange,
-        label = { Text(text = label)},
-        modifier = modifier,
-        singleLine = singleLine,
-        keyboardActions = keyboardActions,
-    )
-}
-
-
-@Composable
-fun InputFieldState(
-    value: String,
-    label: String,
-    modifier: Modifier,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    onVal: (String) -> Unit,
-) {
-
-    Column(
-        modifier = Modifier
-    ) {
-        InputField(value, label, modifier, onVal, keyboardActions)
-        Spacer(modifier = Modifier.padding(10.dp))
-    }
-}
-
-@Composable
-fun InputField(
-    text: String,
-    label: String,
-    modifier: Modifier,
-    onValChange: ((String) -> Unit)?,
-    keyboardActions: KeyboardActions,
-) {
-    if (onValChange != null) {
-        InputFieldComponent(
-            text = text,
-            onChange = onValChange,
-            label = label,
-            modifier = modifier,
-            keyboardActions = keyboardActions,
-        )
     }
 }

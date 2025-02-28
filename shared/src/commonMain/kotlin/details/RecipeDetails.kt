@@ -20,19 +20,13 @@ fun RecipeDetails(
     goBack: () -> Unit,
     sensorManager: SensorManager?,
     isLarge: Boolean,
-    animatedVisibilityScope: AnimatedContentScope,
-    sharedTransactionScope: SharedTransitionScope
 ) {
     if (isLarge) RecipeDetailsLarge(
-        animatedVisibilityScope = animatedVisibilityScope,
-        sharedTransactionScope = sharedTransactionScope,
         recipe = recipe,
         goBack = goBack,
         sensorManager = sensorManager
     )
     else RecipeDetailsSmall(
-        animatedVisibilityScope = animatedVisibilityScope,
-        sharedTransactionScope = sharedTransactionScope,
         recipe = recipe,
         goBack = goBack,
         sensorManager = sensorManager

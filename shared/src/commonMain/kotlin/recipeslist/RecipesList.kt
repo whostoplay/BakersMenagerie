@@ -1,20 +1,22 @@
 package recipeslist
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material.Card
-import androidx.compose.material.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import model.Recipe
-import sugar
 
 
 /**
@@ -27,19 +29,20 @@ fun RecipesListScreen(
     items: List<Recipe>,
     onClick: (recipe: Recipe) -> Unit,
     isLarge: Boolean,
-    sharedTransactionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope,
 ) {
     Box(
-        modifier = Modifier.fillMaxSize().background(sugar)
+        modifier = Modifier.fillMaxSize()
     ) {
         val listState = rememberLazyGridState()
         if (items.isEmpty()) {
             Card { Text("NO RECIPE FOUND") }
         }
         else {
+
+            val columns = if (isLarge) 3 else 1
+
             LazyVerticalGrid(
-                state = listState, columns = GridCells.Fixed(if (isLarge) 3 else 1)
+                state = listState, columns = GridCells.Fixed(columns)
             ) {
                 if (isLarge.not())
                     item {
@@ -47,14 +50,13 @@ fun RecipesListScreen(
                     }
                 items(items.size) { item ->
                     val recipe = items[item]
+                    recipe.bgColor = (if(item % 2 == 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer)
                     RecipeListItemWrapper(
                         scrollDirection = listState.isScrollingUp(),
                         child = {
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
-                                sharedTransitionScope = sharedTransactionScope,
-                                animatedVisibilityScope = animatedVisibilityScope,
                             )
                         }
                     )

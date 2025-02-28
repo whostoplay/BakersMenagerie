@@ -48,6 +48,7 @@ kotlin {
                 @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 implementation(compose.components.resources)
                 implementation(libs.navigation.compose)
+                implementation("org.jetbrains.compose.material3:material3:1.7.0")
             }
         }
 

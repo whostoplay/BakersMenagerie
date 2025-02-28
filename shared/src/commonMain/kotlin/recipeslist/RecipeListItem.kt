@@ -4,9 +4,7 @@ package recipeslist
  * Created by abdulbasit on 18/06/2023.
  */
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -19,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,8 +32,6 @@ import model.Recipe
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun RecipeListItem(
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope,
     recipe: Recipe,
     onClick: (recipe: Recipe) -> Unit,
 ) {
@@ -52,62 +48,44 @@ fun RecipeListItem(
             .background(recipe.bgColor, RoundedCornerShape(35.dp)).fillMaxHeight().clickable {
                 onClick(recipe)
             }) {
-            with(sharedTransitionScope) {
-                Card(
-                    backgroundColor = recipe.bgColor,
-                    shape = RoundedCornerShape(35.dp),
-                    modifier = Modifier.clip(RoundedCornerShape(35.dp)).sharedElement(
-                        state = rememberSharedContentState(
-                            key = "item-container-${recipe.id}"
-                        ),
-                        animatedVisibilityScope = animatedVisibilityScope,
-                    )
+            Card(
+                backgroundColor = recipe.bgColor,
+                shape = RoundedCornerShape(35.dp),
+                modifier = Modifier.clip(RoundedCornerShape(35.dp)),
+            )
+            {
+                Box(
+                    modifier = Modifier.fillMaxWidth().aspectRatio(1.5f)
                 ) {
-                    Box(
-                        modifier = Modifier.fillMaxWidth().aspectRatio(1.5f)
+                    Row(
+                        modifier = Modifier.fillMaxHeight().padding(16.dp).fillMaxWidth(0.55f),
+                        verticalAlignment = Alignment.Bottom
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxHeight().padding(16.dp).fillMaxWidth(0.55f),
-                            verticalAlignment = Alignment.Bottom
-                        ) {
-                            Column(modifier = Modifier.align(Alignment.Bottom)) {
-                                Text(
-                                    text = recipe.title,
-                                    style = MaterialTheme.typography.h4,
-                                    modifier = Modifier.sharedElement(
-                                        state = rememberSharedContentState(
-                                            key = "item-title-${recipe.id}"
-                                        ),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                    )
-                                )
-
-                                Text(
-                                    recipe.description,
-                                    style = MaterialTheme.typography.subtitle1,
-                                    maxLines = 3,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(top = 8.dp).sharedElement(
-                                        state = rememberSharedContentState(
-                                            key = "recipe-description-${recipe.id}"
-                                        ),
-                                        animatedVisibilityScope = animatedVisibilityScope,
-                                    )
-                                )
-                            }
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                    RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
-                        .fillMaxWidth(0.45f).aspectRatio(1f), child = {
-                        RecipeImage(
-                            imageBitmap = recipe.image, modifier = Modifier.sharedElement(
-                                state = rememberSharedContentState(key = "item-image-${recipe.id}"),
-                                animatedVisibilityScope = animatedVisibilityScope,
+                        Column(modifier = Modifier.align(Alignment.Bottom)) {
+                            Text(
+                                text = recipe.title,
+                                style = MaterialTheme.typography.headlineMedium,
+                                overflow = TextOverflow.Clip,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
-                        )
-                    })
+
+                            Text(
+                                recipe.description,
+                                style = MaterialTheme.typography.displayMedium,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
+                RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
+                    .fillMaxWidth(0.45f).aspectRatio(1f), child = {
+                    RecipeImage(
+                        imageBitmap = recipe.image, modifier = Modifier
+                    )
+                })
             }
         }
     }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
@@ -61,7 +62,7 @@ fun RecipeListItemImageWrapper(
             this.rotationZ = rotation.value
         }) {
         Box(
-            modifier = Modifier.wrapContentSize().scale(scale.value).rotate(rotation.value)
+            modifier = Modifier.wrapContentSize().scale(scale.value).rotate(rotation.value).align(Alignment.BottomEnd)
         ) {
             child()
         }
