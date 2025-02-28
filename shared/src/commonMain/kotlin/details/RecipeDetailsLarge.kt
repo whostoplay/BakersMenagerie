@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -67,7 +68,7 @@ fun RecipeDetailsLarge(
     goBack: () -> Unit,
     sensorManager: SensorManager?,
 ) {
-    val imageRotation = remember { mutableStateOf(0) }
+    //val imageRotation = remember { mutableStateOf(0) }
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
 
     sensorManager?.registerListener(object : Listener {
@@ -81,7 +82,7 @@ fun RecipeDetailsLarge(
             override fun onPreScroll(
                 available: Offset, source: NestedScrollSource
             ): Offset {
-                imageRotation.value += (available.y * 0.5).toInt()
+                //imageRotation.value += (available.y * 0.5).toInt()
                 return Offset.Zero
             }
 
@@ -89,12 +90,12 @@ fun RecipeDetailsLarge(
                 consumed: Offset, available: Offset, source: NestedScrollSource
             ): Offset {
                 val delta = available.y
-                imageRotation.value += ((delta * PI / 180) * 10).toInt()
+                //imageRotation.value += ((delta * PI / 180) * 10).toInt()
                 return super.onPostScroll(consumed, available, source)
             }
 
             override suspend fun onPreFling(available: Velocity): Velocity {
-                imageRotation.value += available.y.toInt()
+                //imageRotation.value += available.y.toInt()
                 return super.onPreFling(available)
             }
         }
@@ -145,7 +146,7 @@ fun RecipeDetailsLarge(
                                     painter = painterResource(recipe.image),
                                     contentDescription = null,
                                     modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
-                                        .padding(16.dp).rotate(imageRotation.value.toFloat())
+                                        .padding(16.dp)/*.rotate(imageRotation.value.toFloat())*/.size(400.dp).clip(CircleShape)
                                 )
                             }
                         }
@@ -164,9 +165,9 @@ fun RecipeDetailsLarge(
                                     val position = event.changes.first().position
                                     // on every relayout Compose will send synthetic Move event,
                                     // so we skip it to avoid event spam
-                                    imageRotation.value =
-                                        (imageRotation.value + position.getDistance()
-                                            .toInt() * 0.010).toInt()
+//                                    imageRotation.value =
+//                                        (imageRotation.value + position.getDistance()
+//                                            .toInt() * 0.010).toInt()
                                 }
                             }
                         }

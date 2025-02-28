@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material3.MaterialTheme
@@ -83,7 +85,8 @@ fun RecipeListItem(
                 RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
                     .fillMaxWidth(0.45f).aspectRatio(1f), child = {
                     RecipeImage(
-                        imageBitmap = recipe.image, modifier = Modifier
+                        imageBitmap = recipe.image, modifier = Modifier.clip(
+                            CircleShape)
                     )
                 })
             }
