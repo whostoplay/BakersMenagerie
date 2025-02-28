@@ -134,10 +134,11 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
-                            state = listState, columns = GridCells.Fixed(if(isLarge) 10 else 4))
+                            state = listState, columns = GridCells.Fixed(if (isLarge) 10 else 4)
+                        )
                         {
                             items(tags.size) {
-                                Button(onClick = {tags.remove(tags[it])}) {
+                                Button(onClick = { tags.remove(tags[it]) }) {
                                     Text(text = tags[it])
                                 }
                             }
@@ -177,7 +178,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                         }
                         composable(
                             route = RecipeAppScreen.List.name
-                            ) {
+                        ) {
                             searchBar = true
                             RecipesListScreen(
                                 isLarge = isLarge,

@@ -24,7 +24,7 @@ fun RecipeDetails(
     if (isLarge) RecipeDetailsLarge(
         recipe = recipe,
         goBack = goBack,
-        sensorManager = sensorManager
+        sensorManager = sensorManager,
     )
     else RecipeDetailsSmall(
         recipe = recipe,
