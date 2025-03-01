@@ -107,45 +107,6 @@ fun RecipeDetailsSmall(
                 stickyHeader {
                     if(isWebApp)
                         BackButton(goBack)
-                    Box(
-                        modifier = Modifier.shadow(
-                            elevation = if (fraction < 0.05) {
-                                ((1 - fraction) * 16).dp
-                            } else 0.dp,
-                            clip = false,
-                            ambientColor = Color(0xffCE5A01).copy(if (fraction < 0.1) 1f - fraction else 0f),
-                            spotColor = Color(0xffCE5A01).copy(if (fraction < 0.1) 1f - fraction else 0f)
-                        ).alpha(if (fraction < 0.2) 1f - fraction else 0f).fillMaxWidth()
-                            .background(
-                                recipe.bgColor,
-                                RoundedCornerShape(
-                                    bottomEnd = 35.dp, bottomStart = 35.dp
-                                ),
-                            ).clip(RoundedCornerShape(bottomEnd = 35.dp, bottomStart = 35.dp))
-                            .height(candidateHeight.dp),
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Box(
-                                modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
-                            ) {
-                                Box {
-                                    Image(
-                                        painter = painterResource(recipe.image),
-                                        contentDescription = null,
-                                        modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
-                                            .windowInsetsPadding(WindowInsets.systemBars)
-                                            .padding(16.dp).rotate(imageRotation.value.toFloat())
-                                            .background(
-                                                Color.Transparent,
-                                                CircleShape,
-                                            )
-                                    )
-                                }
-                            }
-                        }
-                    }
                 }
 
                 StepsAndDetails(
