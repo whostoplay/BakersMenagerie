@@ -89,8 +89,10 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                 recipeTags = recipeTags.keys.toList(),
                 activeTags = tags
             ) {
-                tags.removeAll(tags)
-                tags.addAll(it)
+                for(item in it)
+                    if(tags.contains(item).not())
+                        tags.add(item)
+
                 show = false
             }
         }
@@ -112,7 +114,9 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                         }
                 }
                 if (searchBar) {
-                        Row {
+                        Row(
+                            modifier = Modifier.weight(1f)
+                        ) {
                             Button(
                                 onClick = {
                                     show = true
