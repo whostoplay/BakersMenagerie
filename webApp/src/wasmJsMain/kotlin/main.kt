@@ -8,7 +8,7 @@ import kotlinx.browser.document
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     ComposeViewport(document.body!!) {
-        val large = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() > 1440.dp}
+        val large = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() > 840.dp}
         App(null, large)
     }
 }
