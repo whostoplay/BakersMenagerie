@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,12 +47,14 @@ internal fun LazyListScope.StepsAndDetails(
 @Composable
 fun recipeHeader(recipe: Recipe)
 {
-    Text(
-        text = recipe.title,
-        style = MaterialTheme.typography.headlineLarge,
-        fontWeight = FontWeight.W700,
-        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-    )
+    SelectionContainer {
+        Text(
+            text = recipe.title,
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.W700,
+            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+        )
+    }
 
     Text(
         text = recipe.description,
