@@ -8,6 +8,7 @@ import androidx.compose.ui.text.toLowerCase
 import model.Recipe
 import model.americanList
 import model.exampleList
+import model.italianList
 
 fun List<String>.containsPartial(text:String) : Boolean {
     return  this.any {it.lowercase().contains(text.lowercase())}
@@ -41,11 +42,13 @@ fun getFilteredRecipeList(
 fun getRecipeList() : List<Recipe> {
     val exampleRecipes by remember { mutableStateOf(exampleList) }
     val americanRecipes by remember { mutableStateOf(americanList) }
+    val italianRecipes by remember { mutableStateOf(italianList) }
     val items : MutableList<Recipe> = mutableListOf()
 
 
     items.addAll(exampleRecipes)
     items.addAll(americanRecipes)
+    items.addAll(italianRecipes)
 
     return items
 }

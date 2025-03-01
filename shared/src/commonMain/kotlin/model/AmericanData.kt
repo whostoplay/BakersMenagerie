@@ -11,7 +11,6 @@ import kotlin.time.Duration
 
 val americanList = listOf(
     Recipe(
-        id = 8,
         title = "Chicken & Waffles",
         description = "Southern Fried Chicken served on a buttermilk waffle, drenched in a hot a butter.",
         ingredients = listOf(

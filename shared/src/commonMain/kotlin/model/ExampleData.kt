@@ -20,7 +20,6 @@ import kotlin.time.Duration
  */
 val exampleList = listOf(
     Recipe(
-        id = 1,
         title = "Lemon Cheesecake",
         description = "Tart Lemon Cheesecake sits atop an almond-graham cracker crust to add a delightful nuttiness to the traditional graham cracker crust. Finish the cheesecake with lemon curd for double the tart pucker!",
         ingredients = listOf(
@@ -49,7 +48,6 @@ val exampleList = listOf(
         )
     ),
     Recipe(
-        id = 2,
         title = "Macaroons",
         description =
         "Soft and chewy on the inside, crisp and golden on the outside — these are the perfect macaroons.",
@@ -92,7 +90,6 @@ val exampleList = listOf(
         )
     ),
     Recipe(
-        id = 3,
         title = "Chocolate Cheesecake",
         description =
         "Treat family and friends to this decadent chocolate dessert. It's an indulgent end to a dinner party or weekend family meal",
@@ -124,7 +121,6 @@ val exampleList = listOf(
         )
     ),
     Recipe(
-        id = 4,
         title = "Chocolate Donuts",
         description =
         "Moist and fluffy donuts that are baked, not fried, and full of chocolate. Covered in a thick chocolate glaze, these are perfect for any chocoholic who wants a chocolate version of this classic treat.",
@@ -162,7 +158,6 @@ val exampleList = listOf(
         )
     ),
     Recipe(
-        id = 5,
         title = "Fluffy Cake",
         description =
         "This is a very good everyday cake leavened with baking powder. It's relatively light — it isn't loaded with butter, and it calls for only 2 eggs and 2 percent milk. Mine was perfectly baked after 30 minutes. After 10 minutes on the cooling rack, the cake released from the pans easily.",
@@ -200,7 +195,6 @@ val exampleList = listOf(
         )
     ),
     Recipe(
-        id = 6,
         title = "White Cream Cake",
         description =
         "This White Chocolate Cake is both decadent and delicious! White chocolate is incorporated into the cake layers, the frosting, and the drip for a stunning monochrome effect.",
@@ -242,7 +236,6 @@ val exampleList = listOf(
         )
     ),
     Recipe(
-        id = 7,
         title = "Honey Cake",
         description =
         "The secret to this cake ' s fantastic flavor is the tiny amount of bitterness from burnt honey.The slightly tangy whipped cream frosting provides a bit of acidity and lovely light texture, and unlike other frostings, it' s not too sweet",
