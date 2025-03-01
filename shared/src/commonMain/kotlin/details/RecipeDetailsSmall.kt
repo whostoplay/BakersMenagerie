@@ -52,6 +52,7 @@ fun RecipeDetailsSmall(
     recipe: Recipe,
     goBack: () -> Unit,
     sensorManager: SensorManager?,
+    isWebApp: Boolean,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
@@ -104,6 +105,8 @@ fun RecipeDetailsSmall(
             ) {
 
                 stickyHeader {
+                    if(isWebApp)
+                        BackButton(goBack)
                     Box(
                         modifier = Modifier.shadow(
                             elevation = if (fraction < 0.05) {

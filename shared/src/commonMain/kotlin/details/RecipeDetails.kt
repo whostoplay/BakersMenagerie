@@ -20,6 +20,7 @@ fun RecipeDetails(
     goBack: () -> Unit,
     sensorManager: SensorManager?,
     isLarge: Boolean,
+    isWebApp: Boolean,
 ) {
     if (isLarge) RecipeDetailsLarge(
         recipe = recipe,
@@ -29,6 +30,7 @@ fun RecipeDetails(
     else RecipeDetailsSmall(
         recipe = recipe,
         goBack = goBack,
-        sensorManager = sensorManager
+        sensorManager = sensorManager,
+        isWebApp = isWebApp,
     )
 }

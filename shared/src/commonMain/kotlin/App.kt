@@ -50,7 +50,7 @@ enum class RecipeAppScreen {
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
+fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boolean = false) {
 
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Dark) }
@@ -103,7 +103,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                 if (searchBar) {
                     Column {
                         Row {
-                            if (isLarge) {
+                            if (isLarge || isWebApp) {
                                 Button(onClick = { navController.navigateUp() }) {
                                     Text("Back")
                                 }
@@ -192,6 +192,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                             searchBar = false
                             RecipeDetails(
                                 isLarge = isLarge,
+                                isWebApp = isWebApp,
                                 sensorManager = sensorManager,
                                 recipe = currentRecipe,
                                 goBack = {
