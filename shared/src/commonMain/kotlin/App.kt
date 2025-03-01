@@ -115,9 +115,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                     }
                 }
                 if (searchBar) {
-                        Row(
-                            modifier = Modifier.weight(1f)
-                        ) {
+                        Row {
                             Button(
                                 onClick = {
                                     show = true
