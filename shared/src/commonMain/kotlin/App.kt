@@ -96,6 +96,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
         }
 
         val filteredItems = getFilteredRecipeList(tags, search, book)
+        val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
 
         if (filteredItems.isNotEmpty())
@@ -149,6 +150,8 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                                 }
                             }
                         }
+                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                        Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
 
                     }
 
