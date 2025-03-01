@@ -110,6 +110,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                                 Text("Back")
                             }
                         }
+                    }
                 }
                 if (searchBar) {
                         Row {
@@ -150,7 +151,6 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                         }
 
                     }
-                }
 
                 SharedTransitionLayout {
                     NavHost(
