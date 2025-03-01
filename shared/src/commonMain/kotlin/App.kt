@@ -20,10 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -51,12 +48,10 @@ enum class RecipeAppScreen {
     List, Details,
 }
 
-@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun App(sensorManager: SensorManager?) {
+fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
-
-    val isLarge = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() > 840.dp}
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Dark) }
 
