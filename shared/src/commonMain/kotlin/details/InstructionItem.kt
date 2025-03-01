@@ -38,7 +38,7 @@ fun InstructionItem(recipe: Recipe, index: Int) {
                 .padding(top = 8.dp)
                 .border(
                     width = 2.dp,
-                    color = recipe.bgColor,
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(35.dp)
                 )
         ) {
@@ -61,7 +61,7 @@ fun InstructionItem(recipe: Recipe, index: Int) {
                     .size(50.dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
-                        recipe.bgColor,
+                        if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                         CircleShape
                     ),
                 contentAlignment = Alignment.Center
@@ -74,7 +74,7 @@ fun InstructionItem(recipe: Recipe, index: Int) {
                             trim = LineHeightStyle.Trim.None
                         )
                     ),
-                    color = Color.Black,
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.W600,
                     modifier = Modifier.padding(5.dp).rotate(-30f),
                     maxLines = 1,

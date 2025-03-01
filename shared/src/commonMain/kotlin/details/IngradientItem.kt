@@ -40,7 +40,7 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                 .padding(top = 8.dp)
                 .border(
                     width = 2.dp,
-                    color = recipe.bgColor,
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(35.dp)
                 )
         ) {
@@ -63,7 +63,7 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                     .size(45.dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
-                        recipe.bgColor,
+                        if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                         CircleShape
                     ),
             ) {

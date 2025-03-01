@@ -3,6 +3,7 @@ package view
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,8 +45,13 @@ fun BookShelf(
 
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
-            Button(onClick = { onClick("") }) {
-                Text("Anything")
+            Row {
+                Button(onClick = { onClick("") }) {
+                    Text("Everything!")
+                }
+                Button(onClick = {onClick("SURPRISE")}) {
+                    Text("Anything!")
+                }
             }
 
             for (type in tags.values.toSet().toList().sorted()) // get all unique tag types

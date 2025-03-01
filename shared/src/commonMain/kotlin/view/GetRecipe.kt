@@ -32,7 +32,7 @@ fun getFilteredRecipeList(
         it.title.lowercase().contains(search.lowercase()) || it.ingredients.containsPartial(search)
     }
 
-    if (lockTag != "")
+    if (lockTag != "" && lockTag != "SURPRISE")
     {
         recipes = recipes.filter { it.tags.contains(lockTag)}
     }

@@ -163,12 +163,17 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                             searchBar = false
                             HomeScreen(
                                 isLarge = isLarge,
-                                onClick = {
+                                onGo = {
                                     if(isWebApp)
                                         navController.navigate(RecipeAppScreen.List.name)
                                     else
                                         navController.navigate("BookShelf")
-                                }
+                                },
+                                onSurprise = {
+                                    currentRecipe = filteredItems.random()
+                                    navController.navigate(RecipeAppScreen.Details.name)
+                                },
+                                isWebApp = isWebApp
                             )
                         }
                         composable(route = "BookShelf")
@@ -179,7 +184,11 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                                 tags = recipeTags,
                                 onClick = { lockedTag ->
                                     book = lockedTag
-                                    navController.navigate(RecipeAppScreen.List.name)
+                                    if(book == "SURPRISE") {
+                                        currentRecipe = filteredItems.random()
+                                        navController.navigate(RecipeAppScreen.Details.name)
+                                    }else{
+                                    navController.navigate(RecipeAppScreen.List.name) }
 
                                 }
                             )
