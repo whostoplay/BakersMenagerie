@@ -85,7 +85,10 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
         }
 
         if (show) {
-            FilterCard(recipeTags.keys.toList()) {
+            FilterCard(
+                recipeTags = recipeTags.keys.toList(),
+                activeTags = tags
+            ) {
                 tags.removeAll(tags)
                 tags.addAll(it)
                 show = false

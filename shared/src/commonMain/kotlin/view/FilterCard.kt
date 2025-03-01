@@ -19,6 +19,7 @@ import androidx.compose.ui.window.Dialog
 @Composable
 fun FilterCard(
     recipeTags: List<String>,
+    activeTags: List<String>,
     onDismissRequest : (List<String>) -> Unit,
 ) {
 
@@ -35,7 +36,8 @@ fun FilterCard(
                 columns = GridCells.Adaptive(minSize = 128.dp)
             ) {
                 items(tags) { tag ->
-                    var selected by remember { mutableStateOf(false) }
+                    val active = activeTags.contains(tag)
+                    var selected by remember { mutableStateOf(active) }
                     FilterChip(
                         selected = selected,
                         onClick = {
