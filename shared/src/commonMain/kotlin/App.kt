@@ -100,14 +100,16 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
 
         Scaffold {
             Column {
-                if (searchBar) {
+                if(searchBar && isLarge) {
                     Column {
-                        Row {
-                            if (isLarge || isWebApp) {
-                                Button(onClick = { navController.navigateUp() }) {
-                                    Text("Back")
-                                }
+                        if (isLarge || isWebApp) {
+                            Button(onClick = { navController.navigateUp() }) {
+                                Text("Back")
                             }
+                        }
+                }
+                if (searchBar) {
+                        Row {
                             Button(
                                 onClick = {
                                     show = true
@@ -159,7 +161,10 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                             HomeScreen(
                                 isLarge = isLarge,
                                 onClick = {
-                                    navController.navigate("BookShelf")
+                                    if(isWebApp)
+                                        navController.navigate(RecipeAppScreen.List.name)
+                                    else
+                                        navController.navigate("BookShelf")
                                 }
                             )
                         }
@@ -179,7 +184,9 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                         composable(
                             route = RecipeAppScreen.List.name
                         ) {
-                            searchBar = true
+                            if(isWebApp.not())
+                                searchBar = true
+
                             RecipesListScreen(
                                 isLarge = isLarge,
                                 items = filteredItems,
