@@ -1,56 +1,54 @@
 package model
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.ui.graphics.Color
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
-import recipeappkmp.shared.generated.resources._05_macaroons
 import kotlin.time.Duration
 
 val americanList = listOf(
     Recipe(
         title = "Chicken & Waffles",
-        description = "Southern Fried Chicken served on a buttermilk waffle, drenched in a hot a butter.",
+        description = "Southern Fried Chicken served on a Buttermilk Waffle, drenched in a hot Honey Butter.",
         ingredients = listOf(
-            "2 cups (480 mL) buttermilk",
-            "1 tablespoon kosher salt",
-            "½ tablespoon garlic powder",
-            "½ tablespoon onion powder",
-            "1 tablespoon hot sauce or chili powder",
-            "1 teaspoon smoked paprika",
-            "3 cups (384 g) all-purpose flour",
-            "⅓ cup (43 g) cornstarch",
-            "2 teaspoon baking powder",
-            "2 teaspoon garlic powder",
-            "2 teaspoon onion powder",
-            "2 teaspoon kosher salt",
-            "2 teaspoon freshly cracked black pepper",
-            "¼ cup (85 g) honey",
-            "½ teaspoon chili powder",
-            "4 tablespoon (57 g) unsalted butter",
-            "½ teaspoon kosher salt",
+            "8 Chicken Breasts",
+            "8 Waffles",
+            "2 Cups (480 mL) Buttermilk",
+            "1 Tbsp Kosher Salt",
+            "½ Tbsp Garlic Powder",
+            "½ Tbsp Onion Powder",
+            "1 Tbsp Hot Sauce or Chili Powder",
+            "1 Tsp Smoked Paprika",
+            "3 Cups (384 g) Flour",
+            "⅓ Cup (43 g) Cornstarch",
+            "2 Tsp Baking Powder",
+            "2 Tsp Garlic Powder",
+            "2 Tsp Onion Powder",
+            "2 Tsp Kosher Salt",
+            "2 Tsp freshly cracked Black Pepper",
+            "¼ Cup (85 g)Honey",
+            "½ Tsp Chili Powder",
+            "4 Tbsp (57 g) Unsalted Butter",
+            "½ Tsp Kosher Salt",
         ),
         instructions = listOf(
-            "Whisk the buttermilk or soured milk, kosher salt, garlic powder, onion powder, hot sauce, and smoked paprika together in a large mixing bowl.",
-            "Add the boneless, skinless chicken thigh to the bowl, making sure every thigh is covered in the brine. Cover the bowl with plastic wrap and let the chicken marinate in the buttermilk brine from 1 hour to overnight in the fridge.",
-            "In a dutch oven pot, heat up about half the pot's worth of vegetable oil. Allow the oil to reach 350 degrees F (180 degrees C/ 160 degrees C if using a fan-forced oven).",
-            "While the oil is heating up, in a mixing bowl whisk together flour, cornstarch, baking powder, and seasonings. Take each chicken thigh from the brine and dredge into the seasoned flour. Thoroughly coat the chicken all over, then let rest on a plate for five minutes before frying.",
-            "Fry the chicken in the hot oil (no more than about 4 thighs per batch) until golden brown, crispy, and cooked through completely, about 8-9 minutes.",
-            "Carefully take the chicken out of the oil and place them on a baking sheet fitted with a wire rack and let cool slightly before serving. Repeat until all the chicken thighs are fried.",
-            "Make the Belgian Waffles and serve the chicken on top of the waffles, then drizzle generously with spicy honey butter sauce or maple syrup.",
+            "Whisk the Buttermilk [2 Cups], Kosher Salt [1 Tbsp], Garlic Powder [1/2 Tbsp], Onion Powder [1/2 Tbsp], Hot Sauce [1 Tbsp], and Smoked Paprika [1 Tsp] together in a large mixing bowl.",
+            "Add the Chicken Breast [8] to the bowl, making sure every piece is covered in the Brine. Cover the bowl and let the Chicken marinate in the Buttermilk Brine from 1 hour to overnight in the fridge.",
+            "In a dutch oven pot, heat up about half the pot's worth of Vegetable Oil. Allow the Oil to reach 350 degrees F.",
+            "While the Oil is heating up, in a mixing bowl whisk together Flour [3 Cups], Cornstarch [1/3 Cup], Baking Powder [2 Tsp], and Seasonings. Take each Chicken piece from the Brine and dredge into the seasoned Flour. Thoroughly coat the Chicken all over, then let rest on a plate for five minutes before frying.",
+            "Fry the Chicken in the hot Oil (no more than about 4 per batch) until golden brown, crispy, and cooked through completely, about 8-9 minutes.",
+            "Carefully take the Chicken out of the oil and place them on a baking sheet fitted with a wire rack and let cool slightly before serving. Repeat until all the Chicken is fried.",
             "In a small saucepan, melt butter over medium heat with honey, chili powder, and kosher salt. Whisk well until the mixture is incorporated and homogenized.",
             "Lower the temperature to 'warm/low' heat and keep for serving. [Make sure to keep warm, as sauce will solidify very quickly]",
+            "Make the Belgian Waffles and serve the Chicken on top of the waffles, then drizzle generously with Spicy Honey Butter Sauce.",
             ),
         tags = mapOf(
                 "American" to TagType.CUISINE,
                 "Entree" to TagType.COURSE,
                 "Spicy" to TagType.FLAVOUR,
+                "Savory" to TagType.FLAVOUR,
                 "Fried" to TagType.TECHNIQUE
         ),
         image = Res.drawable.Chicken_And_Waffles,
         cookTime = Duration.parse("20m"),
-        prepTime = Duration.parse("20m"),
+        prepTime = Duration.parse("8h"),
     )
 )

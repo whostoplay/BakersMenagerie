@@ -12,20 +12,20 @@ val italianList = listOf(
         cookTime = Duration.ZERO,
         servings = "1 Batch",
         ingredients = listOf(
-            "1 Bunch of fresh basil",
-            "½ cup to ¾ cup of fresh mozzarella cheese, hand shredded",
-            "¼  cup minced garlic",
+            "1 Bunch of Fresh Basil",
+            "½ Cup to ¾ Cup of fresh Mozzarella Cheese, hand shredded",
+            "¼ Cup Minced Garlic",
             "Smoked Paprika",
             "¼ tsp Cayenne Powder",
             "Salt and Pepper to taste",
             "Olive Oil [as needed for consistency]",
             "Garlic oil, for taste",
             "White Wine, Fruity [such as layer cake]",
-            "2 caps of lemon juice",
+            "2 caps of Lemon Juice",
             ),
         instructions = listOf(
-            "Shred Basil in a blender, slowly adding oil until it blends smooth",
-            "Add in cheese, garlic, and spices, blend, adding more oil as needed"
+            "Shred Basil in a blender, slowly adding Oil until it blends smooth",
+            "Add in Cheese, Garlic, and Spices, blend, adding more Oil as needed"
         ),
         tags = mapOf(
             "Italian" to TagType.CUISINE,

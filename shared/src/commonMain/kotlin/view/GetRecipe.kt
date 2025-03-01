@@ -4,11 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.text.toLowerCase
 import model.Recipe
 import model.americanList
+import model.chineseList
 import model.exampleList
 import model.italianList
+import model.koreanList
+import model.mexicanList
 
 fun List<String>.containsPartial(text:String) : Boolean {
     return  this.any {it.lowercase().contains(text.lowercase())}
@@ -40,15 +42,22 @@ fun getFilteredRecipeList(
 
 @Composable
 fun getRecipeList() : List<Recipe> {
-    val exampleRecipes by remember { mutableStateOf(exampleList) }
+    //val exampleRecipes by remember { mutableStateOf(exampleList) }
     val americanRecipes by remember { mutableStateOf(americanList) }
     val italianRecipes by remember { mutableStateOf(italianList) }
+    val mexicanRecipes by remember { mutableStateOf(mexicanList) }
+    val chineseRecipes by remember { mutableStateOf(chineseList) }
+    val koreanRecipes by remember { mutableStateOf(koreanList) }
     val items : MutableList<Recipe> = mutableListOf()
 
 
-    items.addAll(exampleRecipes)
+    //items.addAll(exampleRecipes)
     items.addAll(americanRecipes)
     items.addAll(italianRecipes)
+    items.addAll(mexicanRecipes)
+    items.addAll(chineseRecipes)
+    items.addAll(koreanRecipes)
+
 
     return items
 }
