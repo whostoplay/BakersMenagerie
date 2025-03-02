@@ -63,7 +63,7 @@ val koreanList = listOf(
 
     Recipe(
         title = "Bulgolgi",
-        description = "",
+        description = "Delicious Savory and Spicy (like all Korean food) Korean barbecue",
         ingredients = listOf(
             "2 Scallion",
             "1 Large Onion",
@@ -99,17 +99,18 @@ val koreanList = listOf(
         title = "Buldak | Fire Chicken",
         description = "Spicy Korean Barbecued Chicken",
         ingredients = listOf(
+
             "HEADER-Barbecue",
             "1 lb Protein of Choice (Originally Chicken)",
             "2 Tbsp Soy",
             "1 Tbsp Sugar",
             "1 Tbsp Honey",
             "2 Tbsp Rice Wine",
-            "1 Scallion",
             "Black Pepper",
             "Sesame Seeds",
+            "1 Scallion",
 
-            "HEADER-Marinating Sauce",
+            "HEADER-Fire Sauce",
             "3 Tbsp Gochugaru",
             "2 Alapenos",
             "1/2 Cup Korean Pear",
@@ -120,7 +121,14 @@ val koreanList = listOf(
             "1 Tbsp Sesame Oil",
             "1 Tbsp Honey",
         ),
-        instructions = listOf(),
+        instructions = listOf(
+            "Cut the Protein into Bite-sized pieces",
+            "In a bowl, mix Soy [2 Tbsp], Sugar [1 Tbsp], Honey [1 Tbsp], Rice Wine [2 Tbsp], and Black Pepper. Toss the Protein in this mixture; marinate for 30m.",
+            "Puree all the Fire Sauce ingredients together in a blender. Set Aside.",
+            "Heat a wok over medium heat, cooking Protein to just underdone in batches as needed.",
+            "Pull the Protein, leaving as much of everything else in the wok as you can. Toss in the Fire Sauce and return all to the wok.",
+            "Cook another 3-4 minutes until all are warmed through."
+        ),
         tags = mapOf(
             "Korean" to TagType.CUISINE,
             "Entree" to TagType.COURSE,
