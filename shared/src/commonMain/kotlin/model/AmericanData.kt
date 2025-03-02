@@ -12,12 +12,16 @@ val americanList = listOf(
         ingredients = listOf(
             "8 Chicken Breasts",
             "8 Waffles",
+
+            "HEADER-Buttermilk Brine",
             "2 Cups (480 mL) Buttermilk",
             "1 Tbsp Kosher Salt",
             "½ Tbsp Garlic Powder",
             "½ Tbsp Onion Powder",
             "1 Tbsp Hot Sauce or Chili Powder",
             "1 Tsp Smoked Paprika",
+
+            "HEADER-Flour Crust",
             "3 Cups (384 g) Flour",
             "⅓ Cup (43 g) Cornstarch",
             "2 Tsp Baking Powder",
@@ -25,6 +29,8 @@ val americanList = listOf(
             "2 Tsp Onion Powder",
             "2 Tsp Kosher Salt",
             "2 Tsp freshly cracked Black Pepper",
+
+            "HEADER-Spicy Honey Butter",
             "¼ Cup (85 g)Honey",
             "½ Tsp Chili Powder",
             "4 Tbsp (57 g) Unsalted Butter",
