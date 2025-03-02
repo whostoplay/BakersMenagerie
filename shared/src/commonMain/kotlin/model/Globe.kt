@@ -58,9 +58,11 @@ private object SouthAmerica {
 
 private object MiddleEast {
 
+    private val palestineRecipes = palestineList
+
     fun getAllRecipes() : List<Recipe>
     {
-        return listOf()
+        return palestineRecipes
     }
 
 }

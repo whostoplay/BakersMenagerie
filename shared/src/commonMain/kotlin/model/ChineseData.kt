@@ -27,7 +27,8 @@ val chineseList = listOf(
         ),
         instructions = listOf(
             "Cook Wheat Noodles. Drain and set aside.",
-            "Add Rice Wine Vinegar [3/4 Cup], Honey [1/2 Cup], Soy [1/3 Cup], Sesame Oil [2 Tbsp], Lime Juice [2 Tbsp], Chili Garlic Sauce [1 Tbsp], and Ginger [1.5 Tsp] to a bowl and whisk to combine. Set Aside.",
+            "Add Rice Wine Vinegar [3/4 Cup], Honey [1/2 Cup], Soy [1/3 Cup], Sesame Oil [2 Tbsp], Lime Juice [2 Tbsp], Chili Garlic Sauce [1 Tbsp]," +
+                    " and Ginger [1.5 Tsp] to a bowl and whisk to combine. Set Aside.",
             "In a skillet, add Sesame Oil [2 Tbsp], Peppers, and cook until peppers are soft, about 5 minutes.",
             "Add the cooked Noodles, Sauce, and cook for about 2 minutes or warmed through. Toss Often until most of the sauce is absorbed.",
             "Garnish with Cilantro, Sesame Seeds, Scallions. Serve",
@@ -41,5 +42,5 @@ val chineseList = listOf(
             "Sour" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries
-    )
+    ),
 )
