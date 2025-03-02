@@ -64,7 +64,6 @@ fun RecipeDetailsLarge(
     recipe: Recipe,
     goBack: () -> Unit,
     sensorManager: SensorManager?,
-    sideBySide: Boolean = true,
 ) {
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
 

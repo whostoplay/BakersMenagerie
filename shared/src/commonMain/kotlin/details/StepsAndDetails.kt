@@ -2,12 +2,14 @@ package details
 
 import AnimateInEffect
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -97,7 +99,7 @@ fun ingredientsHeader(recipe: Recipe)
         content = {
             Text(
                 text = "INGREDIENTS",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.W700,
                 modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
             )
@@ -113,7 +115,7 @@ fun stepsHeader(recipe: Recipe)
         content = {
             Text(
                 text = "STEPS",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.W700,
                 modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
             )
@@ -129,7 +131,21 @@ internal fun LazyListScope.ingredients(
             intervalStart = (index + 1) / (recipe.ingredients.size + 1).toFloat(),
             recipe = recipe,
             content = {
-                IngredientItem(recipe, value)
+                if (value.contains("HEADER-")) {
+                    Column {
+                        Text(
+                            text = value.removePrefix("HEADER-"),
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                        )
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                        )
+                    }
+                } else {
+                    IngredientItem(recipe, value)
+                }
             }
         )
     }

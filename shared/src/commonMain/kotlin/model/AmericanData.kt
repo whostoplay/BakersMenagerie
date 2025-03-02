@@ -2,6 +2,7 @@ package model
 
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources._10_strawberries
 import kotlin.time.Duration
 
 val americanList = listOf(
@@ -50,5 +51,101 @@ val americanList = listOf(
         image = Res.drawable.Chicken_And_Waffles,
         cookTime = Duration.parse("20m"),
         prepTime = Duration.parse("8h"),
+    ),
+
+    Recipe(
+        title = "Ragin' Cajun Pasta",
+        description = "Short Pasta in a Creamy Cajun Wine and Tomato Sauce.",
+        ingredients = listOf(
+            "1 lb Pasta",
+            "2 Cups White Wine",
+            "1 Cup Heavy Cream",
+            "2 Tbsp Tomato Paste",
+            "1 Tbsp Garlic Powder",
+            "2 Tsp Onion Powder",
+            "2 Tbsp Cajun Spice",
+            "2 Tsp Paprika",
+            "1 cap Lemon Juice",
+            "2 Tbsp Flour",
+            "2 Tbsp Butter",
+        ),
+        instructions = listOf(
+            "Cook Pasta to al dente.",
+            "In a saucepan, melt Butter [2 Tbsp], then add Flour [2 Tbsp].",
+            "Add White Wine [2 Cups], reduce.",
+            "Add Cream [1 Cup] and Tomato Paste [2 Tbsp], reduce.",
+            "Add Onion [2 Tsp], Garlic [1 Tbsp], Cajun [2 Tbsp], and Paprika [2 Tsp] Powders",
+            "Stir in Pasta",
+        ),
+        prepTime = Duration.parse("20m"),
+        cookTime = Duration.parse("30m"),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Cajun" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Creamy" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+            "Saucier" to TagType.TECHNIQUE,
+            "Sauce" to TagType.COURSE,
+        ),
+        image = Res.drawable._10_strawberries,
+        servings = "Makes Pasta for 4"
+    ),
+
+    Recipe(
+        title = "Midnight Garlic Noodles",
+        description = "Garlicky, Oily, Rich Umami Noodles",
+        ingredients = listOf(
+            "Sea Salt",
+            "12 Ounces Wheat Pasta",
+            "2 Tbsp Burnt Miso",
+            "15 Cloves Garlic Confit",
+            "2 Tbsp Garlic Oil",
+            "1 Tbsp Unsalted Butter",
+            "Fleur de Sel",
+            "Parmesan Cheese",
+        ),
+        instructions = listOf(
+            "Cook Pasta [12 Ounces] to al dente",
+            "Run Burnt Miso [2 Tbsp], Garlic [15 Cloves], and Garlic Oil [1 Tbsp] in blender until smooth.",
+            "Add Butter [1 Tbsp] and 1/4 Cup of Pasta Water, blend again.",
+            "Heat Garlic Oil [1 Tbsp] in a skillet. Add the Garlic-Miso Sauce from above. Use tongs to transfer Pasta directly to the skillet.",
+            "Season with Fleur de Sel and cover with Parmesan Cheese",
+        ),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Umami" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+        ),
+        prepTime = Duration.parse("10m"),
+        cookTime = Duration.parse("15m"),
+        image = Res.drawable._10_strawberries,
+        servings = "Makes 2 Bowls"
+    ),
+
+    Recipe(
+        title = "Burnt Miso",
+        description = "Bitter and Sweet, Burnt Miso adds a complex layer to Umami dishes.",
+        prepTime = Duration.parse("5m"),
+        cookTime = Duration.parse("30m"),
+        ingredients = listOf(
+            "Miso Paste"
+        ),
+        instructions = listOf(
+            "Preheat oven to 400F",
+            "Spread as much Miso as you want to burn in a 1/2 inch thick layer on parchment paper on a baking sheet.",
+            "Bake for 30 Minutes or until charred.",
+            "Blend when using."
+        ),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Ingredient" to TagType.COURSE,
+            "Bitter" to TagType.FLAVOUR,
+            "Sweet" to TagType.FLAVOUR,
+            "Baked" to TagType.TECHNIQUE
+        ),
+        image = Res.drawable._10_strawberries
     )
 )

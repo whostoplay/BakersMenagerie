@@ -88,10 +88,48 @@ val koreanList = listOf(
             "Entree" to TagType.COURSE,
             "Spicy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,
-            "Stir Fry" to TagType.TECHNIQUE,
+            "Stir Fried" to TagType.TECHNIQUE,
         ),
         image = Res.drawable._10_strawberries,
         cookTime = Duration.parse("30m"),
         prepTime = Duration.parse("8h")
     ),
+
+    Recipe(
+        title = "Buldak | Fire Chicken",
+        description = "Spicy Korean Barbecued Chicken",
+        ingredients = listOf(
+            "HEADER-Barbecue",
+            "1 lb Protein of Choice (Originally Chicken)",
+            "2 Tbsp Soy",
+            "1 Tbsp Sugar",
+            "1 Tbsp Honey",
+            "2 Tbsp Rice Wine",
+            "1 Scallion",
+            "Black Pepper",
+            "Sesame Seeds",
+
+            "HEADER-Marinating Sauce",
+            "3 Tbsp Gochugaru",
+            "2 Alapenos",
+            "1/2 Cup Korean Pear",
+            "1/4 White Onion",
+            "3 Tbsp Garlic, minced",
+            "2 Tbsp Soy Sauce",
+            "1 Tsp Spicy Yellow Mustard",
+            "1 Tbsp Sesame Oil",
+            "1 Tbsp Honey",
+        ),
+        instructions = listOf(),
+        tags = mapOf(
+            "Korean" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+            "Barbecue" to TagType.TECHNIQUE,
+        ),
+        prepTime = Duration.parse("40m"),
+        cookTime = Duration.parse("15m"),
+        image = Res.drawable._10_strawberries
+    )
 )

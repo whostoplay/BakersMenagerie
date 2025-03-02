@@ -18,9 +18,14 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import model.TagType
 
@@ -31,6 +36,27 @@ fun BookShelf(
     isLarge: Boolean,
     tags: Map<String, TagType>
 ) {
+
+    val nestedScrollConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(
+                available: Offset, source: NestedScrollSource
+            ): Offset {
+                return Offset.Zero
+            }
+
+            override fun onPostScroll(
+                consumed: Offset, available: Offset, source: NestedScrollSource
+            ): Offset {
+                val delta = available.y
+                return super.onPostScroll(consumed, available, source)
+            }
+
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                return super.onPreFling(available)
+            }
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -45,7 +71,7 @@ fun BookShelf(
 
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
-            Row {
+            Row(modifier = Modifier.weight(1f)) {
                 Button(onClick = { onClick("") }) {
                     Text("Everything!")
                 }
@@ -56,24 +82,30 @@ fun BookShelf(
 
             for (type in tags.values.toSet().toList().sorted()) // get all unique tag types
             {
-                var list =
-                    tags.filterValues { it == type }.keys.toList() // get list of all keys that have this value
-                list = list.sorted()
+                Box(modifier = Modifier.weight(1f)) {
+                    Column {
+                        var list =
+                            tags.filterValues { it == type }.keys.toList() // get list of all keys that have this value
+                        list = list.sorted()
 
-                Text("Cook By ".plus(type.name))
+                        Text("Cook By ".plus(type.name))
 
-                val listState = rememberLazyGridState()
+                        val listState = rememberLazyGridState()
 
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(if (isLarge) 4 else 2),
-                    state = listState,
-                    modifier = Modifier.width(if(isLarge) 600.dp else 350.dp)
-                ) {
-                    items(list.size) { item ->
-                        val tag = list[item]
-                        Button(onClick = { onClick(tag) },
-                            modifier = Modifier.width(30.dp)) {
-                            Text(tag)
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(if (isLarge) 4 else 2),
+                            state = listState,
+                            modifier = Modifier.width(if (isLarge) 600.dp else 350.dp)
+                        ) {
+                            items(list.size) { item ->
+                                val tag = list[item]
+                                Button(
+                                    onClick = { onClick(tag) },
+                                    modifier = Modifier.width(30.dp)
+                                ) {
+                                    Text(tag)
+                                }
+                            }
                         }
                     }
                 }
