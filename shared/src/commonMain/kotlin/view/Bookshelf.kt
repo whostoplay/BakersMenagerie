@@ -1,5 +1,6 @@
 package view
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,18 +17,24 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import model.TagType
+import recipeappkmp.shared.generated.resources.Res
 
 
 @Composable
@@ -69,9 +76,11 @@ fun BookShelf(
             verticalArrangement = Arrangement.Center,
         ) {
 
+            Spacer(modifier = Modifier.weight(if(isLarge) .5f else .05f))
+
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
-            Row(modifier = Modifier.weight(1f)) {
+            Row(modifier = Modifier.weight(.3f)) {
                 Button(onClick = { onClick("") }) {
                     Text("Everything!")
                 }
@@ -82,34 +91,51 @@ fun BookShelf(
 
             for (type in tags.values.toSet().toList().sorted()) // get all unique tag types
             {
-                Box(modifier = Modifier.weight(1f)) {
+                var show by remember { mutableStateOf(isLarge) }
+
+                Box(modifier = Modifier.weight(if(show) 1f else .125f)) {
                     Column {
                         var list =
                             tags.filterValues { it == type }.keys.toList() // get list of all keys that have this value
                         list = list.sorted()
 
-                        Text("Cook By ".plus(type.name))
+                        if(isLarge.not()) {
+                            Row {
+                                Text(
+                                    "Cook By ".plus(type.name).plus(if(show) "  >" else "   v"),
+                                    modifier = Modifier.clickable { show = !show
+                                    })
+
+                            }
+                        }
+                        else {
+                            Text("Cook By ".plus(type.name))
+                        }
 
                         val listState = rememberLazyGridState()
 
-                        LazyVerticalGrid(
-                            columns = GridCells.Fixed(if (isLarge) 4 else 2),
-                            state = listState,
-                            modifier = Modifier.width(if (isLarge) 600.dp else 350.dp)
-                        ) {
-                            items(list.size) { item ->
-                                val tag = list[item]
-                                Button(
-                                    onClick = { onClick(tag) },
-                                    modifier = Modifier.width(30.dp)
-                                ) {
-                                    Text(tag)
+                        if(show) {
+                            LazyVerticalGrid(
+                                columns = GridCells.Fixed(if (isLarge) 4 else 2),
+                                state = listState,
+                                modifier = Modifier.width(if (isLarge) 600.dp else 350.dp)
+                            ) {
+                                items(list.size) { item ->
+                                    val tag = list[item]
+                                    Button(
+                                        onClick = { onClick(tag) },
+                                        modifier = Modifier.width(30.dp)
+                                    ) {
+                                        Text(tag)
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.weight(.5f))
 
         }
     }
