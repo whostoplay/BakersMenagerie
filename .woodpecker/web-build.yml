@@ -1,0 +1,9 @@
+when:
+  event: push
+  branch: dockerBuild
+
+steps:
+  - name: build
+    image: gradle:8.10.2-jdk21
+    commands:
+      - gradle wasmJsBrowserDistribution
