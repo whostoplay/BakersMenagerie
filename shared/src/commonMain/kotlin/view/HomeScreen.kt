@@ -18,18 +18,22 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun HomeScreen(
-    onClick: () -> Unit,
+    onGo: () -> Unit,
+    onSurprise: () -> Unit,
     isLarge: Boolean,
+    isWebApp: Boolean,
 ) {
     val text = "Recipes"
-    HeaderText(text, onClick, isLarge)
+    HeaderText(text, onGo, onSurprise, isLarge, isWebApp)
 }
 
 @Composable
 fun HeaderText(
     text: String,
-    onClick: () -> Unit,
-    isLarge: Boolean
+    onGo: () -> Unit,
+    onSurprise: () -> Unit,
+    isLarge: Boolean,
+    isWebApp: Boolean,
 ) {
 
     val header = if(isLarge)  MaterialTheme.typography.h1 else MaterialTheme.typography.h2
@@ -62,9 +66,18 @@ fun HeaderText(
             Spacer(modifier = Modifier.weight(1f))
            Button(
                 modifier = Modifier.padding(12.dp),
-                onClick = onClick
+                onClick = onGo
             ) {
                 Text(text = text)
+            }
+            if(isWebApp)
+            {
+                Button(
+                    modifier = Modifier.padding(12.dp),
+                    onClick = onSurprise
+                ){
+                    Text("Surprise Me!")
+                }
             }
         }
     }

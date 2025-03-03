@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,19 +39,21 @@ fun InstructionItem(recipe: Recipe, index: Int) {
                 .padding(top = 8.dp)
                 .border(
                     width = 2.dp,
-                    color = recipe.bgColor,
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(35.dp)
                 )
         ) {
-            Text(
-                text = recipe.instructions[index],
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    letterSpacing = 1.2.sp,
-                ),
-                modifier = Modifier
-                    .fillMaxWidth().fillMaxHeight()
-                    .padding(start = 70.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
-            )
+            SelectionContainer {
+                Text(
+                    text = recipe.instructions[index],
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        letterSpacing = 1.2.sp,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth().fillMaxHeight()
+                        .padding(start = 70.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
+                )
+            }
         }
 
         Box(
@@ -61,7 +64,7 @@ fun InstructionItem(recipe: Recipe, index: Int) {
                     .size(50.dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
-                        recipe.bgColor,
+                        if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                         CircleShape
                     ),
                 contentAlignment = Alignment.Center
@@ -74,7 +77,7 @@ fun InstructionItem(recipe: Recipe, index: Int) {
                             trim = LineHeightStyle.Trim.None
                         )
                     ),
-                    color = Color.Black,
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.W600,
                     modifier = Modifier.padding(5.dp).rotate(-30f),
                     maxLines = 1,

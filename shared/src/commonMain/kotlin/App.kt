@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -19,7 +18,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
@@ -50,7 +48,7 @@ enum class RecipeAppScreen {
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
+fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boolean = false) {
 
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Dark) }
@@ -85,14 +83,20 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
         }
 
         if (show) {
-            FilterCard(recipeTags.keys.toList()) {
-                tags.removeAll(tags)
-                tags.addAll(it)
+            FilterCard(
+                recipeTags = recipeTags.keys.toList(),
+                activeTags = tags
+            ) {
+                for(item in it)
+                    if(tags.contains(item).not())
+                        tags.add(item)
+
                 show = false
             }
         }
 
         val filteredItems = getFilteredRecipeList(tags, search, book)
+        val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
 
         if (filteredItems.isNotEmpty())
@@ -100,14 +104,17 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
 
         Scaffold {
             Column {
-                if (searchBar) {
+                if(searchBar && isLarge) {
                     Column {
-                        Row {
-                            if (isLarge) {
-                                Button(onClick = { navController.navigateUp() }) {
-                                    Text("Back")
-                                }
+                        if (isLarge || isWebApp) {
+                            Button(onClick = { navController.navigateUp() }) {
+                                Text("Back")
                             }
+                        }
+                    }
+                }
+                if (searchBar) {
+                        Row {
                             Button(
                                 onClick = {
                                     show = true
@@ -134,17 +141,19 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
-                            state = listState, columns = GridCells.Fixed(if(isLarge) 10 else 4))
+                            state = listState, columns = GridCells.Fixed(if (isLarge) 10 else 4)
+                        )
                         {
                             items(tags.size) {
-                                Button(onClick = {tags.remove(tags[it])}) {
+                                Button(onClick = { tags.remove(tags[it]) }) {
                                     Text(text = tags[it])
                                 }
                             }
                         }
+                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                        Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
 
                     }
-                }
 
                 SharedTransitionLayout {
                     NavHost(
@@ -157,9 +166,17 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                             searchBar = false
                             HomeScreen(
                                 isLarge = isLarge,
-                                onClick = {
-                                    navController.navigate("BookShelf")
-                                }
+                                onGo = {
+                                    if(isWebApp)
+                                        navController.navigate(RecipeAppScreen.List.name)
+                                    else
+                                        navController.navigate("BookShelf")
+                                },
+                                onSurprise = {
+                                    currentRecipe = filteredItems.random()
+                                    navController.navigate(RecipeAppScreen.Details.name)
+                                },
+                                isWebApp = isWebApp
                             )
                         }
                         composable(route = "BookShelf")
@@ -170,15 +187,21 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                                 tags = recipeTags,
                                 onClick = { lockedTag ->
                                     book = lockedTag
-                                    navController.navigate(RecipeAppScreen.List.name)
+                                    if(book == "SURPRISE") {
+                                        currentRecipe = filteredItems.random()
+                                        navController.navigate(RecipeAppScreen.Details.name)
+                                    }else{
+                                    navController.navigate(RecipeAppScreen.List.name) }
 
                                 }
                             )
                         }
                         composable(
                             route = RecipeAppScreen.List.name
-                            ) {
-                            searchBar = true
+                        ) {
+                            if(isWebApp.not())
+                                searchBar = true
+
                             RecipesListScreen(
                                 isLarge = isLarge,
                                 items = filteredItems,
@@ -191,6 +214,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false) {
                             searchBar = false
                             RecipeDetails(
                                 isLarge = isLarge,
+                                isWebApp = isWebApp,
                                 sensorManager = sensorManager,
                                 recipe = currentRecipe,
                                 goBack = {

@@ -1,13 +1,8 @@
 package view
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.text.toLowerCase
+import model.Globe
 import model.Recipe
-import model.americanList
-import model.exampleList
 
 fun List<String>.containsPartial(text:String) : Boolean {
     return  this.any {it.lowercase().contains(text.lowercase())}
@@ -27,7 +22,7 @@ fun getFilteredRecipeList(
         it.title.lowercase().contains(search.lowercase()) || it.ingredients.containsPartial(search)
     }
 
-    if (lockTag != "")
+    if (lockTag != "" && lockTag != "SURPRISE")
     {
         recipes = recipes.filter { it.tags.contains(lockTag)}
     }
@@ -39,13 +34,5 @@ fun getFilteredRecipeList(
 
 @Composable
 fun getRecipeList() : List<Recipe> {
-    val exampleRecipes by remember { mutableStateOf(exampleList) }
-    val americanRecipes by remember { mutableStateOf(americanList) }
-    val items : MutableList<Recipe> = mutableListOf()
-
-
-    items.addAll(exampleRecipes)
-    items.addAll(americanRecipes)
-
-    return items
+    return Globe.getAllRecipes()
 }
