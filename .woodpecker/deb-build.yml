@@ -6,7 +6,6 @@ steps:
   - name: build
     image: gradle:8.10.2-jdk21
     commands:
-      - apt install -y sdkmanager
-      - sdkmanager "tools"
-      - yes | sdkmanager --licenses
+      - apt update && apt install -y sdkmanager
+      - sdkmanager "tools" && yes | sdkmanager --licenses
       - gradle buildDeb
