@@ -1,5 +1,7 @@
-package model
+package model.MiddleEast
 
+import model.Recipe
+import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources.mussakhan
 import kotlin.time.Duration

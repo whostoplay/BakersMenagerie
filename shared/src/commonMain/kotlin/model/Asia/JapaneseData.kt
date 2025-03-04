@@ -1,5 +1,7 @@
-package model
+package model.Asia
 
+import model.Recipe
+import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources.teriyaki
 import kotlin.time.Duration
