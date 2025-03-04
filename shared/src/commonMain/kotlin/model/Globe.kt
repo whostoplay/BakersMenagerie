@@ -1,6 +1,7 @@
 package model
 
 import model.Americas.americanList
+import model.Americas.brazilianList
 import model.Americas.mexicanList
 import model.Asia.chineseList
 import model.Asia.indianList
@@ -62,9 +63,11 @@ private object NorthAmericaRecipes {
 
 private object SouthAmericaRecipes {
 
+    private val brazilianRecipes = brazilianList
+
     fun getAllRecipes() : List<Recipe>
     {
-        return listOf()
+        return brazilianRecipes
     }
 }
 
