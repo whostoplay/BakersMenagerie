@@ -26,9 +26,10 @@ import model.Recipe
 @OptIn(ExperimentalSharedTransitionApi::class)
 internal fun LazyListScope.StepsAndDetails(
     recipe: Recipe,
+    isLarge: Boolean,
 ) {
     item {
-        recipeHeader(recipe)
+        recipeHeader(recipe, isLarge)
     }
 
     item {
@@ -47,7 +48,7 @@ internal fun LazyListScope.StepsAndDetails(
 }
 
 @Composable
-fun recipeHeader(recipe: Recipe)
+fun recipeHeader(recipe: Recipe, isLarge: Boolean)
 {
     SelectionContainer {
         Text(
@@ -60,31 +61,31 @@ fun recipeHeader(recipe: Recipe)
 
     Text(
         text = recipe.description,
-        style = MaterialTheme.typography.bodyMedium,
+        style = if(isLarge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
     )
 
     Row {
         Text(
             text = "Prep Time: ".plus(recipe.prepTime.toString()),
-            style = MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
             text = "Cook Time: ".plus(recipe.cookTime.toString()),
-            style = MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
     }
     Row {
         Text(
             text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
-            style = MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
             text = "Serving Size: ".plus(recipe.servings),
-            style = MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
     }

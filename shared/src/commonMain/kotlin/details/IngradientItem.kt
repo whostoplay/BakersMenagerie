@@ -48,7 +48,7 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
             SelectionContainer {
                 Text(
                     text = ingredient,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 55.dp, end = 8.dp, top = 16.dp, bottom = 16.dp),
