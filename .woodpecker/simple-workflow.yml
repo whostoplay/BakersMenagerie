@@ -1,9 +1,0 @@
-when:
-  event: push
-  branch: dockerBuild
-
-steps:
-  - name: build
-    image: debian
-    commands:
-      - echo "success!"
