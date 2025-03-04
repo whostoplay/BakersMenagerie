@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import model.Recipe
 
 
@@ -39,10 +40,8 @@ fun RecipesListScreen(
         }
         else {
 
-            val columns = if (isLarge) 3 else 1
-
             LazyVerticalGrid(
-                state = listState, columns = GridCells.Fixed(columns)
+                state = listState, columns = GridCells.Adaptive(minSize = 400.dp)
             ) {
                 if (isLarge.not())
                     item {
@@ -57,6 +56,7 @@ fun RecipesListScreen(
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
+                                items.size > 20
                             )
                         }
                     )

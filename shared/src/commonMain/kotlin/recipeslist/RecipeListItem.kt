@@ -36,10 +36,11 @@ import model.Recipe
 fun RecipeListItem(
     recipe: Recipe,
     onClick: (recipe: Recipe) -> Unit,
+    largeList: Boolean
 ) {
     Box(modifier = Modifier) {
         Box(modifier = Modifier.padding(top = 8.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
-            .fillMaxWidth().aspectRatio(1.5f)
+            .fillMaxWidth().aspectRatio(if (largeList) 6.5f else 1.5f)
             .shadow(
                 elevation = 16.dp,
                 shape = RoundedCornerShape(35.dp),
@@ -57,27 +58,29 @@ fun RecipeListItem(
             )
             {
                 Box(
-                    modifier = Modifier.fillMaxWidth().aspectRatio(1.5f)
+                    modifier = Modifier.fillMaxWidth().aspectRatio(if (largeList) 4.5f else 1.5f)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxHeight().padding(16.dp).fillMaxWidth(0.55f),
                         verticalAlignment = Alignment.Bottom
                     ) {
-                        Column(modifier = Modifier.align(Alignment.Bottom)) {
+                        Column(modifier = Modifier.align(if (largeList) Alignment.Top else Alignment.Bottom)) {
                             Text(
                                 text = recipe.title,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = if(largeList)MaterialTheme.typography.bodyLarge else MaterialTheme.typography.headlineMedium,
                                 overflow = TextOverflow.Clip,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
 
-                            Text(
-                                recipe.description,
-                                style = MaterialTheme.typography.displayMedium,
-                                maxLines = 3,
-                                overflow = TextOverflow.Ellipsis,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
+                            if (largeList.not()) {
+                                Text(
+                                    recipe.description,
+                                    style = MaterialTheme.typography.displayMedium,
+                                    maxLines = 3,
+                                    overflow = TextOverflow.Ellipsis,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                )
+                            }
                         }
                         Spacer(modifier = Modifier.weight(1f))
                     }
@@ -86,7 +89,8 @@ fun RecipeListItem(
                     .fillMaxWidth(0.45f).aspectRatio(1f), child = {
                     RecipeImage(
                         imageBitmap = recipe.image, modifier = Modifier.clip(
-                            CircleShape)
+                            CircleShape
+                        )
                     )
                 })
             }
