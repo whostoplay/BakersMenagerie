@@ -13,6 +13,6 @@ fun main() = application {
     val windowState = rememberWindowState(placement = WindowPlacement.Fullscreen)
 
     Window(title = "Baker's Menagerie", onCloseRequest = ::exitApplication, state = windowState) {
-        MainView()
+        MainView{exitApplication()}
     }
 }

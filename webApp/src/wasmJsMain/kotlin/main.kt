@@ -9,6 +9,6 @@ import kotlinx.browser.document
 fun main() {
     ComposeViewport(document.body!!) {
         val large = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() > 840.dp}
-        App(null, large, true)
+        App(sensorManager = null,  isLarge = large, onClose = {},  isWebApp = true)
     }
 }

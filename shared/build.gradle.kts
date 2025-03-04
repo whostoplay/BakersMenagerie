@@ -91,3 +91,6 @@ android {
         jvmToolchain(11)
     }
 }
+dependencies {
+    implementation(libs.androidx.material3.android)
+}
