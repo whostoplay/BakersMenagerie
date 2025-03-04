@@ -1,0 +1,13 @@
+when:
+  event: push
+  branch: dockerBuild
+
+steps:
+  - name: build
+    image: gradle:8.10.2-jdk17
+    environment:
+      ANDROID_HOME: /sdk
+    commands:
+      - apt update && apt install -y sdkmanager openjdk-11-jdk
+      - sdkmanager "tools" && yes | sdkmanager --licenses
+      - gradle assembleDebug
