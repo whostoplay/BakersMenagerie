@@ -13,10 +13,18 @@ fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
     lockTag : String,
+    returnAny: Boolean,
 ) : List<Recipe> {
     val items = getRecipeList()
 
-    var recipes = items.filter { it.tags.keys.containsAll(tags) }
+    var recipes :List<Recipe>
+
+    if(!returnAny)
+        recipes = items.filter { it.tags.keys.containsAll(tags) }
+    else if(tags.isNotEmpty())
+        recipes = findMatchingStrings(items, tags)
+    else
+        recipes = items
 
     recipes = recipes.filter {
         it.title.lowercase().contains(search.lowercase()) || it.ingredients.containsPartial(search)
@@ -35,4 +43,8 @@ fun getFilteredRecipeList(
 @Composable
 fun getRecipeList() : List<Recipe> {
     return Globe.getAllRecipes()
+}
+
+fun findMatchingStrings(list1: List<Recipe>, list2: List<String>): List<Recipe> {
+    return list1.filter { str1 -> list2.any { str2 -> str1.tags.contains(str2) } }
 }

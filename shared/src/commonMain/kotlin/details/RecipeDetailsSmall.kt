@@ -110,7 +110,8 @@ fun RecipeDetailsSmall(
                 }
 
                 StepsAndDetails(
-                    recipe = recipe
+                    recipe = recipe,
+                    isLarge = false
                 )
             }
 

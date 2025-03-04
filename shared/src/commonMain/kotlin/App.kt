@@ -1,15 +1,23 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,10 +56,14 @@ enum class RecipeAppScreen {
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boolean = false) {
+fun App(
+    sensorManager: SensorManager?,
+    onClose: () -> Unit,
+    isLarge: Boolean = false,
+    isWebApp: Boolean = false) {
 
     val navController = rememberNavController()
-    var theme by remember { mutableStateOf(Theme.Dark) }
+    var theme by remember { mutableStateOf(Theme.Auto) }
 
     val onThemeToggle = {
         theme = when (theme) {
@@ -74,6 +86,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
         val tags = remember { mutableStateListOf<String>() }
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
+        var returnAnyMatch by remember { mutableStateOf(false) }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -85,7 +98,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
         if (show) {
             FilterCard(
                 recipeTags = recipeTags.keys.toList(),
-                activeTags = tags
+                activeTags = tags,
             ) {
                 for(item in it)
                     if(tags.contains(item).not())
@@ -95,7 +108,7 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
             }
         }
 
-        val filteredItems = getFilteredRecipeList(tags, search, book)
+        val filteredItems = getFilteredRecipeList(tags, search, book, returnAnyMatch)
         val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
 
@@ -104,15 +117,6 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
 
         Scaffold {
             Column {
-                if(searchBar && isLarge) {
-                    Column {
-                        if (isLarge || isWebApp) {
-                            Button(onClick = { navController.navigateUp() }) {
-                                Text("Back")
-                            }
-                        }
-                    }
-                }
                 if (searchBar) {
                         Row {
                             Button(
@@ -133,15 +137,23 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
 
                             Spacer(modifier = Modifier.weight(1f))
 
-                            Button(
-                                onClick = { onThemeToggle.invoke() }
-                            ) {
-                                Text(text = theme.name)
-                            }
+                            MainDropDown(
+                                isLarge,
+                                returnAnyMatch,
+                                theme,
+                                onClose = onClose,
+                                onBack = {navController.navigateUp()},
+                                onTag = {returnAnyMatch = !returnAnyMatch},
+                                onTheme = { onThemeToggle.invoke() },
+                                onRandom = {
+                                    currentRecipe = filteredItems.random()
+                                    navController.navigate(RecipeAppScreen.Details.name)
+                                },
+                            )
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
-                            state = listState, columns = GridCells.Fixed(if (isLarge) 10 else 4)
+                            state = listState, columns = GridCells.Adaptive(minSize = 110.dp)
                         )
                         {
                             items(tags.size) {
@@ -152,7 +164,6 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                         }
                     if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
                         Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
-
                     }
 
                 SharedTransitionLayout {
@@ -223,6 +234,58 @@ fun App(sensorManager: SensorManager?, isLarge: Boolean = false, isWebApp: Boole
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun MainDropDown(
+    isLarge: Boolean,
+    andOr: Boolean,
+    theme: Theme,
+    onTag: () -> Unit,
+    onTheme: () -> Unit,
+    onRandom: () -> Unit,
+    onBack: () -> Unit,
+    onClose: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Box(
+        modifier = Modifier
+            .padding(16.dp)
+    ) {
+        IconButton(onClick = { expanded = !expanded }) {
+            Icon(imageVector = Icons.Default.MoreVert, contentDescription = "More Options")
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text(theme.name) },
+                onClick = onTheme
+            )
+            DropdownMenuItem(
+                text = {Text(if(andOr) "OR" else "AND")},
+                onClick = onTag
+            )
+            DropdownMenuItem(
+                text = { Text("Random Filtered Recipe") },
+                onClick = onRandom
+            )
+            if (isLarge) {
+
+                DropdownMenuItem(
+                    text = {Text("Go Back")},
+                    onClick = onBack
+                )
+
+                DropdownMenuItem(
+                    text = { Text("Close app") },
+                    onClick = onClose
+                )
             }
         }
     }

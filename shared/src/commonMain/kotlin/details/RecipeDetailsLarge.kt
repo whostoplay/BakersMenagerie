@@ -113,7 +113,7 @@ fun RecipeDetailsLarge(
                     Column(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
-                        recipeHeader(recipe)
+                        recipeHeader(recipe, true)
                         Row {
                             Column(modifier = Modifier.weight(.5f)) {
                                 Box(modifier = Modifier.padding(32.dp)) {

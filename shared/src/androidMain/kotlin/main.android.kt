@@ -34,5 +34,5 @@ fun MainView(isLargeScreen: Boolean = false) {
         }
     }
 
-    App(sensorManager, isLargeScreen)
+    App(sensorManager, isLarge = isLargeScreen, onClose = {})
 }

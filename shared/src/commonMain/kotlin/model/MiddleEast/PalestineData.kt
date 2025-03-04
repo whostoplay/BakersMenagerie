@@ -1,5 +1,7 @@
-package model
+package model.MiddleEast
 
+import model.Recipe
+import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources.mussakhan
 import kotlin.time.Duration
@@ -36,7 +38,7 @@ val palestineList = listOf(
             "Eat with your hands."
         ),
         tags = mapOf(
-            "Palestinian" to TagType.CUISINE,
+            "Palestine" to TagType.CUISINE,
             "Entree" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
             "Boiled" to TagType.TECHNIQUE,
