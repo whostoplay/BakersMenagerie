@@ -8,8 +8,7 @@ object Globe {
                 NorthAmerica.getAllRecipes() +
                 SouthAmerica.getAllRecipes() +
                 MiddleEast.getAllRecipes() +
-                Africa.getAllRecipes() /*+
-                Antarctica.getAllRecipes()*/
+                Africa.getAllRecipes()
     }
 }
 
@@ -25,6 +24,7 @@ private object Europe {
 private object Asia {
     private val chineseRecipes = chineseList
     private val indianRecipes = indianList
+    private val japaneseRecipes = japaneseList
     private val koreanRecipes = koreanList
     private val seaRecipes = seaList
 
@@ -32,6 +32,7 @@ private object Asia {
     {
         return chineseRecipes +
                 indianRecipes +
+                japaneseRecipes +
                 koreanRecipes +
                 seaRecipes
     }
@@ -74,14 +75,3 @@ private object Africa {
         return listOf()
     }
 }
-
-private object Antarctica {
-    private val exampleRecipes = exampleList
-
-    fun getAllRecipes() : List <Recipe> {
-        return exampleRecipes
-    }
-}
-
-
-//val exampleRecipes by remember { mutableStateOf(exampleList) }
