@@ -9,7 +9,7 @@ steps:
       ANDROID_HOME: /sdk
     commands:
       - apt update && apt install -y sdkmanager openjdk-11-jdk
-      - sdkmanager "tools"
+      - sdkmanager "tools" && yes | sdkmanager --licenses
       - gradle buildDeb
 
 depends_on:
