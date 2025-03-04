@@ -4,7 +4,7 @@ when:
 
 steps:
   - name: build
-    image: gradle:8.10.2-jdk21
+    image: gradle:8.10.2-jdk11
     environment:
       ANDROID_HOME: /sdk
     commands:
