@@ -10,4 +10,6 @@ steps:
     commands:
       - apt update && apt install -y sdkmanager openjdk-11-jdk
       - sdkmanager "tools" && yes | sdkmanager --licenses
+      #More info
+      # https://developer.android.com/build/building-cmdline
       - gradle assembleDebug
