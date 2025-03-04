@@ -1,6 +1,6 @@
 when:
   event: push
-  branch: [ dockerBuild master ]
+  branch: [ dockerBuild, master ]
 
 steps:
   - name: build
