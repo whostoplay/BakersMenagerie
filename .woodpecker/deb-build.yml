@@ -5,6 +5,8 @@ when:
 steps:
   - name: build
     image: gradle:8.10.2-jdk21
+    environment:
+      - ANDROID_HOME=/sdk
     commands:
       - apt update && apt install -y sdkmanager
       - sdkmanager "tools" && yes | sdkmanager --licenses
