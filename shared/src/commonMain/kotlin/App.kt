@@ -86,6 +86,7 @@ fun App(
         val tags = remember { mutableStateListOf<String>() }
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
+        var returnAnyMatch by remember { mutableStateOf(false) }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -97,7 +98,7 @@ fun App(
         if (show) {
             FilterCard(
                 recipeTags = recipeTags.keys.toList(),
-                activeTags = tags
+                activeTags = tags,
             ) {
                 for(item in it)
                     if(tags.contains(item).not())
@@ -107,7 +108,7 @@ fun App(
             }
         }
 
-        val filteredItems = getFilteredRecipeList(tags, search, book)
+        val filteredItems = getFilteredRecipeList(tags, search, book, returnAnyMatch)
         val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
 
@@ -138,9 +139,11 @@ fun App(
 
                             MainDropDown(
                                 isLarge,
+                                returnAnyMatch,
                                 theme,
                                 onClose = onClose,
                                 onBack = {navController.navigateUp()},
+                                onTag = {returnAnyMatch = !returnAnyMatch},
                                 onTheme = { onThemeToggle.invoke() },
                                 onRandom = {
                                     currentRecipe = filteredItems.random()
@@ -150,7 +153,7 @@ fun App(
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
-                            state = listState, columns = GridCells.Fixed(if (isLarge) 10 else 4)
+                            state = listState, columns = GridCells.Adaptive(minSize = 110.dp)
                         )
                         {
                             items(tags.size) {
@@ -239,7 +242,9 @@ fun App(
 @Composable
 fun MainDropDown(
     isLarge: Boolean,
+    andOr: Boolean,
     theme: Theme,
+    onTag: () -> Unit,
     onTheme: () -> Unit,
     onRandom: () -> Unit,
     onBack: () -> Unit,
@@ -261,6 +266,10 @@ fun MainDropDown(
             DropdownMenuItem(
                 text = { Text(theme.name) },
                 onClick = onTheme
+            )
+            DropdownMenuItem(
+                text = {Text(if(andOr) "OR" else "AND")},
+                onClick = onTag
             )
             DropdownMenuItem(
                 text = { Text("Random Filtered Recipe") },

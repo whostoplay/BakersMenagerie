@@ -36,7 +36,7 @@ val palestineList = listOf(
             "Eat with your hands."
         ),
         tags = mapOf(
-            "Palestinian" to TagType.CUISINE,
+            "Palestine" to TagType.CUISINE,
             "Entree" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
             "Boiled" to TagType.TECHNIQUE,
