@@ -15,10 +15,10 @@ val italianList = listOf(
         servings = "1 Batch",
         ingredients = listOf(
             "1 Bunch of Fresh Basil",
-            "½ Cup to ¾ Cup of fresh Mozzarella Cheese, hand shredded",
-            "¼ Cup Minced Garlic",
+            ".5 Cup to .75 Cup of fresh Mozzarella Cheese, hand shredded",
+            ".25 Cup Minced Garlic",
             "Smoked Paprika",
-            "¼ tsp Cayenne Powder",
+            ".25 Tsp Cayenne Powder",
             "Salt and Pepper to taste",
             "Olive Oil [as needed for consistency]",
             "Garlic oil, for taste",

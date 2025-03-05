@@ -23,7 +23,7 @@ val japaneseList = listOf(
         ),
         instructions = listOf(
             "Mix All except Oil. Marinate Protein in sauce for 2 hours.",
-            "Heat Oil [2 Tbsp] in a Wok. Transfer the Protein to the wok, reserving the Marinade.",
+            "Heat Oil in a Wok. Transfer the Protein to the wok, reserving the Marinade.",
             "Sear undisturbed for 1-2 minutes, then stir fry for another",
             "Add the Marinade to the wok, reduce heat to medium, and simmer until sauce thickens and heats through.",
         ),

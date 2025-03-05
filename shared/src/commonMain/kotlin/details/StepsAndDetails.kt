@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
@@ -27,36 +26,40 @@ import model.Recipe
 internal fun LazyListScope.StepsAndDetails(
     recipe: Recipe,
     isLarge: Boolean,
+    slider: Float,
 ) {
+
     item {
-        recipeHeader(recipe, isLarge)
+        recipeHeader(recipe, isLarge, slider)
     }
 
     item {
         ingredientsHeader(recipe)
     }
 
-    ingredients(recipe)
+    ingredients(recipe, slider)
 
     item {
         stepsHeader(recipe)
     }
 
-    steps(recipe)
+    steps(recipe, slider)
 
 
 }
 
 @Composable
-fun recipeHeader(recipe: Recipe, isLarge: Boolean)
+fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
 {
-    SelectionContainer {
-        Text(
-            text = recipe.title,
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.W700,
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
+    if(isLarge) {
+        SelectionContainer {
+            Text(
+                text = recipe.title,
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.W700,
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+        }
     }
 
     Text(
@@ -84,7 +87,7 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean)
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
-            text = "Serving Size: ".plus(recipe.servings),
+            text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
             style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
@@ -125,7 +128,8 @@ fun stepsHeader(recipe: Recipe)
 }
 
 internal fun LazyListScope.ingredients(
-    recipe: Recipe
+    recipe: Recipe,
+    slider: Float
 ){
     itemsIndexed(recipe.ingredients) { index, value ->
         AnimateInEffect(
@@ -145,7 +149,7 @@ internal fun LazyListScope.ingredients(
                         )
                     }
                 } else {
-                    IngredientItem(recipe, value)
+                    IngredientItem(recipe, scaleRecipeServings(value, slider))
                 }
             }
         )
@@ -153,15 +157,45 @@ internal fun LazyListScope.ingredients(
 }
 
 internal fun LazyListScope.steps(
-    recipe: Recipe
+    recipe: Recipe,
+    slider: Float
 )
 {
-    itemsIndexed(recipe.instructions) { index, _ ->
+    itemsIndexed(recipe.instructions) { index, value ->
         AnimateInEffect(
             recipe = recipe,
             intervalStart = (index + 1) / (recipe.instructions.size + 1).toFloat(),
             content = {
-                InstructionItem(recipe, index)
+                if (value.contains("HEADER-")) {
+                    Column {
+                        Text(
+                            text = value.removePrefix("HEADER-"),
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                        )
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                        )
+                    }
+                }else {
+                InstructionItem(recipe, index, slider)}
             })
+    }
+}
+
+fun scaleRecipeServingsInstructions(input: String, value: Float): String {
+    val regex = Regex("\\[[+-]?([0-9]*[.])?[0-9]+")
+    return regex.replace(input) { matchResult ->
+        val number = matchResult.value.removePrefix("[").toFloat()
+        (number * value).toString()
+    }
+}
+
+fun scaleRecipeServings(input: String, value: Float): String {
+    val regex = Regex("[+-]?([0-9]*[.])?[0-9]+")
+    return regex.replace(input) { matchResult ->
+        val number = matchResult.value.toFloat()
+        (number * value).toString()
     }
 }

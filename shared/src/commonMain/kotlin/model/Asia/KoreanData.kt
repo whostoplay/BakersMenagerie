@@ -78,7 +78,7 @@ val koreanList = listOf(
             "1 Tbsp Sesame Oil",
             "1 Tbsp Garlic, minced",
             "1 Tbsp Ginger, grated",
-            "1/4 Tsp Black Pepper"
+            ".25 Tsp Black Pepper"
         ),
         instructions = listOf(
             "Mix all ingredients except Scallions together. Marinate 1h, up to overnight",
@@ -115,8 +115,8 @@ val koreanList = listOf(
             "HEADER-Fire Sauce",
             "3 Tbsp Gochugaru",
             "2 Alapenos",
-            "1/2 Cup Korean Pear",
-            "1/4 White Onion",
+            ".5 Cup Korean Pear",
+            ".25 White Onion",
             "3 Tbsp Garlic, minced",
             "2 Tbsp Soy Sauce",
             "1 Tsp Spicy Yellow Mustard",
@@ -125,7 +125,7 @@ val koreanList = listOf(
         ),
         instructions = listOf(
             "Cut the Protein into Bite-sized pieces",
-            "In a bowl, mix Soy [2 Tbsp], Sugar [1 Tbsp], Honey [1 Tbsp], Rice Wine [2 Tbsp], and Black Pepper. Toss the Protein in this mixture; marinate for 30m.",
+            "In a bowl, mix Soy [[2 Tbsp], Sugar [[1 Tbsp], Honey [[1 Tbsp], Rice Wine [[2 Tbsp], and Black Pepper. Toss the Protein in this mixture; marinate for 30m.",
             "Puree all the Fire Sauce ingredients together in a blender. Set Aside.",
             "Heat a wok over medium heat, cooking Protein to just underdone in batches as needed.",
             "Pull the Protein, leaving as much of everything else in the wok as you can. Toss in the Fire Sauce and return all to the wok.",

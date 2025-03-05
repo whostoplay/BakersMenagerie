@@ -18,7 +18,7 @@ val indianList = listOf(
             "2 Tsp Garam Masala Powder",
             "2 Tsp Ground Cumin",
             "1 Tsp Chilli Flakes",
-            "1/2 Tsp Black Onion Seed",
+            ".5 Tsp Black Onion Seed",
             "450g Protein of Choice, thin sliced",
 
             "HEADER-Filling",
@@ -35,12 +35,12 @@ val indianList = listOf(
             "Salt",
         ),
         instructions = listOf(
-            "Combine Flour [1Tbsp], Garam Masala [2 Tsp], Cumin [2 Tsp] Chilli Flakes [1 Tsp], and Black Onion Seed [1/2 Tsp] in a bowl.",
+            "Combine Flour [[1 Tbsp], Garam Masala [[2 Tsp], Cumin [[2 Tsp] Chilli Flakes [[1 Tsp], and Black Onion Seed [[.5 Tsp] in a bowl.",
             "Add the Sliced Protein and toss to coat.",
             "Heat Ghee in a nonstick pan. Cook Protein 6-8 minutes, or until done, depending.",
             "Add Peppers, cook for a further 2 minutes",
             "Add Tomatoes and Sugar and cook for 2-3 minutes more, or until Tomatoes are softened",
-            "Combine Yoghurt [75ml] and Mint [5ml]",
+            "Combine Yoghurt [[75ml] and Mint [[5ml]",
             "To Serve, wrap naan around Protein-Pepper Mixture, drizzle with Yoghurt.",
         ),
         tags = mapOf(
