@@ -96,7 +96,7 @@ val chineseList = listOf(
             "Fry Protein until cooked through, and golden brown on the outside",
 
             "HEADER-Stir Fry",
-            "Heat Oil [2 Tbsp] in a wok. Add Ginger [[2 Tsp], Garlic [[2 Cloves], and Chilli Flakes [[.5 Tsp].",
+            "Heat Oil [[2 Tbsp] in a wok. Add Ginger [[2 Tsp], Garlic [[2 Cloves], and Chilli Flakes [[.5 Tsp].",
             "Add Sauce and bring to a simmer. Stir until it thickens slightly, then add Protein and toss to coat.",
         ),
         tags = mapOf(
