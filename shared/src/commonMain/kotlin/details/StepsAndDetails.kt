@@ -26,7 +26,7 @@ import model.Recipe
 internal fun LazyListScope.StepsAndDetails(
     recipe: Recipe,
     isLarge: Boolean,
-    slider: Int,
+    slider: Float,
 ) {
 
     item {
@@ -49,7 +49,7 @@ internal fun LazyListScope.StepsAndDetails(
 }
 
 @Composable
-fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Int)
+fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
 {
     if(isLarge) {
         SelectionContainer {
@@ -129,7 +129,7 @@ fun stepsHeader(recipe: Recipe)
 
 internal fun LazyListScope.ingredients(
     recipe: Recipe,
-    slider: Int
+    slider: Float
 ){
     itemsIndexed(recipe.ingredients) { index, value ->
         AnimateInEffect(
@@ -158,7 +158,7 @@ internal fun LazyListScope.ingredients(
 
 internal fun LazyListScope.steps(
     recipe: Recipe,
-    slider: Int
+    slider: Float
 )
 {
     itemsIndexed(recipe.instructions) { index, value ->
@@ -184,18 +184,18 @@ internal fun LazyListScope.steps(
     }
 }
 
-fun scaleRecipeServingsInstructions(input: String, value: Int): String {
+fun scaleRecipeServingsInstructions(input: String, value: Float): String {
     val regex = Regex("\\[[+-]?([0-9]*[.])?[0-9]+")
     return regex.replace(input) { matchResult ->
-        val number = matchResult.value.removePrefix("[").toDouble()
+        val number = matchResult.value.removePrefix("[").toFloat()
         (number * value).toString()
     }
 }
 
-fun scaleRecipeServings(input: String, value: Int): String {
+fun scaleRecipeServings(input: String, value: Float): String {
     val regex = Regex("[+-]?([0-9]*[.])?[0-9]+")
     return regex.replace(input) { matchResult ->
-        val number = matchResult.value.toDouble()
+        val number = matchResult.value.toFloat()
         (number * value).toString()
     }
 }

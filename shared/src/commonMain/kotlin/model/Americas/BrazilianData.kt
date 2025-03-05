@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.coxhinas
 import kotlin.time.Duration
 
 val brazilianList = listOf(
@@ -55,6 +56,6 @@ val brazilianList = listOf(
             "Appetizer" to TagType.COURSE,
             "Street Food" to TagType.TECHNIQUE
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.coxhinas,
     )
 )

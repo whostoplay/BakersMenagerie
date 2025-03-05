@@ -4,6 +4,8 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.chicken_and_dumplings
+import recipeappkmp.shared.generated.resources.tso
 import kotlin.time.Duration
 
 val chineseList = listOf(
@@ -45,4 +47,65 @@ val chineseList = listOf(
         ),
         image = Res.drawable._10_strawberries
     ),
+
+    Recipe(
+        title = "General Tso's",
+        description = "Chinese Crispy, Spicy, and Savory fried and sauced Chicken",
+        prepTime = Duration.parse("15m"),
+        cookTime = Duration.parse("15m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+
+            "HEADER-Sauce/Marinade",
+            "3 Tbsp Soy Sauce",
+            "1 Tbsp Hoisin",
+            "1 Tbsp Rice Vinegar",
+            "2 Tsp Chilli Paste",
+            "1 Tsp Sesame Oil",
+            "3 Tbsp Brown Sugar",
+            "1 Tbsp Cornstarch",
+            ".75 Cup Chicken Broth",
+
+            "HEADER-Chicken",
+            "600g Protein, cut into bite sized pieces",
+            "1 Tsp Ginger",
+            "1 Tsp Garlic",
+            "1 Cup Cornstarch",
+            "1-3 Cups Oil for Frying",
+
+            "HEADER-Stir Fry Sauce",
+            "2 Tbsp Oil",
+            "2 Tsp Ginger",
+            "2 Cloves Garlic",
+            ".5 Tsp Red Chilli Flakes",
+
+            "HEADER-Garnishes",
+            "Sesame Seeds",
+            "Scallions",
+        ),
+        instructions = listOf(
+            "HEADER-Marinade and Sauce",
+            "Mix Soy [[3 Tbsp], Hoisin [[1 Tbsp], Vinegar [[1 Tbsp], Chilli [[2 Tsp], and Sesame Oil [[1 Tsp]",
+            "Take [2 Tbsp] of the Marinade to mix with the Protein. Add the Ginger [[1 Tsp] and Garlic [[1 Tsp] and Marinate for 30 minutes.",
+            "For the rest of the Sauce, add Brown Sugar [[3 Tbsp] and Cornstarch [[1 Tbsp]. Mix, and then add Chicken Broth [[.75 Cup]",
+
+            "HEADER-Protein Fry",
+            "Add Cornstarch [[1 Cup] into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
+                    " Shake off the excess. A colander or mesh strainer can help.",
+            "Heat Oil to 350-370F",
+            "Fry Protein until cooked through, and golden brown on the outside",
+
+            "HEADER-Stir Fry",
+            "Heat Oil [2 Tbsp] in a wok. Add Ginger [[2 Tsp], Garlic [[2 Cloves], and Chilli Flakes [[.5 Tsp].",
+            "Add Sauce and bring to a simmer. Stir until it thickens slightly, then add Protein and toss to coat.",
+        ),
+        tags = mapOf(
+            "Chinese" to TagType.CUISINE,
+            "Stir Fried" to TagType.TECHNIQUE,
+            "Entree" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+        ),
+        image = Res.drawable.tso,
+    )
 )

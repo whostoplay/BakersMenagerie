@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.sp
 import model.Recipe
 
 @Composable
-fun InstructionItem(recipe: Recipe, index: Int, slider: Int) {
+fun InstructionItem(recipe: Recipe, index: Int, slider: Float) {
     Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
         Box(
             modifier = Modifier

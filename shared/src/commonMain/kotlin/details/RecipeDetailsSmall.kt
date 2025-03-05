@@ -23,10 +23,12 @@ import androidx.compose.material.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -105,7 +107,8 @@ fun RecipeDetailsSmall(
     val candidateHeight = maxOf(toolbarOffsetHeightPx.value, 300f)
     val listState = rememberLazyListState()
     val (fraction, setFraction) = remember { mutableStateOf(1f) }
-    var slider by remember { mutableStateOf(1) }
+    var slider by remember { mutableFloatStateOf(1f) }
+    var reduce by remember { mutableStateOf(true) }
 
         Box(
             modifier = Modifier.fillMaxSize()
@@ -142,8 +145,19 @@ fun RecipeDetailsSmall(
                     }
 
                     item {
-                        SliderMinimalExample(slider) { slider = it}
+                        SliderMinimalExample(
+                            sliderPosition = slider,
+                            steps = 2,
+                            reduce = reduce,
+                            onClick = {
+                                reduce = !reduce
+                                slider = 1f
+                            },
+                            rangeEnd = if(reduce) 1f else 4f,
+                            rangeStart = if(reduce) .25f else 1f,) { slider = it}
                     }
+
+
 
                     item {
                         ingredientsHeader(recipe)

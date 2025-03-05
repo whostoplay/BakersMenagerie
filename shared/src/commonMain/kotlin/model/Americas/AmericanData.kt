@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.chicken_and_dumplings
 import kotlin.time.Duration
 
 val americanList = listOf(
@@ -231,6 +232,6 @@ val americanList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Creamy" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.chicken_and_dumplings,
     ),
 )

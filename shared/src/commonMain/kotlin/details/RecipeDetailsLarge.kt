@@ -18,12 +18,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -89,6 +91,9 @@ fun RecipeDetailsLarge(
         modifier = Modifier.fillMaxSize()
             .background(if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
     ) {
+        var reduce by remember { mutableStateOf(false) }
+        var slider by remember { mutableFloatStateOf(1f) }
+
         Row {
             Box(
                 modifier = Modifier.fillMaxSize()
@@ -97,7 +102,6 @@ fun RecipeDetailsLarge(
             ) {
                 val ingredientState = rememberLazyListState()
                 val stepsState = rememberLazyListState()
-                var slider by remember { mutableStateOf(1) }
 
                 Box(
                     modifier = Modifier.fillMaxSize()
@@ -106,7 +110,17 @@ fun RecipeDetailsLarge(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
                         recipeHeader(recipe, true, slider)
-                        SliderMinimalExample(slider) { slider = it}
+                        SliderMinimalExample(
+                            sliderPosition = slider,
+                            steps = 2,
+                            rangeEnd = if(reduce) 1f else 4f,
+                            rangeStart = if(reduce) .25f else 1f,
+                            reduce = reduce,
+                            onClick = {
+                                reduce = !reduce
+                                slider = 1f
+                            }
+                        ) { slider = it}
 
                         Row {
                             Column(modifier = Modifier.weight(.5f)) {
@@ -150,7 +164,17 @@ fun RecipeDetailsLarge(
             }
         }
 
-        BackButton(goBack)
+        Row {
+            BackButton(goBack)
+            Spacer(Modifier.weight(1f))
+            Button(onClick = {
+                reduce = !reduce
+                slider = 1f
+            }) {
+                Text(text = if (reduce) "Reducing" else "Increasing")
+            }
+        }
+
 
     }
 }
@@ -185,16 +209,29 @@ fun BackButton(goBack: () -> Unit) {
 
 
 @Composable
-fun SliderMinimalExample(sliderPosition: Int, onChange: (Int) -> Unit) {
+fun SliderMinimalExample(
+    sliderPosition: Float,
+    steps: Int,
+    rangeStart: Float,
+    rangeEnd: Float,
+    reduce: Boolean,
+    onClick: () -> Unit,
+    onChange: (Float) -> Unit) {
 
     Column {
         Slider(
-            value = sliderPosition.toFloat(),
-            steps = 5,
-            valueRange = 1f..4f,
-            onValueChange = { onChange(it.toInt()) },
+            value = sliderPosition,
+            steps = steps,
+            valueRange = rangeStart..rangeEnd,
+            onValueChange = { onChange(it) },
             modifier = Modifier.padding(start = 16.dp, end = 16.dp)
         )
-        Text(text = sliderPosition.toString().plus("x Servings"))
+        Row {
+            Text(text = sliderPosition.toString().plus("x Servings"))
+            Spacer(modifier = Modifier.weight(1f))
+            Button(onClick = onClick) {
+                Text(text = if (reduce) "Reducing" else "Increasing")
+            }
+        }
     }
 }
