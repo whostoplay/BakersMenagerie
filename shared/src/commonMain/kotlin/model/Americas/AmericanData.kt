@@ -203,7 +203,7 @@ val americanList = listOf(
             "2 Tsp Sugar",
             ".75 Cup Cold Sour Cream",
             ".25 Cup Cold Milk",
-            "4 Tbsp Butter",
+            "4 Tbsp Butter, Melted",
 
         ),
         instructions = listOf(
@@ -214,13 +214,22 @@ val americanList = listOf(
             "HEADER-Soup",
             "Melt the Butter [[5 Tbsp] in a large pot. Add the Onions, Carrots, and Celery and cook for about 5 minutes.",
             "Add the Garlic [[3 Cloves], Worcestershire Sauce [[1 Tsp], Hot Sauce [[1 Tsp], and the Seasonings, and cook for another minute.",
-            "Add the Flour [[.33 Cup] and toss to coat. Cook for another 2 minutes.",
+            "Add the Flour [[.33 Cups] and toss to coat. Cook for another 2 minutes.",
             "Add the Chicken Broth [[4.5 Cups] and stir thoroughly. Add the Half and Half [[1.5 Cups].",
+            "Add the Peas [[.75 Cups] and bring to a boil. Simmer while you make the Dumplings.",
+
+            "HEADER-Dumplings",
+            "Combine Cake Flour [[2 Cups], Baking Powder [[2 Tsp], Salt [[1 Tsp], Garlic Powder[[.5 Tsp], and Sugar[[2 Tsp] in a bowl.",
+            "Add Milk [[.25 Cups], Sour Cream [[.75 Cups], and Melted Butter [[4 Tbsp] to the bowl and fold into a light dough.",
+            "(At this point, you should add the Chicken into the Soup.)",
+            "Using a Scoop, take a ball of Dumpling Dough and drop it into the Soup. Ladle a bit of liquid over each.",
+            "Cover and Simmer for 15 minutes, or until everything is cooked through.",
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
             "Soup" to TagType.COURSE,
             "Savory" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries,
     ),
