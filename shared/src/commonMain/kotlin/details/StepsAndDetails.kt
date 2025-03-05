@@ -51,13 +51,15 @@ internal fun LazyListScope.StepsAndDetails(
 @Composable
 fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Int)
 {
-    SelectionContainer {
-        Text(
-            text = recipe.title,
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.W700,
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
+    if(isLarge) {
+        SelectionContainer {
+            Text(
+                text = recipe.title,
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.W700,
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+        }
     }
 
     Text(
