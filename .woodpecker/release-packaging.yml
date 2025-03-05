@@ -1,0 +1,51 @@
+when:
+  event: tag
+
+depends_on:
+  - android-build
+  - deb-build
+  - web-build
+
+steps:
+  - name: build-releases
+    image: gradle:8.10.2-jdk17
+    environment:
+      ANDROID_HOME: /sdk
+      KEYSTORE_FILE:
+        from_secret: keystore_file
+      KEYSTORE_PASSWORD:
+        from_secret: keystore_password
+      KEY_ALIAS:
+        from_secret: key_alias
+      KEY_PASSWORD:
+        from_secret: key_password
+    commands:
+      - apt update && apt install -y sdkmanager openjdk-11-jdk
+      - sdkmanager "tools" && yes | sdkmanager --licenses
+      - echo $KEYSTORE_FILE | base64 -d > keystore.jks
+      - gradle packageReleaseDeb
+      - gradle assembleRelease -Pandroid.injected.signing.store.file=$(pwd)/keystore.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=$KEY_ALIAS -Pandroid.injected.signing.key.password=$KEY_PASSWORD
+  - name: publish-packages
+    image: woodpeckerci/plugin-release
+    settings:
+      files:
+        - app/build/outputs/apk/release
+      checksum:
+        - app/build/outputs/apk/release
+      target: master
+      draft: true
+      overwrite: true
+      generate-release-notes: true
+      api_key:
+        from_secret: release_access_token
+  - name: publish-container
+    image: woodpeckerci/plugin-kaniko
+    repo: git.blizzard.systems/Menagerie/Menagerie_Cookbook
+    username:
+      from_secret: ci_username
+    password:
+      from_secret: ci_access_token
+    registry: git.blizzard.systems
+    dockerfile: Dockerfile.web-serve
+    auto-tag: true
+    cache: true
