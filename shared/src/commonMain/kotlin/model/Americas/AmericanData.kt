@@ -155,5 +155,59 @@ val americanList = listOf(
             "Baked" to TagType.TECHNIQUE
         ),
         image = Res.drawable._10_strawberries
-    )
+    ),
+
+    Recipe(
+        title = "Chicken and Dumpling Soup",
+        description = "Southern Style Chicken and Biscuits in Soup.",
+        prepTime = Duration.parse("20m"),
+        cookTime = Duration.parse("40m"),
+        servings = "6 People",
+        ingredients = listOf(
+
+            "1 Tbsp Olive Oil",
+            "2 lbs Chicken Breast",
+            "5 Tbsp Butter",
+            "1 Yellow Onion, diced",
+            "1 Cup Carrot, diced",
+            "2 Sticks Celery, diced",
+            "3 Cloves Garlic",
+            "1 Tsp Worcestershire Sauce",
+            "1 Tsp Hot Sauce",
+            "1/3 Cup Flour",
+            "4.5 Cups Chicken Broth",
+            "1.5 Cups Half and Half",
+            "3/4 Cup Peas",
+
+            "HEADER-Seasonings",
+            "1 Tsp Onion Powder",
+            ".5 Tsp Basil",
+            ".5 Tsp Parsley",
+            ".5 Tsp Thyme",
+            ".5 Tsp Rosemary",
+            ".5 Tsp Mustard Powder",
+
+            "HEADER-Dumplings",
+            "2 Cups Cake Flour",
+            "2 Tsp Baking Powder",
+            ".5 Tsp Baking Soda",
+            "1 Tsp Salt",
+            ".5 Tsp Garlic Powder",
+            "2 Tsp Sugar",
+            ".75 Cup Cold Sour Cream",
+            ".25 Cup Cold Milk",
+            "4 Tbsp Butter",
+
+        ),
+        instructions = listOf(
+            "Cook the Chicken however you prefer. Season to taste and shred.",
+            "Combine All from Seasonings and Set Aside",
+            "Melt the Butter [5 Tbsp] in a large pot. Add the Onions, Carrots, and Celery and cook for about 5 minutes.",
+            "Add the Garlic [3 Cloves], Worcestershire Sauce [1 Tsp], Hot Sauce [1 Tsp], and the Seasonings, and cook for another minute.",
+            "Add the Flour [1/3 Cup] and toss to coat. Cook for another 2 minutes."
+        ),
+        tags = TODO(),
+        image = TODO(),
+        bgColor = TODO()
+    ),
 )
