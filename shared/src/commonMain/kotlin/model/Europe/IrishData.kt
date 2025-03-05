@@ -3,7 +3,7 @@ package model.Europe
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
-import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.spiceBag
 import kotlin.time.Duration
 
 val irishList = listOf(
@@ -56,6 +56,6 @@ val irishList = listOf(
             "Deep Fried" to TagType.TECHNIQUE,
             "Stir Fried" to TagType.TECHNIQUE,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.spiceBag,
     )
 )
