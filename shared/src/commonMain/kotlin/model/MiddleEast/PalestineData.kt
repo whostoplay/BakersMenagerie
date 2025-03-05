@@ -26,15 +26,15 @@ val palestineList = listOf(
             "HEADER-To Serve",
             "150g Sumac",
             "6 Flatbreads",
-            "1/2 Cup Pine Nuts",
-            "3/4 Cup Almonds, sliced",
+            ".5 Cup Pine Nuts",
+            ".75 Cup Almonds, sliced",
         ),
         instructions = listOf(
-            "Boil the Chicken in water with 5 Cardamom Pods and 1 Tbsp of Salt.",
-            "Heat Olive Oil in a large pan and saute Onions with Cumin [1 Tsp], Black Pepper, Cinnamon, and 1 Tbsp Salt.",
+            "Boil the Chicken in water with [[5] Cardamom Pods and [[1 Tbsp] of Salt.",
+            "Heat Olive Oil in a large pan and saute Onions with Cumin [[1 Tsp], Black Pepper, Cinnamon, and [[1 Tbsp] Salt.",
             "Preheat oven to 475F/240C",
             "Arrange Chicken on a baking tray. Cover with some Onion, sprinkle with Sumac, and bake for 5 minutes or until browned.",
-            "To Serve, slather flatbreads with onions, scatter the rest of the Sumac along with all the Nuts [1/2 Cup] and Almonds [3/4 Cup].",
+            "To Serve, slather flatbreads with onions, scatter the rest of the Sumac along with all the Nuts [[.5 Cup] and Almonds [[.75 Cup].",
             "Eat with your hands."
         ),
         tags = mapOf(

@@ -33,7 +33,7 @@ val greekList = listOf(
         instructions = listOf(
             "Toss Shallots in Vinegar and Sugar, Set Aside",
             "Cook Protein as needed.",
-            "Mix Lemon Juice [2 Tbsp], Sour Cream [2 Oz], Tahini [2 Oz], and Garlic [1 Tbsp]. Add up to 1.5 Tbsp of water as needed for consistency.",
+            "Mix Lemon Juice [[2 Tbsp], Sour Cream [[2 Oz], Tahini [[2 Oz], and Garlic [[1 Tbsp]. Add up to [[1.5 Tbsp] of water as needed for consistency.",
             "Heat Pitas and Assemble"
         ),
         tags = mapOf(
@@ -54,15 +54,15 @@ val greekList = listOf(
         description = "Strips of Chicken Breast grilled with a rich and tangy balsamic glaze.",
         ingredients = listOf(
             "2 Chicken Breasts",
-            "1/4 Cup Olive Oil",
-            "1/4 Cup Golden Balsamic",
-            "1/8 Cup Garlic-Mustard",
+            ".25 Cup Olive Oil",
+            ".25 Cup Golden Balsamic",
+            ".125 Cup Garlic-Mustard",
             "1.5 Tbsp Balsamic Glaze",
             "3 Cloves Garlic, minced",
             "Juice of 1 Lemon",
             "1 Tbsp each Tarragon, Rosemary, Thyme, chopped",
             "2 Tsp Salt",
-            "1/2 tsp Black Pepper"
+            ".5 Tsp Black Pepper"
         ),
         instructions = listOf(
             "Mix all ingredients together. Marinate for 4hs, up to overnight.",

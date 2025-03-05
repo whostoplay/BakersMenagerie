@@ -85,7 +85,7 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Int)
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
-            text = "Serving Size: ".plus(recipe.servings),
+            text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
             style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
@@ -182,11 +182,18 @@ internal fun LazyListScope.steps(
     }
 }
 
+fun scaleRecipeServingsInstructions(input: String, value: Int): String {
+    val regex = Regex("\\[[+-]?([0-9]*[.])?[0-9]+")
+    return regex.replace(input) { matchResult ->
+        val number = matchResult.value.removePrefix("[").toDouble()
+        (number * value).toString()
+    }
+}
+
 fun scaleRecipeServings(input: String, value: Int): String {
-    val regex = "[+-]?([0-9]*[.])?[0-9]+".toRegex()
+    val regex = Regex("[+-]?([0-9]*[.])?[0-9]+")
     return regex.replace(input) { matchResult ->
         val number = matchResult.value.toDouble()
         (number * value).toString()
     }
 }
-

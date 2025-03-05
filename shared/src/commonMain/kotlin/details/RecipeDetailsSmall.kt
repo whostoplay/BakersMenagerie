@@ -3,6 +3,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,8 +23,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -94,26 +97,31 @@ fun RecipeDetailsSmall(
     val candidateHeight = maxOf(toolbarOffsetHeightPx.value, 300f)
     val listState = rememberLazyListState()
     val (fraction, setFraction) = remember { mutableStateOf(1f) }
+    var slider by remember { mutableStateOf(1) }
 
         Box(
             modifier = Modifier.fillMaxSize()
                 .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
         ) {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
-                state = listState
-            ) {
+            Column {
+                SliderMinimalExample(slider) { slider = it}
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
+                    state = listState
+                ) {
 
-                stickyHeader {
-                    if(isWebApp)
-                        BackButton(goBack)
+                    stickyHeader {
+                        if (isWebApp)
+                            BackButton(goBack)
+                    }
+
+
+                    StepsAndDetails(
+                        recipe = recipe,
+                        isLarge = false,
+                        slider = slider,
+                    )
                 }
-
-                StepsAndDetails(
-                    recipe = recipe,
-                    isLarge = false,
-                    slider = 1,
-                )
             }
 
             Box(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars).size(50.dp)

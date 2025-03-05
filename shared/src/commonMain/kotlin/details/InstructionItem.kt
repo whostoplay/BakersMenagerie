@@ -45,7 +45,7 @@ fun InstructionItem(recipe: Recipe, index: Int, slider: Int) {
         ) {
             SelectionContainer {
                 Text(
-                    text = scaleRecipeServings(recipe.instructions[index], slider),
+                    text = scaleRecipeServingsInstructions(recipe.instructions[index], slider),
                     style = MaterialTheme.typography.bodyLarge.copy(
                         letterSpacing = 1.2.sp,
                     ),

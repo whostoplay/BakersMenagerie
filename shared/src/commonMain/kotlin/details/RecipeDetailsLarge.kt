@@ -190,9 +190,10 @@ fun SliderMinimalExample(sliderPosition: Int, onChange: (Int) -> Unit) {
     Column {
         Slider(
             value = sliderPosition.toFloat(),
-            steps = 10,
-            valueRange = 1f..10f,
-            onValueChange = { onChange(it.toInt()) }
+            steps = 3,
+            valueRange = 1f..4f,
+            onValueChange = { onChange(it.toInt()) },
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp)
         )
         Text(text = sliderPosition.toString().plus("x Servings"))
     }
