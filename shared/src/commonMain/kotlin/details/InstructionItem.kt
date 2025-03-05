@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.sp
 import model.Recipe
 
 @Composable
-fun InstructionItem(recipe: Recipe, index: Int) {
+fun InstructionItem(recipe: Recipe, index: Int, slider: Int) {
     Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
         Box(
             modifier = Modifier
@@ -45,7 +45,7 @@ fun InstructionItem(recipe: Recipe, index: Int) {
         ) {
             SelectionContainer {
                 Text(
-                    text = recipe.instructions[index],
+                    text = scaleRecipeServings(recipe.instructions[index], slider),
                     style = MaterialTheme.typography.bodyLarge.copy(
                         letterSpacing = 1.2.sp,
                     ),

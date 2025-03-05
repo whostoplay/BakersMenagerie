@@ -111,7 +111,8 @@ fun RecipeDetailsSmall(
 
                 StepsAndDetails(
                     recipe = recipe,
-                    isLarge = false
+                    isLarge = false,
+                    slider = 1,
                 )
             }
 

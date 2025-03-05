@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
@@ -27,28 +26,30 @@ import model.Recipe
 internal fun LazyListScope.StepsAndDetails(
     recipe: Recipe,
     isLarge: Boolean,
+    slider: Int,
 ) {
+
     item {
-        recipeHeader(recipe, isLarge)
+        recipeHeader(recipe, isLarge, slider)
     }
 
     item {
         ingredientsHeader(recipe)
     }
 
-    ingredients(recipe)
+    ingredients(recipe, slider)
 
     item {
         stepsHeader(recipe)
     }
 
-    steps(recipe)
+    steps(recipe, slider)
 
 
 }
 
 @Composable
-fun recipeHeader(recipe: Recipe, isLarge: Boolean)
+fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Int)
 {
     SelectionContainer {
         Text(
@@ -125,7 +126,8 @@ fun stepsHeader(recipe: Recipe)
 }
 
 internal fun LazyListScope.ingredients(
-    recipe: Recipe
+    recipe: Recipe,
+    slider: Int
 ){
     itemsIndexed(recipe.ingredients) { index, value ->
         AnimateInEffect(
@@ -145,7 +147,7 @@ internal fun LazyListScope.ingredients(
                         )
                     }
                 } else {
-                    IngredientItem(recipe, value)
+                    IngredientItem(recipe, scaleRecipeServings(value, slider))
                 }
             }
         )
@@ -153,15 +155,38 @@ internal fun LazyListScope.ingredients(
 }
 
 internal fun LazyListScope.steps(
-    recipe: Recipe
+    recipe: Recipe,
+    slider: Int
 )
 {
-    itemsIndexed(recipe.instructions) { index, _ ->
+    itemsIndexed(recipe.instructions) { index, value ->
         AnimateInEffect(
             recipe = recipe,
             intervalStart = (index + 1) / (recipe.instructions.size + 1).toFloat(),
             content = {
-                InstructionItem(recipe, index)
+                if (value.contains("HEADER-")) {
+                    Column {
+                        Text(
+                            text = value.removePrefix("HEADER-"),
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                        )
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                        )
+                    }
+                }else {
+                InstructionItem(recipe, index, slider)}
             })
     }
 }
+
+fun scaleRecipeServings(input: String, value: Int): String {
+    val regex = "[+-]?([0-9]*[.])?[0-9]+".toRegex()
+    return regex.replace(input) { matchResult ->
+        val number = matchResult.value.toDouble()
+        (number * value).toString()
+    }
+}
+

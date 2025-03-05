@@ -165,6 +165,7 @@ val americanList = listOf(
         servings = "6 People",
         ingredients = listOf(
 
+            "HEADER-Soup",
             "1 Tbsp Olive Oil",
             "2 lbs Chicken Breast",
             "5 Tbsp Butter",
@@ -200,14 +201,21 @@ val americanList = listOf(
 
         ),
         instructions = listOf(
+            "HEADER-Prep",
             "Cook the Chicken however you prefer. Season to taste and shred.",
             "Combine All from Seasonings and Set Aside",
+
+            "HEADER-Soup",
             "Melt the Butter [5 Tbsp] in a large pot. Add the Onions, Carrots, and Celery and cook for about 5 minutes.",
             "Add the Garlic [3 Cloves], Worcestershire Sauce [1 Tsp], Hot Sauce [1 Tsp], and the Seasonings, and cook for another minute.",
-            "Add the Flour [1/3 Cup] and toss to coat. Cook for another 2 minutes."
+            "Add the Flour [1/3 Cup] and toss to coat. Cook for another 2 minutes.",
+            "Add the Chicken Broth [4.5 Cups] and stir thoroughly. Add the Half and Half [1.5 Cups].",
         ),
-        tags = TODO(),
-        image = TODO(),
-        bgColor = TODO()
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Soup" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR,
+        ),
+        image = Res.drawable._10_strawberries,
     ),
 )
