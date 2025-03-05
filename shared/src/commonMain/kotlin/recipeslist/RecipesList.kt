@@ -56,7 +56,7 @@ fun RecipesListScreen(
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
-                                items.size > 20
+                                items.size > if (isLarge) 40 else 20
                             )
                         }
                     )

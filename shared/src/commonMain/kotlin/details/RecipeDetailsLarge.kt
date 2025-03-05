@@ -166,13 +166,6 @@ fun RecipeDetailsLarge(
 
         Row {
             BackButton(goBack)
-            Spacer(Modifier.weight(1f))
-            Button(onClick = {
-                reduce = !reduce
-                slider = 1f
-            }) {
-                Text(text = if (reduce) "Reducing" else "Increasing")
-            }
         }
 
 
