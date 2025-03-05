@@ -190,7 +190,7 @@ fun SliderMinimalExample(sliderPosition: Int, onChange: (Int) -> Unit) {
     Column {
         Slider(
             value = sliderPosition.toFloat(),
-            steps = 3,
+            steps = 5,
             valueRange = 1f..4f,
             onValueChange = { onChange(it.toInt()) },
             modifier = Modifier.padding(start = 16.dp, end = 16.dp)
