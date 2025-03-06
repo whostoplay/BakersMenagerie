@@ -49,6 +49,7 @@ import org.jetbrains.compose.resources.painterResource
 import sensor.Listener
 import sensor.SensorData
 import sensor.SensorManager
+import view.RecipeScaleSlider
 
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -110,9 +111,9 @@ fun RecipeDetailsLarge(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
                         recipeHeader(recipe, true, slider)
-                        SliderMinimalExample(
+                        RecipeScaleSlider(
                             sliderPosition = slider,
-                            steps = 2,
+                            steps = if(reduce) 2 else 5,
                             rangeEnd = if(reduce) 1f else 4f,
                             rangeStart = if(reduce) .25f else 1f,
                             reduce = reduce,
@@ -199,30 +200,3 @@ fun BackButton(goBack: () -> Unit) {
 }
 
 
-@Composable
-fun SliderMinimalExample(
-    sliderPosition: Float,
-    steps: Int,
-    rangeStart: Float,
-    rangeEnd: Float,
-    reduce: Boolean,
-    onClick: () -> Unit,
-    onChange: (Float) -> Unit) {
-
-    Column {
-        Slider(
-            value = sliderPosition,
-            steps = steps,
-            valueRange = rangeStart..rangeEnd,
-            onValueChange = { onChange(it) },
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp)
-        )
-        Row {
-            Text(text = sliderPosition.toString().plus("x Servings"))
-            Spacer(modifier = Modifier.weight(1f))
-            Button(onClick = onClick) {
-                Text(text = if (reduce) "Reducing" else "Increasing")
-            }
-        }
-    }
-}
