@@ -8,6 +8,7 @@ import model.Asia.indianList
 import model.Asia.japaneseList
 import model.Asia.koreanList
 import model.Asia.seaList
+import model.Europe.frenchList
 import model.Europe.greekList
 import model.Europe.irishList
 import model.Europe.italianList
@@ -27,6 +28,7 @@ object Globe {
 
 private object EuropeRecipes {
 
+    private val frenchRecipes = frenchList
     private val irishRecipes = irishList
     private val italianRecipes = italianList
     private val greekRecipes = greekList
@@ -34,7 +36,8 @@ private object EuropeRecipes {
     fun getAllRecipes() : List<Recipe> {
         return italianRecipes +
                 greekRecipes +
-                irishRecipes
+                irishRecipes +
+                frenchRecipes
     }
 }
 
