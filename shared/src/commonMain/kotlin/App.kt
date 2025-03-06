@@ -40,6 +40,7 @@ import view.BookShelf
 import view.FilterCard
 import view.HomeScreen
 import view.InputFieldState
+import view.MainDropDown
 import view.getFilteredRecipeList
 import view.getRecipeList
 
@@ -103,6 +104,7 @@ fun App(
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
         var returnAnyMatch by remember { mutableStateOf(false) }
+        var descending by remember { mutableStateOf(false) }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -130,6 +132,7 @@ fun App(
             lockTag = book,
             sortBy = sortBy,
             returnAny = returnAnyMatch,
+            reverse = descending,
         )
         val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
@@ -160,14 +163,16 @@ fun App(
                             Spacer(modifier = Modifier.weight(1f))
 
                             MainDropDown(
-                                isLarge,
-                                returnAnyMatch,
-                                theme,
-                                sortBy,
+                                isLarge = isLarge,
+                                andOr = returnAnyMatch,
+                                theme = theme,
+                                sortBy = sortBy,
+                                descending = descending,
                                 onClose = onClose,
                                 onBack = {navController.navigateUp()},
                                 onTag = {returnAnyMatch = !returnAnyMatch},
                                 onSortBy = { onSortToggle.invoke() },
+                                onDesc = {descending = !descending},
                                 onTheme = { onThemeToggle.invoke() },
                                 onRandom = {
                                     currentRecipe = filteredItems.random()
@@ -258,64 +263,6 @@ fun App(
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-fun MainDropDown(
-    isLarge: Boolean,
-    andOr: Boolean,
-    theme: Theme,
-    sortBy: SortBy,
-    onTag: () -> Unit,
-    onSortBy: () -> Unit,
-    onTheme: () -> Unit,
-    onRandom: () -> Unit,
-    onBack: () -> Unit,
-    onClose: () -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-
-    Box(
-        modifier = Modifier
-            .padding(16.dp)
-    ) {
-        IconButton(onClick = { expanded = !expanded }) {
-            Icon(imageVector = Icons.Default.MoreVert, contentDescription = "More Options")
-        }
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            DropdownMenuItem(
-                text = { Text(theme.name) },
-                onClick = onTheme
-            )
-            DropdownMenuItem(
-                text = {Text("Filter Style: ".plus(if(andOr) "OR" else "AND"))},
-                onClick = onTag
-            )
-            DropdownMenuItem(
-                text = {Text(text = "Sort By: ".plus(sortBy.name))},
-                onClick = onSortBy
-            )
-            DropdownMenuItem(
-                text = { Text("Random Filtered Recipe") },
-                onClick = onRandom
-            )
-            if (isLarge) {
-
-                DropdownMenuItem(
-                    text = {Text("Go Back")},
-                    onClick = onBack
-                )
-
-                DropdownMenuItem(
-                    text = { Text("Close app") },
-                    onClick = onClose
-                )
             }
         }
     }

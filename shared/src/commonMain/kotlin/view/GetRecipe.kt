@@ -16,6 +16,7 @@ fun getFilteredRecipeList(
     lockTag : String,
     sortBy: SortBy,
     returnAny: Boolean,
+    reverse: Boolean,
 ) : List<Recipe> {
     val items = getRecipeList()
 
@@ -42,6 +43,9 @@ fun getFilteredRecipeList(
         SortBy.Time -> recipes.sortedBy { recipe -> (recipe.prepTime + recipe.cookTime)}
         SortBy.Ingredients -> recipes.sortedBy { recipe -> recipe.ingredients.count()}
     }
+
+    if(reverse)
+        recipes = recipes.reversed()
 
     return recipes
 }
