@@ -1,5 +1,6 @@
 package model.Americas
 
+import androidx.collection.scatterSetOf
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
@@ -239,4 +240,44 @@ val americanList = listOf(
         ),
         image = Res.drawable.chicken_and_dumplings,
     ),
-)
+    
+    Recipe(
+        title = "Spicy Chicken Pretzel Bacon Pub Sandwich",
+        description = "Spicy Chicken Cutlets on a Pretzel Bun with Bacon, Muenster, Beer Cheese, and Onion Tangles. See Linked Recipes for Ingredients",
+        prepTime = Duration.INFINITE,
+        cookTime = Duration.INFINITE,
+        servings = "Makes Six Sandwiches",
+        ingredients = listOf(
+            "6 Pretzel Buns (Recipe Included)",
+            "6 Chicken Cutlets (Recipe Included)",
+            "4 Cups Beer Cheese (Recipe Included)",
+            "2 Cups Onion Tangles (Recipe Included)",
+            "6 Slices Muenster Cheese",
+            "6 Slices Bacon",
+            "Honey Mustard",
+        ),
+        instructions = listOf(
+
+            "HEADER-Prep",
+            "Start by making the Pretzel Buns, if making from scratch",
+            "Prep the Onions and Chicken while the Pretzel Dough is rising.",
+            "When Pretzels enter the Oven, make the Cheese Sauce, Bacon, and Fry the Onion Tangles.",
+            "When the Pretzels are about 10 minutes away from done, fry the Chicken",
+
+            "HEADER-Assembly",
+            "Slice Pretzel Bun in half. Layer 1 Chicken Cutlet, Honey Mustard to taste, then a slice of Bacon.",
+            "Add some Onion Tangles, then a slice of Muenster Cheese. Toast, open faced, until Cheese melts.",
+            "Top with Beer Cheese and top bun and Serve.",
+
+        ),
+        tags = mapOf(
+            "Spicy" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
+            "American" to TagType.CUISINE,
+            "Carnivorous" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+        ),
+        image = Res.drawable._10_strawberries,
+        linkedRecipes = SCPBP
+        )
+    )

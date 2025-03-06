@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -128,15 +129,43 @@ fun RecipeDetailsSmall(
                                     .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
                             ) {
                                 Row {
+                                    if(recipe.linkedRecipes.isNotEmpty() && recipe.title.length > 10) {
+                                        Box  {
+                                            IconButton(onClick = { expanded = !expanded }) {
+                                                androidx.compose.material3.Icon(
+                                                    imageVector = Icons.Default.Info,
+                                                    contentDescription = "Linked Recipes"
+                                                )
+                                            }
+                                            DropdownMenu(
+                                                expanded = expanded,
+                                                onDismissRequest = { expanded = false }
+                                            ) {
+                                                for (link in recipe.linkedRecipes) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(text = link.title) },
+                                                        onClick = {
+                                                            navController.navigate(
+                                                                RecipeAppScreen.Details.name.plus(
+                                                                    "/${link.title}"
+                                                                )
+                                                            )
+                                                        }
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
                                     SelectionContainer {
                                         Text(
                                             text = recipe.title.plus(" ").plus(slider).plus("x"),
-                                            style = MaterialTheme.typography.headlineLarge
+                                            style = MaterialTheme.typography.headlineLarge,
+                                            overflow = TextOverflow.Clip
                                         )
                                     }
                                     Spacer(modifier = Modifier.weight(1f))
-                                    if(recipe.linkedRecipes.isNotEmpty()) {
-                                        Box {
+                                    if(recipe.linkedRecipes.isNotEmpty() && recipe.title.length <= 10) {
+                                        Box  {
                                             IconButton(onClick = { expanded = !expanded }) {
                                                 androidx.compose.material3.Icon(
                                                     imageVector = Icons.Default.Info,

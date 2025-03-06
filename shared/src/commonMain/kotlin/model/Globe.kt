@@ -1,5 +1,6 @@
 package model
 
+import model.Americas.SCPBP
 import model.Americas.americanList
 import model.Americas.brazilianList
 import model.Americas.mexicanList
@@ -62,10 +63,12 @@ private object NorthAmericaRecipes {
     private val americanRecipes = americanList
     private val mexicanRecipes = mexicanList
 
-    fun getAllRecipes() : List<Recipe>
-    {
-     return americanRecipes +
-            mexicanRecipes
+    private val SCPBPRecipes = SCPBP
+
+    fun getAllRecipes() : List<Recipe> {
+        return americanRecipes +
+                mexicanRecipes +
+                SCPBPRecipes
     }
 }
 
