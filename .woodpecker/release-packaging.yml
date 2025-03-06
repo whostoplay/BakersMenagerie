@@ -1,5 +1,8 @@
 when:
-  event: tag
+  - event: tag
+  - event: push
+    branch: dockerBuild
+
 
 depends_on:
   - android-build
