@@ -10,6 +10,8 @@ steps:
       ANDROID_HOME: /sdk
       KEYSTORE_FILE:
         from_secret: keystore_file
+      TEST_ENV:
+        from_secret: test_secret
       KEYSTORE_PASSWORD:
         from_secret: keystore_password
       KEY_ALIAS:
@@ -19,6 +21,7 @@ steps:
     commands:
       - apt update && apt install -y sdkmanager openjdk-11-jdk
       - sdkmanager "tools" && yes | sdkmanager --licenses
+      - echo $TEST_ENV
       - echo $KEYSTORE_FILE | base64 -d > keystore.jks
       # Package Release Deb currently fails on local
       - gradle packageDeb
