@@ -10,7 +10,7 @@ import kotlin.time.Duration
 val brazilianList = listOf(
     Recipe(
         title = "Coxinha",
-        description = "Brazillian style croquettes; shredded chicken battered and fried.",
+        description = "Brazilian style croquettes; shredded chicken battered and fried.",
         prepTime = Duration.parse("2h"),
         cookTime = Duration.parse("1h"),
         servings = "Serves 8 to 12 People",
@@ -36,14 +36,14 @@ val brazilianList = listOf(
             "3 Cups Bread Crumbs",
         ),
         instructions = listOf(
-            "Cover Chicken with the Broth [[5 Cups]. Add [[1] Carrot, [[1] Onion, and [[2] Bay Leaves.",
+            "Cover Chicken with the Broth [5 Cups]. Add [1] Carrot, [1] Onion, and [2] Bay Leaves.",
             "Boil until Chicken is cooked through. Pull and set aside, straining and reserving the Broth.",
-            "Saute the second Onion and the Garlic [[2 Cloves] in Butter [[2 Tbsp].",
-            "Shred the Chicken. Mix in Lime Juice and Cream Cheese [[1 Cup], and the Garlic-Onion Mixture.",
-            "Combine strained Broth [[3 Cups] with Flour [[3 Cups], Oil [[2 Tsp], Salt and Pepper.",
+            "Saute the second Onion and the Garlic [2 Cloves] in Butter [2 Tbsp].",
+            "Shred the Chicken. Mix in Lime Juice and Cream Cheese [1 Cup], and the Garlic-Onion Mixture.",
+            "Combine strained Broth [3 Cups] with Flour [3 Cups], Oil [2 Tsp], Salt and Pepper.",
             "In a pan over Medium heat, reduce the dough mixture until dried ever so slightly, pulling away from the walls of the pan.",
             "Chill the Chicken Mixture and the Dough for at least an hour, up to overnight.",
-            "Once Chilled, make the Coxinhas. Take a Golfball sized piece of dough, flattened into a round. Fill with about 1 Tbsp of filling",
+            "Once Chilled, make the Coxinhas. Take a Golf ball sized piece of dough, flattened into a round. Fill with about 1 Tbsp of filling",
             "Wrap up the sides into a teardrop, using a small amount of Milk or Water to seal the dough shut.",
             "Dip the Coxhina in beaten Egg Mixture, then roll in Breadcrumbs.",
             "Deep fry in batches at 365F, about 4 minutes per batch.",

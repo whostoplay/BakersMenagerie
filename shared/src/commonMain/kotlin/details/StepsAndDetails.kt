@@ -188,7 +188,7 @@ fun scaleRecipeServingsInstructions(input: String, value: Float): String {
     val regex = Regex("\\[[+-]?([0-9]*[.])?[0-9]+")
     return regex.replace(input) { matchResult ->
         val number = matchResult.value.removePrefix("[").toFloat()
-        (number * value).toString()
+        "[".plus((number * value).toString())
     }
 }
 

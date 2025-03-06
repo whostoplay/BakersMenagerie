@@ -33,7 +33,7 @@ val greekList = listOf(
         instructions = listOf(
             "Toss Shallots in Vinegar and Sugar, Set Aside",
             "Cook Protein as needed.",
-            "Mix Lemon Juice [[2 Tbsp], Sour Cream [[2 Oz], Tahini [[2 Oz], and Garlic [[1 Tbsp]. Add up to [[1.5 Tbsp] of water as needed for consistency.",
+            "Mix Lemon Juice [2 Tbsp], Sour Cream [2 Oz], Tahini [2 Oz], and Garlic [1 Tbsp]. Add up to [1.5 Tbsp] of water as needed for consistency.",
             "Heat Pitas and Assemble"
         ),
         tags = mapOf(
@@ -41,7 +41,8 @@ val greekList = listOf(
             "Street Food" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,
             "Tangy" to TagType.FLAVOUR,
-            "Entree" to TagType.COURSE
+            "Entree" to TagType.COURSE,
+            "Vegetarian" to TagType.CUISINE,
         ),
         servings = "Makes 2 Gyros",
         prepTime = Duration.parse("30m"),
@@ -70,7 +71,7 @@ val greekList = listOf(
         ),
         tags = mapOf(
             "Greek" to TagType.CUISINE,
-            "Meat" to TagType.COURSE,
+            "Carnivorous" to TagType.CUISINE,
             "Grilled" to TagType.TECHNIQUE,
             "Tangy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,

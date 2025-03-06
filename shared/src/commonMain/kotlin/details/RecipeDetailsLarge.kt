@@ -167,8 +167,6 @@ fun RecipeDetailsLarge(
         Row {
             BackButton(goBack)
         }
-
-
     }
 }
 

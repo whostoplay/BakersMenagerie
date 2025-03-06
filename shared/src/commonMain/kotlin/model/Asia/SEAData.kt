@@ -30,6 +30,7 @@ val seaList = listOf(
             "SEA" to TagType.CUISINE,
             "Savory" to TagType.FLAVOUR,
             "Sweet" to TagType.FLAVOUR,
+            "Vegan" to TagType.CUISINE,
         ),
         servings = "About 1 Cup",
         image = Res.drawable._10_strawberries

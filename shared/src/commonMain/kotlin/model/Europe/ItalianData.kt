@@ -33,6 +33,7 @@ val italianList = listOf(
             "Italian" to TagType.CUISINE,
             "Sauce" to TagType.COURSE,
             "Blended" to TagType.TECHNIQUE,
+            "Vegetarian" to TagType.CUISINE,
         ),
         image = Res.drawable._10_strawberries,
     )
