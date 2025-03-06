@@ -25,7 +25,7 @@ steps:
       - echo "$TEST_ENV"
       - echo "$KEYSTORE_FILE" | base64 -d > keystore.jks
       # Package Release Deb currently fails on local
-      - gradle packageDeb
+      - gradle buildDeb
       - gradle assembleRelease -Pandroid.injected.signing.store.file=$(pwd)/keystore.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=$KEY_ALIAS -Pandroid.injected.signing.key.password=$KEY_PASSWORD
   - name: publish-packages
     image: woodpeckerci/plugin-release
