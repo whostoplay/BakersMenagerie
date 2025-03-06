@@ -28,6 +28,7 @@ data class Recipe @OptIn(ExperimentalResourceApi::class) constructor(
     val instructions: List<String>,
     val tags: Map<String, TagType>,
     val image: DrawableResource,
-    var bgColor: Color = Color.White
+    val linkedRecipes : List<Recipe> = listOf(),
+    var bgColor: Color = Color.White,
 )
 

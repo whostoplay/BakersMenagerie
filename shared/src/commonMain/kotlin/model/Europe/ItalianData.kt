@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.chicken_parmesan
 import kotlin.time.Duration
 
 val italianList = listOf(
@@ -36,5 +37,43 @@ val italianList = listOf(
             "Vegetarian" to TagType.CUISINE,
         ),
         image = Res.drawable._10_strawberries,
-    )
+    ),
+
+    Recipe(
+        title = "Chicken Parmesan",
+        description = "Chicken Breaded and Pan Fried, slathered in Marinara and Cheese and Baked.",
+        prepTime = Duration.parse("20m"),
+        cookTime = Duration.parse("40m"),
+        servings = "Makes 4 Cutlets",
+        ingredients = listOf(
+            "2 Large Chicken Breasts",
+            ".5 Cup Flour",
+            "1 Tsp Salt",
+            ".5 Tsp Pepper",
+            "2 Eggs, Beaten",
+            ".5 Cup Panko",
+            ".5 Cup Parmesan, grated",
+            "2 Tbsp Olive Oil",
+            "24 Oz Marinara Sauce",
+            "1.5 Cup Shredded Mozzarella Cheese",
+            "1 Tbsp Fresh Basil Leaves, Chopped",
+        ),
+        instructions = listOf(
+            "Heat the Oven to 425F",
+            "Slice the Chicken Breasts [2] in half lengthwise to make [4] Cutlets",
+            "Stir together Flour [.5 Cup], Salt [1 Tsp], Pepper [.5 Tsp]. In another bowl, Stir together Panko [.5 Cup] and Parmesan [.5 Cup]",
+            "Coat Chicken in Flour Mixture, then Beaten Eggs, then Panko-Parm Mixture. Heat Olive Oil [2 Tbsp] in a shallow pan and saute the Chicken 3-4 min" +
+                    " per side, until Golden Brown",
+            "Pour Half the Marinara [12 Oz] into a 9x13 Casserole Dish. Arrange Cutlets in a single layer. Slather each with the rest of the Marinara [12 Oz] then" +
+                    " cover with Shredded Mozzarella [1.5 Cups]. Bake for 15 minutes, then Garnish with Basil [1 Tbsp] and Serve.",
+        ),
+        tags = mapOf(
+            "Italian" to TagType.CUISINE,
+            "Savory" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Baked" to TagType.TECHNIQUE,
+        ),
+        image = Res.drawable.chicken_parmesan,
+    ),
 )

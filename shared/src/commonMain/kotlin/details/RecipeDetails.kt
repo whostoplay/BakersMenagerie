@@ -2,10 +2,9 @@ package details
 
 import RecipeDetailsLarge
 import RecipeDetailsSmall
-import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
 import model.Recipe
 import sensor.SensorManager
 
@@ -21,16 +20,19 @@ fun RecipeDetails(
     sensorManager: SensorManager?,
     isLarge: Boolean,
     isWebApp: Boolean,
+    navController: NavHostController,
 ) {
     if (isLarge) RecipeDetailsLarge(
         recipe = recipe,
         goBack = goBack,
         sensorManager = sensorManager,
+        navController = navController,
     )
     else RecipeDetailsSmall(
         recipe = recipe,
         goBack = goBack,
         sensorManager = sensorManager,
         isWebApp = isWebApp,
+        navController = navController,
     )
 }

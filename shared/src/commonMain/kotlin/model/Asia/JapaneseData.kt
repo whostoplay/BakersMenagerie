@@ -38,6 +38,9 @@ val japaneseList = listOf(
         cookTime = Duration.parse("10m"),
         prepTime = Duration.parse("2h 15m"),
         servings = "Serves 4 people",
-        image = Res.drawable.teriyaki
+        image = Res.drawable.teriyaki,
+        linkedRecipes = listOf(
+           seaList[0], //Kecap Manis
+        )
     )
 )

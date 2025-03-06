@@ -30,7 +30,8 @@ fun RecipeScaleSlider(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp)
         )
         Row {
-            Text(text = sliderPosition.toString().plus("x Servings"))
+            Text(text = sliderPosition.toString().plus("x Servings"),
+                modifier = Modifier.padding(start = 16.dp))
             Spacer(modifier = Modifier.weight(1f))
             Button(onClick = onClick) {
                 Text(text = if (reduce) "Reducing" else "Increasing")

@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,11 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +42,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import details.ingredients
 import details.ingredientsHeader
 import details.recipeHeader
@@ -46,7 +53,6 @@ import sensor.Listener
 import sensor.SensorData
 import sensor.SensorManager
 import view.RecipeScaleSlider
-import kotlin.math.PI
 
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -56,6 +62,7 @@ fun RecipeDetailsSmall(
     goBack: () -> Unit,
     sensorManager: SensorManager?,
     isWebApp: Boolean,
+    navController: NavHostController,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
@@ -111,6 +118,7 @@ fun RecipeDetailsSmall(
                 ) {
 
                     stickyHeader {
+                        var expanded by remember { mutableStateOf(false) }
                         Row {
                             if (isWebApp)
                                 BackButton(goBack)
@@ -119,11 +127,41 @@ fun RecipeDetailsSmall(
                                 modifier = Modifier.fillMaxWidth()
                                     .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
                             ) {
-                                SelectionContainer {
-                                    Text(
-                                        text = recipe.title.plus(" ").plus(slider).plus("x"),
-                                        style = MaterialTheme.typography.headlineLarge
-                                    )
+                                Row {
+                                    SelectionContainer {
+                                        Text(
+                                            text = recipe.title.plus(" ").plus(slider).plus("x"),
+                                            style = MaterialTheme.typography.headlineLarge
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    if(recipe.linkedRecipes.isNotEmpty()) {
+                                        Box {
+                                            IconButton(onClick = { expanded = !expanded }) {
+                                                androidx.compose.material3.Icon(
+                                                    imageVector = Icons.Default.Info,
+                                                    contentDescription = "Linked Recipes"
+                                                )
+                                            }
+                                            DropdownMenu(
+                                                expanded = expanded,
+                                                onDismissRequest = { expanded = false }
+                                            ) {
+                                                for (link in recipe.linkedRecipes) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(text = link.title) },
+                                                        onClick = {
+                                                            navController.navigate(
+                                                                RecipeAppScreen.Details.name.plus(
+                                                                    "/${link.title}"
+                                                                )
+                                                            )
+                                                        }
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -145,8 +183,6 @@ fun RecipeDetailsSmall(
                             rangeEnd = if(reduce) 1f else 4f,
                             rangeStart = if(reduce) .25f else 1f,) { slider = it}
                     }
-
-
 
                     item {
                         ingredientsHeader(recipe)

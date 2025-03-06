@@ -1,23 +1,15 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,9 +20,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import details.RecipeDetails
 import model.TagType
 import recipeslist.RecipesListScreen
@@ -236,9 +230,7 @@ fun App(
                                 }
                             )
                         }
-                        composable(
-                            route = RecipeAppScreen.List.name
-                        ) {
+                        composable(route = RecipeAppScreen.List.name) {
                             if(isWebApp.not())
                                 searchBar = true
 
@@ -247,19 +239,26 @@ fun App(
                                 items = filteredItems,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
-                                    navController.navigate(RecipeAppScreen.Details.name)
+                                    navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
                                 })
                         }
-                        composable(route = RecipeAppScreen.Details.name) {
+                        composable(route = RecipeAppScreen.Details.name.plus("/{recipe}"),
+                            arguments = listOf(navArgument("recipe"){
+                                type = NavType.StringType
+                            })
+                        ) { args ->
                             searchBar = false
-                            RecipeDetails(
-                                isLarge = isLarge,
-                                isWebApp = isWebApp,
-                                sensorManager = sensorManager,
-                                recipe = currentRecipe,
-                                goBack = {
-                                    navController.popBackStack()
-                                })
+                            getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
+                                RecipeDetails(
+                                    isLarge = isLarge,
+                                    isWebApp = isWebApp,
+                                    sensorManager = sensorManager,
+                                    navController = navController,
+                                    recipe = it1,
+                                    goBack = {
+                                        navController.popBackStack()
+                                    })
+                            }
                         }
                     }
                 }

@@ -1,4 +1,3 @@
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,7 +20,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,6 +37,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import details.ingredients
 import details.ingredientsHeader
 import details.recipeHeader
@@ -52,12 +51,12 @@ import sensor.SensorManager
 import view.RecipeScaleSlider
 
 
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun RecipeDetailsLarge(
     recipe: Recipe,
     goBack: () -> Unit,
     sensorManager: SensorManager?,
+    navController: NavHostController,
 ) {
     val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
 
@@ -111,6 +110,28 @@ fun RecipeDetailsLarge(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
                         recipeHeader(recipe, true, slider)
+
+                        if(recipe.linkedRecipes.isNotEmpty())
+                        {
+                            Column(modifier = Modifier.padding(all = 16.dp)) {
+                                Text(text = "Recipes Referenced in this Recipe:")
+
+                                Row {
+                                    for (link in recipe.linkedRecipes) {
+                                        Button(onClick = {
+                                            navController.navigate(
+                                                RecipeAppScreen.Details.name.plus(
+                                                    "/${link.title}"
+                                                )
+                                            )
+                                        }) {
+                                            Text(text = link.title)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         RecipeScaleSlider(
                             sliderPosition = slider,
                             steps = if(reduce) 2 else 5,
