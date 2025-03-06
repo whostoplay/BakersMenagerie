@@ -35,28 +35,6 @@ fun BookShelf(
     isLarge: Boolean,
     tags: Map<String, TagType>
 ) {
-
-    val nestedScrollConnection = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(
-                available: Offset, source: NestedScrollSource
-            ): Offset {
-                return Offset.Zero
-            }
-
-            override fun onPostScroll(
-                consumed: Offset, available: Offset, source: NestedScrollSource
-            ): Offset {
-                val delta = available.y
-                return super.onPostScroll(consumed, available, source)
-            }
-
-            override suspend fun onPreFling(available: Velocity): Velocity {
-                return super.onPreFling(available)
-            }
-        }
-    }
-
     Box(
         modifier = Modifier
     ) {
@@ -72,7 +50,7 @@ fun BookShelf(
 
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
-            Row(modifier = Modifier.weight(.3f)) {
+            Row(modifier = Modifier.weight(.125f)) {
                 Button(onClick = { onClick("") }) {
                     Text("Everything!")
                 }
@@ -108,7 +86,7 @@ fun BookShelf(
 
                         if(show) {
                             LazyVerticalGrid(
-                                columns = GridCells.Fixed(if (isLarge) 4 else 2),
+                                columns = GridCells.Fixed(if (isLarge) 6 else 2),
                                 state = listState,
                                 modifier = Modifier.width(if (isLarge) 600.dp else 350.dp)
                             ) {
@@ -126,9 +104,7 @@ fun BookShelf(
                     }
                 }
             }
-
-            Spacer(modifier = Modifier.weight(.5f))
-
+            Spacer(modifier = Modifier.weight(.0625f))
         }
     }
 }
