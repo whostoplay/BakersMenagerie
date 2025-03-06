@@ -117,7 +117,7 @@ val koreanList = listOf(
 
             "HEADER-Fire Sauce",
             "3 Tbsp Gochugaru",
-            "2 Alapenos",
+            "2 Jalapenos",
             ".5 Cup Korean Pear",
             ".25 White Onion",
             "3 Tbsp Garlic, minced",

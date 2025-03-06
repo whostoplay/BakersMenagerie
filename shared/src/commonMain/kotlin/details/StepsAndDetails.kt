@@ -161,6 +161,7 @@ internal fun LazyListScope.steps(
     slider: Float
 )
 {
+    var count = 1
     itemsIndexed(recipe.instructions) { index, value ->
         AnimateInEffect(
             recipe = recipe,
@@ -179,7 +180,9 @@ internal fun LazyListScope.steps(
                         )
                     }
                 }else {
-                InstructionItem(recipe, index, slider)}
+                InstructionItem(recipe, index, count, slider)
+                    count++
+                }
             })
     }
 }
