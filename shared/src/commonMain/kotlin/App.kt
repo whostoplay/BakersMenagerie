@@ -50,6 +50,12 @@ enum class Theme {
     Dark
 }
 
+enum class SortBy {
+    Name,
+    Time,
+    Ingredients,
+}
+
 enum class RecipeAppScreen {
     List, Details,
 }
@@ -64,6 +70,7 @@ fun App(
 
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Auto) }
+    var sortBy by remember { mutableStateOf(SortBy.Name) }
 
     val onThemeToggle = {
         theme = when (theme) {
@@ -72,6 +79,15 @@ fun App(
             Theme.Dark -> Theme.Auto
         }
     }
+
+    val onSortToggle = {
+        sortBy = when (sortBy) {
+            SortBy.Name -> SortBy.Time
+            SortBy.Time -> SortBy.Ingredients
+            SortBy.Ingredients -> SortBy.Name
+        }
+    }
+
     val isDarkTheme: Boolean? = when (theme) {
         Theme.Dark -> true
         Theme.Light -> false
@@ -108,7 +124,13 @@ fun App(
             }
         }
 
-        val filteredItems = getFilteredRecipeList(tags, search, book, returnAnyMatch)
+        val filteredItems = getFilteredRecipeList(
+            tags = tags,
+            search = search,
+            lockTag = book,
+            sortBy = sortBy,
+            returnAny = returnAnyMatch,
+        )
         val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
 
@@ -141,9 +163,11 @@ fun App(
                                 isLarge,
                                 returnAnyMatch,
                                 theme,
+                                sortBy,
                                 onClose = onClose,
                                 onBack = {navController.navigateUp()},
                                 onTag = {returnAnyMatch = !returnAnyMatch},
+                                onSortBy = { onSortToggle.invoke() },
                                 onTheme = { onThemeToggle.invoke() },
                                 onRandom = {
                                     currentRecipe = filteredItems.random()
@@ -244,7 +268,9 @@ fun MainDropDown(
     isLarge: Boolean,
     andOr: Boolean,
     theme: Theme,
+    sortBy: SortBy,
     onTag: () -> Unit,
+    onSortBy: () -> Unit,
     onTheme: () -> Unit,
     onRandom: () -> Unit,
     onBack: () -> Unit,
@@ -270,6 +296,10 @@ fun MainDropDown(
             DropdownMenuItem(
                 text = {Text(if(andOr) "OR" else "AND")},
                 onClick = onTag
+            )
+            DropdownMenuItem(
+                text = {Text(text = sortBy.name)},
+                onClick = onSortBy
             )
             DropdownMenuItem(
                 text = { Text("Random Filtered Recipe") },
