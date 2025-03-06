@@ -294,11 +294,11 @@ fun MainDropDown(
                 onClick = onTheme
             )
             DropdownMenuItem(
-                text = {Text(if(andOr) "OR" else "AND")},
+                text = {Text("Filter Style: ".plus(if(andOr) "OR" else "AND"))},
                 onClick = onTag
             )
             DropdownMenuItem(
-                text = {Text(text = sortBy.name)},
+                text = {Text(text = "Sort By: ".plus(sortBy.name))},
                 onClick = onSortBy
             )
             DropdownMenuItem(
