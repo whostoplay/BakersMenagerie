@@ -1,7 +1,6 @@
 when:
   - event: tag
-  - event: push
-    branch: dockerBuild
+    ref: ref/tags/0.0.*
 
 steps:
   - name: build-releases
