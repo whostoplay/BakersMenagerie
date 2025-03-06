@@ -88,7 +88,7 @@ fun BookShelf(
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(if (isLarge) 6 else 2),
                                 state = listState,
-                                modifier = Modifier.width(if (isLarge) 600.dp else 350.dp)
+                                modifier = Modifier.width(if (isLarge) 800.dp else 350.dp)
                             ) {
                                 items(list.size) { item ->
                                     val tag = list[item]
