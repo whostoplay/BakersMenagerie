@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -51,6 +52,9 @@ fun MainDropDown(
                 text = { Text(theme.name) },
                 onClick = onTheme
             )
+
+            HorizontalDivider()
+
             DropdownMenuItem(
                 text = { Text("Filter Style: ".plus(if(andOr) "OR" else "AND")) },
                 onClick = onTag
@@ -63,11 +67,16 @@ fun MainDropDown(
                 text = { Text(text = "Sort Order: ".plus(if(descending)"DESC" else "ASC")) },
                 onClick = onDesc
             )
+
+            HorizontalDivider()
+
             DropdownMenuItem(
                 text = { Text("Random Filtered Recipe") },
                 onClick = onRandom
             )
             if (isLarge) {
+
+                HorizontalDivider()
 
                 DropdownMenuItem(
                     text = { Text("Go Back") },
