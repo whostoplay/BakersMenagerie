@@ -1,23 +1,15 @@
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,9 +20,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import details.RecipeDetails
 import model.TagType
 import recipeslist.RecipesListScreen
@@ -40,6 +34,7 @@ import view.BookShelf
 import view.FilterCard
 import view.HomeScreen
 import view.InputFieldState
+import view.MainDropDown
 import view.getFilteredRecipeList
 import view.getRecipeList
 
@@ -48,6 +43,12 @@ enum class Theme {
     Auto,
     Light,
     Dark
+}
+
+enum class SortBy {
+    Name,
+    Time,
+    Ingredients,
 }
 
 enum class RecipeAppScreen {
@@ -64,6 +65,7 @@ fun App(
 
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Auto) }
+    var sortBy by remember { mutableStateOf(SortBy.Name) }
 
     val onThemeToggle = {
         theme = when (theme) {
@@ -72,6 +74,15 @@ fun App(
             Theme.Dark -> Theme.Auto
         }
     }
+
+    val onSortToggle = {
+        sortBy = when (sortBy) {
+            SortBy.Name -> SortBy.Time
+            SortBy.Time -> SortBy.Ingredients
+            SortBy.Ingredients -> SortBy.Name
+        }
+    }
+
     val isDarkTheme: Boolean? = when (theme) {
         Theme.Dark -> true
         Theme.Light -> false
@@ -87,6 +98,7 @@ fun App(
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
         var returnAnyMatch by remember { mutableStateOf(false) }
+        var descending by remember { mutableStateOf(false) }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -108,7 +120,14 @@ fun App(
             }
         }
 
-        val filteredItems = getFilteredRecipeList(tags, search, book, returnAnyMatch)
+        val filteredItems = getFilteredRecipeList(
+            tags = tags,
+            search = search,
+            lockTag = book,
+            sortBy = sortBy,
+            returnAny = returnAnyMatch,
+            reverse = descending,
+        )
         val recipeCount = getRecipeList().size
         var currentRecipe = getRecipeList().first()
 
@@ -138,12 +157,16 @@ fun App(
                             Spacer(modifier = Modifier.weight(1f))
 
                             MainDropDown(
-                                isLarge,
-                                returnAnyMatch,
-                                theme,
+                                isLarge = isLarge,
+                                andOr = returnAnyMatch,
+                                theme = theme,
+                                sortBy = sortBy,
+                                descending = descending,
                                 onClose = onClose,
                                 onBack = {navController.navigateUp()},
                                 onTag = {returnAnyMatch = !returnAnyMatch},
+                                onSortBy = { onSortToggle.invoke() },
+                                onDesc = {descending = !descending},
                                 onTheme = { onThemeToggle.invoke() },
                                 onRandom = {
                                     currentRecipe = filteredItems.random()
@@ -207,9 +230,7 @@ fun App(
                                 }
                             )
                         }
-                        composable(
-                            route = RecipeAppScreen.List.name
-                        ) {
+                        composable(route = RecipeAppScreen.List.name) {
                             if(isWebApp.not())
                                 searchBar = true
 
@@ -218,74 +239,29 @@ fun App(
                                 items = filteredItems,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
-                                    navController.navigate(RecipeAppScreen.Details.name)
+                                    navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
                                 })
                         }
-                        composable(route = RecipeAppScreen.Details.name) {
+                        composable(route = RecipeAppScreen.Details.name.plus("/{recipe}"),
+                            arguments = listOf(navArgument("recipe"){
+                                type = NavType.StringType
+                            })
+                        ) { args ->
                             searchBar = false
-                            RecipeDetails(
-                                isLarge = isLarge,
-                                isWebApp = isWebApp,
-                                sensorManager = sensorManager,
-                                recipe = currentRecipe,
-                                goBack = {
-                                    navController.popBackStack()
-                                })
+                            getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
+                                RecipeDetails(
+                                    isLarge = isLarge,
+                                    isWebApp = isWebApp,
+                                    sensorManager = sensorManager,
+                                    navController = navController,
+                                    recipe = it1,
+                                    goBack = {
+                                        navController.popBackStack()
+                                    })
+                            }
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-fun MainDropDown(
-    isLarge: Boolean,
-    andOr: Boolean,
-    theme: Theme,
-    onTag: () -> Unit,
-    onTheme: () -> Unit,
-    onRandom: () -> Unit,
-    onBack: () -> Unit,
-    onClose: () -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-
-    Box(
-        modifier = Modifier
-            .padding(16.dp)
-    ) {
-        IconButton(onClick = { expanded = !expanded }) {
-            Icon(imageVector = Icons.Default.MoreVert, contentDescription = "More Options")
-        }
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            DropdownMenuItem(
-                text = { Text(theme.name) },
-                onClick = onTheme
-            )
-            DropdownMenuItem(
-                text = {Text(if(andOr) "OR" else "AND")},
-                onClick = onTag
-            )
-            DropdownMenuItem(
-                text = { Text("Random Filtered Recipe") },
-                onClick = onRandom
-            )
-            if (isLarge) {
-
-                DropdownMenuItem(
-                    text = {Text("Go Back")},
-                    onClick = onBack
-                )
-
-                DropdownMenuItem(
-                    text = { Text("Close app") },
-                    onClick = onClose
-                )
             }
         }
     }

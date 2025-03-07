@@ -26,8 +26,8 @@ val mexicanList = listOf(
             "Lime Wedges, to serve"
         ),
         instructions = listOf(
-            "In a bowl, whisk together the Crema [[.5 Cup], Mayonnaise [[.5 Cup], Cilantro [[.5 Cup], Garlic [[2 Cloves], Chipotle Pepper [[.75 Tbsp]," +
-                    " Lime Zest [[2 Tsp] and Lime Juice [[2 Tbsp]. Taste and season the mixture with Salt if needed. (Crema has a little Salt already, so" +
+            "In a bowl, whisk together the Crema [.5 Cup], Mayonnaise [.5 Cup], Cilantro [.5 Cup], Garlic [2 Cloves], Chipotle Pepper [.75 Tbsp]," +
+                    " Lime Zest [2 Tsp] and Lime Juice [2 Tbsp]. Taste and season the mixture with Salt if needed. (Crema has a little Salt already, so" +
                     " add extra judiciously.) Set aside.",
             "Grill the Corn, about 3 minutes per side, until browned",
             "Slather with Crema Mixture, crumbled Cotija, and Chipotle Powder. Serve with Lime Wedges"
@@ -39,6 +39,7 @@ val mexicanList = listOf(
             "Grilled" to TagType.TECHNIQUE,
             "Street Food" to TagType.TECHNIQUE,
             "Appetizer" to TagType.COURSE,
+            "Vegetarian" to TagType.CUISINE,
         ),
         image = Res.drawable._10_strawberries
     )

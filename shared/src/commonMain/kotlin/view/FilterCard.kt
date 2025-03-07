@@ -37,9 +37,7 @@ fun FilterCard(
 
     Dialog(
         onDismissRequest = {
-
             onDismissRequest(activeTags)
-
         },
     ) {
         Card {
@@ -55,7 +53,7 @@ fun FilterCard(
                         }
                     }
                     LazyVerticalGrid(
-                        columns = GridCells.Adaptive(minSize = 106.dp)
+                        columns = GridCells.Adaptive(minSize = 110.dp)
                     ) {
                         items(tags) { tag ->
                             val active = activeTags.contains(tag)

@@ -1,9 +1,11 @@
 package model.Americas
 
+import androidx.collection.scatterSetOf
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources.SCPBP
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
 import kotlin.time.Duration
@@ -40,12 +42,12 @@ val americanList = listOf(
             ".5 Tsp Kosher Salt",
         ),
         instructions = listOf(
-            "Whisk the Buttermilk [[2 Cups], Kosher Salt [[1 Tbsp], Garlic Powder [[.5 Tbsp], Onion Powder [[.5 Tbsp], Hot Sauce [[1 Tbsp], and Smoked Paprika" +
-                    " [[1 Tsp] together in a large mixing bowl.",
-            "Add the Chicken Breast [[8] to the bowl, making sure every piece is covered in the Brine. Cover the bowl and let the Chicken marinate in the " +
+            "Whisk the Buttermilk [2 Cups], Kosher Salt [1 Tbsp], Garlic Powder [.5 Tbsp], Onion Powder [.5 Tbsp], Hot Sauce [1 Tbsp], and Smoked Paprika" +
+                    " [1 Tsp] together in a large mixing bowl.",
+            "Add the Chicken Breast [8] to the bowl, making sure every piece is covered in the Brine. Cover the bowl and let the Chicken marinate in the " +
                     "Buttermilk Brine from 1 hour to overnight in the fridge.",
             "In a dutch oven pot, heat up about half the pot's worth of Vegetable Oil. Allow the Oil to reach 350 degrees F.",
-            "While the Oil is heating up, in a mixing bowl whisk together Flour [[3 Cups], Cornstarch [[.333 Cup], Baking Powder [[2 Tsp], and Seasonings. Take " +
+            "While the Oil is heating up, in a mixing bowl whisk together Flour [3 Cups], Cornstarch [.333 Cup], Baking Powder [2 Tsp], and Seasonings. Take " +
                     "each Chicken piece from the Brine and dredge into the seasoned Flour. Thoroughly coat the Chicken all over, then let rest on a plate for " +
                     "five minutes before frying.",
             "Fry the Chicken in the hot Oil (no more than about 4 per batch) until golden brown, crispy, and cooked through completely, about 8-9 minutes.",
@@ -61,7 +63,8 @@ val americanList = listOf(
                 "Entree" to TagType.COURSE,
                 "Spicy" to TagType.FLAVOUR,
                 "Savory" to TagType.FLAVOUR,
-                "Fried" to TagType.TECHNIQUE
+                "Fried" to TagType.TECHNIQUE,
+                "Carnivorous" to TagType.CUISINE,
         ),
         image = Res.drawable.Chicken_And_Waffles,
         cookTime = Duration.parse("20m"),
@@ -86,10 +89,10 @@ val americanList = listOf(
         ),
         instructions = listOf(
             "Cook Pasta to al dente.",
-            "In a saucepan, melt Butter [[2 Tbsp], then add Flour [[2 Tbsp].",
-            "Add White Wine [[2 Cups], reduce.",
-            "Add Cream [[1 Cup] and Tomato Paste [[2 Tbsp], reduce.",
-            "Add Onion [[2 Tsp], Garlic [[1 Tbsp], Cajun [[2 Tbsp], and Paprika [[2 Tsp] Powders",
+            "In a saucepan, melt Butter [2 Tbsp], then add Flour [2 Tbsp].",
+            "Add White Wine [2 Cups], reduce.",
+            "Add Cream [1 Cup] and Tomato Paste [2 Tbsp], reduce.",
+            "Add Onion [2 Tsp], Garlic [1 Tbsp], Cajun [2 Tbsp], and Paprika [2 Tsp] Powders",
             "Stir in Pasta",
         ),
         prepTime = Duration.parse("20m"),
@@ -103,6 +106,7 @@ val americanList = listOf(
             "Spicy" to TagType.FLAVOUR,
             "Saucier" to TagType.TECHNIQUE,
             "Sauce" to TagType.COURSE,
+            "Vegetarian" to TagType.CUISINE,
         ),
         image = Res.drawable._10_strawberries,
         servings = "Makes Pasta for 4"
@@ -122,10 +126,10 @@ val americanList = listOf(
             "Parmesan Cheese",
         ),
         instructions = listOf(
-            "Cook Pasta [[12 Ounces] to al dente",
-            "Run Burnt Miso [[2 Tbsp], Garlic [[15 Cloves], and Garlic Oil [[1 Tbsp] in blender until smooth.",
-            "Add Butter [[1 Tbsp] and [[.25 Cups] of Pasta Water, blend again.",
-            "Heat Garlic Oil [[1 Tbsp] in a skillet. Add the Garlic-Miso Sauce from above. Use tongs to transfer Pasta directly to the skillet.",
+            "Cook Pasta [12 Ounces] to al dente",
+            "Run Burnt Miso [2 Tbsp], Garlic [15 Cloves], and Garlic Oil [1 Tbsp] in blender until smooth.",
+            "Add Butter [1 Tbsp] and [.25 Cups] of Pasta Water, blend again.",
+            "Heat Garlic Oil [1 Tbsp] in a skillet. Add the Garlic-Miso Sauce from above. Use tongs to transfer Pasta directly to the skillet.",
             "Season with Fleur de Sel and cover with Parmesan Cheese",
         ),
         tags = mapOf(
@@ -133,6 +137,7 @@ val americanList = listOf(
             "Entree" to TagType.COURSE,
             "Umami" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,
+            "Vegetarian" to TagType.CUISINE,
         ),
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("15m"),
@@ -159,7 +164,8 @@ val americanList = listOf(
             "Ingredient" to TagType.COURSE,
             "Bitter" to TagType.FLAVOUR,
             "Sweet" to TagType.FLAVOUR,
-            "Baked" to TagType.TECHNIQUE
+            "Baked" to TagType.TECHNIQUE,
+            "Vegan" to TagType.CUISINE,
         ),
         image = Res.drawable._10_strawberries
     ),
@@ -213,15 +219,15 @@ val americanList = listOf(
             "Combine All from Seasonings and Set Aside",
 
             "HEADER-Soup",
-            "Melt the Butter [[5 Tbsp] in a large pot. Add the Onions, Carrots, and Celery and cook for about 5 minutes.",
-            "Add the Garlic [[3 Cloves], Worcestershire Sauce [[1 Tsp], Hot Sauce [[1 Tsp], and the Seasonings, and cook for another minute.",
-            "Add the Flour [[.33 Cups] and toss to coat. Cook for another 2 minutes.",
-            "Add the Chicken Broth [[4.5 Cups] and stir thoroughly. Add the Half and Half [[1.5 Cups].",
-            "Add the Peas [[.75 Cups] and bring to a boil. Simmer while you make the Dumplings.",
+            "Melt the Butter [5 Tbsp] in a large pot. Add the Onions, Carrots, and Celery and cook for about 5 minutes.",
+            "Add the Garlic [3 Cloves], Worcestershire Sauce [1 Tsp], Hot Sauce [1 Tsp], and the Seasonings, and cook for another minute.",
+            "Add the Flour [.33 Cups] and toss to coat. Cook for another 2 minutes.",
+            "Add the Chicken Broth [4.5 Cups] and stir thoroughly. Add the Half and Half [1.5 Cups].",
+            "Add the Peas [.75 Cups] and bring to a boil. Simmer while you make the Dumplings.",
 
             "HEADER-Dumplings",
-            "Combine Cake Flour [[2 Cups], Baking Powder [[2 Tsp], Salt [[1 Tsp], Garlic Powder[[.5 Tsp], and Sugar[[2 Tsp] in a bowl.",
-            "Add Milk [[.25 Cups], Sour Cream [[.75 Cups], and Melted Butter [[4 Tbsp] to the bowl and fold into a light dough.",
+            "Combine Cake Flour [2 Cups], Baking Powder [2 Tsp], Salt [1 Tsp], Garlic Powder[.5 Tsp], and Sugar[2 Tsp] in a bowl.",
+            "Add Milk [.25 Cups], Sour Cream [.75 Cups], and Melted Butter [4 Tbsp] to the bowl and fold into a light dough.",
             "(At this point, you should add the Chicken into the Soup.)",
             "Using a Scoop, take a ball of Dumpling Dough and drop it into the Soup. Ladle a bit of liquid over each.",
             "Cover and Simmer for 15 minutes, or until everything is cooked through.",
@@ -231,7 +237,48 @@ val americanList = listOf(
             "Soup" to TagType.COURSE,
             "Savory" to TagType.FLAVOUR,
             "Creamy" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.CUISINE,
         ),
         image = Res.drawable.chicken_and_dumplings,
     ),
-)
+    
+    Recipe(
+        title = "Spicy Chicken Pretzel Bacon Pub Sandwich",
+        description = "Spicy Chicken Cutlets on a Pretzel Bun with Bacon, Muenster, Beer Cheese, and Onion Tangles. See Linked Recipes for Ingredients",
+        prepTime = Duration.INFINITE,
+        cookTime = Duration.INFINITE,
+        servings = "Makes Six Sandwiches",
+        ingredients = listOf(
+            "6 Pretzel Buns (Recipe Included)",
+            "6 Chicken Cutlets (Recipe Included)",
+            "4 Cups Beer Cheese (Recipe Included)",
+            "2 Cups Onion Tangles (Recipe Included)",
+            "6 Slices Muenster Cheese",
+            "6 Slices Bacon",
+            "Honey Mustard",
+        ),
+        instructions = listOf(
+
+            "HEADER-Prep",
+            "Start by making the Pretzel Buns, if making from scratch",
+            "Prep the Onions and Chicken while the Pretzel Dough is rising.",
+            "When Pretzels enter the Oven, make the Cheese Sauce, Bacon, and Fry the Onion Tangles.",
+            "When the Pretzels are about 10 minutes away from done, fry the Chicken",
+
+            "HEADER-Assembly",
+            "Slice Pretzel Bun in half. Layer 1 Chicken Cutlet, Honey Mustard to taste, then a slice of Bacon.",
+            "Add some Onion Tangles, then a slice of Muenster Cheese. Toast, open faced, until Cheese melts.",
+            "Top with Beer Cheese and top bun and Serve.",
+
+        ),
+        tags = mapOf(
+            "Spicy" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
+            "American" to TagType.CUISINE,
+            "Carnivorous" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+        ),
+        image = Res.drawable.SCPBP,
+        linkedRecipes = SCPBP
+        )
+    )

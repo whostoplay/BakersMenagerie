@@ -44,6 +44,7 @@ val palestineList = listOf(
             "Boiled" to TagType.TECHNIQUE,
             "Sauteed" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.CUISINE,
         ),
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("1h 15m"),

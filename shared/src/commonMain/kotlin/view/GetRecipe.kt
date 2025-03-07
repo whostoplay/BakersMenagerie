@@ -1,5 +1,6 @@
 package view
 
+import SortBy
 import androidx.compose.runtime.Composable
 import model.Globe
 import model.Recipe
@@ -13,7 +14,9 @@ fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
     lockTag : String,
+    sortBy: SortBy,
     returnAny: Boolean,
+    reverse: Boolean,
 ) : List<Recipe> {
     val items = getRecipeList()
 
@@ -35,7 +38,14 @@ fun getFilteredRecipeList(
         recipes = recipes.filter { it.tags.contains(lockTag)}
     }
 
-    recipes = recipes.sortedBy { it.title }
+    recipes = when (sortBy){
+        SortBy.Name -> recipes.sortedBy { recipe -> recipe.title }
+        SortBy.Time -> recipes.sortedBy { recipe -> (recipe.prepTime + recipe.cookTime)}
+        SortBy.Ingredients -> recipes.sortedBy { recipe -> recipe.ingredients.count()}
+    }
+
+    if(reverse)
+        recipes = recipes.reversed()
 
     return recipes
 }

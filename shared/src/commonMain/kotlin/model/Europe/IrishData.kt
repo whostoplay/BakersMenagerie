@@ -41,7 +41,7 @@ val irishList = listOf(
             "4 Red Chillies, Fine Diced",
         ),
         instructions = listOf(
-            "Mix Egg Wash [[10 Eggs], with Lemon Juice [[1 Lemon], and ground Star Anise [[4]. Coat the Chicken in this wash.",
+            "Mix Egg Wash [10 Eggs], with Lemon Juice [1 Lemon], and ground Star Anise [4]. Coat the Chicken in this wash.",
             "Toss the Chicken in the Potato Flour, shaking off the excess.",
             "Deep Fry Chicken at 360F for about 6 minutes",
             "Deep Fry The Chips.",
@@ -55,6 +55,7 @@ val irishList = listOf(
             "Salty" to TagType.FLAVOUR,
             "Deep Fried" to TagType.TECHNIQUE,
             "Stir Fried" to TagType.TECHNIQUE,
+            "Carnivorous" to TagType.CUISINE,
         ),
         image = Res.drawable.spiceBag,
     )
