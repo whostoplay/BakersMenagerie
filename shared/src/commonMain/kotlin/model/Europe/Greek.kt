@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.gyros
 import kotlin.time.Duration
 
 val greekList = listOf(
@@ -47,7 +48,7 @@ val greekList = listOf(
         servings = "Makes 2 Gyros",
         prepTime = Duration.parse("30m"),
         cookTime = Duration.parse("30m"),
-        image = Res.drawable._10_strawberries
+        image = Res.drawable.gyros
     ),
 
     Recipe(

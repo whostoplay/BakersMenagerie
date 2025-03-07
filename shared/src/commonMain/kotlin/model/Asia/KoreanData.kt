@@ -2,6 +2,7 @@ package model.Asia
 
 import model.Recipe
 import model.TagType
+import recipeappkmp.shared.generated.resources.Buldak
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import kotlin.time.Duration
@@ -144,6 +145,6 @@ val koreanList = listOf(
         ),
         prepTime = Duration.parse("40m"),
         cookTime = Duration.parse("15m"),
-        image = Res.drawable._10_strawberries
+        image = Res.drawable.Buldak
     )
 )

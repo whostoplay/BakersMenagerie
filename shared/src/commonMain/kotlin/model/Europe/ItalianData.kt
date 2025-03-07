@@ -2,6 +2,7 @@ package model.Europe
 
 import model.Recipe
 import model.TagType
+import recipeappkmp.shared.generated.resources.Pesto
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.chicken_parmesan
@@ -36,7 +37,7 @@ val italianList = listOf(
             "Blended" to TagType.TECHNIQUE,
             "Vegetarian" to TagType.CUISINE,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.Pesto,
     ),
 
     Recipe(

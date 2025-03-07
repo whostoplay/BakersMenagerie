@@ -8,7 +8,7 @@ import kotlin.time.Duration
 
 val palestineList = listOf(
     Recipe(
-        title = "Mussakhan",
+        title = "Musakhan",
         description = "Chicken and Onions on a flatbread drenched in Oil, Sumac, and Almonds.",
         ingredients = listOf(
 

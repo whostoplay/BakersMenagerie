@@ -8,6 +8,7 @@ import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources.SCPBP
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
+import recipeappkmp.shared.generated.resources.midnight_garlic_noodles
 import kotlin.time.Duration
 
 val americanList = listOf(
@@ -141,7 +142,7 @@ val americanList = listOf(
         ),
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("15m"),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.midnight_garlic_noodles,
         servings = "Makes 2 Bowls"
     ),
 

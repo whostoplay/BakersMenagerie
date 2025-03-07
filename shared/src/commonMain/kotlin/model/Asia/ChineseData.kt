@@ -5,6 +5,8 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
+import recipeappkmp.shared.generated.resources.kung_pao
+import recipeappkmp.shared.generated.resources.orange_chicken
 import recipeappkmp.shared.generated.resources.sesame
 import recipeappkmp.shared.generated.resources.tso
 import kotlin.time.Duration
@@ -182,5 +184,114 @@ val chineseList = listOf(
             "Vegetarian" to TagType.CUISINE,
         ),
         image = Res.drawable.sesame,
+    ),
+
+    Recipe(
+        title = "Kung Pao Chicken",
+        description = "Spicy Chinese stir fry Chicken with Peanuts and Sichuan Peppercorns.",
+        prepTime = Duration.parse("8h"),
+        cookTime = Duration.parse("20m"),
+        ingredients = listOf(
+
+            "HEADER-Sauce",
+            "2.5 Tbsp (33g) Sugar",
+            "1.5 Tsp (10g) Corn Starch",
+            "2 Tbsp (30g) Soy Sauce",
+            "2 Tbsp (40g) Dark Soy Sauce",
+            "3 Tbsp (53g) Chinese Black Vinegar",
+            ".25 Cup (44g) Stock",
+            "3 Tbsp (36g) Water",
+            "2.5 Tbsp (31g) Shaoxing Wine",
+
+            "HEADER-Marinade",
+            "2 lbs Protein of Choice, bite sized",
+            "1 Tsp (4g) Corn Starch",
+            "Pinch of White Pepper",
+            "2 Tbsp (36g) Soy Sauce",
+            "1 Tbsp (10g) Shaoxing Wine",
+
+            "HEADER-Stir Fry",
+            "3.5 tablespoons (53g) Vegetable Oil",
+            ".25 cup (48g) Raw Peanuts",
+            "8 dried Chilies",
+            ".25 bunch Scallions",
+            "1-inch knob Ginger, minced",
+            "8 cloves Garlic, minced and divided",
+            ".25 Tsp, (1g) ground Sichuan Peppercorn",
+            "Additional Sliced Scallion for garnishing",
+            "Additional Peanuts, crushed for garnishing",
+        ),
+        instructions = listOf(
+
+            "HEADER-Sauce",
+            "Combine all ingredients in a medium bowl and Set Aside.",
+
+            "HEADER-Stir Fry",
+            "Combine Protein [2 lb] with Cornstarch [1 Tsp], White Pepper, and toss to coat. Add Soy Sauce [2 Tbsp], Shaoxing [1 Tbsp], mix and let Marinate overnight.",
+            "Heat Oil [3.5 Tbsp] in a Wok. Add Peanuts, Stir Frying until Golden, about 40 seconds. Remove and Set Aside.",
+            "Add Chilies [8] to the Wok, Fry until crispy, about 30 seconds. Remove and Set Aside.",
+            "Fry the Protein in Batches until Golden Brown and cooked through, about 3 minutes per batch. Remove and Set Aside.",
+            "Add Scallions [.25 Bunch], frying for about 20 seconds. Add Ginger [1 inch], then Garlic [8 Cloves], then Szechuan [.25 Tsp]. Return other ingredients" +
+                    " and fry for about 30 seconds.",
+            "Add the Sauce and cook until thickened. Serve with Crushed Peanuts and Scallions.",
+
+        ),
+        tags = mapOf(
+            "Chinese" to TagType.CUISINE,
+            "Entree" to TagType.CUISINE,
+            "Spicy" to TagType.FLAVOUR,
+            "Nutty" to TagType.FLAVOUR,
+            "Stir Fried" to TagType.TECHNIQUE,
+            "Vegan" to TagType.CUISINE
+        ),
+        image = Res.drawable.kung_pao,
+    ),
+
+    Recipe(
+        title = "Orange Chicken",
+        description = "Another American-Chinese dish. This time, bits of battered and fried chicken are served with a orange flavored glaze.",
+        prepTime = Duration.parse("15m"),
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 5",
+        ingredients = listOf(
+            "HEADER-Protein",
+            "2 lbs Protein, bite-sized",
+            "3 Eggs, whisked",
+            ".33 Cup Cornstarch",
+            ".33 Cup Flour",
+            "Salt",
+            "Oil For Frying",
+
+            "HEADER-Orange Sauce",
+            "1 Cup Orange Juice",
+            ".5 Cup Sugar",
+            "2 Tbsp Rice Vinegar",
+            "2 Tbsp Soy Sauce",
+            ".25 Tsp Ginger",
+            ".25 Tsp Garlic Powder",
+            ".5 Tsp Red Chili Flakes",
+            "Orange Zest",
+            "1 Tbsp Cornstarch",
+        ),
+        instructions = listOf(
+            "HEADER-Orange Sauce",
+            "Add Orange Juice [1 Cup], Sugar [.5 Cup], Vinegar [2 Tbsp], Soy [2 Tbsp], Ginger [.25 Tsp], Garlic [.25 Tsp], and Chili Flakes [.5 Tsp] to a pot." +
+                    " Heat over medium for about 3 minutes",
+            "Combine Cornstarch [1 Tbsp] with Water [2 Tbsp] to form a paste. Add to Sauce and stir until it thickens. Remove from heat and add Orange Zest [].",
+
+            "HEADER-Stir Fry",
+            "Heat Oil to 350F",
+            "Mix Flour [.33 Cup] and Cornstarch [.33 Cup] in a shallow bowl with Salt.",
+            "Dredge Protein in Eggs, then Flour Mixture.",
+            "Fry Protein in Batches until Golden Brown and Cooked through",
+            "Toss Protein in Orange Sauce and Serve",
+        ),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Vegetarian" to TagType.CUISINE,
+            "Chinese" to TagType.CUISINE,
+            "Stir Fried" to TagType.TECHNIQUE,
+        ),
+        image = Res.drawable.orange_chicken,
     )
 )
