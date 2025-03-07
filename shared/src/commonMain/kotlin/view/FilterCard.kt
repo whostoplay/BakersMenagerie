@@ -33,8 +33,7 @@ fun FilterCard(
 ) {
 
     val tags by remember { mutableStateOf(recipeTags.sorted()) }
-    var tagsFiltered: List<String> = listOf()
-
+    var tagsFiltered: List<String> = activeTags
     Dialog(
         onDismissRequest = {
             onDismissRequest(activeTags)

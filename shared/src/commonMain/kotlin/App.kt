@@ -99,6 +99,7 @@ fun App(
         var book by remember { mutableStateOf("") }
         var returnAnyMatch by remember { mutableStateOf(false) }
         var descending by remember { mutableStateOf(false) }
+        var remove = remember { mutableStateListOf<String>() }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -112,9 +113,24 @@ fun App(
                 recipeTags = recipeTags.keys.toList(),
                 activeTags = tags,
             ) {
+                if(it.isEmpty())
+                {
+                    tags.clear()
+                }
+
                 for(item in it)
                     if(tags.contains(item).not())
                         tags.add(item)
+
+                remove.clear()
+
+
+                for(item in tags)
+                    if(it.contains(item).not())
+                        remove.add(item)
+
+                tags.removeAll(remove)
+
 
                 show = false
             }
