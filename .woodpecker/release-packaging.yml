@@ -1,0 +1,60 @@
+when:
+  - event: tag
+    ref: ref/tags/0.0.*
+
+steps:
+  - name: build-releases
+    image: gradle:8.10.2-jdk17
+    environment:
+      ANDROID_HOME: /sdk
+      KEYSTORE_FILE:
+        from_secret: keystore_file
+      TEST_ENV:
+        from_secret: test_secret
+      KEYSTORE_PASSWORD:
+        from_secret: keystore_password
+      KEY_ALIAS:
+        from_secret: key_alias
+      KEY_PASSWORD:
+        from_secret: key_password
+    commands:
+      - apt update && apt install -y sdkmanager openjdk-11-jdk
+      - sdkmanager "tools" && yes | sdkmanager --licenses
+      - gradle clean
+      - echo "$TEST_ENV"
+      - echo "$KEYSTORE_FILE" | base64 -d > keystore.jks
+      # Package Release Deb currently fails on local
+      - gradle buildDeb
+      - gradle assembleRelease -Pandroid.injected.signing.store.file=$(pwd)/keystore.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=$KEY_ALIAS -Pandroid.injected.signing.key.password=$KEY_PASSWORD
+  - name: publish-packages
+    image: woodpeckerci/plugin-release
+    settings:
+      files:
+        - androidApp/build/outputs/apk/release/androidApp-release.apk
+        - desktopApp/build/compose/binaries/main/deb/bakers-menagerie_*.deb
+      checksum:
+        - androidApp/build/outputs/apk/release/androidApp-release.apk
+        - desktopApp/build/compose/binaries/main/deb/bakers-menagerie_*.deb
+      target: master
+      draft: true
+      overwrite: true
+      generate-release-notes: true
+      api_key:
+        from_secret: ci_access_token
+  - name: publish-container
+    image: woodpeckerci/plugin-kaniko
+    repo: git.blizzard.systems/Menagerie/Menagerie_Cookbook
+    username:
+      from_secret: ci_username
+    password:
+      from_secret: ci_access_token
+    registry: git.blizzard.systems
+    dockerfile: Dockerfile.web-serve
+    auto-tag: true
+    cache: true
+
+depends_on:
+  - android-build
+  - deb-build
+  - web-build
+
