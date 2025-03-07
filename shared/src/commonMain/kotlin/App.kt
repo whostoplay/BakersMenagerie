@@ -170,7 +170,7 @@ fun App(
                                 onTheme = { onThemeToggle.invoke() },
                                 onRandom = {
                                     currentRecipe = filteredItems.random()
-                                    navController.navigate(RecipeAppScreen.Details.name)
+                                    navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                 },
                             )
                         }
