@@ -223,7 +223,7 @@ fun App(
                                     book = lockedTag
                                     if(book == "SURPRISE") {
                                         currentRecipe = filteredItems.random()
-                                        navController.navigate(RecipeAppScreen.Details.name)
+                                        navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                     }else{
                                     navController.navigate(RecipeAppScreen.List.name) }
 

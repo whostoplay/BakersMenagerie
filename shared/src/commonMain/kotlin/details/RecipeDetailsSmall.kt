@@ -20,7 +20,6 @@ import androidx.compose.material.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
@@ -32,6 +31,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
@@ -101,93 +101,67 @@ fun RecipeDetailsSmall(
         }
     }
 
-    val candidateHeight = maxOf(toolbarOffsetHeightPx.value, 300f)
     val listState = rememberLazyListState()
     val (fraction, setFraction) = remember { mutableStateOf(1f) }
     var slider by remember { mutableFloatStateOf(1f) }
     var reduce by remember { mutableStateOf(true) }
 
-        Box(
-            modifier = Modifier.fillMaxSize()
-                .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
-                .padding(bottom = 12.dp)
-        ) {
-            Column {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
-                    state = listState
-                ) {
+    Box(
+        modifier = Modifier.fillMaxSize()
+            .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
+            .padding(bottom = 12.dp)
+    ) {
+        Column {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize().nestedScroll(nestedScrollConnection),
+                state = listState
+            ) {
 
-                    stickyHeader {
-                        var expanded by remember { mutableStateOf(false) }
-                        Row {
-                            if (isWebApp)
-                                BackButton(goBack)
+                stickyHeader {
+                    var expanded by remember { mutableStateOf(false) }
+                    Row {
+                        if (isWebApp)
+                            BackButton(goBack)
 
-                            Box(
-                                modifier = Modifier.fillMaxWidth()
-                                    .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
-                            ) {
-                                Row {
-                                    if(recipe.linkedRecipes.isNotEmpty() && recipe.title.length > 10) {
-                                        Box  {
-                                            IconButton(onClick = { expanded = !expanded }) {
-                                                androidx.compose.material3.Icon(
-                                                    imageVector = Icons.Default.Info,
-                                                    contentDescription = "Linked Recipes"
-                                                )
-                                            }
-                                            DropdownMenu(
-                                                expanded = expanded,
-                                                onDismissRequest = { expanded = false }
-                                            ) {
-                                                for (link in recipe.linkedRecipes) {
-                                                    DropdownMenuItem(
-                                                        text = { Text(text = link.title) },
-                                                        onClick = {
-                                                            navController.navigate(
-                                                                RecipeAppScreen.Details.name.plus(
-                                                                    "/${link.title}"
-                                                                )
-                                                            )
-                                                        }
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
+                        Box(
+                            modifier = Modifier.fillMaxWidth()
+                                .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
+                        ) {
+                            Row {
+                                Box(modifier = Modifier.weight(1f)) {
                                     SelectionContainer {
                                         Text(
                                             text = recipe.title.plus(" ").plus(slider).plus("x"),
                                             style = MaterialTheme.typography.headlineLarge,
-                                            overflow = TextOverflow.Clip
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Visible
                                         )
                                     }
-                                    Spacer(modifier = Modifier.weight(1f))
-                                    if(recipe.linkedRecipes.isNotEmpty() && recipe.title.length <= 10) {
-                                        Box  {
-                                            IconButton(onClick = { expanded = !expanded }) {
-                                                androidx.compose.material3.Icon(
-                                                    imageVector = Icons.Default.Info,
-                                                    contentDescription = "Linked Recipes"
-                                                )
-                                            }
-                                            DropdownMenu(
-                                                expanded = expanded,
-                                                onDismissRequest = { expanded = false }
-                                            ) {
-                                                for (link in recipe.linkedRecipes) {
-                                                    DropdownMenuItem(
-                                                        text = { Text(text = link.title) },
-                                                        onClick = {
-                                                            navController.navigate(
-                                                                RecipeAppScreen.Details.name.plus(
-                                                                    "/${link.title}"
-                                                                )
+                                }
+                                Spacer(modifier = Modifier.weight(.125f))
+                                if (recipe.linkedRecipes.isNotEmpty()) {
+                                    Box(modifier = Modifier.weight(.125f), contentAlignment = Alignment.CenterEnd) {
+                                        IconButton(onClick = { expanded = !expanded }) {
+                                            androidx.compose.material3.Icon(
+                                                imageVector = Icons.Default.Info,
+                                                contentDescription = "Linked Recipes",
+                                            )
+                                        }
+                                        DropdownMenu(
+                                            expanded = expanded,
+                                            onDismissRequest = { expanded = false }
+                                        ) {
+                                            for (link in recipe.linkedRecipes) {
+                                                DropdownMenuItem(
+                                                    text = { Text(text = link.title) },
+                                                    onClick = {
+                                                        navController.navigate(
+                                                            RecipeAppScreen.Details.name.plus(
+                                                                "/${link.title}"
                                                             )
-                                                        }
-                                                    )
-                                                }
+                                                        )
+                                                    }
+                                                )
                                             }
                                         }
                                     }
@@ -195,52 +169,38 @@ fun RecipeDetailsSmall(
                             }
                         }
                     }
-
-                    item {
-                        recipeHeader(recipe, false, slider)
-                    }
-
-                    item {
-                        RecipeScaleSlider(
-                            sliderPosition = slider,
-                            steps = if(reduce) 2 else 5,
-                            reduce = reduce,
-                            onClick = {
-                                reduce = !reduce
-                                slider = 1f
-                            },
-                            rangeEnd = if(reduce) 1f else 4f,
-                            rangeStart = if(reduce) .25f else 1f,) { slider = it}
-                    }
-
-                    item {
-                        ingredientsHeader(recipe)
-                    }
-
-                    ingredients(recipe, slider)
-
-                    item {
-                        stepsHeader(recipe)
-                    }
-
-                    steps(recipe, slider)
                 }
-            }
 
-            Box(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars).size(50.dp)
-                .padding(10.dp).alpha(
-                    alpha = if (fraction <= 0) 1f else 0f,
-                ).background(
-                    color = Color.Black, shape = RoundedCornerShape(50)
-                ).shadow(elevation = 16.dp).padding(5.dp).clickable {
-                    goBack()
-                }) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = null,
-                    tint = recipe.bgColor,
-                    modifier = Modifier.size(30.dp)
-                )
+                item {
+                    recipeHeader(recipe, false, slider)
+                }
+
+                item {
+                    RecipeScaleSlider(
+                        sliderPosition = slider,
+                        steps = if (reduce) 2 else 5,
+                        reduce = reduce,
+                        onClick = {
+                            reduce = !reduce
+                            slider = 1f
+                        },
+                        rangeEnd = if (reduce) 1f else 4f,
+                        rangeStart = if (reduce) .25f else 1f,
+                    ) { slider = it }
+                }
+
+                item {
+                    ingredientsHeader(recipe)
+                }
+
+                ingredients(recipe, slider)
+
+                item {
+                    stepsHeader(recipe)
+                }
+
+                steps(recipe, slider)
             }
         }
+    }
 }
