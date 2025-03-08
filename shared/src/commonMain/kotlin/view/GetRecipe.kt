@@ -4,6 +4,9 @@ import SortBy
 import androidx.compose.runtime.Composable
 import model.Globe
 import model.Recipe
+import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources._10_strawberries
+import kotlin.time.Duration
 
 fun List<String>.containsPartial(text:String) : Boolean {
     return  this.any {it.lowercase().contains(text.lowercase())}
@@ -42,6 +45,9 @@ fun getFilteredRecipeList(
         SortBy.Name -> recipes.sortedBy { recipe -> recipe.title }
         SortBy.Time -> recipes.sortedBy { recipe -> (recipe.prepTime + recipe.cookTime)}
         SortBy.Ingredients -> recipes.sortedBy { recipe -> recipe.ingredients.count()}
+        SortBy.Missing -> recipes.filter { recipe ->
+            recipe.cookTime == Duration.INFINITE || recipe.prepTime == Duration.INFINITE || recipe.servings == "Enough" || recipe.image == Res.drawable._10_strawberries
+        }
     }
 
     if(reverse)

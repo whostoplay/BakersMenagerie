@@ -52,6 +52,7 @@ enum class SortBy {
     Name,
     Time,
     Ingredients,
+    Missing,
 }
 
 enum class RecipeAppScreen {
@@ -82,7 +83,8 @@ fun App(
         sortBy = when (sortBy) {
             SortBy.Name -> SortBy.Time
             SortBy.Time -> SortBy.Ingredients
-            SortBy.Ingredients -> SortBy.Name
+            SortBy.Ingredients ->  SortBy.Missing
+            SortBy.Missing ->SortBy.Name
         }
     }
 
