@@ -6,6 +6,7 @@ import model.Americas.americanList
 import model.Americas.brazilianList
 import model.Americas.everythingSeasoning
 import model.Americas.mexicanList
+import model.Americas.peruvianList
 import model.Americas.remouladeSauce
 import model.Asia.chineseList
 import model.Asia.indianList
@@ -82,10 +83,12 @@ private object NorthAmericaRecipes {
 private object SouthAmericaRecipes {
 
     private val brazilianRecipes = brazilianList
+    private val peruvianRecipes = peruvianList
 
     fun getAllRecipes() : List<Recipe>
     {
-        return brazilianRecipes
+        return brazilianRecipes +
+                peruvianRecipes
     }
 }
 
