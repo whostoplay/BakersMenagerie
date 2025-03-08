@@ -32,10 +32,13 @@ val remouladeSauce = Recipe(
     ),
     tags = mapOf(
         "American" to TagType.CUISINE,
-        "Sauce" to TagType.COURSE,
+        "Sauce" to TagType.TECHNIQUE,
         "Tangy" to TagType.FLAVOUR,
         "Vegetarian" to TagType.CUISINE,
-        "Ingredient" to TagType.COURSE,
+        "Savory" to TagType.FLAVOUR,
+        "Spicy" to TagType.FLAVOUR,
+        "Blend" to TagType.TECHNIQUE,
+        "Condiment" to TagType.COURSE
     ),
     image = Res.drawable._10_strawberries,
 )

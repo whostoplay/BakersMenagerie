@@ -30,7 +30,12 @@ val koreanList = listOf(
             "Korean" to TagType.CUISINE,
             "Appetizer" to TagType.COURSE,
             "Spicy" to TagType.FLAVOUR,
-            "Vegan" to TagType.CUISINE,
+            "Vegan" to TagType.PROTEIN,
+            "Garlic" to TagType.FLAVOUR,
+            "Tangy" to TagType.FLAVOUR,
+            "Sweet" to TagType.FLAVOUR,
+            "Nutty" to TagType.FLAVOUR,
+            "Tossed" to TagType.TECHNIQUE
         ),
         image = Res.drawable._10_strawberries,
         cookTime = Duration.ZERO,
@@ -56,10 +61,16 @@ val koreanList = listOf(
         ),
         tags = mapOf(
             "Korean" to TagType.CUISINE,
-            "Sauce" to TagType.COURSE,
             "Spicy" to TagType.FLAVOUR,
             "Sweet" to TagType.FLAVOUR,
-            "Vegetarian" to TagType.CUISINE,
+            "Vegetarian" to TagType.PROTEIN,
+            "Garlic" to TagType.FLAVOUR,
+            "Ginger" to TagType.FLAVOUR,
+            "Tangy" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Mixed" to TagType.TECHNIQUE,
+            "Sauce" to TagType.TECHNIQUE,
+            "Condiment" to TagType.COURSE
         ),
         image = Res.drawable._10_strawberries,
         cookTime = Duration.ZERO,
@@ -94,7 +105,11 @@ val koreanList = listOf(
             "Spicy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,
             "Stir Fried" to TagType.TECHNIQUE,
-            "Vegan" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
+            "Garlic" to TagType.FLAVOUR,
+            "Ginger" to TagType.FLAVOUR,
+            "Sweet" to TagType.FLAVOUR,
+            "Nutty" to TagType.FLAVOUR
         ),
         image = Res.drawable._10_strawberries,
         cookTime = Duration.parse("30m"),
@@ -141,10 +156,64 @@ val koreanList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
             "Barbecue" to TagType.TECHNIQUE,
-            "Vegetarian" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
+            "Garlic" to TagType.FLAVOUR,
+            "Sweet" to TagType.FLAVOUR,
+            "Nutty" to TagType.FLAVOUR,
+            "Stir Fried" to TagType.TECHNIQUE
         ),
         prepTime = Duration.parse("40m"),
         cookTime = Duration.parse("15m"),
         image = Res.drawable.Buldak
+    ),
+
+    Recipe(
+        title = "Dakkochi (Korean Chicken Skewers)",
+        description = "Sweet, spicy, and savory Korean chicken skewers with green onions, grilled and basted with a gochujang sauce.",
+        prepTime = Duration.parse("45m"), // 30 mins soak + 15 mins prep
+        cookTime = Duration.parse("15m"),
+        servings = "Serves 6",
+        ingredients = listOf(
+            "900 g Chicken Breast (boneless, skinless, cubed)",
+            "290 g Green Onion (cut into 4-5 cm / 1.5-2 inch lengths)",
+            "2 Tbsp Rice Wine",
+            "Fine Sea Salt (to taste)",
+            "Freshly Ground Black Pepper (to taste)",
+            "Cooking Oil Spray",
+
+            "HEADER-Spicy Gochujang Sauce",
+            "0.25 cup Tomato Sauce / Ketchup",
+            "2 Tbsp Gochujang (Korean chili paste)",
+            "2 Tbsp Honey",
+            "2 Tbsp Dark Brown Sugar",
+            "1 Tbsp Soy Sauce",
+            "2 Tsp Sesame Oil",
+            "0.5 Tsp Minced Garlic"
+        ),
+        instructions = listOf(
+            "HEADER-Prepare Skewers",
+            "Immerse wooden skewers in water for 30 minutes.",
+            "Place Chicken pieces [900 g] in a bowl. Add Rice Wine [2 Tbsp], Salt, and Pepper. Mix well. Set aside for 5 minutes.",
+            "Remove skewers from water and wipe dry. Thread Chicken and Green Onion [290 g] pieces onto skewers, alternating. Pack tightly. You should have 12 skewers (25cm / 9.8 inch).",
+
+            "HEADER-Make Gochujang Sauce",
+            "Combine Tomato Sauce [0.25 cup], Gochujang [2 Tbsp], Honey [2 Tbsp], Brown Sugar [2 Tbsp], Soy Sauce [1 Tbsp], Sesame Oil [2 Tsp], and Garlic [0.5 Tsp] in a bowl. Mix well.",
+
+            "HEADER-Cook Skewers",
+            "Spray Cooking Oil on a grill, skillet, or sheet pan. Place skewers and cook over medium-high heat. After 3 minutes, turn skewers and brush with Gochujang Sauce.",
+            "After 2 minutes, reduce heat to medium, turn skewers, and brush with sauce again. Reduce heat to low.",
+            "Continue turning and brushing skewers until Chicken is cooked through and charred to your liking. Serve immediately."
+        ),
+        tags = mapOf(
+            "Korean" to TagType.CUISINE,
+            "Appetizer" to TagType.COURSE,
+            "Entree" to TagType.COURSE,
+            "Grilled" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+            "Sweet" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.PROTEIN,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
     )
 )

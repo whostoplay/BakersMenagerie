@@ -1,5 +1,6 @@
 package model
 
+import model.Africa.kenyanList
 import model.Africa.sengaleseList
 import model.Americas.SCPBP
 import model.Americas.americanList
@@ -14,6 +15,7 @@ import model.Asia.japaneseList
 import model.Asia.koreanList
 import model.Asia.seaList
 import model.Europe.frenchList
+import model.Europe.georgianList
 import model.Europe.greekList
 import model.Europe.irishList
 import model.Europe.italianList
@@ -37,12 +39,14 @@ private object EuropeRecipes {
     private val irishRecipes = irishList
     private val italianRecipes = italianList
     private val greekRecipes = greekList
+    private val georgianRecipes = georgianList
 
     fun getAllRecipes() : List<Recipe> {
         return italianRecipes +
                 greekRecipes +
                 irishRecipes +
-                frenchRecipes
+                frenchRecipes +
+                georgianRecipes
     }
 }
 
@@ -106,10 +110,12 @@ private object MiddleEastRecipes {
 private object AfricaRecipes {
 
     private val senegalRecipes = sengaleseList
+    private val kenyanRecipes = kenyanList
 
 
     fun getAllRecipes() : List<Recipe>
     {
-        return senegalRecipes
+        return senegalRecipes +
+                kenyanRecipes
     }
 }

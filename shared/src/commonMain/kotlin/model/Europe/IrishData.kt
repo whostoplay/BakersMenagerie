@@ -55,7 +55,11 @@ val irishList = listOf(
             "Salty" to TagType.FLAVOUR,
             "Deep Fried" to TagType.TECHNIQUE,
             "Stir Fried" to TagType.TECHNIQUE,
-            "Carnivorous" to TagType.CUISINE,
+            "Carnivorous" to TagType.PROTEIN,
+            "Entree" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR,
+            "Garlic" to TagType.FLAVOUR,
+            "Street Food" to TagType.CUISINE
         ),
         image = Res.drawable.spiceBag,
     )

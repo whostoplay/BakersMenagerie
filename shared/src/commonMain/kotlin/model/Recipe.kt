@@ -10,6 +10,7 @@ enum class TagType {
     CUISINE,        // Country or Ethnicity of Origin
     FLAVOUR,        // Spicy, Sweet, Sour, Umami, Delicious
     TECHNIQUE,        // Fried, Baked, Boiled, Poached, etc
+    PROTEIN,
     EXAMPLES,       // Example Recipes that might only appear in debug mode?
 }
 

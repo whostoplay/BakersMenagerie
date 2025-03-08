@@ -33,9 +33,13 @@ val frenchList = listOf(
         ),
         tags = mapOf(
             "French" to TagType.CUISINE,
-            "Carnivorous" to TagType.CUISINE,
+            "Carnivorous" to TagType.PROTEIN,
             "Entree" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
+            "Wrapped" to TagType.TECHNIQUE,
+            "Breaded" to TagType.TECHNIQUE
         ),
         image = Res.drawable.cordon_bleu,
     )

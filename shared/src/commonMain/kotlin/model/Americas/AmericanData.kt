@@ -66,6 +66,7 @@ val americanList = listOf(
                 "Savory" to TagType.FLAVOUR,
                 "Fried" to TagType.TECHNIQUE,
                 "Carnivorous" to TagType.CUISINE,
+                "Sweet" to TagType.FLAVOUR
         ),
         image = Res.drawable.Chicken_And_Waffles,
         cookTime = Duration.parse("20m"),
@@ -106,7 +107,7 @@ val americanList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
             "Saucier" to TagType.TECHNIQUE,
-            "Sauce" to TagType.COURSE,
+            "Sauce" to TagType.TECHNIQUE,
             "Vegetarian" to TagType.CUISINE,
         ),
         image = Res.drawable._10_strawberries,
@@ -139,6 +140,7 @@ val americanList = listOf(
             "Umami" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,
             "Vegetarian" to TagType.CUISINE,
+            "Oily" to TagType.FLAVOUR,
         ),
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("15m"),
@@ -278,6 +280,7 @@ val americanList = listOf(
             "American" to TagType.CUISINE,
             "Carnivorous" to TagType.CUISINE,
             "Entree" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.SCPBP,
         linkedRecipes = SCPBP
@@ -359,10 +362,162 @@ val americanList = listOf(
             "American" to TagType.CUISINE,
             "Grilled" to TagType.TECHNIQUE,
             "Carnivorous" to TagType.CUISINE,
+            "Spicy" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries,
         linkedRecipes = listOf(
             remouladeSauce
         ),
+    ),
+
+    Recipe(
+        title = "Chicken Rochester [Chicken French]",
+        description = "Pan-fried chicken cutlets in a rich lemon-butter sauce, often served with pasta.",
+        prepTime = Duration.parse("20m"),
+        cookTime = Duration.parse("40m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "HEADER-Chicken",
+            "4 boneless, skinless Chicken Breasts (or 6-8 Chicken Cutlets)",
+            "1 large Egg",
+            "1 Tbsp Milk",
+            "0.25 Tsp Salt",
+            "0.25 Tsp Pepper",
+            "0.5 cup All-Purpose Flour",
+            "1 Tbsp Unsalted Butter",
+            "1 Tbsp Olive Oil",
+
+            "HEADER-Sauce",
+            "4 Tbsp Unsalted Butter, divided",
+            "0.25 cup Minced Sweet Onion",
+            "2 Tbsp All-Purpose Flour",
+            "0.5 cup Dry White Wine",
+            "0.25 cup Fresh Squeezed Lemon Juice (about 2 juicy lemons)",
+            "2 cups Low-Sodium Chicken Broth (or Chicken Stock)",
+            "Salt and Pepper to taste",
+            "Minced Fresh Parsley Leaves, for garnish",
+            "Sliced Lemon, for garnish"
+        ),
+        instructions = listOf(
+            "HEADER-Chicken",
+            "In a shallow bowl, whisk together the Egg [1] and Milk [1 Tbsp]. Set aside.",
+            "Combine the Salt [0.25 Tsp], Pepper [0.25 Tsp], and Flour [0.5 cup] in a separate shallow bowl and place next to the egg wash. Line a baking sheet with paper towels and set aside.",
+            "In a large skillet, heat 2 Tbsp Butter and 2 Tbsp Olive Oil over medium heat until the butter is melted and the foaming stops.",
+            "Using tongs, dredge the Chicken Cutlets in the Flour mixture, shaking off the excess. Dip the Chicken in the Egg mixture, allowing the extra egg to drip back into the bowl. Transfer to the Flour once again, turning to coat. Shake off the extra Flour and place in the hot skillet.",
+            "Cook 2 or 3 Cutlets at a time, turning once, until the Chicken is well browned, about 3 minutes on each side. Transfer to the prepared paper-towel lined baking sheet. Repeat, adding more Butter and Olive Oil if needed until all Chicken is cooked. Set Chicken aside. Discard the grease and wipe out the skillet with clean paper towels.",
+
+            "HEADER-Sauce",
+            "Add 3 Tbsp Butter to the now empty skillet over medium heat. Add the Minced Onion [0.25 cup] and cook, stirring occasionally, until soft.",
+            "Add 2 Tbsp Flour and stir for 2 minutes. Add the Wine [0.5 cup], Lemon Juice [0.25 cup], and Chicken Broth [2 cups]. Increase the temperature to medium-high and bring to a boil, stirring constantly.",
+            "Reduce the heat to medium and cook the Sauce, stirring frequently, until it is reduced to about 1.5 cups and slightly thickened, about 10 minutes.",
+            "Pour the Sauce through a fine mesh sieve to remove the onions if desired. Return the Sauce to the pan and reduce the heat to low. Add the last 1 Tbsp of Butter to the Sauce. Stir gently until melted. Check the seasoning and add Salt and Pepper as needed. The Lemon flavor will be intense.",
+            "Reserve Half the Sauce for Pasta.",
+            "Add the Chicken Cutlets to the Sauce and heat gently for 4 to 5 minutes, turning once, or until heated through. Top the Chicken with sautéed Lemon slices and garnish with minced Parsley and plenty of fresh ground Black Pepper.",
+
+            "HEADER-Serving",
+            "Serve with a long pasta, served tossed in the other half of the Lemon Sauce."
+        ),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "French" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Pan Fried" to TagType.TECHNIQUE,
+            "Sauce" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Tangy" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.PROTEIN,
+            "Garlic" to TagType.FLAVOUR, //Onion is in the garlic family
+            "Herby" to TagType.FLAVOUR,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
+    ),
+
+    Recipe(
+        title = "Beau Jo’s Mountain Pie",
+        description = "A thick-crusted personal pizza with a sweet and garlicky sauce, perfect for dipping in honey.",
+        prepTime = Duration.parse("30m"),
+        cookTime = Duration.parse("15m"),
+        servings = "Makes 3 Personal Pizzas",
+        ingredients = listOf(
+            "3 - 3.5 cups White Flour (All-Purpose or Semolina)",
+            "3 - 3.5 cups Whole-Wheat Flour",
+            "2 - 2.33 cups Water",
+            "0.25 cup Olive Oil",
+            "0.25 cup Honey",
+            "0.25 cup Yeast (4 Tbsp) (Quick or Regular)",
+            "1 Tsp Salt",
+            "1 Tsp Pepper",
+            "Pizza Sauce (Sweet and Garlicky is traditional)",
+            "Pizza Toppings",
+            "Cheese (traditionally Mozzarella)",
+            "Extra Honey for Dipping"
+        ),
+        instructions = listOf(
+            "Preheat oven with pizza stone to 500+ degrees F.",
+            "Follow instructions to activate Yeast [0.25 cup], if any.",
+            "In a very large bowl, mix all of the dry ingredients (White Flour [3-3.5 cups], Whole-Wheat Flour [3-3.5 cups], Salt [1 Tsp], Pepper [1 Tsp], dry Yeast [0.25 cup]) together well.",
+            "In a separate bowl, mix together the wet ingredients, minus the Honey [0.25 cup] (Water [2-2.33 cups], Olive Oil [0.25 cup], activated Yeast [0.25 cup]).",
+            "While mixing, combine the wet and dry ingredients.",
+            "Add the Honey [0.25 cup].",
+            "Continue to mix (preferably with a dough hook) for 7-10 minutes. If needed, also knead by hand (like any other bread). The dough should be firm and not stick to your fingers.",
+            "Roll the dough into a ball. Place it into a lightly-oiled bowl. Score the top, loosely cover with plastic wrap, and let rise for 20 minutes.",
+            "Cut dough into 3 equal pieces. Take one piece, and keep the other two covered.",
+            "Flour your counter, and roll the crust to 0.125 inch thickness (thicker than you’d expect). Use a dinner plate to mark a circle, and cut any excess dough 3” wider than the plate.",
+            "Using a fork, sporadically score holes into the dough within the inner circle.",
+            "Cut a slit from the outer circle to the inner circle.",
+            "Fold the edge of the slit over, and crimp the edge. If desired, feel free to stuff crust with extra Cheese.",
+            "Add Sauce, Toppings, and Cheese. Bake pizza for 7-15 minutes until Cheese is bubbly and crust is crispy.",
+            "Repeat steps 10-14 for additional 2 pizzas.",
+            "Serve with additional Honey to dip leftover crust into."
+        ),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Pizza" to TagType.COURSE,
+            "Baked" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Sweet" to TagType.FLAVOUR,
+            "Garlic" to TagType.FLAVOUR,
+            "Vegetarian" to TagType.PROTEIN,
+            "Bread" to TagType.COURSE,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
+    ),
+
+    Recipe(
+        title = "Cheesy Cajun Garlic Bread",
+        description = "A flavorful and cheesy garlic bread with a Cajun kick, perfect as an appetizer or side dish.",
+        prepTime = Duration.parse("10m"),
+        cookTime = Duration.parse("10m"),
+        servings = "Serves 6-8",
+        ingredients = listOf(
+            "12 ounce French Baguette (1 large or 2 small)",
+            "0.5 cup (1 stick) Butter (softened)",
+            "1.5 Tsp Garlic Powder",
+            "0.5 Tsp Cajun Seasoning",
+            "0.5 Tsp Dried Parsley",
+            "0.25 cup Parmesan Cheese (shredded)"
+        ),
+        instructions = listOf(
+            "Preheat oven to 375 degrees F. Line a baking sheet with foil or parchment paper.",
+            "Cut Baguette [12 ounce] into 1 inch slices, but only cutting 3/4 of the way through. Be sure not to cut all the way through.",
+            "In a small bowl, combine Butter [0.5 cup], Garlic Powder [1.5 Tsp], Cajun Seasoning [0.5 Tsp], and Dried Parsley [0.5 Tsp]. Mix well.",
+            "Using a brush or knife, spread Butter mixture evenly in between the slices and over the top of the loaf.",
+            "Sprinkle the top of the loaf with Parmesan Cheese [0.25 cup].",
+            "Place Garlic Bread on prepared baking pan and bake for 8-10 minutes or until the Cheese is melted and the bread starts to turn golden brown.",
+            "Tear or cut into pieces and serve warm."
+        ),
+        tags = mapOf(
+            "American" to TagType.CUISINE,
+            "Bread" to TagType.COURSE,
+            "Appetizer" to TagType.COURSE,
+            "Baked" to TagType.TECHNIQUE,
+            "Garlic" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
+            "Vegetarian" to TagType.PROTEIN,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
     )
 )

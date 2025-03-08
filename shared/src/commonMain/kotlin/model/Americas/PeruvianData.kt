@@ -42,9 +42,12 @@ val peruvianList = listOf(
         ),
         tags = mapOf(
             "Peruvian" to TagType.CUISINE,
-            "Vegetarian" to TagType.CUISINE,
+            "Adaptable" to TagType.CUISINE,
             "Creamy" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
+            "Entree" to TagType.COURSE,
+            "Stew" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.aji_de_gallina,
     )

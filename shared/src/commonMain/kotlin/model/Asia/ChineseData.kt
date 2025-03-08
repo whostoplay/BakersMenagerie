@@ -48,6 +48,8 @@ val chineseList = listOf(
             "Spicy" to TagType.FLAVOUR,
             "Sweet" to TagType.FLAVOUR,
             "Sour" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Vegetarian" to TagType.PROTEIN
         ),
         image = Res.drawable._10_strawberries
     ),
@@ -109,6 +111,8 @@ val chineseList = listOf(
             "Entree" to TagType.COURSE,
             "Savory" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
+            "Adaptable" to TagType.PROTEIN,
+            "Deep Fried" to TagType.TECHNIQUE,
         ),
         image = Res.drawable.tso,
     ),
@@ -182,7 +186,11 @@ val chineseList = listOf(
             "Stir Fried" to TagType.TECHNIQUE,
             "Entree" to TagType.COURSE,
             "Deep Fried" to TagType.TECHNIQUE,
-            "Vegetarian" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
+            "Sweet" to TagType.FLAVOUR,
+            "Garlic" to TagType.FLAVOUR,
+            "Ginger" to TagType.FLAVOUR,
+            "Nutty" to TagType.FLAVOUR
         ),
         image = Res.drawable.sesame,
     ),
@@ -243,7 +251,8 @@ val chineseList = listOf(
             "Spicy" to TagType.FLAVOUR,
             "Nutty" to TagType.FLAVOUR,
             "Stir Fried" to TagType.TECHNIQUE,
-            "Vegan" to TagType.CUISINE
+            "Adaptable" to TagType.PROTEIN,
+            "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.kung_pao,
     ),
@@ -289,9 +298,12 @@ val chineseList = listOf(
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
-            "Vegetarian" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
             "Chinese" to TagType.CUISINE,
             "Stir Fried" to TagType.TECHNIQUE,
+            "Deep Fried" to TagType.TECHNIQUE,
+            "Sweet" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.orange_chicken,
     ),
@@ -325,11 +337,155 @@ val chineseList = listOf(
             "Stir Fried" to TagType.TECHNIQUE,
             "Entree" to TagType.COURSE,
             "Savory" to TagType.FLAVOUR,
-            "Vegan" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
         ),
         image = Res.drawable.san_bei_ji,
         linkedRecipes = listOf(
-            seaList[0] //Kecap
+            kecapManis //Kecap
         ),
+    ),
+
+    Recipe(
+        title = "Taiwanese Fried Chicken",
+        description = "Crispy and flavorful Taiwanese fried chicken, marinated in aromatic spices and fried to golden perfection.",
+        prepTime = Duration.parse("2h 15m"), // 2 hours marinade + 15 mins prep
+        cookTime = Duration.parse("15m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "HEADER-Chicken & Marinade",
+            "1 pound boneless, skinless Chicken Thighs (cut into 1-inch/2.5cm pieces)",
+            "1 heaping Tbsp Garlic (minced)",
+            "1 Tbsp Light Soy Sauce",
+            "1 Tbsp Shaoxing Wine",
+            "0.5 Tsp Sugar",
+            "0.5 Tsp Five Spice Powder",
+            "0.5 Tsp White Pepper",
+            "0.25 Tsp Salt",
+
+            "HEADER-Batter",
+            "0.25 cup All Purpose Flour",
+            "0.25 cup Water",
+            "2 Tbsp Sweet Potato Starch",
+            "0.5 Tsp Baking Powder",
+            "0.25 Tsp Salt",
+            "0.25 Tsp White Pepper",
+
+            "HEADER-Finishing",
+            "20-25 Thai Basil Leaves (optional)",
+            "Vegetable Oil (can substitute canola oil, peanut oil, or any other frying oil of choice)",
+            "1 cup Sweet Potato Starch",
+            "Salt and White Pepper (to taste)"
+        ),
+        instructions = listOf(
+            "HEADER-Marinade",
+            "In a medium bowl, combine the Chicken pieces [1 pound] with the Garlic [1 heaping Tbsp], Light Soy Sauce [1 Tbsp], Shaoxing Wine [1 Tbsp], Sugar [0.5 Tsp], Five Spice Powder [0.5 Tsp], White Pepper [0.5 Tsp], and Salt [0.25 Tsp]. Cover and marinate in the refrigerator for at least 2 hours, or ideally overnight.",
+
+            "HEADER-Batter",
+            "Make the batter just before frying. In a medium bowl, combine the All Purpose Flour [0.25 cup], Water [0.25 cup], Sweet Potato Starch [2 Tbsp], Baking Powder [0.5 Tsp], Salt [0.25 Tsp], and White Pepper [0.25 Tsp]. Toss this batter mixture into the marinated Chicken.",
+
+            "HEADER-Basil (Optional)",
+            "If using, wash the Thai Basil Leaves [20-25], and run them through a salad spinner to dry them. Thoroughly pat them dry on a kitchen towel to get rid of any lingering moisture (or it may cause splattering in the frying oil). Set aside.",
+
+            "HEADER-First Fry",
+            "Add 2 inches of Vegetable Oil to a medium pot, and bring it to 350°F/175°C over medium heat. You may need to adjust the heat to keep the oil temperature at 350°F/175°C during frying.",
+            "First, fry the Basil Leaves until they turn a dark green color. Strain them out and set aside. ",
+            "Coat each piece of battered Chicken in Sweet Potato Starch [1 cup], and immediately lower it into the 350°F/175°C oil in batches (about a quarter to a third of the Chicken per batch). Do not coat the Chicken ahead of time, or the coating will become soggy. Fry for 1 minute. Remove the Chicken from the oil, set aside, and continue frying subsequent batches, for 1 minute for each batch.",
+
+            "HEADER-Second Fry",
+            "Now it’s time for the second fry. With the temperature still at 350°F/175°C, fry the batches again (in the same order you initially fried them in)—this time, for 2 minutes, until the pieces float to the surface and are crispy.",
+
+            "HEADER-Finish & Serve",
+            "Once the second fry is done, sprinkle with additional Salt and White Pepper to taste, and serve with the Thai Basil Leaves, if using."
+        ),
+        tags = mapOf(
+            "Taiwanese" to TagType.CUISINE,
+            "Chinese" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Deep Fried" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+            "Garlic" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.PROTEIN,
+            "Herby" to TagType.FLAVOUR,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
+    ),
+
+    Recipe(
+        title = "Schezwan Burnt Garlic Protein",
+        description = "Crispy protein pieces tossed in a spicy Schezwan burnt garlic sauce with colorful bell peppers and spring onions.",
+        prepTime = Duration.parse("2h 15m"), // 1-2 hours marinade + 15 mins prep
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "HEADER-Protein & Marination",
+            "250 gms Protein of Choice (originally boneless chicken)",
+            "2-3 Tbsp Soy Sauce (for marination)",
+            "1 Tsp Green Chilly Sauce (for marination)",
+            "0.25 Tsp Pepper Powder (for marination)",
+            "Salt (for marination)",
+            "1 Egg",
+            "2 Tbsp Cornflour",
+            "2 Tbsp All Purpose Flour",
+
+            "HEADER-Sauce & Veggies",
+            "8-10 cloves Garlic (finely chopped)",
+            "1 Onion (chopped)",
+            "4-5 cloves Garlic",
+            "3-4 Red Whole Chilies",
+            "1 Tbsp Ginger (finely chopped)",
+            "1 Green Chilly",
+            "2 Tbsp Schezwan Chutney",
+            "2-3 Tbsp Soy Sauce",
+            "Vinegar",
+            "0.5 Tsp Sugar",
+            "1 Tbsp Cornflour (in 1 cup water)",
+            "1 Tsp Red Chilly Sauce",
+            "1 Tsp Green Chilly Sauce",
+            "0.5 cup Spring Onions (greens)",
+            "0.5 cup Red Bell Pepper (cubed)",
+            "0.5 cup Green Capsicum (cubed)",
+            "0.5 cup Yellow Bell Pepper (cubed)",
+            "0.125 Tsp Pepper Powder",
+            "Spring Onions (bulbs, halved)",
+
+            "HEADER-Frying",
+            "Oil / Butter"
+        ),
+        instructions = listOf(
+            "HEADER-Marination",
+            "Clean, wash, and chop Protein [250 gms] into thick pieces and marinate with Soy Sauce [2-3 Tbsp], Green Chilly Sauce [1 Tsp], Pepper Powder [0.25 Tsp], and Salt for 1-2 hours.",
+
+            "HEADER-Fry Protein",
+            "In a kadhai, heat sufficient Oil for deep frying.",
+            "In the marinated Protein, add beaten Egg [1], Cornflour [2 Tbsp], and All Purpose Flour [2 Tbsp]. Mix well.",
+            "Drop few Protein pieces in hot Oil and deep fry them in batches until they turn golden brown in color.",
+            "Drain on an absorbent paper and keep aside.",
+
+            "HEADER-Burnt Garlic Oil",
+            "In a wok, add Oil, and 4-5 cloves of Garlic and 3-4 Red Whole Chilies.",
+            "Once the Garlic and Chilies turn dark in color, off the gas. Drain and discard the Chilies and Garlic.",
+
+            "HEADER-Make Sauce",
+            "Now in the same wok or nonstick deep pan, add chopped Ginger [1 Tbsp] and Garlic [8-10 cloves] in the prepared Garlic Chilly Oil.",
+            "Fry for a minute or two, add chopped Onions [1] and fry for a minute again until translucent.",
+            "Now add Schezwan Chutney [2 Tbsp], Salt, Pepper Powder [0.125 Tsp], Vinegar, Soy Sauce [2-3 Tbsp], Red Chilly Sauce [1 Tsp], Green Chilly Sauce [1 Tsp], and Sugar [0.5 Tsp].",
+            "In a small bowl, dilute Cornflour [1 Tbsp] in Water [1 cup] and add to the gravy.",
+            "Once the gravy thickens, add Protein, Spring Onions white (bulbs), chopped Green Chilly [1], and all 3 colored Bell Peppers [0.5 cup each]. Adjust the seasonings like Salt and Pepper and adjust the sauces too if needed.",
+
+            "HEADER-Finish & Serve",
+            "Garnish with chopped Spring Onion greens [0.5 cup]. Transfer to serving dish or bowl, serve hot immediately."
+        ),
+        tags = mapOf(
+            "Chinese" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Deep Fried" to TagType.TECHNIQUE,
+            "Stir Fried" to TagType.TECHNIQUE,
+            "Spicy" to TagType.FLAVOUR,
+            "Garlic" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Adaptable" to TagType.PROTEIN,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
     )
 )

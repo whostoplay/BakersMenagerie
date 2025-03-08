@@ -48,11 +48,12 @@ val sengaleseList = listOf(
         tags = mapOf(
             "Senegal" to TagType.CUISINE,
             "Savory" to TagType.FLAVOUR,
-            "Vegan" to TagType.CUISINE,
+            "Adaptable" to TagType.CUISINE,
             "Tangy" to TagType.FLAVOUR,
             "Entree" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
             "Curry" to TagType.TECHNIQUE,
+            "Spicy" to TagType.FLAVOUR
         ),
         image = Res.drawable.yassa ,
     )

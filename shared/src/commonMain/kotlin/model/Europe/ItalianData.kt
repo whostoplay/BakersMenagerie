@@ -33,9 +33,10 @@ val italianList = listOf(
         ),
         tags = mapOf(
             "Italian" to TagType.CUISINE,
-            "Sauce" to TagType.COURSE,
+            "Sauce" to TagType.TECHNIQUE,
             "Blended" to TagType.TECHNIQUE,
-            "Vegetarian" to TagType.CUISINE,
+            "Vegetarian" to TagType.PROTEIN,
+            "Tangy" to TagType.FLAVOUR,
         ),
         image = Res.drawable.Pesto,
     ),
@@ -71,9 +72,11 @@ val italianList = listOf(
         tags = mapOf(
             "Italian" to TagType.CUISINE,
             "Savory" to TagType.FLAVOUR,
-            "Carnivorous" to TagType.CUISINE,
+            "Carnivorous" to TagType.PROTEIN,
             "Entree" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
+            "Pan Fried" to TagType.TECHNIQUE,
+            "Creamy" to TagType.FLAVOUR
         ),
         image = Res.drawable.chicken_parmesan,
     ),
@@ -106,11 +109,51 @@ val italianList = listOf(
             "Repeat until all the Broth has been absorbed by the Pasta.",
         ),
         tags = mapOf(
-            "Vegan" to TagType.CUISINE,
+            "Vegan" to TagType.PROTEIN,
             "Italian" to TagType.CUISINE,
             "Spicy" to TagType.FLAVOUR,
-            "Savory" to TagType.FLAVOUR
+            "Savory" to TagType.FLAVOUR,
+            "Entree" to TagType.COURSE,
+            "Pan Fried" to TagType.TECHNIQUE,
+            "Burnt" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries,
+    ),
+    Recipe(
+        title = "Cacio e Pepe",
+        description = "A simple yet flavorful Italian pasta dish with Pecorino Romano cheese and black pepper.",
+        prepTime = Duration.parse("5m"),
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "8 ounces Spaghetti (may sub Bucatini)",
+            "1 Tsp Salt (for pasta water)",
+            "3 Tbsp Unsalted Butter",
+            "1 Tbsp Extra Virgin Olive Oil",
+            "1 Tsp Freshly-Cracked Coarse Black Pepper (about 50 turns)",
+            "1.5 cups Finely Freshly-Grated Pecorino Romano (NOT Parmesan)",
+            "8 cups Water"
+        ),
+        instructions = listOf(
+            "Add Water [8 cups] to a Dutch oven (or stockpot wide enough to fit Spaghetti). The water will be very shallow because we want it to be very starchy. Cover and bring to a boil. Uncover and stir in Salt [1 Tsp] then add Spaghetti. Cook pasta until barely al dente (usually a few minutes less than package directions), stirring often so the Spaghetti doesn’t stick. See next step to complete while pasta is cooking.",
+            "While the pasta is cooking, melt Butter [3 Tbsp] with Olive Oil [1 Tbsp] in a large skillet over medium heat. Add Pepper [1 Tsp], then cook for one minute. Set aside until pasta is done cooking.",
+            "Once pasta is al dente, reserve 1.25 cups pasta water, then drain pasta in a colander and set aside.",
+            "Slowly whisk in 1 cup reserved pasta water into the Butter off heat. Let stand 3 minutes.",
+            "Gradually whisk Cheese [1.5 cups] into Butter water a little at a time until combined. Turn heat to LOW and whisk constantly until Cheese is completely melted and smooth.",
+            "Add half of the Pasta to the skillet and stir to coat. Add remaining Pasta and toss until evenly combined, adding additional pasta water if needed to loosen pasta.",
+            "Taste, and season with extra Salt and Pepper if desired. Serve warm."
+        ),
+        tags = mapOf(
+            "Italian" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Pasta" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR,
+            "Spicy" to TagType.FLAVOUR,
+            "Creamy" to TagType.FLAVOUR,
+            "Vegetarian" to TagType.PROTEIN,
+            "Simmered" to TagType.TECHNIQUE,
+            "Tossed" to TagType.TECHNIQUE,
+        ),
+        image = Res.drawable._10_strawberries, // Replace with your image resource
     )
 )
