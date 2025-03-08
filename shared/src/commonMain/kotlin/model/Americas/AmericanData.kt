@@ -1,12 +1,12 @@
 package model.Americas
 
-import androidx.collection.scatterSetOf
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Chicken_And_Waffles
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources.SCPBP
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.bagels
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
 import recipeappkmp.shared.generated.resources.midnight_garlic_noodles
 import kotlin.time.Duration
@@ -281,5 +281,88 @@ val americanList = listOf(
         ),
         image = Res.drawable.SCPBP,
         linkedRecipes = SCPBP
-        )
+        ),
+
+    Recipe(
+        title = "Honey Boiled Bagels",
+        description = "New York Style Honey Kettle Boiled Bagels. Try them with Everything Seasoning!",
+        prepTime = Duration.parse("2h 15m"),
+        cookTime = Duration.parse("25m"),
+        servings = "Makes 8 Bagels",
+        ingredients = listOf(
+
+            "HEADER-Dough",
+            "1.5 (360 ml) Cups Warm Water",
+            "2.75 Tsp Active Yeast (1 Packet)",
+            "4 Cups (520g) Bread Flour",
+            "1 Tbsp Brown Sugar",
+            "2 Tsp Salt",
+            "Olive Oil to Coat",
+            "1 Egg White, to wash",
+
+            "HEADER-Water Bath",
+            "2 Quarts Water",
+            ".25 Cup (85g) Honey",
+
+            "HEADER-Topping",
+            "Everything Seasoning",
+        ),
+        instructions = listOf(
+            "Whisk together Water [1.5 Cups] and Yeast [2.75 Tsp] in Stand Mixer Bowl. Let Stand for 5 minutes.",
+            "Add Flour [4 Cups], Sugar [1 Tbsp], and Salt [2 Tsp]. Beat on low for 2 minutes. Knead on Medium for 7 minutes.",
+            "Grease a bowl and turn out the Dough into it. Cover and let Rise for 2 Hours",
+            "Preheat the Oven to 425F. Start Boiling the Water Bath.",
+            "Shape Bagels, laying out on a parchment lined baking sheet.",
+            "Boil each Bagel 1m per side.",
+            "Brush Bagel tops with Egg White [1], and cover with Seasoning, if using.",
+            "Bake for 23 minutes.",
+        ),
+        tags = mapOf(
+            "Baked" to TagType.TECHNIQUE,
+            "American" to TagType.CUISINE,
+            "Vegetarian" to TagType.CUISINE,
+            "Bread" to TagType.COURSE,
+        ),
+        image = Res.drawable.bagels,
+        linkedRecipes = everythingSeasoning,
+    ),
+
+    Recipe(
+        title = "Outback Style Shrimp",
+        description = "Outback Style Shrimp on the Barbie with Remoulade Sauce.",
+        prepTime = Duration.parse("10m"),
+        cookTime = Duration.parse("5m"),
+        servings = "Makes 1 lb of Shrimp",
+        ingredients = listOf(
+            "1 lb Shrimp",
+            "1 Tbsp Lemon Juice",
+            "2 Tbsp Butter, melted, cooled",
+
+            "HEADER-Seasoning",
+            "1 Tsp Salt",
+            ".5 Tsp Garlic",
+            ".5 Tsp Onion Powder",
+            ".5 Tsp Black Pepper",
+            ".5 Tsp Chili Powder",
+            ".5 Tsp Coriander, Ground",
+            ".25 Tsp Cayenne",
+            ".25 Tsp Allspice, Ground",
+        ),
+        instructions = listOf(
+            "Preheat and grease the grill. Combine all Seasoning ingredients and Set Aside.",
+            "Combine Melted Butter [2 Tbsp] and Lemon Juice [1 Tbsp] and Toss with the Shrimp [1 lb].",
+            "Skewer the Shrimp and coat with seasoning. Grill about 2 minutes per side",
+        ),
+        tags = mapOf(
+            "Savory" to TagType.FLAVOUR,
+            "Appetiser" to TagType.COURSE,
+            "American" to TagType.CUISINE,
+            "Grilled" to TagType.TECHNIQUE,
+            "Carnivorous" to TagType.CUISINE,
+        ),
+        image = Res.drawable._10_strawberries,
+        linkedRecipes = listOf(
+            remouladeSauce
+        ),
     )
+)

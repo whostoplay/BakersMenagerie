@@ -324,7 +324,8 @@ val chineseList = listOf(
             "Chinese" to TagType.CUISINE,
             "Stir Fried" to TagType.TECHNIQUE,
             "Entree" to TagType.COURSE,
-            "Savory" to TagType.FLAVOUR
+            "Savory" to TagType.FLAVOUR,
+            "Vegan" to TagType.CUISINE,
         ),
         image = Res.drawable.san_bei_ji,
         linkedRecipes = listOf(

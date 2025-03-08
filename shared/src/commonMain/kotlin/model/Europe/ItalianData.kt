@@ -77,4 +77,40 @@ val italianList = listOf(
         ),
         image = Res.drawable.chicken_parmesan,
     ),
+    
+    Recipe(
+        title = "Spaghetti all'Assassina | Assassin's Spaghetti",
+        description = "Burnt and Spicy Spaghetti in a Rich Tomato Sauce.",
+        prepTime = Duration.parse("10m"),
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "4 Cups Water",
+            "1 (28 Oz) Can Tomato Puree",
+            "2 Tbsp Tomato Paste",
+            "1 Tsp Salt",
+            "2 Tbsp Olive Oil",
+            "3 Cloves Garlic",
+            "1 Tsp Red Pepper Flakes",
+            "16 Oz Spaghetti",
+        ),
+        instructions = listOf(
+            "Add Water [4 Cups] to a medium saucepan and bring to a boil. Add about 1/3rd of the Tomato Puree [9 oz] and the Tomato Paste [2 Tbsp]. " +
+                    "Season with Salt [1 Tsp] and reduce heat to low. Keep hot, Set Aside.",
+            "In a pan large enough to lay the Spaghetti [16 Oz] in a flat layer, heat Oil [2 Tbsp].",
+            "Add Garlic [3 Cloves], Pepper Flakes [1 Tsp], and cook until fragrant, about 30 seconds.",
+            "Add the rest of the Tomato Puree [18 oz] and season with Salt.",
+            "Add the Pasta [16 oz] and spread out into a flat layer. Add Broth as needed to cover the Pasta.",
+            "Cook the Pasta, undisturbed, for about 5 minutes. The Sauce should look pretty dry.",
+            "Once the Pasta has burnt on the bottom, flip, scraping the burnt bits and covering with more Broth.",
+            "Repeat until all the Broth has been absorbed by the Pasta.",
+        ),
+        tags = mapOf(
+            "Vegan" to TagType.CUISINE,
+            "Italian" to TagType.CUISINE,
+            "Spicy" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR
+        ),
+        image = Res.drawable._10_strawberries,
+    )
 )
