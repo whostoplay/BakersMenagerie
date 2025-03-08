@@ -1,53 +1,25 @@
 package details
 
 import AnimateInEffect
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import model.Recipe
 
-
-/**
- * Created by abdulbasit on 29/07/2023.
- */
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-internal fun LazyListScope.StepsAndDetails(
-    recipe: Recipe,
-    isLarge: Boolean,
-    slider: Float,
-) {
-
-    item {
-        recipeHeader(recipe, isLarge, slider)
-    }
-
-    item {
-        ingredientsHeader(recipe)
-    }
-
-    ingredients(recipe, slider)
-
-    item {
-        stepsHeader(recipe)
-    }
-
-    steps(recipe, slider)
-
-
-}
 
 @Composable
 fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
@@ -68,6 +40,21 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
         style = if(isLarge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
     )
+
+    val tags = recipe.tags.keys.toList()
+
+
+    LazyRow (modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
+        items(tags.size) { item ->
+            Text(text = tags[item].plus( if(item == tags.size - 1) "" else ","),
+                fontStyle = FontStyle.Italic,
+                style = if(isLarge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodySmall,
+
+            )
+            Spacer(modifier = Modifier.width(2.dp,))
+        }
+    }
+
 
     Row {
         Text(
