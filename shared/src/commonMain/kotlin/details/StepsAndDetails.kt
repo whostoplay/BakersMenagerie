@@ -193,7 +193,7 @@ fun scaleRecipeServingsInstructions(input: String, value: Float): String {
     val regex = Regex("\\[[+-]?([0-9]*[.])?[0-9]+")
     return regex.replace(input) { matchResult ->
         val number = matchResult.value.removePrefix("[").toFloat()
-        "[".plus((number * value).toString())
+        "[".plus(removeTrailingZeros(number * value).toString())
     }
 }
 
@@ -201,6 +201,13 @@ fun scaleRecipeServings(input: String, value: Float): String {
     val regex = Regex("[+-]?([0-9]*[.])?[0-9]+")
     return regex.replace(input) { matchResult ->
         val number = matchResult.value.toFloat()
-        (number * value).toString()
+        removeTrailingZeros(number * value)
     }
+}
+
+fun removeTrailingZeros(number: Float): String {
+    return if(number.toInt().toFloat() == number)
+        number.toInt().toString()
+    else
+        number.toString()
 }
