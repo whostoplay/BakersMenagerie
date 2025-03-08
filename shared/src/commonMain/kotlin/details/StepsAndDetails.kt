@@ -51,7 +51,7 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
                 style = if(isLarge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodySmall,
 
             )
-            Spacer(modifier = Modifier.width(2.dp,))
+            Spacer(modifier = Modifier.width(3.dp))
         }
     }
 
