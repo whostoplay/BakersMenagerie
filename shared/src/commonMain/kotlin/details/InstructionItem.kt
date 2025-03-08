@@ -34,7 +34,6 @@ import model.Recipe
 fun InstructionItem(
     recipe: Recipe,
     index: Int,
-    count: Int,
     slider: Float) {
     Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
         Box(
@@ -74,7 +73,7 @@ fun InstructionItem(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "$count",
+                    text = "$index",
                     style = MaterialTheme.typography.displayMedium.copy(
                         lineHeightStyle = LineHeightStyle(
                             alignment = LineHeightStyle.Alignment.Center,

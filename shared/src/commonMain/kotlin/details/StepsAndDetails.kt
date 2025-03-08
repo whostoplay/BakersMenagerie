@@ -12,6 +12,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -161,7 +162,6 @@ internal fun LazyListScope.steps(
     slider: Float
 )
 {
-    var count = 1
     itemsIndexed(recipe.instructions) { index, value ->
         AnimateInEffect(
             recipe = recipe,
@@ -180,8 +180,7 @@ internal fun LazyListScope.steps(
                         )
                     }
                 }else {
-                InstructionItem(recipe, index, count, slider)
-                    count++
+                InstructionItem(recipe, index, slider)
                 }
             })
     }

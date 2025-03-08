@@ -124,13 +124,11 @@ fun App(
 
                 remove.clear()
 
-
                 for(item in tags)
                     if(it.contains(item).not())
                         remove.add(item)
 
                 tags.removeAll(remove)
-
 
                 show = false
             }
