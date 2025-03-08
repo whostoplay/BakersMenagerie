@@ -6,6 +6,7 @@ import model.Americas.SCPBP
 import model.Americas.americanList
 import model.Americas.brazilianList
 import model.Americas.everythingSeasoning
+import model.Americas.jamaicanList
 import model.Americas.mexicanList
 import model.Americas.peruvianList
 import model.Americas.remouladeSauce
@@ -15,11 +16,13 @@ import model.Asia.japaneseList
 import model.Asia.kecapManis
 import model.Asia.koreanList
 import model.Asia.seaList
+import model.Asia.sinamak
 import model.Europe.frenchList
 import model.Europe.georgianList
 import model.Europe.greekList
 import model.Europe.irishList
 import model.Europe.italianList
+import model.Europe.romanianList
 import model.MiddleEast.palestineList
 
 object Globe {
@@ -41,13 +44,15 @@ private object EuropeRecipes {
     private val italianRecipes = italianList
     private val greekRecipes = greekList
     private val georgianRecipes = georgianList
+    private val romanianRecipes = romanianList
 
     fun getAllRecipes() : List<Recipe> {
         return italianRecipes +
                 greekRecipes +
                 irishRecipes +
                 frenchRecipes +
-                georgianRecipes
+                georgianRecipes +
+                romanianRecipes
     }
 }
 
@@ -58,6 +63,7 @@ private object AsiaRecipes {
     private val koreanRecipes = koreanList
     private val seaRecipes = seaList
     private val kecapRecipe = kecapManis
+    private val sinamakRecipe = sinamak
 
     fun getAllRecipes() : List<Recipe>
     {
@@ -66,13 +72,15 @@ private object AsiaRecipes {
                 japaneseRecipes +
                 koreanRecipes +
                 seaRecipes +
-                kecapRecipe
+                kecapRecipe +
+                sinamakRecipe
     }
 }
 
 private object NorthAmericaRecipes {
     private val americanRecipes = americanList
     private val mexicanRecipes = mexicanList
+    private val jamaicanRecipes = jamaicanList
 
     private val SCPBPRecipes = SCPBP
     private val everythingRecipe = everythingSeasoning
@@ -83,7 +91,8 @@ private object NorthAmericaRecipes {
                 mexicanRecipes +
                 SCPBPRecipes +
                 everythingRecipe +
-                remouladeRecipe
+                remouladeRecipe +
+                jamaicanRecipes
     }
 }
 

@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.ayam_kecap
+import recipeappkmp.shared.generated.resources.inasal
 import recipeappkmp.shared.generated.resources.opor_ayam
 import recipeappkmp.shared.generated.resources.satay
 import kotlin.time.Duration
@@ -183,6 +184,50 @@ val seaList = listOf(
         image = Res.drawable.satay, // Replace with your image resource
         linkedRecipes = listOf(
             kecapManis, //Kecap Manis
-        )
-    )
+        ),
+    ),
+
+    Recipe(
+    title = "Chicken Inasal",
+    description = "Grilled Filipino Chicken marinated in Lemongrass, Vinegar, and Spices, basted with Annatto Oil.",
+    prepTime = Duration.parse("3h"), // Assuming max marinade time
+    cookTime = Duration.parse("20m"), // Approximate grilling time
+    servings = "Serves 4",
+    ingredients = listOf(
+        "1 lbs Chicken, cut into serving pieces",
+        "1 Tbsp Ginger, minced",
+        "1 Tbsp Garlic, minced",
+        "0.33 Cup Lemongrass, chopped",
+        "0.5 Cup Coconut Vinegar",
+        "0.25 Cup Lemon or Calamansi Juice",
+        "0.5 Tbsp Salt",
+        "0.125 Cup Brown Sugar",
+        "0.5 Cup Lemon Soda",
+        "0.25 Tbsp Ground Black Pepper",
+
+        "HEADER-Basting Sauce",
+        "1.5 Tbsp Annatto Oil [See Annatto Substitute]",
+        "0.25 Cup Margarine, softened",
+        "0.125 Tsp Salt",
+        "0.5 Tsp Lemon or Calamansi Juice"
+    ),
+    instructions = listOf(
+        "In a freezer bag or large bowl, combine Chicken [1 lbs], Lemongrass [0.33 Cup], Salt [0.5 Tbsp], Ground Black Pepper [0.25 Tbsp], Ginger [1 Tbsp], Garlic [1 Tbsp], Brown Sugar [0.125 Cup], Coconut Vinegar [0.5 Cup], Lemon Soda [0.5 Cup], and Lemon Juice [0.25 Cup].",
+        "Stir or shake the mixture until every ingredient is well incorporated. Marinade for 1 to 3 hours.",
+        "In a bowl, combine Margarine [0.25 Cup], Annatto Oil [1.5 Tbsp], Salt [0.125 Tsp], and Lemon Juice [0.5 Tsp] then stir. Set aside.",
+        "Grill the Chicken while basting generous amount of the Margarine mixture.",
+        "Transfer the grilled Chicken to a serving plate.",
+        "Serve with Sinamak. [Recipe included]"
+    ),
+    tags = mapOf(
+        "Filipino" to TagType.CUISINE,
+        "Entree" to TagType.COURSE,
+        "Grilled" to TagType.TECHNIQUE,
+        "Savory" to TagType.FLAVOUR,
+        "Tangy" to TagType.FLAVOUR,
+        "Carnivorous" to TagType.PROTEIN,
+    ),
+    image = Res.drawable.inasal,
+    linkedRecipes = listOf(sinamak)
+)
 )

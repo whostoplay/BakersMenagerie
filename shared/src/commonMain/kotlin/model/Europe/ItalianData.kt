@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Pesto
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.cacciatore
 import recipeappkmp.shared.generated.resources.chicken_parmesan
 import kotlin.time.Duration
 
@@ -154,5 +155,47 @@ val italianList = listOf(
             "Tossed" to TagType.TECHNIQUE,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+    ),
+    Recipe(
+        title = "Chicken Cacciatore",
+        description = "A hearty Italian stew with bone-in Chicken Thighs, Mushrooms, Onions, and Bell Peppers in a rich tomato and wine sauce.",
+        prepTime = Duration.parse("20m"),
+        cookTime = Duration.parse("45m"),
+        servings = "Serves 4-6",
+        ingredients = listOf(
+            "3 lbs Bone-in, Skin-on Chicken Thighs (about 8)",
+            "1 Tbsp Olive Oil",
+            "Salt",
+            "Pepper",
+            "1 Large Onion, finely chopped",
+            "8 Ounces Fresh Mushrooms, sliced",
+            "3 Cloves Garlic, minced",
+            "0.5 Tsp Crushed Red Pepper Flakes (optional - more or less to taste)",
+            "2 Tbsp All-Purpose Flour",
+            "1 Cup Dry White Wine",
+            "14.5 Ounce Canned Diced Tomatoes (do not drain)",
+            "2 Tbsp Tomato Paste",
+            "3 Bay Leaves",
+            "1 Small Parmesan Rind",
+            "1 Tbsp Fresh Thyme Leaves or 1 Tsp Dried Thyme",
+            "1 Tsp Dried Oregano",
+            "1 Large Red Bell Pepper, ribs and seeds removed, chopped"
+        ),
+        instructions = listOf(
+            "Heat a large Dutch oven or skillet over medium heat. Add the Olive Oil [1 Tbsp]. Season the Chicken pieces with Salt and Pepper. Add half the Chicken and Cook, skin side down, until crisp and browned. Turn the pieces over and Cook another 5 minutes. Remove to a plate and continue Browning in small batches until all Chicken is browned. Reserve 1 tablespoon of the drippings in the pan.",
+            "Add the Onions [1 Large], Mushrooms [8 Ounces] and a pinch of Salt to the pan with the reserved drippings. Cook over medium-high heat until the vegetables begin to brown and the moisture evaporates.",
+            "Add the Garlic [3 Cloves] and Red Pepper Flakes [0.5 Tsp] to the pan and sauté until fragrant, about 30 seconds. Stir in the Flour [2 Tbsp] and continuing Cooking and stirring for 1 more minute. Add the Wine [1 Cup], Tomatoes [14.5 Ounce], Tomato Paste [2 Tbsp], Bay Leaves [3], Parmesan Rind [1], Thyme [1 Tbsp or 1 Tsp], Oregano [1 Tsp] and Red Bell Pepper [1 Large].",
+            "Remove the skin from the Chicken and discard. Add the skinless Chicken pieces to the pan, pressing them down into the sauce so they are covered. Bring to a boil, cover and reduce the heat to low. Simmer until the Chicken is tender, about 40-45 minutes. Halfway through cooking, move the Chicken pieces around and/or turn them over to ensure even cooking.",
+            "Remove the Bay Leaves [3] and Parmesan Rind [1] and discard. Check seasoning and add Salt and Pepper if needed. Garnish with fresh chopped Parsley leaves. Serve over hot cooked Spaghetti or Polenta."
+        ),
+        tags = mapOf(
+            "Italian" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Stew" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Herby" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.PROTEIN,
+        ),
+        image = Res.drawable.cacciatore
     )
 )

@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
+import recipeappkmp.shared.generated.resources.chilli_chicken
 import recipeappkmp.shared.generated.resources.kung_pao
 import recipeappkmp.shared.generated.resources.orange_chicken
 import recipeappkmp.shared.generated.resources.san_bei_ji
@@ -488,5 +489,74 @@ val chineseList = listOf(
             "Adaptable" to TagType.PROTEIN,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+    ),
+
+    Recipe(
+        title = "Chilli Chicken",
+        description = "Crispy fried Chicken pieces coated in a spicy and tangy sauce with Green Peppers and Onions.",
+        prepTime = Duration.parse("1h 30m"), // Includes marinade time
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "1.5 lbs Boneless Chicken (preferably dark meat)",
+            "0.5 Green Pepper",
+            "0.5 Onion",
+            "2 Tbsp Garlic-Ginger-Onion Mix (reserved from marinade)",
+
+            "HEADER-Chicken Marinade",
+            "0.5 Small Onion",
+            "3-4 Slices Ginger",
+            "2-3 Cloves Garlic",
+            "1 Tsp Black Pepper",
+            "0.5 Tbsp Chilli Powder (or Cayenne Pepper)",
+            "1.5 Tbsp Soy Sauce",
+            "3-4 Tbsp Water",
+            "6-7 Tbsp Corn Starch (mix this in with the Chicken after marinating, right before deep frying)",
+
+            "HEADER-Sauce",
+            "5-6 Green Chilli (or Green Thai Chillis)",
+            "1.5 Tbsp Dark Soy",
+            "2.5 Tbsp Soy Sauce",
+            "1 Tbsp Rice Vinegar",
+            "1 Tbsp Honey",
+            "2 Tsp Corn Starch (mixed with 4 Tsp of Water)",
+            "1.5 Tsp Chilli Powder (or Cayenne Pepper)",
+            "0.5 Cup Water"
+        ),
+        instructions = listOf(
+            "HEADER-Preparation",
+            "With a food processor, Blitz the Ginger [3-4 Slices], Garlic [2-3 Cloves] and half a Small Onion [0.5] until it is a fine paste. Reserve 2 tablespoons of this for Browning the Onions [0.5] and Green Peppers [0.5] later.",
+            "Cut up the Chicken [1.5 lbs] into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, Soy Sauce [1.5 Tbsp], Chilli Powder [0.5 Tbsp], Black Pepper [1 Tsp], and Water [3-4 Tbsp]. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour or overnight.",
+            "Chop the Green Peppers [0.5] and remaining Onion [0.5] into bite-sized pieces and set aside.",
+
+            "HEADER-Making the Sauce",
+            "Chop up the Chillis [5-6] in the slices (keep the seeds) and add it to a small bowl.",
+            "Add in the rest of the ingredients in the sauce ingredient list except the Corn Starch [2 Tsp].",
+            "In a small bowl, mix 2 teaspoons of Corn Starch [2 Tsp] with 4 teaspoons of cold Water [4 Tsp], then add it to the sauce and stir to combine.",
+            "Set the sauce aside.",
+
+            "HEADER-Putting it Together",
+            "Add Corn Starch [6-7 Tbsp] to the Chicken and mix until combined and Chicken is coated lightly.",
+            "In a wok, frying pan or deep fryer set the oil to 350F (177C).",
+            "When the oil is hot, add the Chicken into the oil to Cook in batches (careful not to over crowd the oil, which can drop the oil temperature).",
+            "Cook the Chicken for about 5-6 minutes and set aside on a plate with paper towel or newspaper when it is done.",
+            "In a wok or frying pan, set the stove to medium to medium high heat and add 2 tablespoons of oil.",
+            "When the oil is hot, add in the Ginger-Garlic-Onion mix [2 Tbsp] that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes. Careful not to burn it.",
+            "Add in the Onions [0.5] and Green Pepper [0.5] chunks and Cook it for about 2 minutes. We want to keep the veggies somewhat crisp still, so do not overcook the Peppers.",
+            "Give the sauce a quick stir (the Corn Starch likes to settle at the bottom) and add it to the pan.",
+            "Keep stirring the sauce until it thickens and becomes thick.",
+            "Once the sauce has thickened, turn off the heat.",
+            "Add in Chicken and mix everything together until the Chicken is coated with the sauce.",
+            "Enjoy it with some rice!"
+        ),
+        tags = mapOf(
+            "Chinese-Indian" to TagType.CUISINE,
+            "Entree" to TagType.COURSE,
+            "Fried" to TagType.TECHNIQUE,
+            "Spicy" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Carnivorous" to TagType.PROTEIN,
+        ),
+        image = Res.drawable.chilli_chicken // Replace with your image resource
     )
 )
