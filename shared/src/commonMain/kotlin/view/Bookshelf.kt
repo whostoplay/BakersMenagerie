@@ -50,10 +50,12 @@ fun BookShelf(
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
             Row(modifier = Modifier.weight(.125f)) {
-                Button(onClick = { onClick("") }) {
+                Button( modifier = Modifier.padding(start = 3.dp, end = 3.dp),
+                    onClick = { onClick("") }) {
                     Text("Everything!")
                 }
-                Button(onClick = {onClick("SURPRISE")}) {
+                Button( modifier = Modifier.padding(start = 3.dp, end = 3.dp),
+                    onClick = {onClick("SURPRISE")}) {
                     Text("Anything!")
                 }
             }
@@ -87,14 +89,13 @@ fun BookShelf(
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(if (isLarge) 6 else 2),
                                 state = listState,
-                                modifier = Modifier.width(if (isLarge) 800.dp else 350.dp)
+                                modifier = Modifier.width(if (isLarge) 820.dp else 350.dp)
                             ) {
                                 items(list.size) { item ->
                                     val tag = list[item]
                                     Button(
                                         onClick = { onClick(tag) },
-                                        modifier = Modifier.width(30.dp)
-                                            .padding(start = 3.dp, end = 3.dp)
+                                        modifier = Modifier.padding(start = 3.dp, end = 3.dp)
                                     ) {
                                         Text(tag)
                                     }

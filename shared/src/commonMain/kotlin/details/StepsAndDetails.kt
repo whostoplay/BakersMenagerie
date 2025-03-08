@@ -43,7 +43,6 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
 
     val tags = recipe.tags.keys.toList()
 
-
     LazyRow (modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
         items(tags.size) { item ->
             Text(text = tags[item].plus( if(item == tags.size - 1) "" else ","),
@@ -54,7 +53,6 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
             Spacer(modifier = Modifier.width(3.dp))
         }
     }
-
 
     Row {
         Text(

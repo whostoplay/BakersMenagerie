@@ -164,7 +164,7 @@ fun App(
                             }
                             InputFieldState(
                                 value = search,
-                                label = "Search".plus(" ").plus(book),
+                                label = "Search".plus(" ").plus(filteredItems.count()).plus(" ").plus(book).plus(" Recipes"),
                                 modifier = Modifier
                                     .width(if (isLarge) 400.dp else 200.dp)
                                     .align(Alignment.CenterVertically)
@@ -194,7 +194,7 @@ fun App(
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
-                            state = listState, columns = GridCells.Adaptive(minSize = 110.dp)
+                            state = listState, columns = GridCells.Adaptive(minSize = 125.dp)
                         )
                         {
                             items(tags.size) {

@@ -7,6 +7,7 @@ import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
 import recipeappkmp.shared.generated.resources.kung_pao
 import recipeappkmp.shared.generated.resources.orange_chicken
+import recipeappkmp.shared.generated.resources.san_bei_ji
 import recipeappkmp.shared.generated.resources.sesame
 import recipeappkmp.shared.generated.resources.tso
 import kotlin.time.Duration
@@ -293,5 +294,41 @@ val chineseList = listOf(
             "Stir Fried" to TagType.TECHNIQUE,
         ),
         image = Res.drawable.orange_chicken,
+    ),
+
+    Recipe(
+        title = "San Bei Ji | Three Cup Chicken",
+        description = "Chinese Chicken dish cooked in a 3 Cup Mixture of Soy, Kecap, Shaoxing Wine, and Basil.",
+        prepTime = Duration.parse("10m"),
+        cookTime = Duration.parse("15m"),
+        servings = "Serves 3",
+        ingredients = listOf(
+            "1 lb Protein of Choice",
+            "1 Tbsp Baking Soda",
+            "2 Tbsp Toasted Sesame Oil",
+            "2 in Piece of Ginger, Grated",
+            "6 Cloves Garlic",
+            "1.5 Tbsp Soy Sauce",
+            "1.5 Tbsp Kecap Manis",
+            "1.5 Tbsp Shaoxing Wine",
+            "1 Bunch Thai Basil",
+        ),
+        instructions = listOf(
+            "Cut the Protein into Bite Sized Pieces. Rub with Baking Soda [1 Tbsp] and Set aside for 10 minutes.",
+            "Heat a opt on High with the Sesame Oil [2 Tbsp]. Add the Ginger [2 in], Garlic [6 Cloves], and fry until Aromatic.",
+            "Add in the Protein and toss.",
+            "Add the Soy Sauce [1.5 Tbsp], Kecap [1.5 Tbsp], Shaoxing [1.5 Tbsp] and stir. Cover and lower the heat. Simmer for 5-10 minutes or cooked through.",
+            "Toss with the Basil [1 Bunch] and Serve.",
+        ),
+        tags = mapOf(
+            "Chinese" to TagType.CUISINE,
+            "Stir Fried" to TagType.TECHNIQUE,
+            "Entree" to TagType.COURSE,
+            "Savory" to TagType.FLAVOUR
+        ),
+        image = Res.drawable.san_bei_ji,
+        linkedRecipes = listOf(
+            seaList[0] //Kecap
+        ),
     )
 )
