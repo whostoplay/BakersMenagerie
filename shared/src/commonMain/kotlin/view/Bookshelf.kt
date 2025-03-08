@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -68,10 +71,10 @@ fun BookShelf(
                         if(isLarge.not()) {
                             Row {
                                 Text(
-                                    "Cook By ".plus(type.name).plus(if(show) "  >" else "   v"),
+                                    "Cook By ".plus(type.name),
                                     modifier = Modifier.clickable { show = !show
                                     })
-
+                                Icon(imageVector = Icons.Default.ArrowDropDown, "Open")
                             }
                         }
                         else {
@@ -91,6 +94,7 @@ fun BookShelf(
                                     Button(
                                         onClick = { onClick(tag) },
                                         modifier = Modifier.width(30.dp)
+                                            .padding(start = 3.dp, end = 3.dp)
                                     ) {
                                         Text(tag)
                                     }

@@ -120,14 +120,14 @@ fun RecipeDetailsSmall(
                 stickyHeader {
                     var expanded by remember { mutableStateOf(false) }
                     Row {
-                        if (isWebApp)
-                            BackButton(goBack)
-
                         Box(
                             modifier = Modifier.fillMaxWidth()
                                 .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
                         ) {
                             Row {
+                            if (isWebApp)
+                                BackButton(goBack, false)
+
                                 Box(modifier = Modifier.weight(1f)) {
                                     SelectionContainer {
                                         Text(

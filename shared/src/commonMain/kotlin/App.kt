@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -18,6 +19,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
@@ -26,6 +28,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import details.RecipeDetails
+import model.Recipe
 import model.TagType
 import recipeslist.RecipesListScreen
 import sensor.SensorManager
@@ -99,7 +102,7 @@ fun App(
         var book by remember { mutableStateOf("") }
         var returnAnyMatch by remember { mutableStateOf(false) }
         var descending by remember { mutableStateOf(false) }
-        var remove = remember { mutableStateListOf<String>() }
+        val remove = remember { mutableStateListOf<String>() }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -143,16 +146,16 @@ fun App(
             reverse = descending,
         )
         val recipeCount = getRecipeList().size
-        var currentRecipe = getRecipeList().first()
+        var currentRecipe: Recipe
 
         if (filteredItems.isNotEmpty())
             currentRecipe = filteredItems.first()
 
         Scaffold {
-            Column {
+            Column  {
                 if (searchBar) {
                         Row {
-                            Button(
+                            Button(modifier = Modifier.align(Alignment.CenterVertically).padding(all = 12.dp),
                                 onClick = {
                                     show = true
                                 },
@@ -161,9 +164,10 @@ fun App(
                             }
                             InputFieldState(
                                 value = search,
-                                label = "Search",
+                                label = "Search".plus(" ").plus(book),
                                 modifier = Modifier
                                     .width(if (isLarge) 400.dp else 200.dp)
+                                    .align(Alignment.CenterVertically)
                             ) {
                                 search = it
                             }

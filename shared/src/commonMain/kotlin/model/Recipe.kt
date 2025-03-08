@@ -18,7 +18,6 @@ enum class TagType {
  */
 
 data class Recipe @OptIn(ExperimentalResourceApi::class) constructor(
-    //val id: Int,
     val title: String,
     val description: String,
     val prepTime: Duration,

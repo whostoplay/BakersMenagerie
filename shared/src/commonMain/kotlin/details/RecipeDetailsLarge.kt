@@ -187,21 +187,25 @@ fun RecipeDetailsLarge(
         }
 
         Row {
-            BackButton(goBack)
+            BackButton(goBack, true)
         }
     }
 }
 
 @Composable
-fun BackButton(goBack: () -> Unit) {
+fun BackButton(goBack: () -> Unit, isLarge: Boolean) {
     Box(
-        modifier = Modifier.padding(start = 32.dp, top = 16.dp).clip(
+        modifier = Modifier.padding(
+            start = if (isLarge) 32.dp else 12.dp,
+            top =  if (isLarge) 16.dp else 8.dp,
+            end = if (isLarge) 32.dp else 12.dp,
+        ).clip(
             RoundedCornerShape(50)
         ).clickable {
             goBack()
         }.background(
             color = Color.Black, shape = RoundedCornerShape(50)
-        ).padding(top = 8.dp, bottom = 8.dp, start = 16.dp, end = 16.dp)
+        )
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -210,12 +214,14 @@ fun BackButton(goBack: () -> Unit) {
                 tint = Color.White,
                 modifier = Modifier.size(20.dp)
             )
-            Spacer(Modifier.padding(start = 8.dp))
-            Text(
-                text = "Back to Recipes",
-                style = MaterialTheme.typography.headlineSmall,
-                color = Color.White
-            )
+            if(isLarge) {
+                Spacer(Modifier.padding(start = 8.dp))
+                Text(
+                    text = "Back to Recipes",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White
+                )
+            }
         }
     }
 }
