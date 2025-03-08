@@ -49,7 +49,7 @@ fun BookShelf(
 
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
-            Row(modifier = Modifier.weight(.125f)) {
+            Row(modifier = Modifier.weight(.25f)) {
                 Button( modifier = Modifier.padding(start = 3.dp, end = 3.dp),
                     onClick = { onClick("") }) {
                     Text("Everything!")
@@ -59,12 +59,13 @@ fun BookShelf(
                     Text("Anything!")
                 }
             }
+            Spacer(modifier = Modifier.weight(if(isLarge) .5f else .05f))
 
             for (type in tags.values.toSet().toList().sorted()) // get all unique tag types
             {
                 var show by remember { mutableStateOf(isLarge) }
 
-                Box(modifier = Modifier.weight(if(show) 1f else .125f)) {
+                Box(modifier = Modifier.weight(if(show) 1f else .1f)) {
                     Column {
                         var list =
                             tags.filterValues { it == type }.keys.toList() // get list of all keys that have this value
@@ -87,9 +88,9 @@ fun BookShelf(
 
                         if(show) {
                             LazyVerticalGrid(
-                                columns = GridCells.Fixed(if (isLarge) 6 else 2),
+                                columns = GridCells.Fixed(if (isLarge) 8 else 2),
                                 state = listState,
-                                modifier = Modifier.width(if (isLarge) 820.dp else 350.dp)
+                                modifier = Modifier.width(if (isLarge) 1200.dp else 350.dp)
                             ) {
                                 items(list.size) { item ->
                                     val tag = list[item]
