@@ -164,7 +164,7 @@ fun App(
                             }
                             InputFieldState(
                                 value = search,
-                                label = "Search".plus("  ").plus(filteredItems.count()).plus(" ").plus(book).plus(" Recipes"),
+                                label = "Search ".plus(book).plus(" Recipes"),
                                 modifier = Modifier
                                     .width(if (isLarge) 400.dp else 200.dp)
                                     .align(Alignment.CenterVertically)
