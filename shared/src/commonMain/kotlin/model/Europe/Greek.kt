@@ -39,7 +39,7 @@ val greekList = listOf(
         ),
         tags = mapOf(
             "Greek" to TagType.CUISINE,
-            "Street Food" to TagType.TECHNIQUE,
+            "Street Food" to TagType.CUISINE,
             "Savory" to TagType.FLAVOUR,
             "Tangy" to TagType.FLAVOUR,
             "Entree" to TagType.COURSE,

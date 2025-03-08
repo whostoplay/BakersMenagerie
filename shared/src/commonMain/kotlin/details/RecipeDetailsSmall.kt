@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -119,55 +120,64 @@ fun RecipeDetailsSmall(
 
                 stickyHeader {
                     var expanded by remember { mutableStateOf(false) }
-                    Row {
-                        Box(
-                            modifier = Modifier.fillMaxWidth()
-                                .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
-                        ) {
-                            Row {
-                            if (isWebApp)
-                                BackButton(goBack, false)
+                    Column {
+                        Row {
+                            Box(
+                                modifier = Modifier.fillMaxWidth()
+                                    .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
+                            ) {
+                                Row {
+                                    if (isWebApp)
+                                        BackButton(goBack, false)
 
-                                Box(modifier = Modifier.weight(1f)) {
-                                    SelectionContainer {
-                                        Text(
-                                            text = recipe.title.plus(" ").plus(slider).plus("x"),
-                                            style = MaterialTheme.typography.headlineLarge,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Visible
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.weight(.125f))
-                                if (recipe.linkedRecipes.isNotEmpty()) {
-                                    Box(modifier = Modifier.weight(.125f), contentAlignment = Alignment.CenterEnd) {
-                                        IconButton(onClick = { expanded = !expanded }) {
-                                            androidx.compose.material3.Icon(
-                                                imageVector = Icons.Default.Info,
-                                                contentDescription = "Linked Recipes",
+                                    Box(modifier = Modifier.weight(1f)) {
+                                        SelectionContainer {
+                                            Text(
+                                                text = recipe.title.plus(" ").plus(slider)
+                                                    .plus("x"),
+                                                style = MaterialTheme.typography.headlineLarge,
+                                                maxLines = 2,
+                                                overflow = TextOverflow.Visible
                                             )
                                         }
-                                        DropdownMenu(
-                                            expanded = expanded,
-                                            onDismissRequest = { expanded = false }
+                                    }
+                                    Spacer(modifier = Modifier.weight(.125f))
+                                    if (recipe.linkedRecipes.isNotEmpty()) {
+                                        Box(
+                                            modifier = Modifier.weight(.125f),
+                                            contentAlignment = Alignment.CenterEnd
                                         ) {
-                                            for (link in recipe.linkedRecipes) {
-                                                DropdownMenuItem(
-                                                    text = { Text(text = link.title) },
-                                                    onClick = {
-                                                        navController.navigate(
-                                                            RecipeAppScreen.Details.name.plus(
-                                                                "/${link.title}"
-                                                            )
-                                                        )
-                                                    }
+                                            IconButton(onClick = { expanded = !expanded }) {
+                                                androidx.compose.material3.Icon(
+                                                    imageVector = Icons.Default.Info,
+                                                    contentDescription = "Linked Recipes",
                                                 )
+                                            }
+                                            DropdownMenu(
+                                                expanded = expanded,
+                                                onDismissRequest = { expanded = false }
+                                            ) {
+                                                for (link in recipe.linkedRecipes) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(text = link.title) },
+                                                        onClick = {
+                                                            navController.navigate(
+                                                                RecipeAppScreen.Details.name.plus(
+                                                                    "/${link.title}"
+                                                                )
+                                                            )
+                                                        }
+                                                    )
+                                                }
                                             }
                                         }
                                     }
                                 }
                             }
                         }
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,)
                     }
                 }
 

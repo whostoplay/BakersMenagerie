@@ -45,7 +45,7 @@ val indianList = listOf(
         ),
         tags = mapOf(
             "Savory" to TagType.FLAVOUR,
-            "Street Food" to TagType.TECHNIQUE,
+            "Street Food" to TagType.CUISINE,
             "Indian" to TagType.CUISINE,
             "Vegetarian" to TagType.CUISINE,
         ),

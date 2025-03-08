@@ -54,7 +54,7 @@ val brazilianList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Creamy" to TagType.FLAVOUR,
             "Appetizer" to TagType.COURSE,
-            "Street Food" to TagType.TECHNIQUE
+            "Street Food" to TagType.CUISINE
         ),
         image = Res.drawable.coxhinas,
     )

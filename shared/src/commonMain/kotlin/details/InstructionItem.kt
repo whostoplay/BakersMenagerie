@@ -73,7 +73,7 @@ fun InstructionItem(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "$index",
+                    text = "${index + 1}",
                     style = MaterialTheme.typography.displayMedium.copy(
                         lineHeightStyle = LineHeightStyle(
                             alignment = LineHeightStyle.Alignment.Center,

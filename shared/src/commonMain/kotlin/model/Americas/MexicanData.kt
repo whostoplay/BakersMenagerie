@@ -37,7 +37,7 @@ val mexicanList = listOf(
             "Mexican" to TagType.CUISINE,
             "Spicy" to TagType.FLAVOUR,
             "Grilled" to TagType.TECHNIQUE,
-            "Street Food" to TagType.TECHNIQUE,
+            "Street Food" to TagType.CUISINE,
             "Appetizer" to TagType.COURSE,
             "Vegetarian" to TagType.CUISINE,
         ),

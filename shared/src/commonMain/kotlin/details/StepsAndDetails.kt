@@ -72,24 +72,24 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
     Row {
         Text(
             text = "Prep Time: ".plus(recipe.prepTime.toString()),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
             text = "Cook Time: ".plus(recipe.cookTime.toString()),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
     }
     Row {
         Text(
             text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
             text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
+            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
     }
@@ -139,15 +139,17 @@ internal fun LazyListScope.ingredients(
             content = {
                 if (value.contains("HEADER-")) {
                     Column {
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                            modifier = Modifier.padding(top = 16.dp)
+                        )
                         Text(
                             text = value.removePrefix("HEADER-"),
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                         )
-                        HorizontalDivider(
-                            thickness = 2.dp,
-                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
-                        )
+
                     }
                 } else {
                     IngredientItem(recipe, scaleRecipeServings(value, slider))
@@ -169,14 +171,15 @@ internal fun LazyListScope.steps(
             content = {
                 if (value.contains("HEADER-")) {
                     Column {
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                            modifier = Modifier.padding(top = 16.dp)
+                        )
                         Text(
                             text = value.removePrefix("HEADER-"),
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-                        )
-                        HorizontalDivider(
-                            thickness = 2.dp,
-                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                         )
                     }
                 }else {
