@@ -4,7 +4,9 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.ayam_kecap
 import recipeappkmp.shared.generated.resources.opor_ayam
+import recipeappkmp.shared.generated.resources.satay
 import kotlin.time.Duration
 
 val seaList = listOf(
@@ -78,7 +80,7 @@ val seaList = listOf(
         title = "Ayam Kecap",
         description = "Indonesian Sweet Soy Chicken",
         ingredients = listOf(
-            "800g Chicken (boneless or with bones, cut into pieces)",
+            "800g Protein of Choice (boneless or with bones, cut into pieces)",
             "3 Tbsp Tamarind juice",
             "1 Tsp Salt (for marinade)",
             "2 medium Onions (sliced)",
@@ -89,12 +91,12 @@ val seaList = listOf(
             "Cooking Oil"
         ),
         instructions = listOf(
-            "Marinate the Chicken with Tamarind juice [3 tbsp] and Salt [1 tsp]. Pierce the meat with a skewer or fork. Set aside for 30 minutes.",
-            "Heat oil in a wok or frying pan. Deep-fry or steam-fry the Chicken until cooked.",
-            "For steam-frying, Heat [2 tbsp] oil and fry Chicken until opaque. Cover and steam-cook until done (12-25 minutes depending on bone-in/boneless). Set aside.",
+            "Marinate the Protein with Tamarind juice [3 tbsp] and Salt [1 tsp]. Pierce the meat with a skewer or fork. Set aside for 30 minutes.",
+            "Heat oil in a wok or frying pan. Deep-fry or steam-fry the Protein until cooked.",
+            "For steam-frying, Heat [2 tbsp] oil and fry Protein until opaque. Cover and steam-cook until done (12-25 minutes depending on bone-in/boneless). Set aside.",
             "Fry Onions [2 medium] in [4-5 tbsp] oil until light golden. Add Garlic [2 cloves] and chillies [2]. Fry for 3 minutes.",
             "Add Kecap Manis [0.33 cup], black pepper [0.5 tsp], and Salt [1 tsp]. Cook for 3-5 minutes until sauce bubbles.",
-            "Add fried Chicken. Stir until coated with sauce. Simmer for 3 minutes. Turn off heat."
+            "Add fried Protein. Stir until coated with sauce. Simmer for 3 minutes. Turn off heat."
         ),
         prepTime = Duration.parse("30m"),
         cookTime = Duration.parse("35m"),
@@ -103,16 +105,19 @@ val seaList = listOf(
             "Entree" to TagType.COURSE,
             "Sweet" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,
-            "Stir-Fry" to TagType.TECHNIQUE,
+            "Stir Fried" to TagType.TECHNIQUE,
             "Sauce" to TagType.TECHNIQUE,
-            "Carnivorous" to TagType.PROTEIN,
+            "Adaptable" to TagType.PROTEIN,
             "Garlic" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
             "Simmered" to TagType.TECHNIQUE,
             "Fried" to TagType.TECHNIQUE
         ),
-        image = Res.drawable._10_strawberries,
-        servings = "Serves 4"
+        image = Res.drawable.ayam_kecap,
+        servings = "Serves 4",
+        linkedRecipes = listOf(
+            kecapManis, //Kecap Manis
+        )
     ),
     Recipe(
         title = "Chicken Satay",
@@ -175,7 +180,7 @@ val seaList = listOf(
             "Sauce" to TagType.TECHNIQUE,
             "Condiment" to TagType.COURSE,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.satay, // Replace with your image resource
         linkedRecipes = listOf(
             kecapManis, //Kecap Manis
         )

@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.shkmeruli
 import kotlin.time.Duration
 
 val georgianList = listOf(
@@ -40,6 +41,6 @@ val georgianList = listOf(
             "Creamy" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.shkmeruli, // Replace with your image resource
     )
 )

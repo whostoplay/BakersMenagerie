@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.tinga
 import kotlin.time.Duration
 
 val mexicanList = listOf(
@@ -84,7 +85,7 @@ val mexicanList = listOf(
             "Sauce" to TagType.TECHNIQUE,
             "Carnivorous" to TagType.CUISINE
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.tinga,
         servings = "Serves 4-6"
     )
 )

@@ -146,7 +146,6 @@ val italianList = listOf(
         tags = mapOf(
             "Italian" to TagType.CUISINE,
             "Entree" to TagType.COURSE,
-            "Pasta" to TagType.COURSE,
             "Savory" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
             "Creamy" to TagType.FLAVOUR,

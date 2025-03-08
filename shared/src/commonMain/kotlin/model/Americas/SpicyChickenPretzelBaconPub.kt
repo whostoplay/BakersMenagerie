@@ -111,6 +111,7 @@ val SCPBP = listOf(
             "Sauce" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,
             "Condiment" to TagType.COURSE,
+            "Tangy" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries,
     ),

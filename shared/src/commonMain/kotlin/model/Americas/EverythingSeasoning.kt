@@ -28,7 +28,7 @@ val everythingSeasoning = listOf(
             "American" to TagType.CUISINE,
             "Vegan" to TagType.CUISINE,
             "Ingredient" to TagType.COURSE,
-            "Blend" to TagType.TECHNIQUE,
+            "Blended" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries,

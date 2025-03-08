@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.karaage
 import recipeappkmp.shared.generated.resources.teriyaki
 import kotlin.time.Duration
 
@@ -93,6 +94,6 @@ val japaneseList = listOf(
             "Ginger" to TagType.FLAVOUR,
             "Adaptable" to TagType.PROTEIN,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.karaage, // Replace with your image resource
     )
 )

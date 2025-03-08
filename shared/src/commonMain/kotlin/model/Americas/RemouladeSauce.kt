@@ -37,7 +37,7 @@ val remouladeSauce = Recipe(
         "Vegetarian" to TagType.CUISINE,
         "Savory" to TagType.FLAVOUR,
         "Spicy" to TagType.FLAVOUR,
-        "Blend" to TagType.TECHNIQUE,
+        "Blended" to TagType.TECHNIQUE,
         "Condiment" to TagType.COURSE
     ),
     image = Res.drawable._10_strawberries,

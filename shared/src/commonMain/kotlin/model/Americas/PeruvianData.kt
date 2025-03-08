@@ -31,7 +31,7 @@ val peruvianList = listOf(
         ),
         instructions = listOf(
             "Cook Potatoes [4] until tender. Cool, Peel, Quarter, and Set Aside.",
-            "Place White Bread [4 Slices] in a bowl. Pour [.75 Cups] of Evaporated Milk over to soak. Set Aside.",
+            "Place White Bread [4 Slices] in a bowl. Pour Evaporated Milk [.75 Cups] over to soak. Set Aside.",
             "Boil and Shred the Protein, if applicable. Reserve Stock.",
             "Blend Yellow Peppers [4] with Vegetable Oil [.5 Cup] until Smooth. Transfer to a saucepan.",
             "Add the Garlic [2 Cloves] and Onion [1] to the saucepan. Cook until soft.",

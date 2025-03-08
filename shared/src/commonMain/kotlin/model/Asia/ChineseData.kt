@@ -9,6 +9,7 @@ import recipeappkmp.shared.generated.resources.kung_pao
 import recipeappkmp.shared.generated.resources.orange_chicken
 import recipeappkmp.shared.generated.resources.san_bei_ji
 import recipeappkmp.shared.generated.resources.sesame
+import recipeappkmp.shared.generated.resources.taiwanese_popcorn_chicken
 import recipeappkmp.shared.generated.resources.tso
 import kotlin.time.Duration
 
@@ -408,12 +409,12 @@ val chineseList = listOf(
             "Carnivorous" to TagType.PROTEIN,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.taiwanese_popcorn_chicken, // Replace with your image resource
     ),
 
     Recipe(
-        title = "Schezwan Burnt Garlic Protein",
-        description = "Crispy protein pieces tossed in a spicy Schezwan burnt garlic sauce with colorful bell peppers and spring onions.",
+        title = "Schezwan Burnt Garlic Chicken",
+        description = "Crispy Chicken pieces tossed in a spicy Schezwan burnt garlic sauce with colorful bell peppers and spring onions.",
         prepTime = Duration.parse("2h 15m"), // 1-2 hours marinade + 15 mins prep
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",

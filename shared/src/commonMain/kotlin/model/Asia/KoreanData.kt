@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Buldak
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.dakkochi
 import kotlin.time.Duration
 
 val koreanList = listOf(
@@ -214,6 +215,6 @@ val koreanList = listOf(
             "Sweet" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.dakkochi, // Replace with your image resource
     )
 )

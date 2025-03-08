@@ -12,6 +12,7 @@ import model.Americas.remouladeSauce
 import model.Asia.chineseList
 import model.Asia.indianList
 import model.Asia.japaneseList
+import model.Asia.kecapManis
 import model.Asia.koreanList
 import model.Asia.seaList
 import model.Europe.frenchList
@@ -56,6 +57,7 @@ private object AsiaRecipes {
     private val japaneseRecipes = japaneseList
     private val koreanRecipes = koreanList
     private val seaRecipes = seaList
+    private val kecapRecipe = kecapManis
 
     fun getAllRecipes() : List<Recipe>
     {
@@ -63,7 +65,8 @@ private object AsiaRecipes {
                 indianRecipes +
                 japaneseRecipes +
                 koreanRecipes +
-                seaRecipes
+                seaRecipes +
+                kecapRecipe
     }
 }
 

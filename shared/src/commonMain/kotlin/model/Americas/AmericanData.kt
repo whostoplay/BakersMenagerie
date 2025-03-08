@@ -8,6 +8,7 @@ import recipeappkmp.shared.generated.resources.SCPBP
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.bagels
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
+import recipeappkmp.shared.generated.resources.chicken_rochester
 import recipeappkmp.shared.generated.resources.midnight_garlic_noodles
 import kotlin.time.Duration
 
@@ -316,7 +317,7 @@ val americanList = listOf(
             "Grease a bowl and turn out the Dough into it. Cover and let Rise for 2 Hours",
             "Preheat the Oven to 425F. Start Boiling the Water Bath.",
             "Shape Bagels, laying out on a parchment lined baking sheet.",
-            "Boil each Bagel 1m per side.",
+            "Boil each Bagel 1 minute per side.",
             "Brush Bagel tops with Egg White [1], and cover with Seasoning, if using.",
             "Bake for 23 minutes.",
         ),
@@ -358,7 +359,7 @@ val americanList = listOf(
         ),
         tags = mapOf(
             "Savory" to TagType.FLAVOUR,
-            "Appetiser" to TagType.COURSE,
+            "Appetizer" to TagType.COURSE,
             "American" to TagType.CUISINE,
             "Grilled" to TagType.TECHNIQUE,
             "Carnivorous" to TagType.CUISINE,
@@ -371,14 +372,14 @@ val americanList = listOf(
     ),
 
     Recipe(
-        title = "Chicken Rochester [Chicken French]",
+        title = "Chicken Rochester | Chicken French",
         description = "Pan-fried chicken cutlets in a rich lemon-butter sauce, often served with pasta.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("40m"),
         servings = "Serves 4",
         ingredients = listOf(
             "HEADER-Chicken",
-            "4 boneless, skinless Chicken Breasts (or 6-8 Chicken Cutlets)",
+            "4 Chicken Breasts (8 Chicken Cutlets)",
             "1 large Egg",
             "1 Tbsp Milk",
             "0.25 Tsp Salt",
@@ -427,10 +428,9 @@ val americanList = listOf(
             "Tangy" to TagType.FLAVOUR,
             "Creamy" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
-            "Garlic" to TagType.FLAVOUR, //Onion is in the garlic family
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.chicken_rochester, // Replace with your image resource
     ),
 
     Recipe(
@@ -440,12 +440,12 @@ val americanList = listOf(
         cookTime = Duration.parse("15m"),
         servings = "Makes 3 Personal Pizzas",
         ingredients = listOf(
-            "3 - 3.5 cups White Flour (All-Purpose or Semolina)",
-            "3 - 3.5 cups Whole-Wheat Flour",
-            "2 - 2.33 cups Water",
-            "0.25 cup Olive Oil",
-            "0.25 cup Honey",
-            "0.25 cup Yeast (4 Tbsp) (Quick or Regular)",
+            "3 Cups White Flour (All-Purpose or Semolina)",
+            "3 Cups Whole-Wheat Flour",
+            "2 Cups Water",
+            "0.25 Cup Olive Oil",
+            "0.25 Cup Honey",
+            "0.25 Cup Yeast (4 Tbsp) (Quick or Regular)",
             "1 Tsp Salt",
             "1 Tsp Pepper",
             "Pizza Sauce (Sweet and Garlicky is traditional)",
@@ -456,8 +456,8 @@ val americanList = listOf(
         instructions = listOf(
             "Preheat oven with pizza stone to 500+ degrees F.",
             "Follow instructions to activate Yeast [0.25 cup], if any.",
-            "In a very large bowl, mix all of the dry ingredients (White Flour [3-3.5 cups], Whole-Wheat Flour [3-3.5 cups], Salt [1 Tsp], Pepper [1 Tsp], dry Yeast [0.25 cup]) together well.",
-            "In a separate bowl, mix together the wet ingredients, minus the Honey [0.25 cup] (Water [2-2.33 cups], Olive Oil [0.25 cup], activated Yeast [0.25 cup]).",
+            "In a very large bowl, mix all of the dry ingredients (White Flour [3 cups], Whole-Wheat Flour [3 cups], Salt [1 Tsp], Pepper [1 Tsp], dry Yeast [0.25 cup]) together well.",
+            "In a separate bowl, mix together the wet ingredients, minus the Honey [0.25 cup] (Water [2 cups], Olive Oil [0.25 cup], activated Yeast [0.25 cup]).",
             "While mixing, combine the wet and dry ingredients.",
             "Add the Honey [0.25 cup].",
             "Continue to mix (preferably with a dough hook) for 7-10 minutes. If needed, also knead by hand (like any other bread). The dough should be firm and not stick to your fingers.",
@@ -473,7 +473,6 @@ val americanList = listOf(
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
-            "Pizza" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,
             "Sweet" to TagType.FLAVOUR,

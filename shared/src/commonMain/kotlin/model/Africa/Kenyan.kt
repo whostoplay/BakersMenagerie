@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.kuku_no_nazi
 import kotlin.time.Duration
 
 val kenyanList = listOf(
@@ -61,6 +62,6 @@ val kenyanList = listOf(
             "Garlic" to TagType.FLAVOUR,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.kuku_no_nazi, // Replace with your image resource
     )
 )
