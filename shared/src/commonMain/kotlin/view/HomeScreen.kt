@@ -1,5 +1,6 @@
 package view
 
+import DisplayManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,12 +22,9 @@ fun HomeScreen(
     onGo: () -> Unit,
     onSurprise: () -> Unit,
     onClose: () -> Unit,
-    isLarge: Boolean,
-    isWebApp: Boolean,
-    needsBackButton: Boolean,
 ) {
     val text = "Recipes"
-    HeaderText(text, onGo, onSurprise, onClose, isLarge, isWebApp, needsBackButton)
+    HeaderText(text, onGo, onSurprise, onClose)
 }
 
 @Composable
@@ -35,14 +33,19 @@ fun HeaderText(
     onGo: () -> Unit,
     onSurprise: () -> Unit,
     onClose: () -> Unit,
-    isLarge: Boolean,
-    isWebApp: Boolean,
-    needsBackButton: Boolean,
 ) {
 
-    val header = if(isLarge)  MaterialTheme.typography.h1 else MaterialTheme.typography.h2
-    val lowHead = if(isLarge) MaterialTheme.typography.h3 else MaterialTheme.typography.h4
+    val header = when(DisplayManager.size){
+        Size.Small -> MaterialTheme.typography.h2
+        Size.Medium -> MaterialTheme.typography.h2
+        Size.Large -> MaterialTheme.typography.h1
+    }
 
+    val lowHead = when(DisplayManager.size) {
+        Size.Small -> MaterialTheme.typography.h4
+        Size.Medium -> MaterialTheme.typography.h4
+        Size.Large -> MaterialTheme.typography.h3
+    }
 
     Box(
         modifier = Modifier
@@ -74,7 +77,7 @@ fun HeaderText(
             ) {
                 Text(text = text)
             }
-            if(isWebApp)
+            if(DisplayManager.device == Device.Web)
             {
                 Button(
                     modifier = Modifier.padding(12.dp),
@@ -83,7 +86,7 @@ fun HeaderText(
                     Text("Surprise Me!")
                 }
             }
-            if(needsBackButton)
+            if(DisplayManager.device == Device.Desktop)
             {
                 Button(modifier = Modifier.padding(12.dp),
                     onClick = onClose

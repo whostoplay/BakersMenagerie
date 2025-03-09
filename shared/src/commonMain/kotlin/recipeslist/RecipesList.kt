@@ -1,5 +1,8 @@
 package recipeslist
 
+import Device
+import DisplayManager
+import Orientation
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -29,8 +32,6 @@ import model.Recipe
 fun RecipesListScreen(
     items: List<Recipe>,
     onClick: (recipe: Recipe) -> Unit,
-    isLarge: Boolean,
-    isPortrait: Boolean,
 ) {
     Box(
         modifier = Modifier.fillMaxSize()
@@ -44,7 +45,7 @@ fun RecipesListScreen(
             LazyVerticalGrid(
                 state = listState, columns = GridCells.Adaptive(minSize = 400.dp)
             ) {
-                if (isLarge.not())
+                if (DisplayManager.device == Device.Android)
                     item {
                         Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
                     }
@@ -57,7 +58,18 @@ fun RecipesListScreen(
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
-                                items.size > if (isLarge && isPortrait.not()) 40 else 20
+                                items.size > when(DisplayManager.size) {
+
+                                    Size.Small -> 20
+
+                                    Size.Medium ->
+                                        if (DisplayManager.orientation == Orientation.Portrait) 20
+                                        else 50
+
+                                    Size.Large ->
+                                        if (DisplayManager.orientation == Orientation.Portrait) 30
+                                        else 70
+                                }
                             )
                         }
                     )

@@ -1,5 +1,7 @@
 package view
 
+import DisplayManager
+import Orientation
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,9 +33,7 @@ import model.TagType
 @Composable
 fun BookShelf(
     onClick: (String) -> Unit,
-    isLarge: Boolean,
     tags: Map<String, TagType>,
-    isPortrait: Boolean
 ) {
     Box(
         modifier = Modifier
@@ -46,7 +46,11 @@ fun BookShelf(
             verticalArrangement = Arrangement.Center,
         ) {
 
-            Spacer(modifier = Modifier.weight(if(isLarge) .5f else .05f))
+            Spacer(modifier = Modifier.weight(when(DisplayManager.size){
+                Size.Small -> .05f
+                Size.Medium -> .1f
+                Size.Large -> .5f
+            }))
 
             Text(text = "What Do You Want To Cook Today?", textAlign = TextAlign.Center)
 
@@ -60,11 +64,15 @@ fun BookShelf(
                     Text("Anything!")
                 }
             }
-            Spacer(modifier = Modifier.weight(if(isLarge) .5f else .05f))
+            Spacer(modifier = Modifier.weight(when(DisplayManager.size){
+                Size.Small -> .05f
+                Size.Medium -> .1f
+                Size.Large -> .5f
+            } ))
 
             for (type in tags.values.toSet().toList().sorted()) // get all unique tag types
             {
-                var show by remember { mutableStateOf(isLarge) }
+                var show by remember { mutableStateOf(DisplayManager.orientation == Orientation.Landscape) }
 
                 Box(modifier = Modifier.weight(if(show) 1f else .1f)) {
                     Column {
@@ -72,7 +80,7 @@ fun BookShelf(
                             tags.filterValues { it == type }.keys.toList() // get list of all keys that have this value
                         list = list.sorted()
 
-                        if(isLarge.not()) {
+                        if(DisplayManager.size == Size.Small) {
                             Row {
                                 Text(
                                     "Cook By ".plus(type.name),
@@ -89,9 +97,9 @@ fun BookShelf(
 
                         if(show) {
                             LazyVerticalGrid(
-                                columns = GridCells.Fixed(if (isPortrait.not()) 8 else 2),
+                                columns = GridCells.Fixed(if (DisplayManager.orientation == Orientation.Landscape) 8 else 2),
                                 state = listState,
-                                modifier = Modifier.width(if (isPortrait.not()) 1200.dp else 350.dp)
+                                modifier = Modifier.width(if (DisplayManager.orientation == Orientation.Landscape) 1200.dp else 350.dp)
                             ) {
                                 items(list.size) { item ->
                                     val tag = list[item]

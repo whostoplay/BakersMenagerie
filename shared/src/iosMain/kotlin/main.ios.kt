@@ -30,5 +30,5 @@ fun MainViewController() =
                 job.cancel()
             }
         }
-        App(sensorManager, onClose = {})
+        App(onClose = {})
     }

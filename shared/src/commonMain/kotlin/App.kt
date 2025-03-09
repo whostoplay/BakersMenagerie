@@ -61,12 +61,7 @@ enum class RecipeAppScreen {
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun App(
-    sensorManager: SensorManager?,
     onClose: () -> Unit = {},
-    isPortrait: Boolean = true,        //Useful for anything with fixed rows, determines if using RecipeDetailPortrait / RecipeDetailLandscape
-    needsBackButton: Boolean = false,   //Desktop and Web need back buttons, Android it is built in
-    isLarge: Boolean = false,           //Useful for determining text scaling
-    isWebApp: Boolean = false           //Web app filtering isn't working, so this just disables that for now
 ) {
 
     val navController = rememberNavController()
@@ -169,7 +164,7 @@ fun App(
                                 value = search,
                                 label = "Search ".plus(book),
                                 modifier = Modifier
-                                    .width(if (isLarge || isPortrait.not()) 400.dp else 250.dp)
+                                    .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
                                     .align(Alignment.CenterVertically)
                             ) {
                                 search = it
@@ -178,8 +173,6 @@ fun App(
                             Spacer(modifier = Modifier.weight(1f))
 
                             MainDropDown(
-                                isLarge = isLarge,
-                                isWebApp = isWebApp,
                                 andOr = returnAnyMatch,
                                 theme = theme,
                                 sortBy = sortBy,
@@ -207,7 +200,7 @@ fun App(
                                 }
                             }
                         }
-                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                    if(DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
                         Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
                     }
 
@@ -222,11 +215,8 @@ fun App(
                             searchBar = false
                             HomeScreen(
                                 onClose = onClose,
-                                needsBackButton = needsBackButton,
-                                isLarge = isLarge,
-                                isWebApp = isWebApp,
                                 onGo = {
-                                    if(isWebApp)
+                                    if(DisplayManager.device == Device.Web)
                                         navController.navigate(RecipeAppScreen.List.name)
                                     else
                                         navController.navigate("BookShelf")
@@ -241,8 +231,6 @@ fun App(
                         {
                             searchBar = false
                             BookShelf(
-                                isPortrait = isPortrait,
-                                isLarge = isLarge,
                                 tags = recipeTags,
                                 onClick = { lockedTag ->
                                     book = lockedTag
@@ -256,12 +244,10 @@ fun App(
                             )
                         }
                         composable(route = RecipeAppScreen.List.name) {
-                            if(isWebApp.not())
+                            if(DisplayManager.device != Device.Web)
                                 searchBar = true
 
                             RecipesListScreen(
-                                isPortrait = isPortrait,
-                                isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
@@ -276,10 +262,6 @@ fun App(
                             searchBar = false
                             getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
                                 RecipeDetails(
-                                    isLarge = isLarge,
-                                    isPortrait = isPortrait,
-                                    isWebApp = isWebApp,
-                                    sensorManager = sensorManager,
                                     navController = navController,
                                     recipe = it1,
                                     goBack = {

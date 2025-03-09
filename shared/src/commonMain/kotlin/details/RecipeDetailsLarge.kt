@@ -55,16 +55,9 @@ import view.RecipeScaleSlider
 fun RecipeDetailsLarge(
     recipe: Recipe,
     goBack: () -> Unit,
-    sensorManager: SensorManager?,
     navController: NavHostController,
 ) {
-    val sensorDataLive = remember { mutableStateOf(SensorData(0.0f, 0.0f)) }
 
-    sensorManager?.registerListener(object : Listener {
-        override fun onUpdate(sensorData: SensorData) {
-            sensorDataLive.value = sensorData
-        }
-    })
 
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {

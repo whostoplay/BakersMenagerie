@@ -64,7 +64,7 @@ fun RecipeListItem(
                         modifier = Modifier.fillMaxHeight().padding(16.dp).fillMaxWidth(0.55f),
                         verticalAlignment = Alignment.Bottom
                     ) {
-                        Column(modifier = Modifier.align(if (largeList) Alignment.Top else Alignment.Bottom)) {
+                        Column(modifier = Modifier.align(if (largeList) Alignment.CenterVertically else Alignment.Bottom)) {
                             Text(
                                 text = recipe.title,
                                 style = if(largeList)MaterialTheme.typography.bodyLarge else MaterialTheme.typography.headlineMedium,
