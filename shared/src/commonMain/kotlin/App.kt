@@ -62,9 +62,12 @@ enum class RecipeAppScreen {
 @Composable
 fun App(
     sensorManager: SensorManager?,
-    onClose: () -> Unit,
-    isLarge: Boolean = false,
-    isWebApp: Boolean = false) {
+    onClose: () -> Unit = {},
+    isPortrait: Boolean = true,        //Useful for anything with fixed rows, determines if using RecipeDetailPortrait / RecipeDetailLandscape
+    needsBackButton: Boolean = false,   //Desktop and Web need back buttons, Android it is built in
+    isLarge: Boolean = false,           //Useful for determining text scaling
+    isWebApp: Boolean = false           //Web app filtering isn't working, so this just disables that for now
+) {
 
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Auto) }
@@ -168,7 +171,7 @@ fun App(
                                 value = search,
                                 label = "Search ".plus(book),
                                 modifier = Modifier
-                                    .width(if (isLarge) 400.dp else 250.dp)
+                                    .width(if (isLarge || isPortrait.not()) 400.dp else 250.dp)
                                     .align(Alignment.CenterVertically)
                             ) {
                                 search = it
@@ -178,6 +181,7 @@ fun App(
 
                             MainDropDown(
                                 isLarge = isLarge,
+                                isWebApp = isWebApp,
                                 andOr = returnAnyMatch,
                                 theme = theme,
                                 sortBy = sortBy,
@@ -221,7 +225,10 @@ fun App(
                         {
                             searchBar = false
                             HomeScreen(
+                                onClose = onClose,
+                                needsBackButton = needsBackButton,
                                 isLarge = isLarge,
+                                isWebApp = isWebApp,
                                 onGo = {
                                     if(isWebApp)
                                         navController.navigate(RecipeAppScreen.List.name)
@@ -232,13 +239,13 @@ fun App(
                                     currentRecipe = filteredItems.random()
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                 },
-                                isWebApp = isWebApp
                             )
                         }
                         composable(route = "BookShelf")
                         {
                             searchBar = false
                             BookShelf(
+                                isPortrait = isPortrait,
                                 isLarge = isLarge,
                                 tags = recipeTags,
                                 onClick = { lockedTag ->
@@ -257,6 +264,7 @@ fun App(
                                 searchBar = true
 
                             RecipesListScreen(
+                                isPortrait = isPortrait,
                                 isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
@@ -273,6 +281,7 @@ fun App(
                             getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
                                 RecipeDetails(
                                     isLarge = isLarge,
+                                    isPortrait = isPortrait,
                                     isWebApp = isWebApp,
                                     sensorManager = sensorManager,
                                     navController = navController,

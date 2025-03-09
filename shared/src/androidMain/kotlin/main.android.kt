@@ -34,5 +34,9 @@ fun MainView(isLargeScreen: Boolean = false) {
         }
     }
 
-    App(sensorManager, isLarge = isLargeScreen, onClose = {})
+    //The apk is our default use case so you don't need to fill much in
+    App(
+        sensorManager,
+        isLarge = isLargeScreen, //AndroidTV and Android Auto use large screen.
+    )
 }
