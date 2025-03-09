@@ -34,6 +34,7 @@ fun MainDropDown(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
+    isWebApp: Boolean,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -83,10 +84,11 @@ fun MainDropDown(
                     onClick = onBack
                 )
 
-                DropdownMenuItem(
-                    text = { Text("Close app") },
-                    onClick = onClose
-                )
+                if (isWebApp.not())
+                    DropdownMenuItem(
+                        text = { Text("Close app") },
+                        onClick = onClose
+                    )
             }
         }
     }

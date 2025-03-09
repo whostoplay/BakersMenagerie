@@ -21,8 +21,9 @@ fun RecipeDetails(
     isLarge: Boolean,
     isWebApp: Boolean,
     navController: NavHostController,
+    isPortrait: Boolean,
 ) {
-    if (isLarge) RecipeDetailsLarge(
+    if (isLarge && isPortrait.not()) RecipeDetailsLarge(
         recipe = recipe,
         goBack = goBack,
         sensorManager = sensorManager,

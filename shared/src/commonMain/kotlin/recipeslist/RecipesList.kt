@@ -30,6 +30,7 @@ fun RecipesListScreen(
     items: List<Recipe>,
     onClick: (recipe: Recipe) -> Unit,
     isLarge: Boolean,
+    isPortrait: Boolean,
 ) {
     Box(
         modifier = Modifier.fillMaxSize()
@@ -56,7 +57,7 @@ fun RecipesListScreen(
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
-                                items.size > if (isLarge) 40 else 20
+                                items.size > if (isLarge && isPortrait.not()) 40 else 20
                             )
                         }
                     )

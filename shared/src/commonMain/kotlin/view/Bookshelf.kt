@@ -32,7 +32,8 @@ import model.TagType
 fun BookShelf(
     onClick: (String) -> Unit,
     isLarge: Boolean,
-    tags: Map<String, TagType>
+    tags: Map<String, TagType>,
+    isPortrait: Boolean
 ) {
     Box(
         modifier = Modifier
@@ -88,9 +89,9 @@ fun BookShelf(
 
                         if(show) {
                             LazyVerticalGrid(
-                                columns = GridCells.Fixed(if (isLarge) 8 else 2),
+                                columns = GridCells.Fixed(if (isPortrait.not()) 8 else 2),
                                 state = listState,
-                                modifier = Modifier.width(if (isLarge) 1200.dp else 350.dp)
+                                modifier = Modifier.width(if (isPortrait.not()) 1200.dp else 350.dp)
                             ) {
                                 items(list.size) { item ->
                                     val tag = list[item]
