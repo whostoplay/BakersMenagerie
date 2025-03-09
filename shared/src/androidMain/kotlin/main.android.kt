@@ -10,7 +10,7 @@ import sensor.SensorDataManager
 import sensor.SensorManagerImpl
 
 @Composable
-fun MainView(isLargeScreen: Boolean = false) {
+fun MainView() {
 
     val sensorManager = SensorManagerImpl()
 
@@ -33,10 +33,5 @@ fun MainView(isLargeScreen: Boolean = false) {
             job.cancel()
         }
     }
-
-    //The apk is our default use case so you don't need to fill much in
-    App(
-        sensorManager,
-        isLarge = isLargeScreen, //AndroidTV and Android Auto use large screen.
-    )
+    App()
 }

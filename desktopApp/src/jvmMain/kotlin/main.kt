@@ -1,3 +1,4 @@
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
@@ -7,14 +8,27 @@ import androidx.compose.ui.window.rememberWindowState
 fun main() = application {
 
     val windowState = rememberWindowState(placement = WindowPlacement.Fullscreen)
-    val portrait = windowState.size.height > windowState.size.width
-    val isLarge = windowState.size.width > 1800.dp
+
+    DisplayManager.device = Device.Desktop
+
+    DisplayManager.orientation = when(windowState.size.height > windowState.size.width) {
+        true -> Orientation.Portrait
+        false -> Orientation.Landscape
+    }
+
+    val smallAxis = when (DisplayManager.orientation) {
+        Orientation.Portrait -> windowState.size.width
+        Orientation.Landscape -> windowState.size.height
+    }
+
+    DisplayManager.size = when (smallAxis) {
+        in Dp.Hairline..600.dp -> Size.Small
+        in 601.dp..1240.dp -> Size.Medium
+        else -> Size.Large
+    }
     
     Window(title = "Baker's Menagerie", onCloseRequest = ::exitApplication, state = windowState) {
-        MainView(
-            isLarge = isLarge,
-            portrait = portrait,
-        ){
+        MainView{
             exitApplication()
         }
     }

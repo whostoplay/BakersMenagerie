@@ -1,5 +1,7 @@
 package view
 
+import Device
+import DisplayManager
 import SortBy
 import Theme
 import androidx.compose.foundation.layout.Box
@@ -22,7 +24,6 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun MainDropDown(
-    isLarge: Boolean,
     andOr: Boolean,
     descending: Boolean,
     theme: Theme,
@@ -36,7 +37,6 @@ fun MainDropDown(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
-    isWebApp: Boolean,
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -85,20 +85,24 @@ fun MainDropDown(
                 text = { Text("Random Filtered Recipe") },
                 onClick = onRandom
             )
-            if (isLarge) {
+            when(DisplayManager.device) {
 
-                HorizontalDivider()
+                Device.Android -> {}
+                Device.Web, Device.Desktop ->
+                 {
+                    HorizontalDivider()
 
-                DropdownMenuItem(
-                    text = { Text("Go Back") },
-                    onClick = onBack
-                )
-
-                if (isWebApp.not())
                     DropdownMenuItem(
-                        text = { Text("Close app") },
-                        onClick = onClose
+                        text = { Text("Go Back") },
+                        onClick = onBack
                     )
+
+                    if (DisplayManager.device == Device.Desktop)
+                        DropdownMenuItem(
+                            text = { Text("Close app") },
+                            onClick = onClose
+                        )
+                }
             }
         }
     }

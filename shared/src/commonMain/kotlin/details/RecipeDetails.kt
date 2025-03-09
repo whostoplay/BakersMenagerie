@@ -1,5 +1,7 @@
 package details
 
+import DisplayManager
+import Orientation
 import RecipeDetailsLarge
 import RecipeDetailsSmall
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -17,23 +19,16 @@ import sensor.SensorManager
 fun RecipeDetails(
     recipe: Recipe,
     goBack: () -> Unit,
-    sensorManager: SensorManager?,
-    isLarge: Boolean,
-    isWebApp: Boolean,
     navController: NavHostController,
-    isPortrait: Boolean,
 ) {
-    if (isLarge && isPortrait.not()) RecipeDetailsLarge(
+    if (DisplayManager.size == Size.Large && DisplayManager.orientation == Orientation.Landscape) RecipeDetailsLarge(
         recipe = recipe,
         goBack = goBack,
-        sensorManager = sensorManager,
         navController = navController,
     )
     else RecipeDetailsSmall(
         recipe = recipe,
         goBack = goBack,
-        sensorManager = sensorManager,
-        isWebApp = isWebApp,
         navController = navController,
     )
 }
