@@ -57,8 +57,6 @@ fun RecipeDetailsLarge(
     goBack: () -> Unit,
     navController: NavHostController,
 ) {
-
-
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(
@@ -70,7 +68,6 @@ fun RecipeDetailsLarge(
             override fun onPostScroll(
                 consumed: Offset, available: Offset, source: NestedScrollSource
             ): Offset {
-                val delta = available.y
                 return super.onPostScroll(consumed, available, source)
             }
 
