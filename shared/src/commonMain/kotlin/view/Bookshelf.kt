@@ -42,7 +42,7 @@ fun BookShelf(
     Box(
         modifier = Modifier
     ) {
-        val scrollState = rememberScrollState()
+
         Column(
             modifier = Modifier
                 .padding(top = 10.dp)
