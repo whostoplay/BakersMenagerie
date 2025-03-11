@@ -135,17 +135,22 @@ fun RecipeDetailsLarge(
                         ) { slider = it}
 
                         Row {
-                            Column(modifier = Modifier.weight(.5f)) {
-                                Box(modifier = Modifier.padding(32.dp)) {
-                                    Image(
-                                        painter = painterResource(recipe.image),
-                                        contentDescription = null,
-                                        modifier = Modifier.aspectRatio(1f).align(Alignment.Center)
-                                            .padding(16.dp)
-                                            .size(400.dp).clip(CircleShape)
-                                    )
+
+                            if(DisplayManager.size == Size.Large) {
+                                Column(modifier = Modifier.weight(.5f)) {
+                                    Box(modifier = Modifier.padding(32.dp)) {
+                                        Image(
+                                            painter = painterResource(recipe.image),
+                                            contentDescription = null,
+                                            modifier = Modifier.aspectRatio(1f)
+                                                .align(Alignment.Center)
+                                                .padding(16.dp)
+                                                .size(400.dp).clip(CircleShape)
+                                        )
+                                    }
                                 }
                             }
+
                             Column(modifier = Modifier.weight(.5f)) {
                                 ingredientsHeader(recipe)
                                 LazyColumn(
