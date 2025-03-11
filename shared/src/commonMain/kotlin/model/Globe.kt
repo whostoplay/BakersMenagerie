@@ -83,7 +83,7 @@ private object NorthAmericaRecipes {
     private val mexicanRecipes = mexicanList
     private val jamaicanRecipes = jamaicanList
 
-    private val SCPBPRecipes = SCPBP
+      private val SCPBPRecipes = SCPBP
     private val everythingRecipe = everythingSeasoning
     private val remouladeRecipe = remouladeSauce
     private val burntMisoRecipe = burntMiso
