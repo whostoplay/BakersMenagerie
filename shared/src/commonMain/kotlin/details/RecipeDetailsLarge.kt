@@ -207,7 +207,7 @@ fun BackButton(goBack: () -> Unit, isLarge: Boolean) {
             if(isLarge) {
                 Spacer(Modifier.padding(start = 8.dp))
                 Text(
-                    text = "Back to Recipes",
+                    text = "Back to Recipes ",
                     style = MaterialTheme.typography.headlineSmall,
                     color = Color.White
                 )
