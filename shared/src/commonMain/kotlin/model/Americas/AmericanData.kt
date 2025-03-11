@@ -230,7 +230,7 @@ val americanList = listOf(
         description = "Spicy Chicken Cutlets on a Pretzel Bun with Bacon, Muenster, Beer Cheese, and Onion Tangles. See Linked Recipes for Ingredients. Cook/Prep Times assume you've already started the pretzel dough rising.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("20m"),
-        servings = "Makes Six Sandwiches",
+        servings = "Makes 6 Sandwiches",
         ingredients = listOf(
             "6 Pretzel Buns (Recipe Included)",
             "6 Chicken Cutlets (Recipe Included)",

@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.burnt_miso
 import kotlin.time.Duration
 
 val burntMiso = Recipe(
@@ -11,6 +12,7 @@ title = "Burnt Miso",
 description = "Bitter and Sweet, Burnt Miso adds a complex layer to Umami dishes.",
 prepTime = Duration.parse("5m"),
 cookTime = Duration.parse("30m"),
+    servings =  "Literally Enough Though",
 ingredients = listOf(
 "Miso Paste"
 ),
@@ -28,5 +30,5 @@ tags = mapOf(
 "Baked" to TagType.TECHNIQUE,
 "Vegan" to TagType.CUISINE,
 ),
-image = Res.drawable._10_strawberries
+image = Res.drawable.burnt_miso
 )
