@@ -1,6 +1,7 @@
 package details
 
 import AnimateInEffect
+import DisplayManager
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -22,9 +24,9 @@ import model.Recipe
 
 
 @Composable
-fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
+fun recipeHeader(recipe: Recipe, slider: Float)
 {
-    if(isLarge) {
+    if(DisplayManager.size == Size.Large || DisplayManager.size == Size.Medium) {
         SelectionContainer {
             Text(
                 text = recipe.title,
@@ -37,7 +39,11 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
 
     Text(
         text = recipe.description,
-        style = if(isLarge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyMedium,
+        style = when(DisplayManager.size) {
+            Size.Small -> MaterialTheme.typography.bodyMedium
+            Size.Medium -> MaterialTheme.typography.headlineSmall
+            Size.Large -> MaterialTheme.typography.headlineMedium
+        },
         modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
     )
 
@@ -47,8 +53,11 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
         items(tags.size) { item ->
             Text(text = tags[item].plus( if(item == tags.size - 1) "" else ","),
                 fontStyle = FontStyle.Italic,
-                style = if(isLarge) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodySmall,
-
+                style = when(DisplayManager.size) {
+                    Size.Small ->  MaterialTheme.typography.bodySmall
+                    Size.Medium -> MaterialTheme.typography.bodyLarge
+                    Size.Large -> MaterialTheme.typography.headlineSmall
+                }
             )
             Spacer(modifier = Modifier.width(3.dp))
         }
@@ -57,26 +66,35 @@ fun recipeHeader(recipe: Recipe, isLarge: Boolean, slider: Float)
     Row {
         Text(
             text = "Prep Time: ".plus(recipe.prepTime.toString()),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+            style = DetailsTextStyle(),
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
             text = "Cook Time: ".plus(recipe.cookTime.toString()),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+            style = DetailsTextStyle(),
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
     }
     Row {
         Text(
             text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+            style = DetailsTextStyle(),
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
         Text(
             text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
-            style = if(isLarge) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+            style = DetailsTextStyle(),
             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
         )
+    }
+}
+
+@Composable
+fun DetailsTextStyle() : TextStyle {
+    return when(DisplayManager.size) {
+        Size.Small -> MaterialTheme.typography.bodyMedium
+        Size.Medium -> MaterialTheme.typography.bodyMedium
+        Size.Large -> MaterialTheme.typography.bodyLarge
     }
 }
 

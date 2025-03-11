@@ -99,7 +99,7 @@ fun RecipeDetailsLarge(
                     Column(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
-                        recipeHeader(recipe, true, slider)
+                        recipeHeader(recipe, slider)
 
                         if(recipe.linkedRecipes.isNotEmpty())
                         {
