@@ -27,6 +27,8 @@ fun MainDropDown(
     descending: Boolean,
     theme: Theme,
     sortBy: SortBy,
+    helpUs: Boolean,
+    onHelp: () -> Unit,
     onTag: () -> Unit,
     onSortBy: () -> Unit,
     onDesc: () -> Unit,
@@ -66,6 +68,14 @@ fun MainDropDown(
             DropdownMenuItem(
                 text = { Text(text = "Sort Order: ".plus(if(descending)"DESC" else "ASC")) },
                 onClick = onDesc
+            )
+
+
+            DropdownMenuItem(
+                text = {
+                    Text(text = "Help Us Improve! Show Only Recipes with Missing Info?: ".plus(helpUs.toString()))
+                     },
+                onClick = onHelp
             )
 
             HorizontalDivider()

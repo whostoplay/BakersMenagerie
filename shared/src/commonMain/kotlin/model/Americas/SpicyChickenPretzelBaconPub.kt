@@ -3,7 +3,7 @@ package model.Americas
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
-import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.SCPBP
 import kotlin.time.Duration
 
 
@@ -43,7 +43,7 @@ val SCPBP = listOf(
             "Bread" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.SCPBP,
     ),
     Recipe(
         title = "Spicy Chicken Cutlets",
@@ -76,7 +76,7 @@ val SCPBP = listOf(
             "Fried" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.SCPBP,
     ),
     Recipe(
         title = "Beer Cheese",
@@ -113,7 +113,7 @@ val SCPBP = listOf(
             "Condiment" to TagType.COURSE,
             "Tangy" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.SCPBP,
     ),
     Recipe(
         title = "Onion Tangles",
@@ -142,6 +142,6 @@ val SCPBP = listOf(
             "Deep Fried" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.SCPBP,
     ),
 )

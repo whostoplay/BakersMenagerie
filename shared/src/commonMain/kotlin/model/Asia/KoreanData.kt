@@ -41,7 +41,8 @@ val koreanList = listOf(
         ),
         image = Res.drawable.oi_muchim,
         cookTime = Duration.ZERO,
-        prepTime = Duration.parse("30m")
+        prepTime = Duration.parse("30m"),
+        servings = "Makes about 3 Servings",
     ),
 
     Recipe(
