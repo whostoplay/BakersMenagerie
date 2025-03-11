@@ -17,7 +17,7 @@ fun RecipeDetails(
     goBack: () -> Unit,
     navController: NavHostController,
 ) {
-    if (DisplayManager.size == Size.Large && DisplayManager.orientation == Orientation.Landscape)
+    if ((DisplayManager.size == Size.Large && DisplayManager.orientation == Orientation.Landscape) || DisplayManager.size == Size.Medium && DisplayManager.orientation == Orientation.Landscape)
         RecipeDetailsLarge(
             recipe = recipe,
             goBack = goBack,

@@ -1,4 +1,5 @@
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
@@ -7,7 +8,12 @@ import androidx.compose.ui.window.rememberWindowState
 
 fun main() = application {
 
-    val windowState = rememberWindowState(placement = WindowPlacement.Fullscreen)
+    val windowState = rememberWindowState(
+        placement = WindowPlacement.Fullscreen,
+        size = DpSize(3200.dp,1800.dp)
+        )
+
+    
 
     DisplayManager.device = Device.Desktop
 

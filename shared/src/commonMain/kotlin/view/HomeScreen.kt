@@ -51,9 +51,10 @@ fun HeaderText(
         modifier = Modifier
             .fillMaxSize()
     ) {
+        Spacer(modifier = Modifier.fillMaxWidth())
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .padding(top = 10.dp)
                 .align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally,

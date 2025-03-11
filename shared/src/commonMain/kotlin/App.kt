@@ -31,7 +31,6 @@ import details.RecipeDetails
 import model.Recipe
 import model.TagType
 import recipeslist.RecipesListScreen
-import sensor.SensorManager
 import ui.theme.MainTheme
 import view.BookShelf
 import view.FilterCard
