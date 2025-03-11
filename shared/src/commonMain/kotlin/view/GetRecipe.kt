@@ -42,7 +42,7 @@ fun getFilteredRecipeList(
         fuzzyPartialMatch(
             it.title.lowercase(),
             search.lowercase(),
-            2
+            3
         )
     }
 
