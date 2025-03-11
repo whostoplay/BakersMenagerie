@@ -5,6 +5,7 @@ import model.Africa.sengaleseList
 import model.Americas.SCPBP
 import model.Americas.americanList
 import model.Americas.brazilianList
+import model.Americas.burntMiso
 import model.Americas.everythingSeasoning
 import model.Americas.jamaicanList
 import model.Americas.mexicanList
@@ -85,6 +86,7 @@ private object NorthAmericaRecipes {
     private val SCPBPRecipes = SCPBP
     private val everythingRecipe = everythingSeasoning
     private val remouladeRecipe = remouladeSauce
+    private val burntMisoRecipe = burntMiso
 
     fun getAllRecipes() : List<Recipe> {
         return americanRecipes +
@@ -92,7 +94,8 @@ private object NorthAmericaRecipes {
                 SCPBPRecipes +
                 everythingRecipe +
                 remouladeRecipe +
-                jamaicanRecipes
+                jamaicanRecipes +
+                burntMisoRecipe
     }
 }
 
