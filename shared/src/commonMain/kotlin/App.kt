@@ -207,7 +207,7 @@ fun App(
                                 }
                             }
                         }
-                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty() || true))
                         Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
                     }
 

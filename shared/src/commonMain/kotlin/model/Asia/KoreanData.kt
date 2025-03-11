@@ -167,7 +167,8 @@ val koreanList = listOf(
         ),
         prepTime = Duration.parse("40m"),
         cookTime = Duration.parse("15m"),
-        image = Res.drawable.Buldak
+        image = Res.drawable.Buldak,
+        servings = "Serves 2-3",
     ),
 
     Recipe(

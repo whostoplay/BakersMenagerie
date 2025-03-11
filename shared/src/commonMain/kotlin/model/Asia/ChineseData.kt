@@ -257,6 +257,7 @@ val chineseList = listOf(
             "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.kung_pao,
+        servings = "Serves 4",
     ),
 
     Recipe(

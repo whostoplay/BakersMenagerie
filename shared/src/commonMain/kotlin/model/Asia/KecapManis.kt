@@ -3,7 +3,7 @@ package model.Asia
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
-import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.kecap_manis
 import kotlin.time.Duration
 
 val kecapManis = Recipe(
@@ -37,5 +37,5 @@ val kecapManis = Recipe(
         "Condiment" to TagType.COURSE
     ),
     servings = "About 1 Cup",
-    image = Res.drawable._10_strawberries
+    image = Res.drawable.kecap_manis
 )
