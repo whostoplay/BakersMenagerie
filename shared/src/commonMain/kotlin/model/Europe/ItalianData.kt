@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Pesto
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.assassins_pasta
 import recipeappkmp.shared.generated.resources.cacciatore
 import recipeappkmp.shared.generated.resources.chicken_parmesan
 import kotlin.time.Duration
@@ -118,7 +119,7 @@ val italianList = listOf(
             "Pan Fried" to TagType.TECHNIQUE,
             "Burnt" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.assassins_pasta,
     ),
     Recipe(
         title = "Cacio e Pepe",
