@@ -4,6 +4,7 @@ import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.burnt_garlic_chicken
 import recipeappkmp.shared.generated.resources.chicken_and_dumplings
 import recipeappkmp.shared.generated.resources.chilli_chicken
 import recipeappkmp.shared.generated.resources.kung_pao
@@ -489,7 +490,7 @@ val chineseList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Adaptable" to TagType.PROTEIN,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.burnt_garlic_chicken
     ),
 
     Recipe(

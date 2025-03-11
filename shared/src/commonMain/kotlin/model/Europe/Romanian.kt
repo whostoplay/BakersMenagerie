@@ -3,7 +3,6 @@ package model.Europe
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
-import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.ostropel
 import kotlin.time.Duration
 
