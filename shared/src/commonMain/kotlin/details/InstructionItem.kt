@@ -79,15 +79,10 @@ fun InstructionItem(
                 contentAlignment = Alignment.Center
             ) {
 
-                val style = when (DisplayManager.size) {
-                    Size.Small -> MaterialTheme.typography.displayMedium
-                    Size.Medium -> MaterialTheme.typography.displayMedium
-                    Size.Large -> MaterialTheme.typography.displayLarge
-                }
 
                 Text(
                     text = "${index + 1}",
-                    style = style.copy(
+                    style = MaterialTheme.typography.displayMedium.copy(
                         lineHeightStyle = LineHeightStyle(
                             alignment = LineHeightStyle.Alignment.Center,
                             trim = LineHeightStyle.Trim.None
