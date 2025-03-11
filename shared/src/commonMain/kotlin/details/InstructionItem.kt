@@ -5,6 +5,7 @@ package details
  * Created by abdulbasit on 25/06/2023.
  */
 
+import DisplayManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -47,11 +48,16 @@ fun InstructionItem(
                 )
         ) {
             SelectionContainer {
+
+                val style = when(DisplayManager.size) {
+                    Size.Small -> MaterialTheme.typography.bodySmall
+                    Size.Medium -> MaterialTheme.typography.bodyMedium
+                    Size.Large -> MaterialTheme.typography.bodyLarge
+                }
+
                 Text(
                     text = scaleRecipeServingsInstructions(recipe.instructions[index], slider),
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        letterSpacing = 1.2.sp,
-                    ),
+                    style = style,
                     modifier = Modifier
                         .fillMaxWidth().fillMaxHeight()
                         .padding(start = 70.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
@@ -72,16 +78,22 @@ fun InstructionItem(
                     ),
                 contentAlignment = Alignment.Center
             ) {
+
+                val style = when (DisplayManager.size) {
+                    Size.Small -> MaterialTheme.typography.displayMedium
+                    Size.Medium -> MaterialTheme.typography.displayMedium
+                    Size.Large -> MaterialTheme.typography.displayLarge
+                }
+
                 Text(
                     text = "${index + 1}",
-                    style = MaterialTheme.typography.displayMedium.copy(
+                    style = style.copy(
                         lineHeightStyle = LineHeightStyle(
                             alignment = LineHeightStyle.Alignment.Center,
                             trim = LineHeightStyle.Trim.None
                         )
                     ),
                     color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.W600,
                     modifier = Modifier.padding(5.dp).rotate(-30f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

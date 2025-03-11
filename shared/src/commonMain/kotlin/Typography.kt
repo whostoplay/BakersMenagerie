@@ -62,7 +62,7 @@ fun getTypography(fontFamily: FontFamily): Typography {
         ),
         displaySmall = TextStyle(
             fontWeight = FontWeight.Medium,
-            fontSize = 20.sp,
+            fontSize = 15.sp,
             letterSpacing = 0.15.sp,
             fontFamily = fontFamily
         ),
@@ -80,13 +80,13 @@ fun getTypography(fontFamily: FontFamily): Typography {
         ),
         bodySmall = TextStyle(
             fontWeight = FontWeight.Medium,
-            fontSize = 14.sp,
+            fontSize = 12.sp,
             letterSpacing = 1.25.sp,
             fontFamily = fontFamily
         ),
         labelSmall = TextStyle(
             fontWeight = FontWeight.Normal,
-            fontSize = 12.sp,
+            fontSize = 10.sp,
             letterSpacing = 0.4.sp,
             fontFamily = fontFamily
         ),
