@@ -127,7 +127,7 @@ fun App(
 
         if (show) {
             FilterCard(
-                recipeTags = recipeTags.keys.toList(),
+                recipeTags = recipeTags,
                 activeTags = tags,
             ) {
                 if(it.isEmpty())
@@ -242,10 +242,19 @@ fun App(
                         }
                         composable(route = "BookShelf")
                         {
+                            val shelfTags = mutableMapOf<String, TagType>()
+
+                            for (recipe in getRecipeList()) {
+                                for (tag in recipe.tags) {
+                                    if (!tags.contains(tag.key))
+                                        shelfTags[tag.key] = tag.value
+                                }
+                            }
+
                             searchBar = false
                             BookShelf(
                                 isLarge = isLarge,
-                                tags = recipeTags,
+                                tags = shelfTags,
                                 onClick = { lockedTag ->
                                     book = lockedTag
                                     if(book == "SURPRISE") {
