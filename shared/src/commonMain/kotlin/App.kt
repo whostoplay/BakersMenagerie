@@ -31,6 +31,7 @@ import details.RecipeDetails
 import model.Recipe
 import model.TagType
 import recipeslist.RecipesListScreen
+import sensor.SensorManager
 import ui.theme.MainTheme
 import view.BookShelf
 import view.FilterCard
@@ -100,6 +101,7 @@ fun App(
         var returnAnyMatch by remember { mutableStateOf(false) }
         var descending by remember { mutableStateOf(false) }
         val remove = remember { mutableStateListOf<String>() }
+        var helpUs by remember { mutableStateOf(false) }
 
         for (recipe in getRecipeList()) {
             for (tag in recipe.tags) {
@@ -175,6 +177,7 @@ fun App(
                                 andOr = returnAnyMatch,
                                 theme = theme,
                                 sortBy = sortBy,
+                                helpUs = helpUs,
                                 descending = descending,
                                 onClose = onClose,
                                 onBack = {navController.navigateUp()},
@@ -182,6 +185,7 @@ fun App(
                                 onSortBy = { onSortToggle.invoke() },
                                 onDesc = {descending = !descending},
                                 onTheme = { onThemeToggle.invoke() },
+                                onHelp = {helpUs = !helpUs},
                                 onRandom = {
                                     currentRecipe = filteredItems.random()
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
@@ -222,7 +226,7 @@ fun App(
                                 },
                                 onSurprise = {
                                     currentRecipe = filteredItems.random()
-                                    navController.navigate(RecipeAppScreen.Details.name)
+                                    navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                 },
                             )
                         }

@@ -6,6 +6,7 @@ import recipeappkmp.shared.generated.resources.Buldak
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import recipeappkmp.shared.generated.resources.dakkochi
+import recipeappkmp.shared.generated.resources.oi_muchim
 import kotlin.time.Duration
 
 val koreanList = listOf(
@@ -38,9 +39,10 @@ val koreanList = listOf(
             "Nutty" to TagType.FLAVOUR,
             "Tossed" to TagType.TECHNIQUE
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.oi_muchim,
         cookTime = Duration.ZERO,
-        prepTime = Duration.parse("30m")
+        prepTime = Duration.parse("30m"),
+        servings = "Makes about 3 Servings",
     ),
 
     Recipe(
@@ -165,7 +167,8 @@ val koreanList = listOf(
         ),
         prepTime = Duration.parse("40m"),
         cookTime = Duration.parse("15m"),
-        image = Res.drawable.Buldak
+        image = Res.drawable.Buldak,
+        servings = "Serves 2-3",
     ),
 
     Recipe(

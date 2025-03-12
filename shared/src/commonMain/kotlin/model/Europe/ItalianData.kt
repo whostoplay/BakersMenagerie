@@ -5,6 +5,7 @@ import model.TagType
 import recipeappkmp.shared.generated.resources.Pesto
 import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.assassins_pasta
 import recipeappkmp.shared.generated.resources.cacciatore
 import recipeappkmp.shared.generated.resources.chicken_parmesan
 import kotlin.time.Duration
@@ -118,7 +119,7 @@ val italianList = listOf(
             "Pan Fried" to TagType.TECHNIQUE,
             "Burnt" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.assassins_pasta,
     ),
     Recipe(
         title = "Cacio e Pepe",
@@ -138,8 +139,8 @@ val italianList = listOf(
         instructions = listOf(
             "Add Water [8 cups] to a Dutch oven (or stockpot wide enough to fit Spaghetti). The water will be very shallow because we want it to be very starchy. Cover and bring to a boil. Uncover and stir in Salt [1 Tsp] then add Spaghetti. Cook pasta until barely al dente (usually a few minutes less than package directions), stirring often so the Spaghetti doesn’t stick. See next step to complete while pasta is cooking.",
             "While the pasta is cooking, melt Butter [3 Tbsp] with Olive Oil [1 Tbsp] in a large skillet over medium heat. Add Pepper [1 Tsp], then cook for one minute. Set aside until pasta is done cooking.",
-            "Once pasta is al dente, reserve 1.25 cups pasta water, then drain pasta in a colander and set aside.",
-            "Slowly whisk in 1 cup reserved pasta water into the Butter off heat. Let stand 3 minutes.",
+            "Once pasta is al dente, reserve Pasta Water [.75 Cups], then drain pasta in a colander and set aside.",
+            "Slowly whisk in [.5 Cups] reserved Pasta Water into the Butter off heat. Let stand 3 minutes.",
             "Gradually whisk Cheese [1.5 cups] into Butter water a little at a time until combined. Turn heat to LOW and whisk constantly until Cheese is completely melted and smooth.",
             "Add half of the Pasta to the skillet and stir to coat. Add remaining Pasta and toss until evenly combined, adding additional pasta water if needed to loosen pasta.",
             "Taste, and season with extra Salt and Pepper if desired. Serve warm."

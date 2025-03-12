@@ -18,7 +18,7 @@ val americanList = listOf(
         description = "Southern Fried Chicken served on a Buttermilk Waffle, drenched in a hot Honey Butter.",
         ingredients = listOf(
             "8 Chicken Breasts",
-            "8 Waffles",
+            "4 Waffles",
 
             "HEADER-Buttermilk Brine",
             "2 Cups (480 mL) Buttermilk",
@@ -72,6 +72,7 @@ val americanList = listOf(
         image = Res.drawable.Chicken_And_Waffles,
         cookTime = Duration.parse("20m"),
         prepTime = Duration.parse("8h"),
+        servings = "Serves 4",
     ),
 
     Recipe(
@@ -146,32 +147,10 @@ val americanList = listOf(
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("15m"),
         image = Res.drawable.midnight_garlic_noodles,
-        servings = "Makes 2 Bowls"
-    ),
-
-    Recipe(
-        title = "Burnt Miso",
-        description = "Bitter and Sweet, Burnt Miso adds a complex layer to Umami dishes.",
-        prepTime = Duration.parse("5m"),
-        cookTime = Duration.parse("30m"),
-        ingredients = listOf(
-            "Miso Paste"
-        ),
-        instructions = listOf(
-            "Preheat oven to 400F",
-            "Spread as much Miso as you want to burn in a 1/2 inch thick layer on parchment paper on a baking sheet.",
-            "Bake for 30 Minutes or until charred.",
-            "Blend when using."
-        ),
-        tags = mapOf(
-            "American" to TagType.CUISINE,
-            "Ingredient" to TagType.COURSE,
-            "Bitter" to TagType.FLAVOUR,
-            "Sweet" to TagType.FLAVOUR,
-            "Baked" to TagType.TECHNIQUE,
-            "Vegan" to TagType.CUISINE,
-        ),
-        image = Res.drawable._10_strawberries
+        servings = "Makes 2 Bowls",
+        linkedRecipes = listOf(
+            burntMiso
+        )
     ),
 
     Recipe(
@@ -248,10 +227,10 @@ val americanList = listOf(
     
     Recipe(
         title = "Spicy Chicken Pretzel Bacon Pub Sandwich",
-        description = "Spicy Chicken Cutlets on a Pretzel Bun with Bacon, Muenster, Beer Cheese, and Onion Tangles. See Linked Recipes for Ingredients",
-        prepTime = Duration.INFINITE,
-        cookTime = Duration.INFINITE,
-        servings = "Makes Six Sandwiches",
+        description = "Spicy Chicken Cutlets on a Pretzel Bun with Bacon, Muenster, Beer Cheese, and Onion Tangles. See Linked Recipes for Ingredients. Cook/Prep Times assume you've already started the pretzel dough rising.",
+        prepTime = Duration.parse("20m"),
+        cookTime = Duration.parse("20m"),
+        servings = "Makes 6 Sandwiches",
         ingredients = listOf(
             "6 Pretzel Buns (Recipe Included)",
             "6 Chicken Cutlets (Recipe Included)",

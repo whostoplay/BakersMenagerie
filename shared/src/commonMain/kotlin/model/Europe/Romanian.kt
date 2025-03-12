@@ -3,12 +3,12 @@ package model.Europe
 import model.Recipe
 import model.TagType
 import recipeappkmp.shared.generated.resources.Res
-import recipeappkmp.shared.generated.resources._10_strawberries
+import recipeappkmp.shared.generated.resources.ostropel
 import kotlin.time.Duration
 
 val romanianList = listOf(
     Recipe(
-        title = "Ostropel (Romanian Chicken Stew)",
+        title = "Ostropel | Romanian Chicken Stew",
         description = "A traditional Romanian chicken stew with tender chicken legs in a flavorful garlic and tomato sauce.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("45m"),
@@ -46,6 +46,6 @@ val romanianList = listOf(
             "Carnivorous" to TagType.PROTEIN,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.ostropel
     )
 )
