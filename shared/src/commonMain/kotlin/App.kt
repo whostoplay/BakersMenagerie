@@ -105,7 +105,20 @@ fun App(
         val remove = remember { mutableStateListOf<String>() }
         var helpUs by remember { mutableStateOf(false) }
 
-        for (recipe in getRecipeList()) {
+
+        val filteredItems = getFilteredRecipeList(
+            tags = tags,
+            search = search,
+            lockTag = book,
+            sortBy = sortBy,
+            showMissing = helpUs,
+            returnAny = returnAnyMatch,
+            reverse = descending,
+        )
+
+        recipeTags.clear()
+
+        for (recipe in filteredItems) {
             for (tag in recipe.tags) {
                 if (!recipeTags.contains(tag.key))
                     recipeTags[tag.key] = tag.value
@@ -138,15 +151,7 @@ fun App(
             }
         }
 
-        val filteredItems = getFilteredRecipeList(
-            tags = tags,
-            search = search,
-            lockTag = book,
-            sortBy = sortBy,
-            showMissing = helpUs,
-            returnAny = returnAnyMatch,
-            reverse = descending,
-        )
+
         val recipeCount = getRecipeList().size
         var currentRecipe: Recipe
 
@@ -207,7 +212,7 @@ fun App(
                                 }
                             }
                         }
-                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty() || true))
+                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
                         Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
                     }
 

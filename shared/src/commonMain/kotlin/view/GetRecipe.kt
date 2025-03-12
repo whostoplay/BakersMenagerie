@@ -8,7 +8,7 @@ import recipeappkmp.shared.generated.resources.Res
 import recipeappkmp.shared.generated.resources._10_strawberries
 import kotlin.time.Duration
 
-@Composable
+
 fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
@@ -72,7 +72,7 @@ fun getFilteredRecipeList(
     return recipes
 }
 
-@Composable
+
 fun getRecipeList() : List<Recipe> {
     return Globe.getAllRecipes()
 }

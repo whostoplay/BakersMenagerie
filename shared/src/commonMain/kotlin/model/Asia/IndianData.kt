@@ -125,5 +125,55 @@ val indianList = listOf(
             "Ginger" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+    ),
+
+    Recipe(
+        title = "Chicken 65",
+        description = "Spicy, crispy Chicken 65: Indian fried chicken marinated in Curd and spices, then tempered with Garlic, Ginger, and Chillies.",
+        prepTime = Duration.parse("8h"),
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 4",
+        listOf(
+            "HEADER-Chicken Marinade",
+            "500 Grams Chicken Thighs, boneless, skinless, cut into approx 0.5 inch small cubes",
+            "0.25 Cup Curd",
+            "1 Tbsp Ginger Garlic Paste",
+            "0.25 Tsp Turmeric Powder",
+            "1 Tsp Kashmiri Red Chilli Powder",
+            "1 Tsp Coriander Powder",
+            "0.5 Tsp Jeera Powder",
+            "1 Tsp Sugar",
+            "0.75 Tsp Salt",
+            "2 Sprigs Curry Leaves, chopped",
+            "2 Tbsp Rice Flour",
+            "3 Tbsp Corn Flour",
+            "Oil, for frying",
+            "HEADER-Chicken 65 Fry",
+            "1 Tbsp Oil",
+            "1 Tbsp Garlic, finely chopped",
+            "1 Tbsp Ginger, finely chopped",
+            "5 Green Chillies, halved",
+            "1 Tsp Red Chilli Powder",
+            "2 Sprigs Curry Leaves"
+        ),
+        instructions = listOf(
+            "HEADER-Chicken Marinade",
+            "Combine all the ingredients for Chicken Marinade except Rice Flour [2 Tbsp] and Corn Flour [3 Tbsp]. Cover and marinade for at least an hour or overnight if possible.",
+            "In a heavy bottomed vessel or kadai, heat enough Oil on a medium flame for deep frying.",
+            "Remove the Chicken [500 Grams] from the refrigerator 10 minutes prior to frying and add Rice Flour [2 Tbsp] and Corn Flour [3 Tbsp]. Mix well to combine.",
+            "Carefully drop in the Chicken [500 Grams] pieces one by one into the hot Oil. Deep fry for 2 – 3 minutes or until bright red in colour and crispy. Remove from Oil and place on a tissue paper lined plate.",
+            "HEADER-Chicken 65 Fry",
+            "Heat Oil [1 Tbsp] in a saucepan and allow it to heat up. Once hot, add Garlic [1 Tbsp], Ginger [1 Tbsp] and Green Chillies [5] and fry lightly over medium flame. Once fragrant, add Curry Leaves [2 Sprigs] and saute for a minute.",
+            "Add Red Chilli Powder [1 Tsp] and saute. Add fried Chicken [500 Grams] and stir fry on high flame for 1 minute. Remove from the pan and serve hot."
+        ),
+        tags = mapOf(
+            "Indian" to TagType.CUISINE,
+            "Spicy" to TagType.FLAVOUR,
+            "Savory" to TagType.FLAVOUR,
+            "Fried" to TagType.TECHNIQUE,
+            "Appetizer" to TagType.COURSE,
+            "Carnivorous" to TagType.PROTEIN
+        ),
+        image = Res.drawable._10_strawberries,
     )
 )
