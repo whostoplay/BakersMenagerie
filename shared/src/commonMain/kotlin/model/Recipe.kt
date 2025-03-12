@@ -3,6 +3,8 @@ package model
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.ExperimentalResourceApi
+import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources._10_strawberries
 import kotlin.time.Duration
 
 enum class TagType {
@@ -11,7 +13,6 @@ enum class TagType {
     FLAVOUR,        // Spicy, Sweet, Sour, Umami, Delicious
     TECHNIQUE,        // Fried, Baked, Boiled, Poached, etc
     PROTEIN,
-    EXAMPLES,       // Example Recipes that might only appear in debug mode?
 }
 
 /**
@@ -19,15 +20,15 @@ enum class TagType {
  */
 
 data class Recipe @OptIn(ExperimentalResourceApi::class) constructor(
-    val title: String,
-    val description: String,
-    val prepTime: Duration,
-    val cookTime: Duration,
+    val title: String = "PLACEHOLDER",
+    val description: String = "PLEASE DON'T FORGET ABOUT ME",
+    val prepTime: Duration = Duration.INFINITE,
+    val cookTime: Duration = Duration.INFINITE,
     val servings: String = "Enough",
-    val ingredients: List<String>,
-    val instructions: List<String>,
-    val tags: Map<String, TagType>,
-    val image: DrawableResource,
+    val ingredients: List<String> = listOf(),
+    val instructions: List<String> = listOf(),
+    val tags: Map<String, TagType> = mapOf(),
+    val image: DrawableResource = Res.drawable._10_strawberries,
     val linkedRecipes : List<Recipe> = listOf(),
     var bgColor: Color = Color.White,
 )

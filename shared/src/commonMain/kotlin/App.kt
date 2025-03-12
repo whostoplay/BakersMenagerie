@@ -103,7 +103,19 @@ fun App(
         val remove = remember { mutableStateListOf<String>() }
         var helpUs by remember { mutableStateOf(false) }
 
-        for (recipe in getRecipeList()) {
+        val filteredItems = getFilteredRecipeList(
+            tags = tags,
+            search = search,
+            lockTag = book,
+            sortBy = sortBy,
+            showMissing = helpUs,
+            returnAny = returnAnyMatch,
+            reverse = descending,
+        )
+
+        recipeTags.clear()
+
+        for (recipe in filteredItems) {
             for (tag in recipe.tags) {
                 if (!recipeTags.contains(tag.key))
                     recipeTags[tag.key] = tag.value
@@ -112,7 +124,7 @@ fun App(
 
         if (show) {
             FilterCard(
-                recipeTags = recipeTags.keys.toList(),
+                recipeTags = recipeTags,
                 activeTags = tags,
             ) {
                 if(it.isEmpty())
@@ -136,14 +148,7 @@ fun App(
             }
         }
 
-        val filteredItems = getFilteredRecipeList(
-            tags = tags,
-            search = search,
-            lockTag = book,
-            sortBy = sortBy,
-            returnAny = returnAnyMatch,
-            reverse = descending,
-        )
+
         val recipeCount = getRecipeList().size
         var currentRecipe: Recipe
 
@@ -232,17 +237,29 @@ fun App(
                         }
                         composable(route = "BookShelf")
                         {
+                            val shelfTags = mutableMapOf<String, TagType>()
+
+                            for (recipe in getRecipeList()) {
+                                for (tag in recipe.tags) {
+                                    if (!tags.contains(tag.key))
+                                        shelfTags[tag.key] = tag.value
+                                }
+                            }
+
                             searchBar = false
                             BookShelf(
                                 tags = recipeTags,
                                 onClick = { lockedTag ->
+
+                                    tags.clear()
+                                    search = ""
+
                                     book = lockedTag
                                     if(book == "SURPRISE") {
                                         currentRecipe = filteredItems.random()
                                         navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                     }else{
                                     navController.navigate(RecipeAppScreen.List.name) }
-
                                 }
                             )
                         }
