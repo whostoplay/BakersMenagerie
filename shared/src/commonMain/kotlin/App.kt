@@ -105,7 +105,6 @@ fun App(
         val remove = remember { mutableStateListOf<String>() }
         var helpUs by remember { mutableStateOf(false) }
 
-
         val filteredItems = getFilteredRecipeList(
             tags = tags,
             search = search,
@@ -256,13 +255,16 @@ fun App(
                                 isLarge = isLarge,
                                 tags = shelfTags,
                                 onClick = { lockedTag ->
+
+                                    tags.clear()
+                                    search = ""
+
                                     book = lockedTag
                                     if(book == "SURPRISE") {
                                         currentRecipe = filteredItems.random()
                                         navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                     }else{
                                     navController.navigate(RecipeAppScreen.List.name) }
-
                                 }
                             )
                         }
