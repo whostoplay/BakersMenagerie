@@ -560,5 +560,71 @@ val chineseList = listOf(
             "Carnivorous" to TagType.PROTEIN,
         ),
         image = Res.drawable.chilli_chicken // Replace with your image resource
+    ),
+
+    Recipe(
+        title = "Almond Chicken",
+        description = "Crispy, golden Chicken, coated in Almond Flour and rice cereal, fried to perfection and tossed in a savory Garlic, Ginger, and Soy sauce. Garnished with toasted Almonds and Green Onions.",
+        prepTime = Duration.parse("45m"),
+        cookTime = Duration.parse("20m"),
+        servings = "Serves 4",
+        ingredients = listOf(
+            "1 Egg",
+            "1 Tbsp Low Sodium Soy Sauce",
+            "0.25 Tsp Baking Soda",
+            "1.5 lb Boneless Skinless Chicken Breast cut into 2 inch pieces",
+            "0.25 Cup Almond Flour",
+            "0.25 Cup All Purpose Flour",
+            "1.5 Cups Crispy Rice Cereal",
+            "Salt and Pepper",
+            "Frying Oil",
+
+            "HEADER-Sauce",
+            "2-3 cloves Garlic minced",
+            "0.25 inch knob Ginger minced; about 0.5 tsp",
+            "2 Tbsp Low Sodium Soy Sauce",
+            "1 Tbsp Oyster Sauce",
+            "1.5 Tbsp White Granulated Sugar",
+            "1 Tbsp Corn Starch",
+            "0.33 Cup Low Sodium Chicken Broth",
+            "0.25 Cup Sliced Almonds",
+            "1-2 Green Onion thinly sliced; for garnish",
+            "Salt and Pepper"
+        ),
+        instructions = listOf(
+            "HEADER-Marinade",
+            "In a large bowl, whisk together Egg [1], Low Sodium Soy Sauce [1 Tbsp], Baking Soda [0.25 Tsp], Salt [0.5 Tsp], and Pepper [0.25 Tsp].",
+            "Add Boneless Skinless Chicken Breast [1.5 lb], mix together, and let marinade for at least 30 minutes, up to overnight.",
+
+            "HEADER-Dredge",
+            "In another large bowl, combine Almond Flour [0.25 Cup], All Purpose Flour [0.25 Cup], Crispy Rice Cereal [1.5 Cups], Salt [0.25 Tsp], and Pepper [0.25 Tsp]. Mix together.",
+            "Once Chicken is done marinating, take a piece and let excess Marinade drip off. Roll and press into Cereal Mixture, then place onto a plate or baking sheet. Repeat until all Chicken is dredged.",
+
+            "HEADER-Fry Chicken",
+            "Pour 1-2 inches of Frying Oil into a large heavy-bottomed pot and heat to 350°F.",
+            "Add a couple pieces of Chicken, making sure to not overcrowd the pan. Bubbling is normal but adjust the heat as needed to maintain a frying temperature of 315-350°F.",
+            "Fry for 3-4 minutes or until deeply golden brown with an internal temperature of 155°F.",
+            "Transfer Chicken to a cooling rack and option to lightly salt. Repeat with the rest of the Chicken, frying in small batches.",
+
+            "HEADER-Toast Almonds",
+            "Add Sliced Almonds [0.25 Cup] to a skillet or wok over medium heat. Toast for 5 minutes, stirring often, until lightly golden and fragrant.",
+            "Transfer to a clean bowl and set aside.",
+
+            "HEADER-Make Sauce",
+            "In a small bowl, add Garlic [2-3 cloves], Ginger [0.25 inch knob], Low Sodium Soy Sauce [2 Tbsp], Oyster Sauce [1 Tbsp], White Granulated Sugar [1.5 Tbsp], Corn Starch [1 Tbsp], Low Sodium Chicken Broth [0.33 Cup], Salt [0.25 Tsp], and Pepper [0.25 Tsp].",
+            "Whisk until homogenous, then pour into same skillet used for Almonds. Simmer over medium heat for 2-3 minutes, whisking constantly, until dark and thickened.",
+
+            "HEADER-Assemble",
+            "If serving immediately, add Chicken, Sliced Almonds [0.25 Cup], Sauce, and half the Green Onion [1-2] to the wok or large bowl. Toss until Chicken is evenly coated in Sauce.",
+            "Transfer to serving bowl, top with remaining Green Onion [1-2], and serve."
+        ),
+        tags = mapOf(
+            "Asian Fusion" to TagType.CUISINE,
+            "Fried" to TagType.TECHNIQUE,
+            "Savory" to TagType.FLAVOUR,
+            "Entree" to TagType.COURSE,
+            "Carnivorous" to TagType.PROTEIN
+        ),
+        image = Res.drawable._10_strawberries,
     )
 )
