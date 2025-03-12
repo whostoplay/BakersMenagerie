@@ -42,7 +42,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
         style = when(DisplayManager.size) {
             Size.Small -> MaterialTheme.typography.bodyMedium
             Size.Medium -> MaterialTheme.typography.headlineSmall
-            Size.Large -> MaterialTheme.typography.headlineMedium
+            Size.Large -> MaterialTheme.typography.headlineSmall
         },
         modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
     )
@@ -56,7 +56,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
                 style = when(DisplayManager.size) {
                     Size.Small ->  MaterialTheme.typography.bodySmall
                     Size.Medium -> MaterialTheme.typography.bodyLarge
-                    Size.Large -> MaterialTheme.typography.headlineSmall
+                    Size.Large -> MaterialTheme.typography.bodyLarge
                 }
             )
             Spacer(modifier = Modifier.width(3.dp))
