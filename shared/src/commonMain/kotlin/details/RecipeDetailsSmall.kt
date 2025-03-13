@@ -50,7 +50,6 @@ import view.RecipeScaleSlider
 @Composable
 fun RecipeDetailsSmall(
     recipe: Recipe,
-    goBack: () -> Unit,
     navController: NavHostController,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
@@ -107,7 +106,7 @@ fun RecipeDetailsSmall(
                             ) {
                                 Row {
                                     if (DisplayManager.device != Device.Android)
-                                        BackButton(goBack, DisplayManager.orientation == Orientation.Landscape)
+                                        BackForwardButton({navController.popBackStack()})
 
                                     Box(modifier = Modifier.weight(1f)) {
                                         SelectionContainer {

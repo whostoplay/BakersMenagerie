@@ -40,7 +40,7 @@ val mexicanList = listOf(
             "Grilled" to TagType.TECHNIQUE,
             "Street Food" to TagType.CUISINE,
             "Appetizer" to TagType.COURSE,
-            "Vegetarian" to TagType.CUISINE,
+            "Vegetarian" to TagType.PROTEIN,
             "Creamy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR
         ),
@@ -83,7 +83,7 @@ val mexicanList = listOf(
             "Spicy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR,
             "Sauce" to TagType.TECHNIQUE,
-            "Carnivorous" to TagType.CUISINE
+            "Carnivorous" to TagType.PROTEIN
         ),
         image = Res.drawable.tinga,
         servings = "Serves 4-6"

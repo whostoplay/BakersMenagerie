@@ -4,29 +4,27 @@ import DisplayManager
 import Orientation
 import RecipeDetailsLarge
 import RecipeDetailsSmall
-import androidx.compose.animation.ExperimentalSharedTransitionApi
+import Size
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import model.Recipe
-import sensor.SensorManager
 
 
 @Composable
 fun RecipeDetails(
     recipe: Recipe,
-    goBack: () -> Unit,
+    goForward: () -> Unit,
     navController: NavHostController,
 ) {
     if ((DisplayManager.size == Size.Large  || DisplayManager.size == Size.Medium) && DisplayManager.orientation == Orientation.Landscape)
         RecipeDetailsLarge(
             recipe = recipe,
-            goBack = goBack,
+            goForward = goForward,
             navController = navController,
         )
     else
         RecipeDetailsSmall(
             recipe = recipe,
-            goBack = goBack,
             navController = navController,
         )
 }

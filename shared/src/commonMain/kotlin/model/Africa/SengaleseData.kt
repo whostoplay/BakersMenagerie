@@ -48,7 +48,7 @@ val sengaleseList = listOf(
         tags = mapOf(
             "Senegal" to TagType.CUISINE,
             "Savory" to TagType.FLAVOUR,
-            "Adaptable" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
             "Tangy" to TagType.FLAVOUR,
             "Entree" to TagType.COURSE,
             "Baked" to TagType.TECHNIQUE,

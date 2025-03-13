@@ -26,7 +26,7 @@ val everythingSeasoning = listOf(
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
-            "Vegan" to TagType.CUISINE,
+            "Vegan" to TagType.PROTEIN,
             "Ingredient" to TagType.COURSE,
             "Blended" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR,

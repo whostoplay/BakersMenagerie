@@ -28,7 +28,7 @@ tags = mapOf(
 "Bitter" to TagType.FLAVOUR,
 "Sweet" to TagType.FLAVOUR,
 "Baked" to TagType.TECHNIQUE,
-"Vegan" to TagType.CUISINE,
+"Vegan" to TagType.PROTEIN,
 ),
 image = Res.drawable.burnt_miso
 )
