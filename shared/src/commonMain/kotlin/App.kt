@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -39,6 +38,11 @@ import view.InputFieldState
 import view.MainDropDown
 import view.getFilteredRecipeList
 import view.getRecipeList
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import org.jetbrains.compose.resources.painterResource
+import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources.tune
 
 
 enum class Theme {
@@ -158,26 +162,8 @@ fun App(
             Column  {
                 if (searchBar) {
                         Row {
-                            Button(modifier = Modifier.align(Alignment.CenterVertically).padding(all = 12.dp),
-                                onClick = {
-                                    show = true
-                                },
-                            ) {
-                                Text(text = "Filter")
-                            }
-                            InputFieldState(
-                                value = search,
-                                label = "Search ".plus(book),
-                                modifier = Modifier
-                                    .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
-                                    .align(Alignment.CenterVertically)
-                            ) {
-                                search = it
-                            }
-
-                            Spacer(modifier = Modifier.weight(1f))
-
                             MainDropDown(
+                                modifier = Modifier.align(Alignment.CenterVertically),
                                 andOr = returnAnyMatch,
                                 theme = theme,
                                 sortBy = sortBy,
@@ -195,6 +181,26 @@ fun App(
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                 },
                             )
+                            Spacer(modifier = Modifier.weight(1f))
+                            InputFieldState(
+                                value = search,
+                                label = "Search ".plus(book),
+                                modifier = Modifier
+                                    .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                    .align(Alignment.CenterVertically)
+                            ) {
+                                search = it
+                            }
+
+                            if(DisplayManager.orientation == Orientation.Portrait)
+                                Spacer(modifier = Modifier.weight(1f))
+
+                            IconButton(modifier = Modifier.align(Alignment.CenterVertically), onClick = { show = true },
+                            ) {
+                                Icon(painter =
+                                painterResource(Res.drawable.tune), "Filter")
+                            }
+
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
@@ -247,7 +253,7 @@ fun App(
 
                             searchBar = false
                             BookShelf(
-                                tags = recipeTags,
+                                tags = shelfTags,
                                 onClick = { lockedTag ->
 
                                     tags.clear()
@@ -283,6 +289,7 @@ fun App(
                                 RecipeDetails(
                                     navController = navController,
                                     recipe = it1,
+                                    multipleRecipes = filteredItems.size > 1,
                                     goForward = {
 
                                         val index = filteredItems.indexOf(it1)
