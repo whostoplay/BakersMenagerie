@@ -42,7 +42,7 @@ val peruvianList = listOf(
         ),
         tags = mapOf(
             "Peruvian" to TagType.CUISINE,
-            "Adaptable" to TagType.CUISINE,
+            "Adaptable" to TagType.PROTEIN,
             "Creamy" to TagType.FLAVOUR,
             "Spicy" to TagType.FLAVOUR,
             "Entree" to TagType.COURSE,

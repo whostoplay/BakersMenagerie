@@ -31,7 +31,6 @@ import details.RecipeDetails
 import model.Recipe
 import model.TagType
 import recipeslist.RecipesListScreen
-import sensor.SensorManager
 import ui.theme.MainTheme
 import view.BookShelf
 import view.FilterCard
@@ -293,8 +292,12 @@ fun App(
                                     sensorManager = sensorManager,
                                     navController = navController,
                                     recipe = it1,
-                                    goBack = {
-                                        navController.popBackStack()
+                                    goForward = {
+
+                                        val index = filteredItems.indexOf(it1)
+                                        val recipe = if(index < filteredItems.size - 1) filteredItems[index+1] else filteredItems.first()
+
+                                        navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
                                     })
                             }
                         }

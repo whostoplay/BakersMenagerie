@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import details.RecipeDetails
 import details.ingredients
 import details.ingredientsHeader
 import details.recipeHeader
@@ -54,7 +56,7 @@ import view.RecipeScaleSlider
 @Composable
 fun RecipeDetailsLarge(
     recipe: Recipe,
-    goBack: () -> Unit,
+    goForward: () -> Unit,
     navController: NavHostController,
 ) {
     val nestedScrollConnection = remember {
@@ -101,8 +103,7 @@ fun RecipeDetailsLarge(
                     ) {
                         recipeHeader(recipe, slider)
 
-                        if(recipe.linkedRecipes.isNotEmpty())
-                        {
+                        if (recipe.linkedRecipes.isNotEmpty()) {
                             Column(modifier = Modifier.padding(all = 16.dp)) {
                                 Text(text = "Recipes Referenced in this Recipe:")
 
@@ -124,19 +125,19 @@ fun RecipeDetailsLarge(
 
                         RecipeScaleSlider(
                             sliderPosition = slider,
-                            steps = if(reduce) 2 else 5,
-                            rangeEnd = if(reduce) 1f else 4f,
-                            rangeStart = if(reduce) .25f else 1f,
+                            steps = if (reduce) 2 else 5,
+                            rangeEnd = if (reduce) 1f else 4f,
+                            rangeStart = if (reduce) .25f else 1f,
                             reduce = reduce,
                             onClick = {
                                 reduce = !reduce
                                 slider = 1f
                             }
-                        ) { slider = it}
+                        ) { slider = it }
 
                         Row {
 
-                            if(DisplayManager.size == Size.Large) {
+                            if (DisplayManager.size == Size.Large) {
                                 Column(modifier = Modifier.weight(.5f)) {
                                     Box(modifier = Modifier.padding(32.dp)) {
                                         Image(
@@ -182,41 +183,83 @@ fun RecipeDetailsLarge(
         }
 
         Row {
-            BackButton(goBack, true)
+            BackForwardButton({
+                navController.navigate(RecipeAppScreen.List.name) {
+                    popUpTo(RecipeAppScreen.List.name){inclusive = true}
+                }
+            })
+            Spacer(modifier = Modifier.weight(1f))
+            BackForwardButton(goForward, true)
         }
     }
 }
 
 @Composable
-fun BackButton(goBack: () -> Unit, isLarge: Boolean) {
+fun BackForwardButton(
+    go : () -> Unit,
+    forward : Boolean = false,
+) {
+
+    val start = when (DisplayManager.size) {
+        Size.Small -> 12.dp
+        Size.Medium -> 22.dp
+        Size.Large -> 32.dp
+    }
+    val top = when (DisplayManager.size) {
+        Size.Small -> 8.dp
+        Size.Medium -> 12.dp
+        Size.Large -> 16.dp
+    }
+    val end = when (DisplayManager.size) {
+        Size.Small -> 12.dp
+        Size.Medium -> 22.dp
+        Size.Large -> 32.dp
+    }
+
     Box(
         modifier = Modifier.padding(
-            start = if (isLarge) 32.dp else 12.dp,
-            top =  if (isLarge) 16.dp else 8.dp,
-            end = if (isLarge) 32.dp else 12.dp,
+            start = start,
+            top = top,
+            end = end,
         ).clip(
             RoundedCornerShape(50)
         ).clickable {
-            goBack()
+            go()
         }.background(
             color = Color.Black, shape = RoundedCornerShape(50)
         )
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+
+            if(forward.not())
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(20.dp)
             )
-            if(isLarge) {
-                Spacer(Modifier.padding(start = 8.dp))
-                Text(
-                    text = "Back to Recipes ",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Color.White
-                )
+
+            when (DisplayManager.size) {
+                Size.Small -> {}
+                Size.Medium, Size.Large -> {
+                    if (DisplayManager.orientation == Orientation.Landscape) {
+                        Spacer(Modifier.padding(start = 8.dp))
+                        Text(
+                            text = if (forward) " Next " else "Go Back ",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = Color.White
+                        )
+                    }
+                }
             }
+
+            if(forward)
+            Icon(
+                imageVector = Icons.AutoMirrored.Default.ArrowForward,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

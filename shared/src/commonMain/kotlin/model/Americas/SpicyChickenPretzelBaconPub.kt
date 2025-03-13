@@ -37,7 +37,7 @@ val SCPBP = listOf(
 
         ),
         tags = mapOf(
-            "Vegetarian" to TagType.CUISINE,
+            "Vegetarian" to TagType.PROTEIN,
             "German" to TagType.CUISINE,
             "American" to TagType.CUISINE,
             "Bread" to TagType.COURSE,
@@ -70,7 +70,7 @@ val SCPBP = listOf(
             "Heat 2 Tbsp of Oil in a large skillet. Fry Chicken in a single layer about 5 minutes per side.",
         ),
         tags = mapOf(
-            "Carnivorous" to TagType.CUISINE,
+            "Carnivorous" to TagType.PROTEIN,
             "American" to TagType.CUISINE,
             "Spicy" to TagType.FLAVOUR,
             "Fried" to TagType.TECHNIQUE,
@@ -104,7 +104,7 @@ val SCPBP = listOf(
             "Remove from heat, season to taste, and stir in the Cheddar [6 oz] and Swiss [6oz] until completely melted.",
         ),
         tags = mapOf(
-            "Vegetarian" to TagType.CUISINE,
+            "Vegetarian" to TagType.PROTEIN,
             "Creamy" to TagType.FLAVOUR,
             "American" to TagType.CUISINE,
             "German" to TagType.CUISINE,
@@ -138,7 +138,7 @@ val SCPBP = listOf(
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
-            "Vegetarian" to TagType.CUISINE,
+            "Vegetarian" to TagType.PROTEIN,
             "Deep Fried" to TagType.TECHNIQUE,
             "Savory" to TagType.FLAVOUR
         ),

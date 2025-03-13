@@ -34,7 +34,7 @@ val remouladeSauce = Recipe(
         "American" to TagType.CUISINE,
         "Sauce" to TagType.TECHNIQUE,
         "Tangy" to TagType.FLAVOUR,
-        "Vegetarian" to TagType.CUISINE,
+        "Vegetarian" to TagType.PROTEIN,
         "Savory" to TagType.FLAVOUR,
         "Spicy" to TagType.FLAVOUR,
         "Blended" to TagType.TECHNIQUE,

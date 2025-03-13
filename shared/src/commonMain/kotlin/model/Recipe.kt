@@ -15,10 +15,6 @@ enum class TagType {
     PROTEIN,
 }
 
-/**
- * Sourced from abdulbasit
- */
-
 data class Recipe @OptIn(ExperimentalResourceApi::class) constructor(
     val title: String = "PLACEHOLDER",
     val description: String = "PLEASE DON'T FORGET ABOUT ME",
