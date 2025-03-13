@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -39,6 +38,11 @@ import view.InputFieldState
 import view.MainDropDown
 import view.getFilteredRecipeList
 import view.getRecipeList
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import org.jetbrains.compose.resources.painterResource
+import recipeappkmp.shared.generated.resources.Res
+import recipeappkmp.shared.generated.resources.tune
 
 
 enum class Theme {
@@ -60,10 +64,8 @@ enum class RecipeAppScreen {
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun App(
-    sensorManager: SensorManager?,
-    onClose: () -> Unit,
-    isLarge: Boolean = false,
-    isWebApp: Boolean = false) {
+    onClose: () -> Unit = {},
+) {
 
     val navController = rememberNavController()
     var theme by remember { mutableStateOf(Theme.Auto) }
@@ -160,27 +162,8 @@ fun App(
             Column  {
                 if (searchBar) {
                         Row {
-                            Button(modifier = Modifier.align(Alignment.CenterVertically).padding(all = 12.dp),
-                                onClick = {
-                                    show = true
-                                },
-                            ) {
-                                Text(text = "Filter")
-                            }
-                            InputFieldState(
-                                value = search,
-                                label = "Search ".plus(book),
-                                modifier = Modifier
-                                    .width(if (isLarge) 400.dp else 250.dp)
-                                    .align(Alignment.CenterVertically)
-                            ) {
-                                search = it
-                            }
-
-                            Spacer(modifier = Modifier.weight(1f))
-
                             MainDropDown(
-                                isLarge = isLarge,
+                                modifier = Modifier.align(Alignment.CenterVertically),
                                 andOr = returnAnyMatch,
                                 theme = theme,
                                 sortBy = sortBy,
@@ -198,6 +181,26 @@ fun App(
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                 },
                             )
+                            Spacer(modifier = Modifier.weight(1f))
+                            InputFieldState(
+                                value = search,
+                                label = "Search ".plus(book),
+                                modifier = Modifier
+                                    .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                    .align(Alignment.CenterVertically)
+                            ) {
+                                search = it
+                            }
+
+                            if(DisplayManager.orientation == Orientation.Portrait)
+                                Spacer(modifier = Modifier.weight(1f))
+
+                            IconButton(modifier = Modifier.align(Alignment.CenterVertically), onClick = { show = true },
+                            ) {
+                                Icon(painter =
+                                painterResource(Res.drawable.tune), "Filter")
+                            }
+
                         }
                         val listState = rememberLazyGridState()
                         LazyVerticalGrid(
@@ -210,7 +213,7 @@ fun App(
                                 }
                             }
                         }
-                    if(isLarge && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                    if(DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
                         Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
                     }
 
@@ -224,9 +227,9 @@ fun App(
                         {
                             searchBar = false
                             HomeScreen(
-                                isLarge = isLarge,
+                                onClose = onClose,
                                 onGo = {
-                                    if(isWebApp)
+                                    if(DisplayManager.device == Device.Web)
                                         navController.navigate(RecipeAppScreen.List.name)
                                     else
                                         navController.navigate("BookShelf")
@@ -235,7 +238,6 @@ fun App(
                                     currentRecipe = filteredItems.random()
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
                                 },
-                                isWebApp = isWebApp
                             )
                         }
                         composable(route = "BookShelf")
@@ -251,7 +253,6 @@ fun App(
 
                             searchBar = false
                             BookShelf(
-                                isLarge = isLarge,
                                 tags = shelfTags,
                                 onClick = { lockedTag ->
 
@@ -268,11 +269,10 @@ fun App(
                             )
                         }
                         composable(route = RecipeAppScreen.List.name) {
-                            if(isWebApp.not())
+                            if(DisplayManager.device != Device.Web)
                                 searchBar = true
 
                             RecipesListScreen(
-                                isLarge = isLarge,
                                 items = filteredItems,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
@@ -287,11 +287,9 @@ fun App(
                             searchBar = false
                             getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
                                 RecipeDetails(
-                                    isLarge = isLarge,
-                                    isWebApp = isWebApp,
-                                    sensorManager = sensorManager,
                                     navController = navController,
                                     recipe = it1,
+                                    multipleRecipes = filteredItems.size > 1,
                                     goForward = {
 
                                         val index = filteredItems.indexOf(it1)

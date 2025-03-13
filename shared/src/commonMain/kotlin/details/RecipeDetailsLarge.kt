@@ -57,6 +57,7 @@ import view.RecipeScaleSlider
 fun RecipeDetailsLarge(
     recipe: Recipe,
     goForward: () -> Unit,
+    multipleRecipes: Boolean,
     navController: NavHostController,
 ) {
     val nestedScrollConnection = remember {
@@ -189,7 +190,9 @@ fun RecipeDetailsLarge(
                 }
             })
             Spacer(modifier = Modifier.weight(1f))
-            BackForwardButton(goForward, true)
+
+            if(multipleRecipes)
+                BackForwardButton(goForward, true)
         }
     }
 }
@@ -245,7 +248,7 @@ fun BackForwardButton(
                     if (DisplayManager.orientation == Orientation.Landscape) {
                         Spacer(Modifier.padding(start = 8.dp))
                         Text(
-                            text = if (forward) " Next " else "Go Back ",
+                            text = if (forward) " Next " else "Back to Recipes ",
                             style = MaterialTheme.typography.headlineSmall,
                             color = Color.White
                         )

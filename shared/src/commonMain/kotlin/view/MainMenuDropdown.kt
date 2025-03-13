@@ -5,7 +5,6 @@ import DisplayManager
 import SortBy
 import Theme
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
@@ -20,10 +19,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 
 @Composable
 fun MainDropDown(
+    modifier : Modifier,
     andOr: Boolean,
     descending: Boolean,
     theme: Theme,
@@ -41,8 +40,8 @@ fun MainDropDown(
     var expanded by remember { mutableStateOf(false) }
 
     Box(
-        modifier = Modifier
-            .padding(16.dp)
+        modifier = modifier
+
     ) {
         IconButton(onClick = { expanded = !expanded }) {
             Icon(imageVector = Icons.Default.MoreVert, contentDescription = "More Options")
