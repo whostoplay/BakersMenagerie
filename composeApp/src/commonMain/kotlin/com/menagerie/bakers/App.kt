@@ -1,0 +1,308 @@
+package com.menagerie.bakers
+
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import bakersmenagerie.composeapp.generated.resources.Res
+import bakersmenagerie.composeapp.generated.resources.tune
+import com.menagerie.bakers.ui.theme.MainTheme
+import details.RecipeDetails
+import org.jetbrains.compose.resources.painterResource
+import recipeslist.RecipesListScreen
+import view.BookShelf
+import view.FilterCard
+import com.menagerie.bakers.view.HomeScreen
+import view.InputFieldState
+import com.menagerie.bakers.view.MainDropDown
+import view.getFilteredRecipeList
+import view.getRecipeList
+import model.Recipe
+import model.TagType
+
+
+enum class Theme {
+    Auto,
+    Light,
+    Dark
+}
+
+enum class SortBy {
+    Name,
+    Time,
+    Ingredients,
+}
+
+enum class RecipeAppScreen {
+    List, Details,
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun App(
+    onClose: () -> Unit = {}
+) {
+
+    val navController = rememberNavController()
+    var theme by remember { mutableStateOf(Theme.Auto) }
+    var sortBy by remember { mutableStateOf(SortBy.Name) }
+
+    val onThemeToggle = {
+        theme = when (theme) {
+            Theme.Auto -> Theme.Light
+            Theme.Light -> Theme.Dark
+            Theme.Dark -> Theme.Auto
+        }
+    }
+
+    val onSortToggle = {
+        sortBy = when (sortBy) {
+            SortBy.Name -> SortBy.Time
+            SortBy.Time -> SortBy.Ingredients
+            SortBy.Ingredients -> SortBy.Name
+        }
+    }
+
+    val isDarkTheme: Boolean? = when (theme) {
+        Theme.Dark -> true
+        Theme.Light -> false
+        Theme.Auto -> null
+    }
+
+    MainTheme(useDarkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
+        var show by remember { mutableStateOf(false) }
+        var searchBar by remember { mutableStateOf(false) }
+        var search by remember { mutableStateOf("") }
+        val tags = remember { mutableStateListOf<String>() }
+        val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
+        var book by remember { mutableStateOf("") }
+        var returnAnyMatch by remember { mutableStateOf(false) }
+        var descending by remember { mutableStateOf(false) }
+        val remove = remember { mutableStateListOf<String>() }
+        var helpUs by remember { mutableStateOf(false) }
+
+        val filteredItems = getFilteredRecipeList(
+            tags = tags,
+            search = search,
+            lockTag = book,
+            sortBy = sortBy,
+            showMissing = helpUs,
+            returnAny = returnAnyMatch,
+            reverse = descending,
+        )
+
+        recipeTags.clear()
+
+        for (recipe in filteredItems) {
+            for (tag in recipe.tags) {
+                if (!recipeTags.contains(tag.key))
+                    recipeTags[tag.key] = tag.value
+            }
+        }
+
+        if (show) {
+            FilterCard(
+                recipeTags = recipeTags,
+                activeTags = tags,
+            ) {
+                if(it.isEmpty())
+                {
+                    tags.clear()
+                }
+
+                for(item in it)
+                    if(tags.contains(item).not())
+                        tags.add(item)
+
+                remove.clear()
+
+                for(item in tags)
+                    if(it.contains(item).not())
+                        remove.add(item)
+
+                tags.removeAll(remove)
+
+                show = false
+            }
+        }
+
+
+        val recipeCount = getRecipeList().size
+        var currentRecipe: Recipe
+
+        if (filteredItems.isNotEmpty())
+            currentRecipe = filteredItems.first()
+
+        Scaffold {
+            Column  {
+                if (searchBar) {
+                    Row {
+                        MainDropDown(
+                            modifier = Modifier.align(Alignment.CenterVertically),
+                            andOr = returnAnyMatch,
+                            theme = theme,
+                            sortBy = sortBy,
+                            helpUs = helpUs,
+                            descending = descending,
+                            onClose = onClose,
+                            onBack = {navController.navigateUp()},
+                            onTag = {returnAnyMatch = !returnAnyMatch},
+                            onSortBy = { onSortToggle.invoke() },
+                            onDesc = {descending = !descending},
+                            onTheme = { onThemeToggle.invoke() },
+                            onHelp = {helpUs = !helpUs},
+                            onRandom = {
+                                currentRecipe = filteredItems.random()
+                                navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
+                            },
+                        )
+                        Spacer(modifier = Modifier.weight(1f))
+                        InputFieldState(
+                            value = search,
+                            label = "Search ".plus(book),
+                            modifier = Modifier
+                                .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                .align(Alignment.CenterVertically)
+                        ) {
+                            search = it
+                        }
+
+                        if(DisplayManager.orientation == Orientation.Portrait)
+                            Spacer(modifier = Modifier.weight(1f))
+
+                        IconButton(modifier = Modifier.align(Alignment.CenterVertically), onClick = { show = true },
+                        ) {
+                            Icon(painter =
+                                painterResource(Res.drawable.tune), "Filter")
+                        }
+
+                    }
+                    val listState = rememberLazyGridState()
+                    LazyVerticalGrid(
+                        state = listState, columns = GridCells.Adaptive(minSize = 125.dp)
+                    )
+                    {
+                        items(tags.size) {
+                            Button(onClick = { tags.remove(tags[it]) }) {
+                                Text(text = tags[it])
+                            }
+                        }
+                    }
+                    if(DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                        Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
+                }
+
+                SharedTransitionLayout {
+                    NavHost(
+                        navController = navController,
+                        startDestination = "Home",
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        composable(route = "Home")
+                        {
+                            searchBar = false
+                            HomeScreen(
+                                onClose = onClose,
+                                onGo = {
+                                    if(DisplayManager.device == Device.Web)
+                                        navController.navigate(RecipeAppScreen.List.name)
+                                    else
+                                        navController.navigate("BookShelf")
+                                },
+                                onSurprise = {
+                                    currentRecipe = filteredItems.random()
+                                    navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
+                                },
+                            )
+                        }
+                        composable(route = "BookShelf")
+                        {
+                            val shelfTags = mutableMapOf<String, TagType>()
+
+                            for (recipe in getRecipeList()) {
+                                for (tag in recipe.tags) {
+                                    if (!tags.contains(tag.key))
+                                        shelfTags[tag.key] = tag.value
+                                }
+                            }
+
+                            searchBar = false
+                            BookShelf(
+                                tags = shelfTags,
+                                onClick = { lockedTag ->
+
+                                    tags.clear()
+                                    search = ""
+
+                                    book = lockedTag
+                                    if(book == "SURPRISE") {
+                                        currentRecipe = filteredItems.random()
+                                        navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
+                                    }else{
+                                        navController.navigate(RecipeAppScreen.List.name) }
+                                }
+                            )
+                        }
+                        composable(route = RecipeAppScreen.List.name) {
+                            if(DisplayManager.device != Device.Web)
+                                searchBar = true
+
+                            RecipesListScreen(
+                                items = filteredItems,
+                                onClick = { recipe ->
+                                    currentRecipe = recipe
+                                    navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
+                                })
+                        }
+                        composable(route = RecipeAppScreen.Details.name.plus("/{recipe}"),
+                            arguments = listOf(navArgument("recipe"){
+                                type = NavType.StringType
+                            })
+                        ) { args ->
+                            searchBar = false
+                            getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
+                                RecipeDetails(
+                                    navController = navController,
+                                    recipe = it1,
+                                    multipleRecipes = filteredItems.size > 1,
+                                    goForward = {
+
+                                        val index = filteredItems.indexOf(it1)
+                                        val recipe = if(index < filteredItems.size - 1) filteredItems[index+1] else filteredItems.first()
+
+                                        navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
+                                    })
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
