@@ -36,7 +36,7 @@ fun main() = application {
 
     Window(
         onCloseRequest = ::exitApplication,
-        title = "Bakers Menagerie",
+        title = "Baker's Menagerie",
         state = windowState,
     ) {
         App { exitApplication() }
