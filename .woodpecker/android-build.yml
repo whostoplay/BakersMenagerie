@@ -2,9 +2,16 @@ when:
   event: push
   branch: [ dockerBuild, master ]
 
+matrix:
+  GRADLE_VERSION:
+    - 8.11.1
+  JDK_VERSION:
+    - jdk17
+    - jdk21
+
 steps:
   - name: build
-    image: gradle:8.10.2-jdk17
+    image: gradle:${GRADLE_VERSION}-${JDK_VERSION}
     environment:
       ANDROID_HOME: /sdk
     commands:
