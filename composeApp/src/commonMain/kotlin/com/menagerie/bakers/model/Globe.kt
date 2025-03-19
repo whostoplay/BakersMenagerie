@@ -22,6 +22,7 @@ import com.menagerie.bakers.model.asia.sinamak
 import com.menagerie.bakers.model.europe.frenchList
 import com.menagerie.bakers.model.europe.georgianList
 import com.menagerie.bakers.model.europe.greekList
+import com.menagerie.bakers.model.europe.hungarianList
 import com.menagerie.bakers.model.europe.irishList
 import com.menagerie.bakers.model.europe.italianList
 import com.menagerie.bakers.model.europe.romanianList
@@ -47,6 +48,7 @@ private object EuropeRecipes {
     private val greekRecipes = greekList
     private val georgianRecipes = georgianList
     private val romanianRecipes = romanianList
+    private val hungarianRecipes = hungarianList
 
     fun getAllRecipes() : List<Recipe> {
         return italianRecipes +
@@ -54,7 +56,8 @@ private object EuropeRecipes {
                 irishRecipes +
                 frenchRecipes +
                 georgianRecipes +
-                romanianRecipes
+                romanianRecipes +
+                hungarianRecipes
     }
 }
 

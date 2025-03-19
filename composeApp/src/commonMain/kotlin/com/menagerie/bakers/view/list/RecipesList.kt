@@ -27,7 +27,6 @@ import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
-import recipeslist.RecipeListItemWrapper
 
 @Composable
 fun RecipesListScreen(

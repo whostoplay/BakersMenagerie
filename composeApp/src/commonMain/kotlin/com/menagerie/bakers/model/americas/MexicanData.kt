@@ -63,7 +63,7 @@ val mexicanList = listOf(
             "0.25 Tsp Dried Marjoram",
             "0.25 Tsp Black Pepper",
             "1 can Refried Beans",
-            "Small, thick cut slices of Ttoast"
+            "Small, thick cut slices of Toast"
         ),
         instructions = listOf(
             "Bring a pot of salty water to a boil and add the Chicken breasts. Let the Chicken simmer until cooked through. Skim the foam as it boils.",

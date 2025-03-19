@@ -173,7 +173,7 @@ val koreanList = listOf(
 
     Recipe(
         title = "Dakkochi (Korean Chicken Skewers)",
-        description = "Sweet, spicy, and savory Korean chicken skewers with green onions, grilled and basted with a gochujang sauce.",
+        description = "Sweet, spicy, and savory Korean Chicken skewers with Green Onions, grilled and basted with a Gochujang sauce.",
         prepTime = Duration.parse("45m"), // 30 mins soak + 15 mins prep
         cookTime = Duration.parse("15m"),
         servings = "Serves 6",
