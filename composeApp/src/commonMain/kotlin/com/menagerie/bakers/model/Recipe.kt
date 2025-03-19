@@ -2,7 +2,6 @@ package com.menagerie.bakers.model
 
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import kotlin.time.Duration
@@ -15,7 +14,7 @@ enum class TagType {
     PROTEIN,
 }
 
-data class Recipe @OptIn(ExperimentalResourceApi::class) constructor(
+data class Recipe(
     val title: String = "PLACEHOLDER",
     val description: String = "PLEASE DON'T FORGET ABOUT ME",
     val prepTime: Duration = Duration.INFINITE,
