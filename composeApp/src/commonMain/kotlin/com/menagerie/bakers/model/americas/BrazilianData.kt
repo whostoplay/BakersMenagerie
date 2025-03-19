@@ -44,7 +44,7 @@ val brazilianList = listOf(
             "Chill the Chicken Mixture and the Dough for at least an hour, up to overnight.",
             "Once Chilled, make the Coxinhas. Take a Golf ball sized piece of dough, flattened into a round. Fill with about 1 Tbsp of filling",
             "Wrap up the sides into a teardrop, using a small amount of Milk or Water to seal the dough shut.",
-            "Dip the Coxhina in beaten Egg Mixture, then roll in Breadcrumbs.",
+            "Dip the Coxinha in beaten Egg Mixture, then roll in Breadcrumbs.",
             "Deep fry in batches at 365F, about 4 minutes per batch.",
         ),
         tags = mapOf(
