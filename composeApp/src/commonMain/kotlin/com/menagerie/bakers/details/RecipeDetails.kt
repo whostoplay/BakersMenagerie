@@ -7,7 +7,7 @@ import androidx.navigation.NavHostController
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.Orientation
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 
 
 

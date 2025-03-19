@@ -23,7 +23,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 import bakersmenagerie.composeapp.generated.resources.Res

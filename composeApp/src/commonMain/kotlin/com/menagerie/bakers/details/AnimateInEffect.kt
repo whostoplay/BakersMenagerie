@@ -8,7 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.delay
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 
 @Composable
 fun AnimateInEffect(

@@ -1,7 +1,7 @@
 package model.Asia
 
-import model.Recipe
-import model.TagType
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.kecap_manis
 import kotlin.time.Duration

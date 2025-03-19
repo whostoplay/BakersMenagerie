@@ -43,8 +43,8 @@ import view.InputFieldState
 import com.menagerie.bakers.view.MainDropDown
 import view.getFilteredRecipeList
 import view.getRecipeList
-import model.Recipe
-import model.TagType
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TagType
 
 
 enum class Theme {

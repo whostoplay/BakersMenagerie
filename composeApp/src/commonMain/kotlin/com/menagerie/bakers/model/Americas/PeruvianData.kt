@@ -1,7 +1,7 @@
 package model.Americas
 
-import model.Recipe
-import model.TagType
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.aji_de_gallina
 import kotlin.time.Duration

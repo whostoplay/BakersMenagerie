@@ -21,7 +21,7 @@ import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.Size
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 
 
 /**
