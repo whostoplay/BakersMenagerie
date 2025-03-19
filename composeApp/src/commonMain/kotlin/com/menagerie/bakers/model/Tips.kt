@@ -1,4 +1,4 @@
-package model
+package com.menagerie.bakers.model
 
 val tipsTricksAndHelpers = listOf(
     "REMINDER-All Protein Cook Times refer to their Original Protein (usually Chicken).",

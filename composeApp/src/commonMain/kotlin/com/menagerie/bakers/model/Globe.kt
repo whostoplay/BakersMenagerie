@@ -1,38 +1,37 @@
-package model
+package com.menagerie.bakers.model
 
-import com.menagerie.bakers.model.Recipe
-import model.Africa.kenyanList
-import model.Africa.sengaleseList
-import model.Americas.SCPBP
-import model.Americas.americanList
-import model.Americas.brazilianList
-import model.Americas.burntMiso
-import model.Americas.everythingSeasoning
-import model.Americas.jamaicanList
-import model.Americas.mexicanList
-import model.Americas.peruvianList
-import model.Americas.remouladeSauce
-import model.Asia.chineseList
-import model.Asia.indianList
-import model.Asia.japaneseList
-import model.Asia.kecapManis
-import model.Asia.koreanList
-import model.Asia.laoList
-import model.Asia.seaList
-import model.Asia.sinamak
-import model.Europe.frenchList
-import model.Europe.georgianList
-import model.Europe.greekList
-import model.Europe.irishList
-import model.Europe.italianList
-import model.Europe.romanianList
-import model.MiddleEast.palestineList
+import com.menagerie.bakers.model.Africa.kenyanList
+import com.menagerie.bakers.model.Africa.sengaleseList
+import com.menagerie.bakers.model.Americas.SCPBP
+import com.menagerie.bakers.model.Americas.americanList
+import com.menagerie.bakers.model.Americas.brazilianList
+import com.menagerie.bakers.model.Americas.burntMiso
+import com.menagerie.bakers.model.Americas.everythingSeasoning
+import com.menagerie.bakers.model.Americas.jamaicanList
+import com.menagerie.bakers.model.Americas.mexicanList
+import com.menagerie.bakers.model.Americas.peruvianList
+import com.menagerie.bakers.model.Americas.remouladeSauce
+import com.menagerie.bakers.model.Asia.chineseList
+import com.menagerie.bakers.model.Asia.indianList
+import com.menagerie.bakers.model.Asia.japaneseList
+import com.menagerie.bakers.model.Asia.kecapManis
+import com.menagerie.bakers.model.Asia.koreanList
+import com.menagerie.bakers.model.Asia.laoList
+import com.menagerie.bakers.model.Asia.seaList
+import com.menagerie.bakers.model.Asia.sinamak
+import com.menagerie.bakers.model.Europe.frenchList
+import com.menagerie.bakers.model.Europe.georgianList
+import com.menagerie.bakers.model.Europe.greekList
+import com.menagerie.bakers.model.Europe.irishList
+import com.menagerie.bakers.model.Europe.italianList
+import com.menagerie.bakers.model.Europe.romanianList
+import com.menagerie.bakers.model.MiddleEast.palestineList
 
 object Globe {
 
     fun getAllRecipes() : List<Recipe> {
         return EuropeRecipes.getAllRecipes() +
-                AsiaRecipes.getAllRecipes()  +
+                AsiaRecipes.getAllRecipes() +
                 NorthAmericaRecipes.getAllRecipes() +
                 SouthAmericaRecipes.getAllRecipes() +
                 MiddleEastRecipes.getAllRecipes() +
