@@ -1,4 +1,4 @@
-package model.Americas
+package com.menagerie.bakers.model.Americas
 
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType

@@ -1,7 +1,7 @@
 package com.menagerie.bakers.view.util
 
 
-import model.Globe
+import com.menagerie.bakers.model.Globe
 import com.menagerie.bakers.model.Recipe
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
