@@ -1,5 +1,6 @@
 package model
 
+import com.menagerie.bakers.model.Recipe
 import model.Africa.kenyanList
 import model.Africa.sengaleseList
 import model.Americas.SCPBP

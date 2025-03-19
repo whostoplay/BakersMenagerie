@@ -2,7 +2,7 @@ package view
 
 
 import model.Globe
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import com.menagerie.bakers.SortBy

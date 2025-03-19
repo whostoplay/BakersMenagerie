@@ -1,7 +1,7 @@
 package model.MiddleEast
 
-import model.Recipe
-import model.TagType
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.mussakhan
 import kotlin.time.Duration

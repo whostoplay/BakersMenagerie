@@ -1,4 +1,4 @@
-package model
+package com.menagerie.bakers.model
 
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.DrawableResource

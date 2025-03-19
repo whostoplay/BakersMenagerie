@@ -1,7 +1,7 @@
 package model.Africa
 
-import model.Recipe
-import model.TagType
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TagType
 import kotlin.time.Duration
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.kuku_no_nazi

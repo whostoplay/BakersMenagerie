@@ -48,7 +48,7 @@ import details.ingredientsHeader
 import details.recipeHeader
 import details.steps
 import details.stepsHeader
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 import org.jetbrains.compose.resources.painterResource
 import view.RecipeScaleSlider
 

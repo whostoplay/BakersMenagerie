@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
-import model.Recipe
+import com.menagerie.bakers.model.Recipe
 
 @Composable
 fun InstructionItem(

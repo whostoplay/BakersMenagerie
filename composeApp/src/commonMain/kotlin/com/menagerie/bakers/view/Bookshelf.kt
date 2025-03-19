@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.Size
-import model.TagType
+import com.menagerie.bakers.model.TagType
 
 
 @Composable
