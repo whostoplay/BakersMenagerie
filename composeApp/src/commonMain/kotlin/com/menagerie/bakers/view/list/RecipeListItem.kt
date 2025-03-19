@@ -1,10 +1,9 @@
-package recipeslist
+package com.menagerie.bakers.view.list
 
 /**
  * Created by abdulbasit on 18/06/2023.
  */
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -30,7 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.model.Recipe
 
-@OptIn(ExperimentalSharedTransitionApi::class)
+
 @Composable
 fun RecipeListItem(
     recipe: Recipe,

@@ -1,4 +1,4 @@
-package recipeslist
+package com.menagerie.bakers.view.list
 
 /**
  * Created by abdulbasit on 21/06/2023.

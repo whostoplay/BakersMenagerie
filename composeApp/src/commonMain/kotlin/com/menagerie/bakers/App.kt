@@ -33,16 +33,16 @@ import androidx.navigation.navArgument
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.tune
 import com.menagerie.bakers.ui.theme.MainTheme
-import details.RecipeDetails
+import com.menagerie.bakers.view.details.RecipeDetails
 import org.jetbrains.compose.resources.painterResource
-import recipeslist.RecipesListScreen
-import view.BookShelf
-import view.FilterCard
+import com.menagerie.bakers.view.list.RecipesListScreen
+import com.menagerie.bakers.view.BookShelf
+import com.menagerie.bakers.view.util.FilterCard
 import com.menagerie.bakers.view.HomeScreen
-import view.InputFieldState
-import com.menagerie.bakers.view.MainDropDown
-import com.menagerie.bakers.view.getFilteredRecipeList
-import com.menagerie.bakers.view.getRecipeList
+import com.menagerie.bakers.view.util.InputFieldState
+import com.menagerie.bakers.view.util.MainDropDown
+import com.menagerie.bakers.view.util.getFilteredRecipeList
+import com.menagerie.bakers.view.util.getRecipeList
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 

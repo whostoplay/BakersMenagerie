@@ -1,3 +1,5 @@
+package com.menagerie.bakers.view.details
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween

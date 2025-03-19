@@ -1,4 +1,4 @@
-package view
+package com.menagerie.bakers.view.util
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

@@ -1,10 +1,9 @@
-package details
+package com.menagerie.bakers.view.details
 
-
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,25 +13,22 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import org.jetbrains.compose.resources.painterResource
-import bakersmenagerie.composeapp.generated.resources.Res
-import bakersmenagerie.composeapp.generated.resources.chef
 
-
-@OptIn(ExperimentalResourceApi::class)
 @Composable
-fun IngredientItem(recipe: Recipe, ingredient: String) {
+fun InstructionItem(
+    recipe: Recipe,
+    index: Int,
+    slider: Float) {
     Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
         Box(
             modifier = Modifier
@@ -53,34 +49,43 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                 }
 
                 Text(
-                    text = ingredient,
+                    text = scaleRecipeServingsInstructions(recipe.instructions[index], slider),
                     style = style,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 55.dp, end = 8.dp, top = 16.dp, bottom = 16.dp),
+                        .fillMaxWidth().fillMaxHeight()
+                        .padding(start = 70.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
                 )
             }
         }
 
         Box(
-            modifier = Modifier.padding(start = 4.dp)
+            modifier = Modifier
         ) {
             Box(
                 modifier = Modifier
-                    .size(45.dp)
+                    .size(50.dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
                         if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                         CircleShape
                     ),
+                contentAlignment = Alignment.Center
             ) {
-                Image(
-                    painter = painterResource(Res.drawable.chef),
-                    contentDescription = null,
-                    modifier = Modifier.padding(12.dp).rotate(-30f),
-                    colorFilter = ColorFilter.tint(if (recipe.bgColor.luminance() > 0.3) Color.Companion.Black else Color.White)
-                )
 
+
+                Text(
+                    text = "${index + 1}",
+                    style = MaterialTheme.typography.displayMedium.copy(
+                        lineHeightStyle = LineHeightStyle(
+                            alignment = LineHeightStyle.Alignment.Center,
+                            trim = LineHeightStyle.Trim.None
+                        )
+                    ),
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.padding(5.dp).rotate(-30f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }

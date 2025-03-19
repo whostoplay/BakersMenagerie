@@ -1,6 +1,5 @@
-package details
+package com.menagerie.bakers.view.details
 
-import AnimateInEffect
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer

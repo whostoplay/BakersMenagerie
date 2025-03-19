@@ -1,4 +1,4 @@
-package recipeslist
+package com.menagerie.bakers.view.list
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -11,14 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 
 /**
  * Created by abdulbasit on 20/06/2023.
  */
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun RecipeImage(imageBitmap: DrawableResource, modifier: Modifier) {
     Box(modifier = modifier) {

@@ -17,12 +17,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
 
-//            DisplayManager.size =  when(LocalConfiguration.current.screenWidthDp.dp) {
-//                in Dp.Hairline .. 600.dp -> Size.Small
-//                in 601.dp .. 1240.dp -> Size.Medium
-//                else -> Size.Large
-//            }
-
             DisplayManager.size = Size.Small
 
             DisplayManager.orientation = when(LocalConfiguration.current.orientation) {

@@ -1,4 +1,4 @@
-package view
+package com.menagerie.bakers.view.util
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -50,8 +50,9 @@ fun FilterCard(
                             Text("Clear")
                         }
                     }
-                    for(type in recipeTags.values.toSet().toList().sorted()) {
-                        val list = recipeTags.filterValues { it == type }.keys.toList().sorted() // get list of all keys that have this value
+                    for (type in recipeTags.values.toSet().toList().sorted()) {
+                        val list = recipeTags.filterValues { it == type }.keys.toList()
+                            .sorted() // get list of all keys that have this value
 
                         var show by remember { mutableStateOf(false) }
 
@@ -59,33 +60,37 @@ fun FilterCard(
                         Row {
                             Text(
                                 "Cook By ".plus(type.name),
-                                modifier = Modifier.clickable { show = !show
+                                modifier = Modifier.clickable {
+                                    show = !show
                                 })
-                            Icon(imageVector = if(show) Icons.Default.PlayArrow else Icons.Default.ArrowDropDown, "Open")
+                            Icon(
+                                imageVector = if (show) Icons.Default.PlayArrow else Icons.Default.ArrowDropDown,
+                                "Open"
+                            )
                         }
 
-                        if(show) {
-                        LazyVerticalGrid(
-                            columns = GridCells.Adaptive(minSize = 110.dp)
-                        ) {
-                            items(list.size) { tag ->
-                                val active = activeTags.contains(list[tag])
-                                var selected by remember { mutableStateOf(active) }
-                                FilterChip(
-                                    selected = selected,
-                                    onClick = {
-                                        selected = !selected
-                                        tagsFiltered = if (selected) {
-                                            tagsFiltered.plus(list[tag])
-                                        } else {
-                                            tagsFiltered.minus(list[tag])
-                                        }
-                                    },
-                                    label = { Text(list[tag]) }
-                                )
+                        if (show) {
+                            LazyVerticalGrid(
+                                columns = GridCells.Adaptive(minSize = 110.dp)
+                            ) {
+                                items(list.size) { tag ->
+                                    val active = activeTags.contains(list[tag])
+                                    var selected by remember { mutableStateOf(active) }
+                                    FilterChip(
+                                        selected = selected,
+                                        onClick = {
+                                            selected = !selected
+                                            tagsFiltered = if (selected) {
+                                                tagsFiltered.plus(list[tag])
+                                            } else {
+                                                tagsFiltered.minus(list[tag])
+                                            }
+                                        },
+                                        label = { Text(list[tag]) }
+                                    )
+                                }
                             }
                         }
-                            }
                     }
                 }
             }

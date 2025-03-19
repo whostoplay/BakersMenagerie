@@ -1,3 +1,5 @@
+package com.menagerie.bakers.view.details
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -37,13 +39,9 @@ import androidx.navigation.NavHostController
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.RecipeAppScreen
-import details.ingredients
-import details.ingredientsHeader
-import details.recipeHeader
-import details.steps
-import details.stepsHeader
 import com.menagerie.bakers.model.Recipe
-import view.RecipeScaleSlider
+import com.menagerie.bakers.view.util.RecipeScaleSlider
+import com.menagerie.bakers.view.util.BackForwardButton
 
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -70,7 +68,7 @@ fun RecipeDetailsSmall(
             override fun onPostScroll(
                 consumed: Offset, available: Offset, source: NestedScrollSource
             ): Offset {
-                val delta = available.y
+                available.y
                 return super.onPostScroll(consumed, available, source)
             }
 
