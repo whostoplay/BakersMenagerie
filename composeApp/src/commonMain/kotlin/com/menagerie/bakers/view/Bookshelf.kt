@@ -1,4 +1,4 @@
-package view
+package com.menagerie.bakers.view
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

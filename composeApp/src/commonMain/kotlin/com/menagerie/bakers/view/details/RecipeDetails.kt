@@ -1,7 +1,5 @@
-package details
+package com.menagerie.bakers.view.details
 
-import RecipeDetailsLarge
-import RecipeDetailsSmall
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import com.menagerie.bakers.DisplayManager

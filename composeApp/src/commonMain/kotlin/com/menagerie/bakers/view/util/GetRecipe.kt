@@ -1,4 +1,4 @@
-package com.menagerie.bakers.view
+package com.menagerie.bakers.view.util
 
 
 import model.Globe
