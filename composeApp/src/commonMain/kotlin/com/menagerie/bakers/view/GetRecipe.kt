@@ -1,4 +1,4 @@
-package view
+package com.menagerie.bakers.view
 
 
 import model.Globe
@@ -31,19 +31,23 @@ fun getFilteredRecipeList(
 
     recipes = recipes.filter {
 
-        for(item in it.ingredients) {
+        it.ingredients.any { item ->
+
+            val actualIngredient = item.split(' ', limit = 3).getOrElse(2) { "" }
+
             fuzzyPartialMatch(
-                item.lowercase(),
+                actualIngredient.lowercase(),
                 search.lowercase(),
-                2
+                1
             )
         }
+                ||
 
-        fuzzyPartialMatch(
-            it.title.lowercase(),
-            search.lowercase(),
-            3
-        )
+                fuzzyPartialMatch(
+                    it.title.lowercase(),
+                    search.lowercase(),
+                    2
+                )
     }
 
     if (lockTag != "" && lockTag != "SURPRISE") {
@@ -128,4 +132,9 @@ fun isMissing(recipe: Recipe) : Boolean {
             && recipe.cookTime != Duration.INFINITE
             && recipe.prepTime != Duration.INFINITE
             && recipe.servings != "Enough"
+            && recipe.title != "PLACEHOLDER"
+            && recipe.description != "PLEASE DON'T FORGET ABOUT ME"
+            && recipe.ingredients.isNotEmpty()
+            && recipe.instructions.isNotEmpty()
+            && recipe.tags.isNotEmpty()
 }
