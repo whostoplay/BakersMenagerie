@@ -73,17 +73,19 @@ fun App(
 
     //Grab an instance of the Settings object
     val settings = Settings()
+    val themeKey = "theme"
+    val sortByKey = "sortBy"
 
     //used to navigate through the different compose screens
     val navController = rememberNavController()
 
     //Grab and set Theme from Settings
-    val themeSetting by remember { mutableStateOf(settings.getStringOrNull("theme")) }
+    val themeSetting by remember { mutableStateOf(settings.getStringOrNull(themeKey)) }
     var theme by remember { mutableStateOf(
 
         when (themeSetting) {
-            "Dark" -> Theme.Dark
-            "Light" -> Theme.Light
+            Theme.Dark.name -> Theme.Dark
+            Theme.Light.name -> Theme.Light
             else -> Theme.Auto
         }
     ) }
@@ -102,19 +104,26 @@ fun App(
         }
 
         when(theme) {
-            Theme.Auto -> settings.putString("theme","Auto")
-            Theme.Light -> settings.putString("theme","Light")
-            Theme.Dark -> settings.putString("theme","Dark")
+            Theme.Auto -> settings.putString(themeKey, Theme.Auto.name)
+            Theme.Light -> settings.putString(themeKey, Theme.Light.name)
+            Theme.Dark -> settings.putString(themeKey, Theme.Dark.name)
         }
 
     }
     // END Theme
 
 
-    var sortBy by remember { mutableStateOf(SortBy.Name) }
-    var tttBy by remember { mutableStateOf(TTT.TESTED) }
+    // Grab and set Sort Order from Settings
+    val sortBySetting by remember { mutableStateOf(settings.getStringOrNull(sortByKey)) }
 
+    var sortBy by remember { mutableStateOf(when(sortBySetting){
 
+        SortBy.Name.name -> SortBy.Name
+        SortBy.Time.name -> SortBy.Time
+        SortBy.Ingredients.name -> SortBy.Ingredients
+        else -> SortBy.Name
+    }
+    )}
 
     val onSortToggle = {
         sortBy = when (sortBy) {
@@ -122,8 +131,17 @@ fun App(
             SortBy.Time -> SortBy.Ingredients
             SortBy.Ingredients -> SortBy.Name
         }
-    }
 
+        when(sortBy) {
+            SortBy.Name -> settings.putString(sortByKey, SortBy.Name.name)
+            SortBy.Time -> settings.putString(sortByKey, SortBy.Time.name)
+            SortBy.Ingredients -> settings.putString(sortByKey, SortBy.Ingredients.name)
+        }
+    }
+    // END SortBy
+
+
+    var tttBy by remember { mutableStateOf(TTT.TESTED) }
     val onTTTToggle = {
         tttBy = when (tttBy) {
             TTT.TRIED -> TTT.TESTED
