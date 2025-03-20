@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.cordon_bleu
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val frenchList = listOf(
@@ -42,5 +43,6 @@ val frenchList = listOf(
             "Breaded" to TagType.TECHNIQUE
         ),
         image = Res.drawable.cordon_bleu,
+        ttt = TTT.TRIED,
     )
 )

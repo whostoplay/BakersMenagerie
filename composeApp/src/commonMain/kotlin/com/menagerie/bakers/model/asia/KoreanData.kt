@@ -7,6 +7,7 @@ import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.dakkochi
 import bakersmenagerie.composeapp.generated.resources.oi_muchim
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val koreanList = listOf(
@@ -39,6 +40,7 @@ val koreanList = listOf(
             "Nutty" to TagType.FLAVOUR,
             "Tossed" to TagType.TECHNIQUE
         ),
+        ttt = TTT.TRUE,
         image = Res.drawable.oi_muchim,
         cookTime = Duration.ZERO,
         prepTime = Duration.parse("30m"),
@@ -76,6 +78,7 @@ val koreanList = listOf(
             "Condiment" to TagType.COURSE
         ),
         image = Res.drawable._10_strawberries,
+        ttt = TTT.TESTED,
         cookTime = Duration.ZERO,
         prepTime = Duration.parse("10m")
     ),
@@ -115,6 +118,7 @@ val koreanList = listOf(
             "Nutty" to TagType.FLAVOUR
         ),
         image = Res.drawable._10_strawberries,
+        ttt = TTT.TRUE,
         cookTime = Duration.parse("30m"),
         prepTime = Duration.parse("8h")
     ),
@@ -168,6 +172,7 @@ val koreanList = listOf(
         prepTime = Duration.parse("40m"),
         cookTime = Duration.parse("15m"),
         image = Res.drawable.Buldak,
+        ttt = TTT.TESTED,
         servings = "Serves 2-3",
     ),
 
@@ -218,6 +223,7 @@ val koreanList = listOf(
             "Sweet" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable.dakkochi, // Replace with your image resource
+        image = Res.drawable.dakkochi,
+        ttt = TTT.TESTED,
     )
 )

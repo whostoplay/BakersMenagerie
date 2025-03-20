@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.jerk
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val jamaicanList = listOf(
@@ -40,6 +41,7 @@ val jamaicanList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Vegan" to TagType.PROTEIN,
         ),
-        image = Res.drawable.jerk // Replace with your image resource
+        image = Res.drawable.jerk,
+        ttt = TTT.TRUE,
     )
 )

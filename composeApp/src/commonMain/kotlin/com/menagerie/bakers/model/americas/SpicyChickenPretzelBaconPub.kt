@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.SCPBP
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 
@@ -44,6 +45,7 @@ val SCPBP = listOf(
             "Baked" to TagType.TECHNIQUE,
         ),
         image = Res.drawable.SCPBP,
+        ttt = TTT.TRIED
     ),
     Recipe(
         title = "Spicy Chicken Cutlets",
@@ -77,6 +79,7 @@ val SCPBP = listOf(
             "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.SCPBP,
+        ttt = TTT.TRIED,
     ),
     Recipe(
         title = "Beer Cheese",
@@ -114,6 +117,7 @@ val SCPBP = listOf(
             "Tangy" to TagType.FLAVOUR,
         ),
         image = Res.drawable.SCPBP,
+        ttt = TTT.TRIED,
     ),
     Recipe(
         title = "Onion Tangles",
@@ -143,5 +147,6 @@ val SCPBP = listOf(
             "Savory" to TagType.FLAVOUR
         ),
         image = Res.drawable.SCPBP,
+        ttt = TTT.TRIED,
     ),
 )

@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val hungarianList = listOf(
@@ -49,5 +50,6 @@ val hungarianList = listOf(
             "Carnivorous" to TagType.PROTEIN,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+        ttt = TTT.TRIED,
     )
 )

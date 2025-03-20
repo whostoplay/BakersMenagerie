@@ -10,6 +10,7 @@ import bakersmenagerie.composeapp.generated.resources.bagels
 import bakersmenagerie.composeapp.generated.resources.chicken_and_dumplings
 import bakersmenagerie.composeapp.generated.resources.chicken_rochester
 import bakersmenagerie.composeapp.generated.resources.midnight_garlic_noodles
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val americanList = listOf(
@@ -73,6 +74,7 @@ val americanList = listOf(
         cookTime = Duration.parse("20m"),
         prepTime = Duration.parse("8h"),
         servings = "Serves 4",
+        ttt = TTT.TESTED,
     ),
 
     Recipe(
@@ -113,7 +115,8 @@ val americanList = listOf(
             "Vegetarian" to TagType.PROTEIN,
         ),
         image = Res.drawable._10_strawberries,
-        servings = "Makes Pasta for 4"
+        servings = "Makes Pasta for 4",
+        ttt = TTT.TRUE,
     ),
 
     Recipe(
@@ -148,6 +151,7 @@ val americanList = listOf(
         cookTime = Duration.parse("15m"),
         image = Res.drawable.midnight_garlic_noodles,
         servings = "Makes 2 Bowls",
+        ttt = TTT.TESTED,
         linkedRecipes = listOf(
             burntMiso
         )
@@ -223,6 +227,7 @@ val americanList = listOf(
             "Carnivorous" to TagType.PROTEIN,
         ),
         image = Res.drawable.chicken_and_dumplings,
+        ttt = TTT.TRIED
     ),
     
     Recipe(
@@ -263,7 +268,8 @@ val americanList = listOf(
             "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.SCPBP,
-        linkedRecipes = SCPBP
+        linkedRecipes = SCPBP,
+        ttt = TTT.TRIED,
         ),
 
     Recipe(
@@ -308,6 +314,7 @@ val americanList = listOf(
         ),
         image = Res.drawable.bagels,
         linkedRecipes = everythingSeasoning,
+        ttt = TTT.TRUE
     ),
 
     Recipe(
@@ -348,6 +355,7 @@ val americanList = listOf(
         linkedRecipes = listOf(
             remouladeSauce
         ),
+        ttt = TTT.TESTED,
     ),
 
     Recipe(
@@ -409,7 +417,8 @@ val americanList = listOf(
             "Carnivorous" to TagType.PROTEIN,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable.chicken_rochester, // Replace with your image resource
+        image = Res.drawable.chicken_rochester,
+        ttt = TTT.TRUE,
     ),
 
     Recipe(
@@ -460,6 +469,7 @@ val americanList = listOf(
             "Bread" to TagType.COURSE,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+        ttt = TTT.TESTED,
     ),
 
     Recipe(
@@ -497,5 +507,6 @@ val americanList = listOf(
             "Vegetarian" to TagType.PROTEIN,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+        ttt = TTT.TESTED
     )
 )

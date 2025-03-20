@@ -12,6 +12,7 @@ import bakersmenagerie.composeapp.generated.resources.san_bei_ji
 import bakersmenagerie.composeapp.generated.resources.sesame
 import bakersmenagerie.composeapp.generated.resources.taiwanese_popcorn_chicken
 import bakersmenagerie.composeapp.generated.resources.tso
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val chineseList = listOf(
@@ -53,7 +54,8 @@ val chineseList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Vegetarian" to TagType.PROTEIN
         ),
-        image = Res.drawable._10_strawberries
+        image = Res.drawable._10_strawberries,
+        ttt = TTT.TESTED
     ),
 
     Recipe(
@@ -117,6 +119,7 @@ val chineseList = listOf(
             "Deep Fried" to TagType.TECHNIQUE,
         ),
         image = Res.drawable.tso,
+        ttt = TTT.TRIED,
     ),
 
     Recipe(
@@ -195,6 +198,7 @@ val chineseList = listOf(
             "Nutty" to TagType.FLAVOUR
         ),
         image = Res.drawable.sesame,
+        ttt = TTT.TRIED
     ),
 
     Recipe(
@@ -258,6 +262,7 @@ val chineseList = listOf(
         ),
         image = Res.drawable.kung_pao,
         servings = "Serves 4",
+        ttt = TTT.TESTED
     ),
 
     Recipe(
@@ -309,6 +314,7 @@ val chineseList = listOf(
             "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.orange_chicken,
+        ttt = TTT.TRIED
     ),
 
     Recipe(
@@ -343,6 +349,7 @@ val chineseList = listOf(
             "Adaptable" to TagType.PROTEIN,
         ),
         image = Res.drawable.san_bei_ji,
+        ttt = TTT.TESTED,
         linkedRecipes = listOf(
             kecapManis //Kecap
         ),
@@ -411,7 +418,8 @@ val chineseList = listOf(
             "Carnivorous" to TagType.PROTEIN,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable.taiwanese_popcorn_chicken, // Replace with your image resource
+        image = Res.drawable.taiwanese_popcorn_chicken,
+        ttt = TTT.TRIED
     ),
 
     Recipe(
@@ -489,7 +497,8 @@ val chineseList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Adaptable" to TagType.PROTEIN,
         ),
-        image = Res.drawable.burnt_garlic_chicken
+        image = Res.drawable.burnt_garlic_chicken,
+        ttt = TTT.TRIED,
     ),
 
     Recipe(
@@ -558,7 +567,8 @@ val chineseList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable.chilli_chicken // Replace with your image resource
+        image = Res.drawable.chilli_chicken,
+        ttt = TTT.TRUE
     ),
 
     Recipe(
@@ -625,5 +635,6 @@ val chineseList = listOf(
             "Carnivorous" to TagType.PROTEIN
         ),
         image = Res.drawable._10_strawberries,
+        ttt = TTT.TRIED,
     )
 )

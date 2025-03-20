@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.spiceBag
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val irishList = listOf(
@@ -62,5 +63,6 @@ val irishList = listOf(
             "Street Food" to TagType.CUISINE
         ),
         image = Res.drawable.spiceBag,
+        ttt = TTT.TRIED,
     )
 )

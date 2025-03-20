@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.mussakhan
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val palestineList = listOf(
@@ -52,6 +53,7 @@ val palestineList = listOf(
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("1h 15m"),
         servings = "Serves 6 to 8 People",
-        image = Res.drawable.mussakhan
+        image = Res.drawable.mussakhan,
+        ttt = TTT.TRUE
     )
 )

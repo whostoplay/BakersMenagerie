@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.kecap_manis
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val kecapManis = Recipe(
@@ -37,5 +38,6 @@ val kecapManis = Recipe(
         "Condiment" to TagType.COURSE
     ),
     servings = "About 1 Cup",
-    image = Res.drawable.kecap_manis
+    image = Res.drawable.kecap_manis,
+    ttt = TTT.TRUE
 )

@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val remouladeSauce = Recipe(
@@ -41,4 +42,5 @@ val remouladeSauce = Recipe(
         "Condiment" to TagType.COURSE
     ),
     image = Res.drawable._10_strawberries,
+    ttt = TTT.TESTED,
 )

@@ -8,6 +8,7 @@ import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.assassins_pasta
 import bakersmenagerie.composeapp.generated.resources.cacciatore
 import bakersmenagerie.composeapp.generated.resources.chicken_parmesan
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val italianList = listOf(
@@ -41,6 +42,7 @@ val italianList = listOf(
             "Tangy" to TagType.FLAVOUR,
         ),
         image = Res.drawable.Pesto,
+        ttt = TTT.TRUE,
     ),
 
     Recipe(
@@ -81,6 +83,7 @@ val italianList = listOf(
             "Creamy" to TagType.FLAVOUR
         ),
         image = Res.drawable.chicken_parmesan,
+        ttt = TTT.TESTED,
     ),
     
     Recipe(
@@ -120,6 +123,7 @@ val italianList = listOf(
             "Burnt" to TagType.FLAVOUR,
         ),
         image = Res.drawable.assassins_pasta,
+        ttt = TTT.TESTED,
     ),
     Recipe(
         title = "Cacio e Pepe",
@@ -156,6 +160,7 @@ val italianList = listOf(
             "Tossed" to TagType.TECHNIQUE,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+        ttt = TTT.TRIED
     ),
     Recipe(
         title = "Chicken Cacciatore",
@@ -197,6 +202,7 @@ val italianList = listOf(
             "Herby" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable.cacciatore
+        image = Res.drawable.cacciatore,
+        ttt = TTT.TRIED,
     )
 )

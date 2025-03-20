@@ -1,7 +1,10 @@
 package com.menagerie.bakers.view.util
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -19,6 +22,7 @@ import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.Theme
+import com.menagerie.bakers.model.TTT
 
 @Composable
 fun MainDropDown(
@@ -28,7 +32,9 @@ fun MainDropDown(
     theme: Theme,
     sortBy: SortBy,
     helpUs: Boolean,
+    ttt: TTT,
     onHelp: () -> Unit,
+    onHelpToggle: () -> Unit,
     onTag: () -> Unit,
     onSortBy: () -> Unit,
     onDesc: () -> Unit,
@@ -51,7 +57,7 @@ fun MainDropDown(
             onDismissRequest = { expanded = false }
         ) {
             DropdownMenuItem(
-                text = { Text(theme.name) },
+                text = { Text("Current Theme: ".plus(theme.name)) },
                 onClick = onTheme
             )
 
@@ -70,13 +76,29 @@ fun MainDropDown(
                 onClick = onDesc
             )
 
+            var expandedDebug by remember { mutableStateOf(false) }
 
             DropdownMenuItem(
                 text = {
-                    Text(text = "Help Us Improve! Show Only Recipes with Missing Info?: ".plus(helpUs.toString()))
-                     },
-                onClick = onHelp
+                    Row {
+                        Text(text = "Debug Recipes")
+                        Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "")
+                    }
+                },
+                onClick = {expandedDebug = true}
             )
+
+            if(expandedDebug)
+                innerDropDown(
+                    onDismiss = {expandedDebug = false},
+                    onHelp = onHelp,
+                    helpUs = helpUs,
+                    ttt = ttt,
+                    onHelpToggle = onHelpToggle,
+                    expandedDebug = expandedDebug
+                )
+
+
 
             HorizontalDivider()
 
@@ -103,6 +125,41 @@ fun MainDropDown(
                         )
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun innerDropDown(
+    onDismiss: () -> Unit,
+    onHelp: () -> Unit,
+    helpUs: Boolean,
+    ttt: TTT,
+    onHelpToggle: () -> Unit,
+    expandedDebug: Boolean,
+
+) {
+    Column {
+        DropdownMenu(
+            expanded = expandedDebug,
+            onDismissRequest = onDismiss
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = "Help Us Improve! Show Only Recipes with Missing Info?: ".plus(
+                            helpUs.toString()
+                        )
+                    )
+                },
+                onClick = onHelp
+            )
+            DropdownMenuItem(
+                text = {
+                    Text(text = "Show ".plus(ttt.name).plus(" recipes or better"))
+                },
+                onClick = onHelpToggle
+            )
         }
     }
 }

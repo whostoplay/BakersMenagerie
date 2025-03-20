@@ -14,6 +14,13 @@ enum class TagType {
     PROTEIN,
 }
 
+//For internal use and display purposes only (see get Recipe)
+enum class TTT {
+    TRIED,  //We've picked up a new recipe!
+    TESTED, //We've made this recipe several times
+    TRUE,   //We've made this recipe a dozen times
+}
+
 data class Recipe(
     val title: String = "PLACEHOLDER",
     val description: String = "PLEASE DON'T FORGET ABOUT ME",
@@ -26,5 +33,8 @@ data class Recipe(
     val image: DrawableResource = Res.drawable._10_strawberries,
     val linkedRecipes : List<Recipe> = listOf(),
     var bgColor: Color = Color.White,
+    var favourite: Boolean = false,
+    var iMadeThis: Boolean = false,
+    var ttt: TTT = TTT.TRIED
 )
 

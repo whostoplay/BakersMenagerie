@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val indianList = listOf(
@@ -58,7 +59,8 @@ val indianList = listOf(
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("15m"),
         servings = "Makes 4 Wraps",
-        image = Res.drawable._10_strawberries
+        image = Res.drawable._10_strawberries,
+        ttt = TTT.TESTED
     ),
 
     Recipe(
@@ -125,6 +127,7 @@ val indianList = listOf(
             "Ginger" to TagType.FLAVOUR,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+        ttt = TTT.TRUE
     ),
 
     Recipe(
@@ -175,5 +178,6 @@ val indianList = listOf(
             "Carnivorous" to TagType.PROTEIN
         ),
         image = Res.drawable._10_strawberries,
+        ttt = TTT.TRIED,
     )
 )

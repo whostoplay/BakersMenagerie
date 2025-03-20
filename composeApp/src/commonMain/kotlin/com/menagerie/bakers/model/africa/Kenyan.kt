@@ -5,6 +5,7 @@ import com.menagerie.bakers.model.TagType
 import kotlin.time.Duration
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.kuku_no_nazi
+import com.menagerie.bakers.model.TTT
 
 val kenyanList = listOf(
     Recipe(
@@ -61,6 +62,7 @@ val kenyanList = listOf(
             "Garlic" to TagType.FLAVOUR,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable.kuku_no_nazi, // Replace with your image resource
+        image = Res.drawable.kuku_no_nazi,
+        ttt = TTT.TESTED
     )
 )

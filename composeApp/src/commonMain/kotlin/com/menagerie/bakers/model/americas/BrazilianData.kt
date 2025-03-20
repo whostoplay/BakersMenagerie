@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.coxhinas
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val brazilianList = listOf(
@@ -58,5 +59,6 @@ val brazilianList = listOf(
             "Croquette" to TagType.TECHNIQUE
         ),
         image = Res.drawable.coxhinas,
+        ttt = TTT.TRIED,
     )
 )

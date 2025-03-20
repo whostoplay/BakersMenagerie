@@ -7,6 +7,7 @@ import bakersmenagerie.composeapp.generated.resources.ayam_kecap
 import bakersmenagerie.composeapp.generated.resources.inasal
 import bakersmenagerie.composeapp.generated.resources.opor_ayam
 import bakersmenagerie.composeapp.generated.resources.satay
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val seaList = listOf(
@@ -74,6 +75,7 @@ val seaList = listOf(
             "Simmered" to TagType.TECHNIQUE
         ),
         image = Res.drawable.opor_ayam,
+            ttt = TTT.TESTED,
     ),
 
     Recipe(
@@ -115,6 +117,7 @@ val seaList = listOf(
         ),
         image = Res.drawable.ayam_kecap,
         servings = "Serves 4",
+        ttt = TTT.TESTED,
         linkedRecipes = listOf(
             kecapManis, //Kecap Manis
         )
@@ -180,7 +183,8 @@ val seaList = listOf(
             "Sauce" to TagType.TECHNIQUE,
             "Condiment" to TagType.COURSE,
         ),
-        image = Res.drawable.satay, // Replace with your image resource
+        image = Res.drawable.satay,
+        ttt = TTT.TRUE,
         linkedRecipes = listOf(
             kecapManis, //Kecap Manis
         ),
@@ -227,6 +231,7 @@ val seaList = listOf(
         "Carnivorous" to TagType.PROTEIN,
     ),
     image = Res.drawable.inasal,
+        ttt = TTT.TESTED,
     linkedRecipes = listOf(sinamak)
 )
 )

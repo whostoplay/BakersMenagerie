@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.ostropel
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val romanianList = listOf(
@@ -46,6 +47,7 @@ val romanianList = listOf(
             "Carnivorous" to TagType.PROTEIN,
             "Herby" to TagType.FLAVOUR,
         ),
-        image = Res.drawable.ostropel
+        image = Res.drawable.ostropel,
+        ttt = TTT.TRIED,
     )
 )

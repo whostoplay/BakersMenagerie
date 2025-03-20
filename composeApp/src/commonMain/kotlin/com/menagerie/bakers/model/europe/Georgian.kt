@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.shkmeruli
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val georgianList = listOf(
@@ -40,6 +41,7 @@ val georgianList = listOf(
             "Creamy" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable.shkmeruli, // Replace with your image resource
+        image = Res.drawable.shkmeruli,
+        ttt = TTT.TRIED,
     )
 )

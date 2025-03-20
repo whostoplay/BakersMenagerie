@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.yassa
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val sengaleseList = listOf(
@@ -55,6 +56,7 @@ val sengaleseList = listOf(
             "Curry" to TagType.TECHNIQUE,
             "Spicy" to TagType.FLAVOUR
         ),
-        image = Res.drawable.yassa ,
+        image = Res.drawable.yassa,
+        ttt = TTT.TRUE
     )
 )

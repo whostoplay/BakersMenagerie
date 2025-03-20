@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.burnt_miso
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val burntMiso = Recipe(
@@ -29,5 +30,6 @@ tags = mapOf(
 "Baked" to TagType.TECHNIQUE,
 "Vegan" to TagType.PROTEIN,
 ),
-image = Res.drawable.burnt_miso
+image = Res.drawable.burnt_miso,
+    ttt = TTT.TESTED
 )

@@ -5,6 +5,7 @@ import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.karaage
 import bakersmenagerie.composeapp.generated.resources.teriyaki
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val japaneseList = listOf(
@@ -44,6 +45,7 @@ val japaneseList = listOf(
         prepTime = Duration.parse("2h 15m"),
         servings = "Serves 4 people",
         image = Res.drawable.teriyaki,
+        ttt = TTT.TESTED,
         linkedRecipes = listOf(
           kecapManis, //Kecap Manis
         )
@@ -93,6 +95,7 @@ val japaneseList = listOf(
             "Ginger" to TagType.FLAVOUR,
             "Adaptable" to TagType.PROTEIN,
         ),
-        image = Res.drawable.karaage, // Replace with your image resource
+        image = Res.drawable.karaage,
+        ttt = TTT.TESTED,
     )
 )

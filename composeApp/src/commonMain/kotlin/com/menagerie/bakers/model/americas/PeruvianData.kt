@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.aji_de_gallina
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val peruvianList = listOf(
@@ -50,5 +51,6 @@ val peruvianList = listOf(
             "Savory" to TagType.FLAVOUR,
         ),
         image = Res.drawable.aji_de_gallina,
+        ttt = TTT.TRIED,
     )
 )

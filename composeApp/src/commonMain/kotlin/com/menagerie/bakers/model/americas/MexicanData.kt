@@ -5,6 +5,7 @@ import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.tinga
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val mexicanList = listOf(
@@ -44,7 +45,8 @@ val mexicanList = listOf(
             "Creamy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR
         ),
-        image = Res.drawable._10_strawberries
+        image = Res.drawable._10_strawberries,
+        ttt = TTT.TESTED
     ),
 
     Recipe(
@@ -86,6 +88,7 @@ val mexicanList = listOf(
             "Carnivorous" to TagType.PROTEIN
         ),
         image = Res.drawable.tinga,
-        servings = "Serves 4-6"
+        servings = "Serves 4-6",
+        ttt = TTT.TESTED,
     )
 )

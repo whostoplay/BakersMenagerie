@@ -44,7 +44,9 @@ import com.menagerie.bakers.view.util.MainDropDown
 import com.menagerie.bakers.view.util.getFilteredRecipeList
 import com.menagerie.bakers.view.util.getRecipeList
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.model.TagType
+import com.russhwolf.settings.Settings
 
 
 enum class Theme {
@@ -69,9 +71,28 @@ fun App(
     onClose: () -> Unit = {}
 ) {
 
+    //Grab an instance of the Settings object
+    val settings = Settings()
+
+    //used to navigate through the different compose screens
     val navController = rememberNavController()
-    var theme by remember { mutableStateOf(Theme.Auto) }
-    var sortBy by remember { mutableStateOf(SortBy.Name) }
+
+    //Grab and set Theme from Settings
+    val themeSetting by remember { mutableStateOf(settings.getStringOrNull("theme")) }
+    var theme by remember { mutableStateOf(
+
+        when (themeSetting) {
+            "Dark" -> Theme.Dark
+            "Light" -> Theme.Light
+            else -> Theme.Auto
+        }
+    ) }
+
+    val isDarkTheme: Boolean? = when (theme) {
+        Theme.Dark -> true
+        Theme.Light -> false
+        Theme.Auto -> null
+    }
 
     val onThemeToggle = {
         theme = when (theme) {
@@ -79,7 +100,21 @@ fun App(
             Theme.Light -> Theme.Dark
             Theme.Dark -> Theme.Auto
         }
+
+        when(theme) {
+            Theme.Auto -> settings.putString("theme","Auto")
+            Theme.Light -> settings.putString("theme","Light")
+            Theme.Dark -> settings.putString("theme","Dark")
+        }
+
     }
+    // END Theme
+
+
+    var sortBy by remember { mutableStateOf(SortBy.Name) }
+    var tttBy by remember { mutableStateOf(TTT.TESTED) }
+
+
 
     val onSortToggle = {
         sortBy = when (sortBy) {
@@ -89,14 +124,19 @@ fun App(
         }
     }
 
-    val isDarkTheme: Boolean? = when (theme) {
-        Theme.Dark -> true
-        Theme.Light -> false
-        Theme.Auto -> null
+    val onTTTToggle = {
+        tttBy = when (tttBy) {
+            TTT.TRIED -> TTT.TESTED
+            TTT.TESTED -> TTT.TRUE
+            TTT.TRUE -> TTT.TRIED
+        }
     }
 
+
     MainTheme(useDarkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
-        var show by remember { mutableStateOf(false) }
+
+
+        var showFilter by remember { mutableStateOf(false) }
         var searchBar by remember { mutableStateOf(false) }
         var search by remember { mutableStateOf("") }
         val tags = remember { mutableStateListOf<String>() }
@@ -112,6 +152,7 @@ fun App(
             search = search,
             lockTag = book,
             sortBy = sortBy,
+            tttBy = tttBy,
             showMissing = helpUs,
             returnAny = returnAnyMatch,
             reverse = descending,
@@ -126,7 +167,7 @@ fun App(
             }
         }
 
-        if (show) {
+        if (showFilter) {
             FilterCard(
                 recipeTags = recipeTags,
                 activeTags = tags,
@@ -148,7 +189,7 @@ fun App(
 
                 tags.removeAll(remove)
 
-                show = false
+                showFilter = false
             }
         }
 
@@ -168,6 +209,7 @@ fun App(
                             andOr = returnAnyMatch,
                             theme = theme,
                             sortBy = sortBy,
+                            ttt = tttBy,
                             helpUs = helpUs,
                             descending = descending,
                             onClose = onClose,
@@ -177,6 +219,7 @@ fun App(
                             onDesc = {descending = !descending},
                             onTheme = { onThemeToggle.invoke() },
                             onHelp = {helpUs = !helpUs},
+                            onHelpToggle = {onTTTToggle.invoke()},
                             onRandom = {
                                 currentRecipe = filteredItems.random()
                                 navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
@@ -196,7 +239,7 @@ fun App(
                         if(DisplayManager.orientation == Orientation.Portrait)
                             Spacer(modifier = Modifier.weight(1f))
 
-                        IconButton(modifier = Modifier.align(Alignment.CenterVertically), onClick = { show = true },
+                        IconButton(modifier = Modifier.align(Alignment.CenterVertically), onClick = { showFilter = true },
                         ) {
                             Icon(painter =
                                 painterResource(Res.drawable.tune), "Filter")
@@ -214,8 +257,11 @@ fun App(
                             }
                         }
                     }
-                    if(DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
-                        Text("Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"))
+
+                    if(DisplayManager.orientation == Orientation.Landscape || (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                        Text(text = "Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"),
+                            modifier = Modifier.align(Alignment.End)
+                        )
                 }
 
                 SharedTransitionLayout {
