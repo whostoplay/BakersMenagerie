@@ -279,28 +279,30 @@ fun App(
                             },
                         )
                         Spacer(modifier = Modifier.weight(1f))
-                        InputFieldState(
-                            value = search,
-                            label = "Search ".plus(book),
-                            modifier = Modifier
-                                .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
-                                .align(Alignment.CenterVertically)
-                        ) {
-                            search = it
-                        }
+
+                        if (DisplayManager.device != Device.Web)
+                            InputFieldState(
+                                value = search,
+                                label = "Search ".plus(book),
+                                modifier = Modifier
+                                    .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                    .align(Alignment.CenterVertically)
+                            ) {
+                                search = it
+                            }
 
                         if (DisplayManager.orientation == Orientation.Portrait)
                             Spacer(modifier = Modifier.weight(1f))
 
-                        IconButton(
-                            modifier = Modifier.align(Alignment.CenterVertically),
-                            onClick = { showFilter = true },
-                        ) {
-                            Icon(
-                                painter =
-                                    painterResource(Res.drawable.tune), "Filter"
-                            )
-                        }
+                        if (DisplayManager.device != Device.Web)
+                            IconButton(
+                                modifier = Modifier.align(Alignment.CenterVertically),
+                                onClick = { showFilter = true },
+                            ) {
+                                Icon(
+                                    painter = painterResource(Res.drawable.tune), "Filter"
+                                )
+                            }
 
                     }
                     val listState = rememberLazyGridState()
@@ -315,7 +317,7 @@ fun App(
                         }
                     }
 
-                    if (DisplayManager.orientation == Orientation.Landscape || (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                    if (DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
                         Text(
                             text = "Showing ".plus(filteredItems.size).plus(" out of ")
                                 .plus(recipeCount).plus(" recipes"),
@@ -376,7 +378,6 @@ fun App(
                             )
                         }
                         composable(route = RecipeAppScreen.List.name) {
-                            //if (DisplayManager.device != Device.Web)
                                 searchBar = true
 
                             RecipesListScreen(

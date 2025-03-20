@@ -63,42 +63,20 @@ fun MainDropDown(
 
             HorizontalDivider()
 
-            DropdownMenuItem(
-                text = { Text("Filter Style: ".plus(if(andOr) "OR" else "AND")) },
-                onClick = onTag
-            )
-            DropdownMenuItem(
-                text = { Text(text = "Sort By: ".plus(sortBy.name)) },
-                onClick = onSortBy
-            )
-            DropdownMenuItem(
-                text = { Text(text = "Sort Order: ".plus(if(descending)"DESC" else "ASC")) },
-                onClick = onDesc
-            )
 
-            var expandedDebug by remember { mutableStateOf(false) }
-
-            DropdownMenuItem(
-                text = {
-                    Row {
-                        Text(text = "Debug Recipes")
-                        Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "")
-                    }
-                },
-                onClick = {expandedDebug = true}
-            )
-
-            if(expandedDebug)
-                innerDropDown(
-                    onDismiss = {expandedDebug = false},
+            if (DisplayManager.device != Device.Web)
+                nonWebDropdown(
+                    onTag = onTag,
+                    onSortBy = onSortBy,
+                    onDesc = onDesc,
+                    andOr = andOr,
+                    sortBy = sortBy,
+                    descending = descending,
                     onHelp = onHelp,
                     helpUs = helpUs,
                     ttt = ttt,
-                    onHelpToggle = onHelpToggle,
-                    expandedDebug = expandedDebug
+                    onHelpToggle = onHelpToggle
                 )
-
-
 
             HorizontalDivider()
 
@@ -106,11 +84,10 @@ fun MainDropDown(
                 text = { Text("Random Filtered Recipe") },
                 onClick = onRandom
             )
-            when(DisplayManager.device) {
+            when (DisplayManager.device) {
 
                 Device.Android -> {}
-                Device.Web, Device.Desktop ->
-                 {
+                Device.Web, Device.Desktop -> {
                     HorizontalDivider()
 
                     DropdownMenuItem(
@@ -159,6 +136,98 @@ fun innerDropDown(
                     Text(text = "Show ".plus(ttt.name).plus(" recipes or better"))
                 },
                 onClick = onHelpToggle
+            )
+        }
+    }
+}
+
+@Composable
+fun nonWebDropdown(
+    onTag: () -> Unit,
+    onSortBy: () -> Unit,
+    onDesc: () -> Unit,
+    andOr: Boolean,
+    sortBy: SortBy,
+    descending: Boolean,
+    onHelp: () -> Unit,
+    helpUs: Boolean,
+    ttt: TTT,
+    onHelpToggle: () -> Unit
+) {
+
+    var expandedFilter by remember { mutableStateOf(false) }
+
+    DropdownMenuItem(
+        text = {
+            Row {
+                Text(text = "Filter Options")
+                Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "")
+            }
+        },
+        onClick = {expandedFilter = true}
+    )
+
+    if(expandedFilter)
+        FilterDropdown(
+            onTag = onTag,
+            onSortBy = onSortBy,
+            onDesc = onDesc,
+            andOr = andOr,
+            sortBy = sortBy,
+            descending = descending,
+            expanded = expandedFilter,
+        ) {expandedFilter = false}
+
+    var expandedDebug by remember { mutableStateOf(false) }
+
+    DropdownMenuItem(
+        text = {
+            Row {
+                Text(text = "Debug Recipes")
+                Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "")
+            }
+        },
+        onClick = {expandedDebug = true}
+    )
+
+    if(expandedDebug)
+        innerDropDown(
+            onDismiss = {expandedDebug = false},
+            onHelp = onHelp,
+            helpUs = helpUs,
+            ttt = ttt,
+            onHelpToggle = onHelpToggle,
+            expandedDebug = expandedDebug
+        )
+}
+
+@Composable
+fun FilterDropdown(
+    onTag: () -> Unit,
+    onSortBy: () -> Unit,
+    onDesc: () -> Unit,
+    andOr: Boolean,
+    sortBy: SortBy,
+    descending: Boolean,
+    expanded: Boolean,
+    onDismiss: () -> Unit
+){
+    Column {
+        DropdownMenu(
+            onDismissRequest = onDismiss,
+            expanded = expanded
+        ) {
+            DropdownMenuItem(
+                text = { Text("Filter Style: ".plus(if (andOr) "OR" else "AND")) },
+                onClick = onTag
+            )
+            DropdownMenuItem(
+                text = { Text(text = "Sort By: ".plus(sortBy.name)) },
+                onClick = onSortBy
+            )
+            DropdownMenuItem(
+                text = { Text(text = "Sort Order: ".plus(if (descending) "DESC" else "ASC")) },
+                onClick = onDesc
             )
         }
     }
