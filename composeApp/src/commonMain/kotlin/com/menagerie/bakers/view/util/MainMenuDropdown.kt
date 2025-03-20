@@ -23,6 +23,7 @@ import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.Theme
 import com.menagerie.bakers.model.TTT
+import com.menagerie.bakers.isDebug
 
 @Composable
 fun MainDropDown(
@@ -180,6 +181,7 @@ fun nonWebDropdown(
 
     var expandedDebug by remember { mutableStateOf(false) }
 
+    if(isDebug)
     DropdownMenuItem(
         text = {
             Row {
