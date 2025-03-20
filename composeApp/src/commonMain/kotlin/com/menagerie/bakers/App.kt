@@ -75,20 +75,26 @@ fun App(
     val settings = Settings()
     val themeKey = "theme"
     val sortByKey = "sortBy"
+    val tttKey = "ttt"
+    val aonKey = "aon"
+    val descKey = "desc"
+
 
     //used to navigate through the different compose screens
     val navController = rememberNavController()
 
     //Grab and set Theme from Settings
     val themeSetting by remember { mutableStateOf(settings.getStringOrNull(themeKey)) }
-    var theme by remember { mutableStateOf(
+    var theme by remember {
+        mutableStateOf(
 
-        when (themeSetting) {
-            Theme.Dark.name -> Theme.Dark
-            Theme.Light.name -> Theme.Light
-            else -> Theme.Auto
-        }
-    ) }
+            when (themeSetting) {
+                Theme.Dark.name -> Theme.Dark
+                Theme.Light.name -> Theme.Light
+                else -> Theme.Auto
+            }
+        )
+    }
 
     val isDarkTheme: Boolean? = when (theme) {
         Theme.Dark -> true
@@ -103,27 +109,28 @@ fun App(
             Theme.Dark -> Theme.Auto
         }
 
-        when(theme) {
+        when (theme) {
             Theme.Auto -> settings.putString(themeKey, Theme.Auto.name)
             Theme.Light -> settings.putString(themeKey, Theme.Light.name)
             Theme.Dark -> settings.putString(themeKey, Theme.Dark.name)
         }
-
     }
     // END Theme
 
 
     // Grab and set Sort Order from Settings
     val sortBySetting by remember { mutableStateOf(settings.getStringOrNull(sortByKey)) }
+    var sortBy by remember {
+        mutableStateOf(
+            when (sortBySetting) {
 
-    var sortBy by remember { mutableStateOf(when(sortBySetting){
-
-        SortBy.Name.name -> SortBy.Name
-        SortBy.Time.name -> SortBy.Time
-        SortBy.Ingredients.name -> SortBy.Ingredients
-        else -> SortBy.Name
+                SortBy.Name.name -> SortBy.Name
+                SortBy.Time.name -> SortBy.Time
+                SortBy.Ingredients.name -> SortBy.Ingredients
+                else -> SortBy.Name
+            }
+        )
     }
-    )}
 
     val onSortToggle = {
         sortBy = when (sortBy) {
@@ -132,7 +139,7 @@ fun App(
             SortBy.Ingredients -> SortBy.Name
         }
 
-        when(sortBy) {
+        when (sortBy) {
             SortBy.Name -> settings.putString(sortByKey, SortBy.Name.name)
             SortBy.Time -> settings.putString(sortByKey, SortBy.Time.name)
             SortBy.Ingredients -> settings.putString(sortByKey, SortBy.Ingredients.name)
@@ -141,15 +148,43 @@ fun App(
     // END SortBy
 
 
-    var tttBy by remember { mutableStateOf(TTT.TESTED) }
+    //Grab and set TTT Level from Settings
+    val tttSetting by remember { mutableStateOf(settings.getString(tttKey, TTT.TESTED.name)) }
+    var tttBy by remember {
+        mutableStateOf(
+            when (tttSetting) {
+                TTT.TRIED.name -> TTT.TRIED
+                TTT.TESTED.name -> TTT.TESTED
+                TTT.TRUE.name -> TTT.TRUE
+                else -> TTT.TESTED
+            }
+        )
+    }
+
     val onTTTToggle = {
         tttBy = when (tttBy) {
             TTT.TRIED -> TTT.TESTED
             TTT.TESTED -> TTT.TRUE
             TTT.TRUE -> TTT.TRIED
         }
-    }
 
+        when (tttBy) {
+            TTT.TRIED -> settings.putString(tttKey, TTT.TRIED.name)
+            TTT.TESTED -> settings.putString(tttKey, TTT.TESTED.name)
+            TTT.TRUE -> settings.putString(tttKey, TTT.TRUE.name)
+        }
+    }
+    // END TTT
+
+    //Grab and set And/Or/Not from Settings
+    val returnSetting by remember { mutableStateOf(settings.getBoolean(aonKey, false)) }
+    var returnAnyMatch by remember { mutableStateOf(returnSetting) }
+    //END AON
+
+    //Grab and set Display Order from Settings
+    val descSetting by remember { mutableStateOf(settings.getBoolean(descKey, false)) }
+    var descending by remember { mutableStateOf(descSetting) }
+    //END Display Order
 
     MainTheme(useDarkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
 
@@ -160,8 +195,6 @@ fun App(
         val tags = remember { mutableStateListOf<String>() }
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
-        var returnAnyMatch by remember { mutableStateOf(false) }
-        var descending by remember { mutableStateOf(false) }
         val remove = remember { mutableStateListOf<String>() }
         var helpUs by remember { mutableStateOf(false) }
 
@@ -190,19 +223,18 @@ fun App(
                 recipeTags = recipeTags,
                 activeTags = tags,
             ) {
-                if(it.isEmpty())
-                {
+                if (it.isEmpty()) {
                     tags.clear()
                 }
 
-                for(item in it)
-                    if(tags.contains(item).not())
+                for (item in it)
+                    if (tags.contains(item).not())
                         tags.add(item)
 
                 remove.clear()
 
-                for(item in tags)
-                    if(it.contains(item).not())
+                for (item in tags)
+                    if (it.contains(item).not())
                         remove.add(item)
 
                 tags.removeAll(remove)
@@ -219,7 +251,7 @@ fun App(
             currentRecipe = filteredItems.first()
 
         Scaffold {
-            Column  {
+            Column {
                 if (searchBar) {
                     Row {
                         MainDropDown(
@@ -231,13 +263,16 @@ fun App(
                             helpUs = helpUs,
                             descending = descending,
                             onClose = onClose,
-                            onBack = {navController.navigateUp()},
-                            onTag = {returnAnyMatch = !returnAnyMatch},
+                            onBack = { navController.navigateUp() },
+                            onTag = {
+                                returnAnyMatch = !returnAnyMatch
+                                settings.putBoolean(aonKey, returnAnyMatch)
+                            },
                             onSortBy = { onSortToggle.invoke() },
-                            onDesc = {descending = !descending},
+                            onDesc = { descending = !descending },
                             onTheme = { onThemeToggle.invoke() },
-                            onHelp = {helpUs = !helpUs},
-                            onHelpToggle = {onTTTToggle.invoke()},
+                            onHelp = { helpUs = !helpUs },
+                            onHelpToggle = { onTTTToggle.invoke() },
                             onRandom = {
                                 currentRecipe = filteredItems.random()
                                 navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
@@ -254,13 +289,17 @@ fun App(
                             search = it
                         }
 
-                        if(DisplayManager.orientation == Orientation.Portrait)
+                        if (DisplayManager.orientation == Orientation.Portrait)
                             Spacer(modifier = Modifier.weight(1f))
 
-                        IconButton(modifier = Modifier.align(Alignment.CenterVertically), onClick = { showFilter = true },
+                        IconButton(
+                            modifier = Modifier.align(Alignment.CenterVertically),
+                            onClick = { showFilter = true },
                         ) {
-                            Icon(painter =
-                                painterResource(Res.drawable.tune), "Filter")
+                            Icon(
+                                painter =
+                                    painterResource(Res.drawable.tune), "Filter"
+                            )
                         }
 
                     }
@@ -276,8 +315,10 @@ fun App(
                         }
                     }
 
-                    if(DisplayManager.orientation == Orientation.Landscape || (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
-                        Text(text = "Showing ".plus(filteredItems.size).plus( " out of ").plus(recipeCount).plus(" recipes"),
+                    if (DisplayManager.orientation == Orientation.Landscape || (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                        Text(
+                            text = "Showing ".plus(filteredItems.size).plus(" out of ")
+                                .plus(recipeCount).plus(" recipes"),
                             modifier = Modifier.align(Alignment.End)
                         )
                 }
@@ -294,7 +335,7 @@ fun App(
                             HomeScreen(
                                 onClose = onClose,
                                 onGo = {
-                                    if(DisplayManager.device == Device.Web)
+                                    if (DisplayManager.device == Device.Web)
                                         navController.navigate(RecipeAppScreen.List.name)
                                     else
                                         navController.navigate("BookShelf")
@@ -325,16 +366,17 @@ fun App(
                                     search = ""
 
                                     book = lockedTag
-                                    if(book == "SURPRISE") {
+                                    if (book == "SURPRISE") {
                                         currentRecipe = filteredItems.random()
                                         navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
-                                    }else{
-                                        navController.navigate(RecipeAppScreen.List.name) }
+                                    } else {
+                                        navController.navigate(RecipeAppScreen.List.name)
+                                    }
                                 }
                             )
                         }
                         composable(route = RecipeAppScreen.List.name) {
-                            if(DisplayManager.device != Device.Web)
+                            //if (DisplayManager.device != Device.Web)
                                 searchBar = true
 
                             RecipesListScreen(
@@ -344,25 +386,32 @@ fun App(
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
                                 })
                         }
-                        composable(route = RecipeAppScreen.Details.name.plus("/{recipe}"),
-                            arguments = listOf(navArgument("recipe"){
+                        composable(
+                            route = RecipeAppScreen.Details.name.plus("/{recipe}"),
+                            arguments = listOf(navArgument("recipe") {
                                 type = NavType.StringType
                             })
                         ) { args ->
                             searchBar = false
-                            getRecipeList().find { it.title == args.arguments?.getString("recipe") }?.let { it1 ->
-                                RecipeDetails(
-                                    navController = navController,
-                                    recipe = it1,
-                                    multipleRecipes = filteredItems.size > 1,
-                                    goForward = {
+                            getRecipeList().find { it.title == args.arguments?.getString("recipe") }
+                                ?.let { it1 ->
+                                    RecipeDetails(
+                                        navController = navController,
+                                        recipe = it1,
+                                        multipleRecipes = filteredItems.size > 1,
+                                        goForward = {
 
-                                        val index = filteredItems.indexOf(it1)
-                                        val recipe = if(index < filteredItems.size - 1) filteredItems[index+1] else filteredItems.first()
+                                            val index = filteredItems.indexOf(it1)
+                                            val recipe =
+                                                if (index < filteredItems.size - 1) filteredItems[index + 1] else filteredItems.first()
 
-                                        navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
-                                    })
-                            }
+                                            navController.navigate(
+                                                RecipeAppScreen.Details.name.plus(
+                                                    "/${recipe.title}"
+                                                )
+                                            )
+                                        })
+                                }
                         }
                     }
                 }
