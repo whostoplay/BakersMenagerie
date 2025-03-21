@@ -99,10 +99,11 @@ fun DetailsTextStyle() : TextStyle {
 }
 
 @Composable
-fun ingredientsHeader(recipe: Recipe)
+fun ingredientsHeader(recipe: Recipe, animate: Boolean)
 {
     AnimateInEffect(
         recipe = recipe,
+        animate = animate,
         intervalStart = 0 / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
         content = {
             Text(
@@ -115,10 +116,11 @@ fun ingredientsHeader(recipe: Recipe)
 }
 
 @Composable
-fun stepsHeader(recipe: Recipe)
+fun stepsHeader(recipe: Recipe, animate: Boolean)
 {
     AnimateInEffect(
         recipe = recipe,
+        animate = animate,
         intervalStart = (recipe.ingredients.size + 1) / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
         content = {
             Text(
@@ -133,12 +135,14 @@ fun stepsHeader(recipe: Recipe)
 
 internal fun LazyListScope.ingredients(
     recipe: Recipe,
-    slider: Float
+    slider: Float,
+    animate: Boolean
 ){
     itemsIndexed(recipe.ingredients) { index, value ->
         AnimateInEffect(
             intervalStart = (index + 1) / (recipe.ingredients.size + 1).toFloat(),
             recipe = recipe,
+            animate = animate,
             content = {
                 if (value.contains("HEADER-")) {
                     Column {
@@ -164,12 +168,14 @@ internal fun LazyListScope.ingredients(
 
 internal fun LazyListScope.steps(
     recipe: Recipe,
-    slider: Float
+    slider: Float,
+    animate: Boolean
 )
 {
     itemsIndexed(recipe.instructions) { index, value ->
         AnimateInEffect(
             recipe = recipe,
+            animate = animate,
             intervalStart = (index + 1) / (recipe.instructions.size + 1).toFloat(),
             content = {
                 if (value.contains("HEADER-")) {

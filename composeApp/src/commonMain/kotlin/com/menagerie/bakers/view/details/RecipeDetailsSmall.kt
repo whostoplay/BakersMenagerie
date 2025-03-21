@@ -49,6 +49,7 @@ import com.menagerie.bakers.view.util.BackForwardButton
 fun RecipeDetailsSmall(
     recipe: Recipe,
     navController: NavHostController,
+    animate: Boolean,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
 
@@ -176,16 +177,16 @@ fun RecipeDetailsSmall(
                 }
 
                 item {
-                    ingredientsHeader(recipe)
+                    ingredientsHeader(recipe, animate)
                 }
 
-                ingredients(recipe, slider)
+                ingredients(recipe, slider, animate)
 
                 item {
-                    stepsHeader(recipe)
+                    stepsHeader(recipe, animate)
                 }
 
-                steps(recipe, slider)
+                steps(recipe, slider, animate)
             }
         }
     }

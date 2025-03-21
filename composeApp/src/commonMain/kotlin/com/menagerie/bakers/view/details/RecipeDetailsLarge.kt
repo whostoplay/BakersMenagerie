@@ -48,6 +48,7 @@ fun RecipeDetailsLarge(
     recipe: Recipe,
     goForward: () -> Unit,
     multipleRecipes: Boolean,
+    animate: Boolean,
     navController: NavHostController,
 ) {
     val nestedScrollConnection = remember {
@@ -137,7 +138,7 @@ fun RecipeDetailsLarge(
                             }
 
                             Column(modifier = Modifier.weight(.5f)) {
-                                ingredientsHeader(recipe)
+                                ingredientsHeader(recipe, animate)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),
                                     userScrollEnabled = true,
@@ -145,11 +146,11 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = ingredientState
                                 ) {
-                                    ingredients(recipe, slider)
+                                    ingredients(recipe, slider, animate)
                                 }
                             }
                             Column(modifier = Modifier.weight(1f)) {
-                                stepsHeader(recipe)
+                                stepsHeader(recipe, animate)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),
                                     userScrollEnabled = true,
@@ -157,7 +158,7 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = stepsState
                                 ) {
-                                    steps(recipe, slider)
+                                    steps(recipe, slider, animate)
                                 }
                             }
                         }

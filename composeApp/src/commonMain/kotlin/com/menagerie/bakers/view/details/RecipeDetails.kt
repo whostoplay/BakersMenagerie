@@ -13,6 +13,7 @@ import com.menagerie.bakers.model.Recipe
 fun RecipeDetails(
     recipe: Recipe,
     multipleRecipes: Boolean,
+    animate: Boolean,
     goForward: () -> Unit,
     navController: NavHostController,
 ) {
@@ -22,10 +23,12 @@ fun RecipeDetails(
             multipleRecipes = multipleRecipes,
             goForward = goForward,
             navController = navController,
+            animate = animate
         )
     else
         RecipeDetailsSmall(
             recipe = recipe,
+            animate = animate,
             navController = navController,
         )
 }

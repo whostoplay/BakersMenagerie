@@ -34,7 +34,8 @@ import com.menagerie.bakers.model.Recipe
 fun RecipeListItem(
     recipe: Recipe,
     onClick: (recipe: Recipe) -> Unit,
-    largeList: Boolean
+    largeList: Boolean,
+    animate: Boolean,
 ) {
     Box(modifier = Modifier) {
         Box(modifier = Modifier.padding(top = 8.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
@@ -84,7 +85,9 @@ fun RecipeListItem(
                     }
                 }
                 RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
-                    .fillMaxWidth(0.45f).aspectRatio(1f), child = {
+                    .fillMaxWidth(0.45f).aspectRatio(1f),
+                    animate = animate,
+                    child = {
                     RecipeImage(
                         imageBitmap = recipe.image, modifier = Modifier.clip(
                             CircleShape

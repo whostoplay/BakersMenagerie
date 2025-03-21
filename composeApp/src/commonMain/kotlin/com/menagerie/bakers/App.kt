@@ -32,11 +32,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.tune
-import com.menagerie.bakers.SettingsKeys.aonKey
-import com.menagerie.bakers.SettingsKeys.descKey
-import com.menagerie.bakers.SettingsKeys.sortByKey
-import com.menagerie.bakers.SettingsKeys.themeKey
-import com.menagerie.bakers.SettingsKeys.tttKey
+import com.menagerie.bakers.SettingsKeys.ANIM_KEY
+import com.menagerie.bakers.SettingsKeys.AON_KEY
+import com.menagerie.bakers.SettingsKeys.DESC_KEY
+import com.menagerie.bakers.SettingsKeys.SORT_BY_KEY
+import com.menagerie.bakers.SettingsKeys.THEME_KEY
+import com.menagerie.bakers.SettingsKeys.TTT_KEY
 import com.menagerie.bakers.ui.theme.MainTheme
 import com.menagerie.bakers.view.details.RecipeDetails
 import org.jetbrains.compose.resources.painterResource
@@ -77,13 +78,13 @@ fun App(
 ) {
 
     //Grab an instance of the Settings object
-    val settings by remember { mutableStateOf(Settings())}
+    val settings by remember { mutableStateOf(Settings()) }
 
     //used to navigate through the different compose screens
     val navController = rememberNavController()
 
     //Grab and set Theme from Settings
-    val themeSetting by remember { mutableStateOf(settings.getStringOrNull(themeKey)) }
+    val themeSetting by remember { mutableStateOf(settings.getStringOrNull(THEME_KEY)) }
     var theme by remember {
         mutableStateOf(
 
@@ -109,16 +110,16 @@ fun App(
         }
 
         when (theme) {
-            Theme.Auto -> settings.putString(themeKey, Theme.Auto.name)
-            Theme.Light -> settings.putString(themeKey, Theme.Light.name)
-            Theme.Dark -> settings.putString(themeKey, Theme.Dark.name)
+            Theme.Auto -> settings.putString(THEME_KEY, Theme.Auto.name)
+            Theme.Light -> settings.putString(THEME_KEY, Theme.Light.name)
+            Theme.Dark -> settings.putString(THEME_KEY, Theme.Dark.name)
         }
     }
     // END Theme
 
 
     // Grab and set Sort Order from Settings
-    val sortBySetting by remember { mutableStateOf(settings.getStringOrNull(sortByKey)) }
+    val sortBySetting by remember { mutableStateOf(settings.getStringOrNull(SORT_BY_KEY)) }
     var sortBy by remember {
         mutableStateOf(
             when (sortBySetting) {
@@ -139,16 +140,16 @@ fun App(
         }
 
         when (sortBy) {
-            SortBy.Name -> settings.putString(sortByKey, SortBy.Name.name)
-            SortBy.Time -> settings.putString(sortByKey, SortBy.Time.name)
-            SortBy.Ingredients -> settings.putString(sortByKey, SortBy.Ingredients.name)
+            SortBy.Name -> settings.putString(SORT_BY_KEY, SortBy.Name.name)
+            SortBy.Time -> settings.putString(SORT_BY_KEY, SortBy.Time.name)
+            SortBy.Ingredients -> settings.putString(SORT_BY_KEY, SortBy.Ingredients.name)
         }
     }
     // END SortBy
 
 
     //Grab and set TTT Level from Settings
-    val tttSetting by remember { mutableStateOf(settings.getString(tttKey, TTT.TESTED.name)) }
+    val tttSetting by remember { mutableStateOf(settings.getString(TTT_KEY, TTT.TESTED.name)) }
     var tttBy by remember {
         mutableStateOf(
             when (tttSetting) {
@@ -168,22 +169,26 @@ fun App(
         }
 
         when (tttBy) {
-            TTT.TRIED -> settings.putString(tttKey, TTT.TRIED.name)
-            TTT.TESTED -> settings.putString(tttKey, TTT.TESTED.name)
-            TTT.TRUE -> settings.putString(tttKey, TTT.TRUE.name)
+            TTT.TRIED -> settings.putString(TTT_KEY, TTT.TRIED.name)
+            TTT.TESTED -> settings.putString(TTT_KEY, TTT.TESTED.name)
+            TTT.TRUE -> settings.putString(TTT_KEY, TTT.TRUE.name)
         }
     }
     // END TTT
 
     //Grab and set And/Or/Not from Settings
-    val returnSetting by remember { mutableStateOf(settings.getBoolean(aonKey, false)) }
+    val returnSetting by remember { mutableStateOf(settings.getBoolean(AON_KEY, false)) }
     var returnAnyMatch by remember { mutableStateOf(returnSetting) }
     //END AON
 
     //Grab and set Display Order from Settings
-    val descSetting by remember { mutableStateOf(settings.getBoolean(descKey, false)) }
+    val descSetting by remember { mutableStateOf(settings.getBoolean(DESC_KEY, false)) }
     var descending by remember { mutableStateOf(descSetting) }
     //END Display Order
+
+    //Grab and set Animation State from Settings
+    val animSetting by remember { mutableStateOf(settings.getBoolean(ANIM_KEY, true)) }
+    var animate by remember { mutableStateOf(animSetting) }
 
     MainTheme(useDarkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
 
@@ -261,14 +266,22 @@ fun App(
                             ttt = tttBy,
                             helpUs = helpUs,
                             descending = descending,
+                            animate = animate,
                             onClose = onClose,
                             onBack = { navController.navigateUp() },
                             onTag = {
                                 returnAnyMatch = !returnAnyMatch
-                                settings.putBoolean(aonKey, returnAnyMatch)
+                                settings.putBoolean(AON_KEY, returnAnyMatch)
                             },
                             onSortBy = { onSortToggle.invoke() },
-                            onDesc = { descending = !descending },
+                            onDesc = {
+                                descending = !descending
+                                settings.putBoolean(DESC_KEY, descending)
+                            },
+                            onAnim = {
+                                animate = !animate
+                                settings.putBoolean(ANIM_KEY, animate)
+                            },
                             onTheme = { onThemeToggle.invoke() },
                             onHelp = { helpUs = !helpUs },
                             onHelpToggle = { onTTTToggle.invoke() },
@@ -377,10 +390,11 @@ fun App(
                             )
                         }
                         composable(route = RecipeAppScreen.List.name) {
-                                searchBar = true
+                            searchBar = true
 
                             RecipesListScreen(
                                 items = filteredItems,
+                                animate = animate,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
@@ -398,6 +412,7 @@ fun App(
                                     RecipeDetails(
                                         navController = navController,
                                         recipe = it1,
+                                        animate = animate,
                                         multipleRecipes = filteredItems.size > 1,
                                         goForward = {
 

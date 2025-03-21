@@ -33,6 +33,7 @@ fun MainDropDown(
     theme: Theme,
     sortBy: SortBy,
     helpUs: Boolean,
+    animate: Boolean,
     ttt: TTT,
     onHelp: () -> Unit,
     onHelpToggle: () -> Unit,
@@ -40,6 +41,7 @@ fun MainDropDown(
     onSortBy: () -> Unit,
     onDesc: () -> Unit,
     onTheme: () -> Unit,
+    onAnim: () -> Unit,
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
@@ -60,6 +62,11 @@ fun MainDropDown(
             DropdownMenuItem(
                 text = { Text("Current Theme: ".plus(theme.name)) },
                 onClick = onTheme
+            )
+
+            DropdownMenuItem(
+                text = { Text("Play Animations? ".plus(animate)) },
+                onClick = onAnim
             )
 
             HorizontalDivider()
