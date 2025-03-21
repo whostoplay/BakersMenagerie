@@ -32,6 +32,11 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.tune
+import com.menagerie.bakers.SettingsKeys.aonKey
+import com.menagerie.bakers.SettingsKeys.descKey
+import com.menagerie.bakers.SettingsKeys.sortByKey
+import com.menagerie.bakers.SettingsKeys.themeKey
+import com.menagerie.bakers.SettingsKeys.tttKey
 import com.menagerie.bakers.ui.theme.MainTheme
 import com.menagerie.bakers.view.details.RecipeDetails
 import org.jetbrains.compose.resources.painterResource
@@ -72,13 +77,7 @@ fun App(
 ) {
 
     //Grab an instance of the Settings object
-    val settings = Settings()
-    val themeKey = "theme"
-    val sortByKey = "sortBy"
-    val tttKey = "ttt"
-    val aonKey = "aon"
-    val descKey = "desc"
-
+    val settings by remember { mutableStateOf(Settings())}
 
     //used to navigate through the different compose screens
     val navController = rememberNavController()
