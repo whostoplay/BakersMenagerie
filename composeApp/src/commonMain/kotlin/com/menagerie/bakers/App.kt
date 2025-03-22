@@ -15,8 +15,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.ExitToApp
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -40,6 +38,8 @@ import androidx.navigation.navArgument
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.auto_mode
 import bakersmenagerie.composeapp.generated.resources.dark_mode
+import bakersmenagerie.composeapp.generated.resources.history
+import bakersmenagerie.composeapp.generated.resources.history_android
 import bakersmenagerie.composeapp.generated.resources.light_mode
 import bakersmenagerie.composeapp.generated.resources.shuffle
 import bakersmenagerie.composeapp.generated.resources.tune
@@ -79,7 +79,10 @@ enum class SortBy {
 }
 
 enum class RecipeAppScreen {
-    List, Details,
+    List,
+    History,
+    Details,
+    Detail_History,
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -213,6 +216,9 @@ fun App(
         val remove = remember { mutableStateListOf<String>() }
         var helpUs by remember { mutableStateOf(false) }
 
+        val histogram = mutableListOf(Recipe())
+        histogram.clear()
+
         val filteredItems = getFilteredRecipeList(
             tags = tags,
             search = search,
@@ -323,6 +329,17 @@ fun App(
                                     if (DisplayManager.orientation == Orientation.Portrait)
                                         Spacer(modifier = Modifier.weight(1f))
 
+                                    if(histogram.isNotEmpty())
+                                    {
+                                        IconButton(
+                                            onClick = {
+                                                navController.navigate(RecipeAppScreen.History.name)
+                                            },
+                                        ) {
+                                            Icon(painter = painterResource(Res.drawable.history_android), "History")
+                                        }
+                                    }
+
                                     IconButton(
                                         onClick = { showFilter = true },
                                     ) {
@@ -413,6 +430,18 @@ fun App(
 
                                     if (DisplayManager.orientation == Orientation.Portrait)
                                         Spacer(modifier = Modifier.weight(1f))
+
+                                    if(histogram.isNotEmpty())
+                                    {
+                                        IconButton(
+                                            onClick = {
+                                                navController.navigate(RecipeAppScreen.History.name)
+                                            },
+                                            modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
+                                        ) {
+                                            Icon(painter = painterResource(Res.drawable.history), "History")
+                                        }
+                                    }
 
                                     IconButton(
                                         onClick = { showFilter = true },
@@ -566,6 +595,19 @@ fun App(
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
                                 })
                         }
+
+                        composable(route = RecipeAppScreen.History.name) {
+                            searchBar = true
+
+                            RecipesListScreen(
+                                items = histogram,
+                                animate = animate,
+                                onClick = { recipe ->
+                                    currentRecipe = recipe
+                                    navController.navigate(RecipeAppScreen.Detail_History.name.plus("/${recipe.title}"))
+                                })
+                        }
+
                         composable(
                             route = RecipeAppScreen.Details.name.plus("/{recipe}"),
                             arguments = listOf(navArgument("recipe") {
@@ -575,6 +617,10 @@ fun App(
                             searchBar = false
                             getRecipeList().find { it.title == args.arguments?.getString("recipe") }
                                 ?.let { it1 ->
+
+                                    if(histogram.contains(it1).not())
+                                        histogram.add(it1)
+
                                     RecipeDetails(
                                         navController = navController,
                                         recipe = it1,
@@ -588,6 +634,35 @@ fun App(
 
                                             navController.navigate(
                                                 RecipeAppScreen.Details.name.plus(
+                                                    "/${recipe.title}"
+                                                )
+                                            )
+                                        })
+                                }
+                        }
+                        composable(
+                            route = RecipeAppScreen.Detail_History.name.plus("/{recipe}"),
+                            arguments = listOf(navArgument("recipe") {
+                                type = NavType.StringType
+                            })
+                        ) { args ->
+                            searchBar = false
+                            getRecipeList().find { it.title == args.arguments?.getString("recipe") }
+                                ?.let { it1 ->
+
+                                    RecipeDetails(
+                                        navController = navController,
+                                        recipe = it1,
+                                        animate = animate,
+                                        multipleRecipes = histogram.size > 1,
+                                        goForward = {
+
+                                            val index = histogram.indexOf(it1)
+                                            val recipe =
+                                                if (index < histogram.size - 1) histogram[index + 1] else histogram.first()
+
+                                            navController.navigate(
+                                                RecipeAppScreen.Detail_History.name.plus(
                                                     "/${recipe.title}"
                                                 )
                                             )
