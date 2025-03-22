@@ -35,8 +35,8 @@ fun MainDropDown(
     helpUs: Boolean,
     animate: Boolean,
     ttt: TTT,
-    onHelp: () -> Unit,
-    onHelpToggle: () -> Unit,
+    onHelp: (Boolean) -> Unit,
+    onTTTToggle: () -> Unit,
     onTag: () -> Unit,
     onSortBy: () -> Unit,
     onDesc: () -> Unit,
@@ -83,7 +83,7 @@ fun MainDropDown(
                     onHelp = onHelp,
                     helpUs = helpUs,
                     ttt = ttt,
-                    onHelpToggle = onHelpToggle
+                    onTTTToggle = onTTTToggle
                 )
 
             HorizontalDivider()
@@ -117,10 +117,10 @@ fun MainDropDown(
 @Composable
 fun innerDropDown(
     onDismiss: () -> Unit,
-    onHelp: () -> Unit,
+    onHelp: (Boolean) -> Unit,
     helpUs: Boolean,
     ttt: TTT,
-    onHelpToggle: () -> Unit,
+    onTTTToggle: () -> Unit,
     expandedDebug: Boolean,
 
 ) {
@@ -137,13 +137,13 @@ fun innerDropDown(
                         )
                     )
                 },
-                onClick = onHelp
+                onClick = {onHelp(helpUs)}
             )
             DropdownMenuItem(
                 text = {
                     Text(text = "Show ".plus(ttt.name).plus(" recipes or better"))
                 },
-                onClick = onHelpToggle
+                onClick = onTTTToggle
             )
         }
     }
@@ -157,10 +157,10 @@ fun nonWebDropdown(
     andOr: Boolean,
     sortBy: SortBy,
     descending: Boolean,
-    onHelp: () -> Unit,
+    onHelp: (Boolean) -> Unit,
     helpUs: Boolean,
     ttt: TTT,
-    onHelpToggle: () -> Unit
+    onTTTToggle: () -> Unit
 ) {
 
     var expandedFilter by remember { mutableStateOf(false) }
@@ -205,7 +205,7 @@ fun nonWebDropdown(
             onHelp = onHelp,
             helpUs = helpUs,
             ttt = ttt,
-            onHelpToggle = onHelpToggle,
+            onTTTToggle = onTTTToggle,
             expandedDebug = expandedDebug
         )
 }

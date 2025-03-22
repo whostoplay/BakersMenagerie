@@ -7,10 +7,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.ExitToApp
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,6 +38,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import bakersmenagerie.composeapp.generated.resources.Res
+import bakersmenagerie.composeapp.generated.resources.auto_mode
+import bakersmenagerie.composeapp.generated.resources.dark_mode
+import bakersmenagerie.composeapp.generated.resources.light_mode
+import bakersmenagerie.composeapp.generated.resources.shuffle
 import bakersmenagerie.composeapp.generated.resources.tune
 import com.menagerie.bakers.SettingsKeys.ANIM_KEY
 import com.menagerie.bakers.SettingsKeys.AON_KEY
@@ -46,12 +57,12 @@ import com.menagerie.bakers.view.BookShelf
 import com.menagerie.bakers.view.util.FilterCard
 import com.menagerie.bakers.view.HomeScreen
 import com.menagerie.bakers.view.util.InputFieldState
-import com.menagerie.bakers.view.util.MainDropDown
 import com.menagerie.bakers.view.util.getFilteredRecipeList
 import com.menagerie.bakers.view.util.getRecipeList
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.model.TagType
+import com.menagerie.bakers.view.SettingsMenu
 import com.russhwolf.settings.Settings
 
 
@@ -256,86 +267,241 @@ fun App(
 
         Scaffold {
             Column {
-                if (searchBar) {
-                    Row {
-                        MainDropDown(
-                            modifier = Modifier.align(Alignment.CenterVertically),
-                            andOr = returnAnyMatch,
-                            theme = theme,
-                            sortBy = sortBy,
-                            ttt = tttBy,
-                            helpUs = helpUs,
-                            descending = descending,
-                            animate = animate,
-                            onClose = onClose,
-                            onBack = { navController.navigateUp() },
-                            onTag = {
-                                returnAnyMatch = !returnAnyMatch
-                                settings.putBoolean(AON_KEY, returnAnyMatch)
-                            },
-                            onSortBy = { onSortToggle.invoke() },
-                            onDesc = {
-                                descending = !descending
-                                settings.putBoolean(DESC_KEY, descending)
-                            },
-                            onAnim = {
-                                animate = !animate
-                                settings.putBoolean(ANIM_KEY, animate)
-                            },
-                            onTheme = { onThemeToggle.invoke() },
-                            onHelp = { helpUs = !helpUs },
-                            onHelpToggle = { onTTTToggle.invoke() },
-                            onRandom = {
-                                currentRecipe = filteredItems.random()
-                                navController.navigate(RecipeAppScreen.Details.name.plus("/${currentRecipe.title}"))
-                            },
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
+                when (DisplayManager.device) {
+                    Device.Android ->
+                        if (searchBar)
+                            Column {
+                                Row {
+                                    SettingsMenu(
+                                        andOr = returnAnyMatch,
+                                        theme = theme,
+                                        sortBy = sortBy,
+                                        ttt = tttBy,
+                                        helpUs = helpUs,
+                                        descending = descending,
+                                        animate = animate,
+                                        onAndOr = {
+                                            returnAnyMatch = !returnAnyMatch
+                                            settings.putBoolean(AON_KEY, returnAnyMatch)
+                                        },
+                                        onSortToggle = { onSortToggle.invoke() },
+                                        onDesc = {
+                                            descending = !descending
+                                            settings.putBoolean(DESC_KEY, descending)
+                                        },
+                                        onAnim = {
+                                            animate = !animate
+                                            settings.putBoolean(ANIM_KEY, animate)
+                                        },
+                                        onTheme = { onThemeToggle.invoke() },
+                                        onHelpToggle = { helpUs = !helpUs },
+                                        onTTTToggle = { onTTTToggle.invoke() },
+                                        onRandom = {
+                                            currentRecipe = filteredItems.random()
+                                            navController.navigate(
+                                                RecipeAppScreen.Details.name.plus(
+                                                    "/${currentRecipe.title}"
+                                                )
+                                            )
+                                        },
+                                        onBack = {},
+                                        onClear = {settings.clear()}
+                                    )
 
-                        if (DisplayManager.device != Device.Web)
-                            InputFieldState(
-                                value = search,
-                                label = "Search ".plus(book),
-                                modifier = Modifier
-                                    .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
-                                    .align(Alignment.CenterVertically)
-                            ) {
-                                search = it
+                                    Spacer(modifier = Modifier.weight(1f))
+
+                                    InputFieldState(
+                                        value = search,
+                                        label = "Search ".plus(book),
+                                        modifier = Modifier
+                                            .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                            .align(Alignment.CenterVertically)
+                                    ) {
+                                        search = it
+                                    }
+
+                                    if (DisplayManager.orientation == Orientation.Portrait)
+                                        Spacer(modifier = Modifier.weight(1f))
+
+                                    IconButton(
+                                        onClick = { showFilter = true },
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(Res.drawable.tune), "Filter"
+                                        )
+                                    }
+                                }
+                                val listState = rememberLazyGridState()
+                                LazyVerticalGrid(
+                                    state = listState,
+                                    columns = GridCells.Adaptive(minSize = 125.dp)
+                                )
+                                {
+                                    items(tags.size) {
+                                        Button(onClick = { tags.remove(tags[it]) }) {
+                                            Text(text = tags[it])
+                                        }
+                                    }
+                                }
                             }
 
-                        if (DisplayManager.orientation == Orientation.Portrait)
-                            Spacer(modifier = Modifier.weight(1f))
+                    Device.Desktop ->
+                        if (searchBar)
+                            Column {
+                                Row {
+                                    IconButton(
+                                        onClick = { navController.popBackStack() },
+                                        content = {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                                contentDescription = "Back"
+                                            )
+                                        }
+                                    )
+                                    IconButton(
+                                        onClick = { navController.navigate("Settings") },
+                                        content = {
+                                            Icon(
+                                                imageVector = Icons.Default.Settings,
+                                                contentDescription = ""
+                                            )
+                                        }
+                                    )
+                                    IconButton(
+                                        onClick = {onThemeToggle.invoke()},
+                                        content = {
+                                            Icon(
+                                                painter = painterResource(
+                                                    when(theme) {
+                                                        Theme.Auto -> Res.drawable.auto_mode
+                                                        Theme.Light -> Res.drawable.light_mode
+                                                        Theme.Dark -> Res.drawable.dark_mode
+                                                    }
+                                                ),
+                                                contentDescription = "theme"
+                                            )
+                                        }
+                                    )
+                                    IconButton(
+                                        onClick = {
+                                            currentRecipe = filteredItems.random()
+                                            navController.navigate(
+                                                RecipeAppScreen.Details.name.plus(
+                                                    "/${currentRecipe.title}"
+                                                )
+                                            )
+                                        },
+                                        content = {
+                                            Icon(
+                                                painter = painterResource(Res.drawable.shuffle),
+                                                contentDescription = "random"
+                                            )
+                                        }
+                                    )
 
-                        if (DisplayManager.device != Device.Web)
-                            IconButton(
-                                modifier = Modifier.align(Alignment.CenterVertically),
-                                onClick = { showFilter = true },
-                            ) {
-                                Icon(
-                                    painter = painterResource(Res.drawable.tune), "Filter"
+                                    Spacer(modifier = Modifier.weight(1f))
+
+                                    InputFieldState(
+                                        value = search,
+                                        label = "Search ".plus(book),
+                                        modifier = Modifier
+                                            .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                            .align(Alignment.CenterVertically)
+                                    ) {
+                                        search = it
+                                    }
+
+                                    if (DisplayManager.orientation == Orientation.Portrait)
+                                        Spacer(modifier = Modifier.weight(1f))
+
+                                    IconButton(
+                                        onClick = { showFilter = true },
+                                        modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(Res.drawable.tune), "Filter",
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = onClose,
+                                        modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.ExitToApp, "Close",
+                                        )
+                                    }
+                                }
+                                Row {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    if (DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                                        Text(
+                                            text = "Showing ".plus(filteredItems.size)
+                                                .plus(" out of ")
+                                                .plus(recipeCount).plus(" recipes"),
+                                        )
+                                }
+                                val listState = rememberLazyGridState()
+                                LazyVerticalGrid(
+                                    state = listState,
+                                    columns = GridCells.Adaptive(minSize = 125.dp)
+                                )
+                                {
+                                    items(tags.size) {
+                                        Button(onClick = { tags.remove(tags[it]) }) {
+                                            Text(text = tags[it])
+                                        }
+                                    }
+                                }
+                            }
+
+                    Device.Web ->
+                        if(searchBar)
+                        Column {
+                            Row {
+                                IconButton(
+                                    onClick = { navController.popBackStack() },
+                                    content = {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                            contentDescription = "Back"
+                                        )
+                                    }
+                                )
+                                IconButton(
+                                    onClick = {
+                                        currentRecipe = filteredItems.random()
+                                        navController.navigate(
+                                            RecipeAppScreen.Details.name.plus(
+                                                "/${currentRecipe.title}"
+                                            )
+                                        )
+                                    },
+                                    content = {
+                                        Icon(
+                                            painter = painterResource(Res.drawable.shuffle),
+                                            contentDescription = "random"
+                                        )
+                                    }
+                                )
+                                IconButton(
+                                    onClick = {onThemeToggle.invoke()},
+                                    content = {
+                                        Icon(
+                                            painter = painterResource(
+                                                when(theme) {
+                                                    Theme.Auto -> Res.drawable.auto_mode
+                                                    Theme.Light -> Res.drawable.light_mode
+                                                    Theme.Dark -> Res.drawable.dark_mode
+                                                }
+                                            ),
+                                            contentDescription = "theme"
+                                        )
+                                    }
                                 )
                             }
-
-                    }
-                    val listState = rememberLazyGridState()
-                    LazyVerticalGrid(
-                        state = listState, columns = GridCells.Adaptive(minSize = 125.dp)
-                    )
-                    {
-                        items(tags.size) {
-                            Button(onClick = { tags.remove(tags[it]) }) {
-                                Text(text = tags[it])
-                            }
                         }
-                    }
-
-                    if (DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
-                        Text(
-                            text = "Showing ".plus(filteredItems.size).plus(" out of ")
-                                .plus(recipeCount).plus(" recipes"),
-                            modifier = Modifier.align(Alignment.End)
-                        )
                 }
+
 
                 SharedTransitionLayout {
                     NavHost(
@@ -427,6 +593,40 @@ fun App(
                                             )
                                         })
                                 }
+                        }
+
+                        composable(
+                            route = "Settings"
+                        ) {
+                            searchBar = false
+                            SettingsMenu(
+                                andOr = returnAnyMatch,
+                                theme = theme,
+                                sortBy = sortBy,
+                                ttt = tttBy,
+                                helpUs = helpUs,
+                                descending = descending,
+                                animate = animate,
+                                onAndOr = {
+                                    returnAnyMatch = !returnAnyMatch
+                                    settings.putBoolean(AON_KEY, returnAnyMatch)
+                                },
+                                onSortToggle = { onSortToggle.invoke() },
+                                onDesc = {
+                                    descending = !descending
+                                    settings.putBoolean(DESC_KEY, descending)
+                                },
+                                onAnim = {
+                                    animate = !animate
+                                    settings.putBoolean(ANIM_KEY, animate)
+                                },
+                                onTheme = { onThemeToggle.invoke() },
+                                onHelpToggle = { helpUs = !helpUs },
+                                onTTTToggle = { onTTTToggle.invoke() },
+                                onRandom = {},
+                                onBack = { navController.popBackStack() },
+                                onClear = {settings.clear()}
+                            )
                         }
                     }
                 }
