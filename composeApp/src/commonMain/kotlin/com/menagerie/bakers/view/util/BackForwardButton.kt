@@ -29,6 +29,7 @@ import com.menagerie.bakers.Size
 fun BackForwardButton(
     go : () -> Unit,
     forward : Boolean = false,
+    text: String,
 ) {
 
     val start = when (DisplayManager.size) {
@@ -76,7 +77,7 @@ fun BackForwardButton(
                     if (DisplayManager.orientation == Orientation.Landscape) {
                         Spacer(Modifier.padding(start = 8.dp))
                         Text(
-                            text = if (forward) " Next " else "Back to Recipes ",
+                            text = text,
                             style = MaterialTheme.typography.headlineSmall,
                             color = Color.White
                         )

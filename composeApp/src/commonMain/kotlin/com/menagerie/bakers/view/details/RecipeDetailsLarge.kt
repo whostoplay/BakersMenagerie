@@ -50,6 +50,7 @@ fun RecipeDetailsLarge(
     multipleRecipes: Boolean,
     animate: Boolean,
     navController: NavHostController,
+    navTo: String
 ) {
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
@@ -58,6 +59,7 @@ fun RecipeDetailsLarge(
             ): Offset {
                 return Offset.Zero
             }
+
             override suspend fun onPreFling(available: Velocity): Velocity {
                 return super.onPreFling(available)
             }
@@ -168,15 +170,18 @@ fun RecipeDetailsLarge(
         }
 
         Row {
-            BackForwardButton({
-                navController.navigate(RecipeAppScreen.List.name) {
-                    popUpTo(RecipeAppScreen.List.name){inclusive = true}
-                }
-            })
+            BackForwardButton(
+                {
+                    navController.navigate(navTo) {
+                        popUpTo(navTo) { inclusive = true }
+                    }
+                },
+                text = if (navTo == RecipeAppScreen.History.name) "Back to History " else "Back to Recipes "
+            )
             Spacer(modifier = Modifier.weight(1f))
 
-            if(multipleRecipes)
-                BackForwardButton(goForward, true)
+            if (multipleRecipes)
+                BackForwardButton(goForward, true, " Next")
         }
     }
 }

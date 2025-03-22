@@ -16,6 +16,7 @@ fun RecipeDetails(
     animate: Boolean,
     goForward: () -> Unit,
     navController: NavHostController,
+    navTo: String,
 ) {
     if ((DisplayManager.size == Size.Large  || DisplayManager.size == Size.Medium) && DisplayManager.orientation == Orientation.Landscape)
         RecipeDetailsLarge(
@@ -23,12 +24,14 @@ fun RecipeDetails(
             multipleRecipes = multipleRecipes,
             goForward = goForward,
             navController = navController,
-            animate = animate
+            animate = animate,
+            navTo = navTo
         )
     else
         RecipeDetailsSmall(
             recipe = recipe,
             animate = animate,
             navController = navController,
+            navTo = navTo,
         )
 }

@@ -50,6 +50,7 @@ fun RecipeDetailsSmall(
     recipe: Recipe,
     navController: NavHostController,
     animate: Boolean,
+    navTo: String,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
 
@@ -105,7 +106,11 @@ fun RecipeDetailsSmall(
                             ) {
                                 Row {
                                     if (DisplayManager.device != Device.Android)
-                                        BackForwardButton({navController.popBackStack()})
+                                        BackForwardButton({
+                                            navController.navigate(navTo) {
+                                                popUpTo(navTo){inclusive = true}
+                                            }
+                                        }, text = "")
 
                                     Box(modifier = Modifier.weight(1f)) {
                                         SelectionContainer {

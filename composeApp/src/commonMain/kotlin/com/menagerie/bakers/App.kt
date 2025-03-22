@@ -82,7 +82,7 @@ enum class RecipeAppScreen {
     List,
     History,
     Details,
-    Detail_History,
+    DetailHistory,
 }
 
 @OptIn(ExperimentalSharedTransitionApi::class)
@@ -208,7 +208,9 @@ fun App(
 
 
         var showFilter by remember { mutableStateOf(false) }
+        var menuBar by remember { mutableStateOf(false) }
         var searchBar by remember { mutableStateOf(false) }
+        var history by remember { mutableStateOf(false) }
         var search by remember { mutableStateOf("") }
         val tags = remember { mutableStateListOf<String>() }
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
@@ -216,8 +218,7 @@ fun App(
         val remove = remember { mutableStateListOf<String>() }
         var helpUs by remember { mutableStateOf(false) }
 
-        val histogram = mutableListOf(Recipe())
-        histogram.clear()
+        val histogram = remember { mutableListOf<Recipe>() }
 
         val filteredItems = getFilteredRecipeList(
             tags = tags,
@@ -275,7 +276,7 @@ fun App(
             Column {
                 when (DisplayManager.device) {
                     Device.Android ->
-                        if (searchBar)
+                        if (menuBar)
                             Column {
                                 Row {
                                     SettingsMenu(
@@ -316,6 +317,7 @@ fun App(
 
                                     Spacer(modifier = Modifier.weight(1f))
 
+                                    if(searchBar)
                                     InputFieldState(
                                         value = search,
                                         label = "Search ".plus(book),
@@ -329,7 +331,7 @@ fun App(
                                     if (DisplayManager.orientation == Orientation.Portrait)
                                         Spacer(modifier = Modifier.weight(1f))
 
-                                    if(histogram.isNotEmpty())
+                                    if(histogram.isNotEmpty() && searchBar)
                                     {
                                         IconButton(
                                             onClick = {
@@ -340,6 +342,7 @@ fun App(
                                         }
                                     }
 
+                                    if(searchBar)
                                     IconButton(
                                         onClick = { showFilter = true },
                                     ) {
@@ -349,6 +352,8 @@ fun App(
                                     }
                                 }
                                 val listState = rememberLazyGridState()
+
+                                if(searchBar)
                                 LazyVerticalGrid(
                                     state = listState,
                                     columns = GridCells.Adaptive(minSize = 125.dp)
@@ -363,7 +368,7 @@ fun App(
                             }
 
                     Device.Desktop ->
-                        if (searchBar)
+                        if (menuBar)
                             Column {
                                 Row {
                                     IconButton(
@@ -399,6 +404,25 @@ fun App(
                                             )
                                         }
                                     )
+
+                                    if(history)
+                                    IconButton(
+                                            onClick = {
+                                                currentRecipe = histogram.random()
+                                                navController.navigate(
+                                                    RecipeAppScreen.DetailHistory.name.plus(
+                                                        "/${currentRecipe.title}"
+                                                    )
+                                                )
+                                            },
+                                    content = {
+                                        Icon(
+                                            painter = painterResource(Res.drawable.shuffle),
+                                            contentDescription = "random"
+                                        )
+                                    }
+                                    )
+                                    else
                                     IconButton(
                                         onClick = {
                                             currentRecipe = filteredItems.random()
@@ -418,6 +442,7 @@ fun App(
 
                                     Spacer(modifier = Modifier.weight(1f))
 
+                                    if(searchBar)
                                     InputFieldState(
                                         value = search,
                                         label = "Search ".plus(book),
@@ -431,7 +456,7 @@ fun App(
                                     if (DisplayManager.orientation == Orientation.Portrait)
                                         Spacer(modifier = Modifier.weight(1f))
 
-                                    if(histogram.isNotEmpty())
+                                    if(histogram.isNotEmpty() && searchBar)
                                     {
                                         IconButton(
                                             onClick = {
@@ -443,6 +468,7 @@ fun App(
                                         }
                                     }
 
+                                    if(searchBar)
                                     IconButton(
                                         onClick = { showFilter = true },
                                         modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
@@ -460,6 +486,7 @@ fun App(
                                         )
                                     }
                                 }
+                                if(searchBar)
                                 Row {
                                     Spacer(modifier = Modifier.weight(1f))
                                     if (DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
@@ -470,6 +497,7 @@ fun App(
                                         )
                                 }
                                 val listState = rememberLazyGridState()
+                                if(searchBar)
                                 LazyVerticalGrid(
                                     state = listState,
                                     columns = GridCells.Adaptive(minSize = 125.dp)
@@ -484,7 +512,7 @@ fun App(
                             }
 
                     Device.Web ->
-                        if(searchBar)
+                        if(menuBar)
                         Column {
                             Row {
                                 IconButton(
@@ -540,7 +568,7 @@ fun App(
                     ) {
                         composable(route = "Home")
                         {
-                            searchBar = false
+                            menuBar = false
                             HomeScreen(
                                 onClose = onClose,
                                 onGo = {
@@ -566,7 +594,8 @@ fun App(
                                 }
                             }
 
-                            searchBar = false
+                            menuBar = false
+                            history = false
                             BookShelf(
                                 tags = shelfTags,
                                 onClick = { lockedTag ->
@@ -585,7 +614,9 @@ fun App(
                             )
                         }
                         composable(route = RecipeAppScreen.List.name) {
+                            menuBar = true
                             searchBar = true
+                            history = false
 
                             RecipesListScreen(
                                 items = filteredItems,
@@ -597,14 +628,16 @@ fun App(
                         }
 
                         composable(route = RecipeAppScreen.History.name) {
-                            searchBar = true
+                            menuBar = true
+                            searchBar = false
+                            history = true
 
                             RecipesListScreen(
                                 items = histogram,
                                 animate = animate,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
-                                    navController.navigate(RecipeAppScreen.Detail_History.name.plus("/${recipe.title}"))
+                                    navController.navigate(RecipeAppScreen.DetailHistory.name.plus("/${recipe.title}"))
                                 })
                         }
 
@@ -614,7 +647,8 @@ fun App(
                                 type = NavType.StringType
                             })
                         ) { args ->
-                            searchBar = false
+                            menuBar = false
+                            history = false
                             getRecipeList().find { it.title == args.arguments?.getString("recipe") }
                                 ?.let { it1 ->
 
@@ -626,6 +660,7 @@ fun App(
                                         recipe = it1,
                                         animate = animate,
                                         multipleRecipes = filteredItems.size > 1,
+                                        navTo = RecipeAppScreen.List.name,
                                         goForward = {
 
                                             val index = filteredItems.indexOf(it1)
@@ -641,12 +676,13 @@ fun App(
                                 }
                         }
                         composable(
-                            route = RecipeAppScreen.Detail_History.name.plus("/{recipe}"),
+                            route = RecipeAppScreen.DetailHistory.name.plus("/{recipe}"),
                             arguments = listOf(navArgument("recipe") {
                                 type = NavType.StringType
                             })
                         ) { args ->
-                            searchBar = false
+                            menuBar = false
+                            history = true
                             getRecipeList().find { it.title == args.arguments?.getString("recipe") }
                                 ?.let { it1 ->
 
@@ -655,6 +691,7 @@ fun App(
                                         recipe = it1,
                                         animate = animate,
                                         multipleRecipes = histogram.size > 1,
+                                        navTo = RecipeAppScreen.History.name,
                                         goForward = {
 
                                             val index = histogram.indexOf(it1)
@@ -662,7 +699,7 @@ fun App(
                                                 if (index < histogram.size - 1) histogram[index + 1] else histogram.first()
 
                                             navController.navigate(
-                                                RecipeAppScreen.Detail_History.name.plus(
+                                                RecipeAppScreen.DetailHistory.name.plus(
                                                     "/${recipe.title}"
                                                 )
                                             )
@@ -673,7 +710,8 @@ fun App(
                         composable(
                             route = "Settings"
                         ) {
-                            searchBar = false
+                            menuBar = false
+                            history = false
                             SettingsMenu(
                                 andOr = returnAnyMatch,
                                 theme = theme,
