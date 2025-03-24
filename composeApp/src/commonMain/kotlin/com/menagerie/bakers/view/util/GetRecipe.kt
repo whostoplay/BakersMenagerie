@@ -5,6 +5,7 @@ import com.menagerie.bakers.model.Globe
 import com.menagerie.bakers.model.Recipe
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
@@ -14,7 +15,6 @@ fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
     lockTag : String,
-    sortBy: SortBy,
     tttBy: TTT,
     returnAny: Boolean,
     reverse: Boolean,
@@ -74,7 +74,7 @@ fun getFilteredRecipeList(
 
 
     //Organise
-    recipes = when (sortBy) {
+    recipes = when (SettingsHolder.sortBy.value) {
         SortBy.Name -> recipes.sortedBy { recipe -> recipe.title }
         SortBy.Time -> recipes.sortedBy { recipe -> (recipe.prepTime + recipe.cookTime) }
         SortBy.Ingredients -> recipes.sortedBy { recipe -> recipe.ingredients.count() }

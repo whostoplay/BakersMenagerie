@@ -1,7 +1,6 @@
 package com.menagerie.bakers.view
 
 import androidx.compose.runtime.Composable
-import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.model.TTT
 
 @Composable
@@ -14,8 +13,6 @@ actual fun SettingsMenu(
     onTTTToggle: () -> Unit,
     andOr: Boolean,
     onAndOr: () -> Unit,
-    sortBy: SortBy,
-    onSortToggle: () -> Unit,
     descending: Boolean,
     onDesc: () -> Unit,
     onRandom: () -> Unit,

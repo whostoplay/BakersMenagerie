@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.SettingsHolder
-import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.view.util.PartiallyClickableText
 
@@ -35,8 +34,6 @@ actual fun SettingsMenu(
     onTTTToggle: () -> Unit,
     andOr: Boolean,
     onAndOr: () -> Unit,
-    sortBy: SortBy,
-    onSortToggle: () -> Unit,
     descending: Boolean,
     onDesc: () -> Unit,
     onRandom: () -> Unit,
@@ -94,8 +91,8 @@ actual fun SettingsMenu(
 
                         PartiallyClickableText(
                             "Sort By:",
-                            sortBy.name,
-                            onSortToggle,
+                            SettingsHolder.sortBy.value.name,
+                            SettingsHolder.setSortBy,
                         )
 
                         PartiallyClickableText(

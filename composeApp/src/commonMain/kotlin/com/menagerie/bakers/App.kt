@@ -47,7 +47,6 @@ import com.menagerie.bakers.SettingsKeys.ANIM_KEY
 import com.menagerie.bakers.SettingsKeys.AON_KEY
 import com.menagerie.bakers.SettingsKeys.DESC_KEY
 import com.menagerie.bakers.SettingsKeys.DISCREET_KEY
-import com.menagerie.bakers.SettingsKeys.SORT_BY_KEY
 import com.menagerie.bakers.SettingsKeys.TTT_KEY
 import com.menagerie.bakers.ui.theme.MainTheme
 import com.menagerie.bakers.view.details.RecipeDetails
@@ -105,38 +104,7 @@ fun App(
         Theme.Light -> false
         Theme.Auto -> null
     }
-
     // END Theme
-
-
-    // Grab and set Sort Order from Settings
-    val sortBySetting by remember { mutableStateOf(settings.getStringOrNull(SORT_BY_KEY)) }
-    var sortBy by remember {
-        mutableStateOf(
-            when (sortBySetting) {
-
-                SortBy.Name.name -> SortBy.Name
-                SortBy.Time.name -> SortBy.Time
-                SortBy.Ingredients.name -> SortBy.Ingredients
-                else -> SortBy.Name
-            }
-        )
-    }
-
-    val onSortToggle = {
-        sortBy = when (sortBy) {
-            SortBy.Name -> SortBy.Time
-            SortBy.Time -> SortBy.Ingredients
-            SortBy.Ingredients -> SortBy.Name
-        }
-
-        when (sortBy) {
-            SortBy.Name -> settings.putString(SORT_BY_KEY, SortBy.Name.name)
-            SortBy.Time -> settings.putString(SORT_BY_KEY, SortBy.Time.name)
-            SortBy.Ingredients -> settings.putString(SORT_BY_KEY, SortBy.Ingredients.name)
-        }
-    }
-    // END SortBy
 
 
     //Grab and set TTT Level from Settings
@@ -204,7 +172,6 @@ fun App(
             tags = tags,
             search = search,
             lockTag = book,
-            sortBy = sortBy,
             tttBy = tttBy,
             showMissing = helpUs,
             returnAny = returnAnyMatch,
@@ -274,8 +241,6 @@ fun App(
                                             returnAnyMatch = !returnAnyMatch
                                             settings.putBoolean(AON_KEY, returnAnyMatch)
                                         },
-                                        sortBy = sortBy,
-                                        onSortToggle = { onSortToggle.invoke() },
                                         descending = descending,
                                         onDesc = {
                                             descending = !descending
@@ -712,8 +677,6 @@ fun App(
                                     returnAnyMatch = !returnAnyMatch
                                     settings.putBoolean(AON_KEY, returnAnyMatch)
                                 },
-                                sortBy = sortBy,
-                                onSortToggle = { onSortToggle.invoke() },
                                 descending = descending,
                                 onDesc = {
                                     descending = !descending

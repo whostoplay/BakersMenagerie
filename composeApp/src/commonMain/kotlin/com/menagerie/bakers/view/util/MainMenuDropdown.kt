@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.SettingsHolder
-import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.isDebug
 
@@ -30,7 +29,6 @@ fun MainDropDown(
     modifier : Modifier,
     andOr: Boolean,
     descending: Boolean,
-    sortBy: SortBy,
     helpUs: Boolean,
     animate: Boolean,
     discreet: Boolean,
@@ -38,7 +36,6 @@ fun MainDropDown(
     onHelp: (Boolean) -> Unit,
     onTTTToggle: () -> Unit,
     onTag: () -> Unit,
-    onSortBy: () -> Unit,
     onDesc: () -> Unit,
     onAnim: () -> Unit,
     onDiscreet: () -> Unit,
@@ -75,10 +72,8 @@ fun MainDropDown(
             if (DisplayManager.device != Device.Web)
                 nonWebDropdown(
                     onTag = onTag,
-                    onSortBy = onSortBy,
                     onDesc = onDesc,
                     andOr = andOr,
-                    sortBy = sortBy,
                     descending = descending,
                     onHelp = onHelp,
                     helpUs = helpUs,
@@ -165,10 +160,8 @@ fun innerDropDown(
 @Composable
 fun nonWebDropdown(
     onTag: () -> Unit,
-    onSortBy: () -> Unit,
     onDesc: () -> Unit,
     andOr: Boolean,
-    sortBy: SortBy,
     descending: Boolean,
     onHelp: (Boolean) -> Unit,
     helpUs: Boolean,
@@ -193,10 +186,8 @@ fun nonWebDropdown(
     if(expandedFilter)
         FilterDropdown(
             onTag = onTag,
-            onSortBy = onSortBy,
             onDesc = onDesc,
             andOr = andOr,
-            sortBy = sortBy,
             descending = descending,
             expanded = expandedFilter,
         ) {expandedFilter = false}
@@ -230,10 +221,8 @@ fun nonWebDropdown(
 @Composable
 fun FilterDropdown(
     onTag: () -> Unit,
-    onSortBy: () -> Unit,
     onDesc: () -> Unit,
     andOr: Boolean,
-    sortBy: SortBy,
     descending: Boolean,
     expanded: Boolean,
     onDismiss: () -> Unit
@@ -248,8 +237,8 @@ fun FilterDropdown(
                 onClick = onTag
             )
             DropdownMenuItem(
-                text = { Text(text = "Sort By: ".plus(sortBy.name)) },
-                onClick = onSortBy
+                text = { Text(text = "Sort By: ".plus(SettingsHolder.sortBy.value.name)) },
+                onClick = SettingsHolder.setSortBy
             )
             DropdownMenuItem(
                 text = { Text(text = "Sort Order: ".plus(if (descending) "DESC" else "ASC")) },
