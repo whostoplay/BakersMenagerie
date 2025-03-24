@@ -1,5 +1,7 @@
 package com.menagerie.bakers
 
+import androidx.compose.runtime.mutableStateOf
+
 enum class Size {
     Small,
     Medium,
@@ -18,8 +20,8 @@ enum class Device {
 }
 
 object DisplayManager {
-    var size = Size.Small
-    var orientation = Orientation.Portrait
-    var device = Device.Android
+    var size = mutableStateOf(Size.Small)
+    var orientation = mutableStateOf(Orientation.Portrait)
+    var device = mutableStateOf(Device.Android)
 
 }

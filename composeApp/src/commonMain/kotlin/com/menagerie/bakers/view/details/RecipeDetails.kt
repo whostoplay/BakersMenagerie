@@ -17,7 +17,7 @@ fun RecipeDetails(
     navController: NavHostController,
     navTo: String,
 ) {
-    if ((DisplayManager.size == Size.Large  || DisplayManager.size == Size.Medium) && DisplayManager.orientation == Orientation.Landscape)
+    if ((DisplayManager.size.value == Size.Large  || DisplayManager.size.value == Size.Medium) && DisplayManager.orientation.value == Orientation.Landscape)
         RecipeDetailsLarge(
             recipe = recipe,
             multipleRecipes = multipleRecipes,

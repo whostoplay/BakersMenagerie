@@ -38,13 +38,13 @@ fun HeaderText(
     onClose: () -> Unit,
 ) {
 
-    val header = when(DisplayManager.size){
+    val header = when(DisplayManager.size.value){
         Size.Small -> MaterialTheme.typography.h2
         Size.Medium -> MaterialTheme.typography.h2
         Size.Large -> MaterialTheme.typography.h1
     }
 
-    val lowHead = when(DisplayManager.size) {
+    val lowHead = when(DisplayManager.size.value) {
         Size.Small -> MaterialTheme.typography.h4
         Size.Medium -> MaterialTheme.typography.h4
         Size.Large -> MaterialTheme.typography.h3
@@ -81,7 +81,7 @@ fun HeaderText(
             ) {
                 Text(text = text)
             }
-            if(DisplayManager.device == Device.Web)
+            if(DisplayManager.device.value == Device.Web)
             {
                 Button(
                     modifier = Modifier.padding(12.dp),
@@ -90,7 +90,7 @@ fun HeaderText(
                     Text("Surprise Me!")
                 }
             }
-            if(DisplayManager.device == Device.Desktop)
+            if(DisplayManager.device.value == Device.Desktop)
             {
                 Button(modifier = Modifier.padding(12.dp),
                     onClick = onClose

@@ -55,7 +55,7 @@ fun InstructionItem(
         ) {
             SelectionContainer {
 
-                val style = when(DisplayManager.size) {
+                val style = when(DisplayManager.size.value) {
                     Size.Small -> MaterialTheme.typography.bodySmall
                     Size.Medium -> MaterialTheme.typography.bodyMedium
                     Size.Large -> MaterialTheme.typography.bodyLarge

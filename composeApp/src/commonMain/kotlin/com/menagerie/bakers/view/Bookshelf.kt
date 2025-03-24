@@ -48,7 +48,7 @@ fun BookShelf(
             verticalArrangement = Arrangement.Center,
         ) {
 
-            Spacer(modifier = Modifier.weight(when(DisplayManager.size){
+            Spacer(modifier = Modifier.weight(when(DisplayManager.size.value){
                 Size.Small -> .05f
                 Size.Medium -> .1f
                 Size.Large -> .5f
@@ -66,15 +66,15 @@ fun BookShelf(
                     Text("Anything!")
                 }
             }
-            Spacer(modifier = Modifier.weight(when(DisplayManager.size){
+            Spacer(modifier = Modifier.weight(when(DisplayManager.size.value){
                 Size.Small -> .05f
-                Size.Medium -> if(DisplayManager.orientation == Orientation.Portrait) .1f else .05f
+                Size.Medium -> if(DisplayManager.orientation.value == Orientation.Portrait) .1f else .05f
                 Size.Large -> .5f
             } ))
 
             for (type in tags.values.toSet().toList().sorted()) // get all unique tag types
             {
-                var show by remember { mutableStateOf(DisplayManager.size == Size.Large) }
+                var show by remember { mutableStateOf(DisplayManager.size.value == Size.Large) }
 
                 Box(modifier = Modifier.weight(if(show) 1f else .1f)) {
                     Column {
@@ -82,7 +82,7 @@ fun BookShelf(
                             tags.filterValues { it == type }.keys.toList() // get list of all keys that have this value
                         list = list.sorted()
 
-                        when(DisplayManager.size) {
+                        when(DisplayManager.size.value) {
                             Size.Small, Size.Medium ->
                             Row {
                                 Text(

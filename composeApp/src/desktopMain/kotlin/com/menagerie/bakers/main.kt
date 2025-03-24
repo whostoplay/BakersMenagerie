@@ -15,19 +15,19 @@ fun main() = application {
         size = DpSize(3200.dp,1800.dp)
     )
 
-    DisplayManager.device = Device.Desktop
+    DisplayManager.device.value = Device.Desktop
 
-    DisplayManager.orientation = when(windowState.size.height > windowState.size.width) {
+    DisplayManager.orientation.value = when(windowState.size.height > windowState.size.width) {
         true -> Orientation.Portrait
         false -> Orientation.Landscape
     }
 
-    val smallAxis = when (DisplayManager.orientation) {
+    val smallAxis = when (DisplayManager.orientation.value) {
         Orientation.Portrait -> windowState.size.width
         Orientation.Landscape -> windowState.size.height
     }
 
-    DisplayManager.size = when (smallAxis) {
+    DisplayManager.size.value = when (smallAxis) {
         in Dp.Hairline..600.dp -> Size.Small
         in 601.dp..1240.dp -> Size.Medium
         else -> Size.Large

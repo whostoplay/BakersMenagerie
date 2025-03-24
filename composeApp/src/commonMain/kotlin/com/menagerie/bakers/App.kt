@@ -165,7 +165,7 @@ fun App(
 
         Scaffold {
             Column {
-                when (DisplayManager.device) {
+                when (DisplayManager.device.value) {
                     Device.Android ->
                         if (menuBar)
                             Column {
@@ -190,13 +190,13 @@ fun App(
                                         value = search,
                                         label = "Search ".plus(book),
                                         modifier = Modifier
-                                            .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                            .width(if (DisplayManager.size.value == Size.Large || DisplayManager.orientation.value == Orientation.Landscape) 400.dp else 250.dp)
                                             .align(Alignment.CenterVertically)
                                     ) {
                                         search = it
                                     }
 
-                                    if (DisplayManager.orientation == Orientation.Portrait)
+                                    if (DisplayManager.orientation.value == Orientation.Portrait)
                                         Spacer(modifier = Modifier.weight(1f))
 
                                     if(histogram.isNotEmpty() && searchBar)
@@ -315,13 +315,13 @@ fun App(
                                         value = search,
                                         label = "Search ".plus(book),
                                         modifier = Modifier
-                                            .width(if (DisplayManager.size == Size.Large || DisplayManager.orientation == Orientation.Landscape) 400.dp else 250.dp)
+                                            .width(if (DisplayManager.size.value == Size.Large || DisplayManager.orientation.value == Orientation.Landscape) 400.dp else 250.dp)
                                             .align(Alignment.CenterVertically)
                                     ) {
                                         search = it
                                     }
 
-                                    if (DisplayManager.orientation == Orientation.Portrait)
+                                    if (DisplayManager.orientation.value == Orientation.Portrait)
                                         Spacer(modifier = Modifier.weight(1f))
 
                                     if(histogram.isNotEmpty() && searchBar)
@@ -357,7 +357,7 @@ fun App(
                                 if(searchBar)
                                 Row {
                                     Spacer(modifier = Modifier.weight(1f))
-                                    if (DisplayManager.orientation == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
+                                    if (DisplayManager.orientation.value == Orientation.Landscape && (tags.isNotEmpty() || search.isNotEmpty() || book.isNotEmpty()))
                                         Text(
                                             text = "Showing ".plus(filteredItems.size)
                                                 .plus(" out of ")
@@ -440,7 +440,7 @@ fun App(
                             HomeScreen(
                                 onClose = onClose,
                                 onGo = {
-                                    if (DisplayManager.device == Device.Web)
+                                    if (DisplayManager.device.value == Device.Web)
                                         navController.navigate(RecipeAppScreen.List.name)
                                     else
                                         navController.navigate("BookShelf")

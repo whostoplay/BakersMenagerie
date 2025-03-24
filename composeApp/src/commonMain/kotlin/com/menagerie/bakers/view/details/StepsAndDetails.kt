@@ -27,7 +27,7 @@ import com.menagerie.bakers.model.Recipe
 @Composable
 fun recipeHeader(recipe: Recipe, slider: Float)
 {
-    if(DisplayManager.size == Size.Large || DisplayManager.size == Size.Medium) {
+    if(DisplayManager.size.value == Size.Large || DisplayManager.size.value == Size.Medium) {
         SelectionContainer {
             Text(
                 text = recipe.title,
@@ -40,7 +40,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
 
     Text(
         text = recipe.description,
-        style = when(DisplayManager.size) {
+        style = when(DisplayManager.size.value) {
             Size.Small -> MaterialTheme.typography.bodyMedium
             Size.Medium -> MaterialTheme.typography.headlineSmall
             Size.Large -> MaterialTheme.typography.headlineSmall
@@ -54,7 +54,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
         items(tags.size) { item ->
             Text(text = tags[item].plus( if(item == tags.size - 1) "" else ","),
                 fontStyle = FontStyle.Italic,
-                style = when(DisplayManager.size) {
+                style = when(DisplayManager.size.value) {
                     Size.Small ->  MaterialTheme.typography.bodySmall
                     Size.Medium -> MaterialTheme.typography.bodyLarge
                     Size.Large -> MaterialTheme.typography.bodyLarge
@@ -92,7 +92,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
 
 @Composable
 fun DetailsTextStyle() : TextStyle {
-    return when(DisplayManager.size) {
+    return when(DisplayManager.size.value) {
         Size.Small -> MaterialTheme.typography.bodyMedium
         Size.Medium -> MaterialTheme.typography.bodyMedium
         Size.Large -> MaterialTheme.typography.bodyLarge

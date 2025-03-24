@@ -32,17 +32,17 @@ fun BackForwardButton(
     text: String,
 ) {
 
-    val start = when (DisplayManager.size) {
+    val start = when (DisplayManager.size.value) {
         Size.Small -> 12.dp
         Size.Medium -> 22.dp
         Size.Large -> 32.dp
     }
-    val top = when (DisplayManager.size) {
+    val top = when (DisplayManager.size.value) {
         Size.Small -> 8.dp
         Size.Medium -> 12.dp
         Size.Large -> 16.dp
     }
-    val end = when (DisplayManager.size) {
+    val end = when (DisplayManager.size.value) {
         Size.Small -> 12.dp
         Size.Medium -> 22.dp
         Size.Large -> 32.dp
@@ -71,10 +71,10 @@ fun BackForwardButton(
                     modifier = Modifier.size(20.dp)
                 )
 
-            when (DisplayManager.size) {
+            when (DisplayManager.size.value) {
                 Size.Small -> {}
                 Size.Medium, Size.Large -> {
-                    if (DisplayManager.orientation == Orientation.Landscape) {
+                    if (DisplayManager.orientation.value == Orientation.Landscape) {
                         Spacer(Modifier.padding(start = 8.dp))
                         Text(
                             text = text,

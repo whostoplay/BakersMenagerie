@@ -104,7 +104,7 @@ fun RecipeDetailsSmall(
                                     .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
                             ) {
                                 Row {
-                                    if (DisplayManager.device != Device.Android)
+                                    if (DisplayManager.device.value != Device.Android)
                                         BackForwardButton({
                                             navController.navigate(navTo) {
                                                 popUpTo(navTo){inclusive = true}

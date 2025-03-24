@@ -57,7 +57,7 @@ fun IngredientItem(recipe: Recipe, ingredient: String, index: Int) {
         ) {
             SelectionContainer {
 
-                val style = when (DisplayManager.size) {
+                val style = when (DisplayManager.size.value) {
                     Size.Small -> MaterialTheme.typography.bodySmall
                     Size.Medium -> MaterialTheme.typography.bodyMedium
                     Size.Large -> MaterialTheme.typography.bodyLarge

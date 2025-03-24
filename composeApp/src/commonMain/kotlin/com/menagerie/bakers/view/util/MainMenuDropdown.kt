@@ -56,7 +56,7 @@ fun MainDropDown(
             HorizontalDivider()
 
 
-            if (DisplayManager.device != Device.Web)
+            if (DisplayManager.device.value != Device.Web)
                 nonWebDropdown()
 
             HorizontalDivider()
@@ -65,7 +65,7 @@ fun MainDropDown(
                 text = { Text("Random Filtered Recipe") },
                 onClick = onRandom
             )
-            when (DisplayManager.device) {
+            when (DisplayManager.device.value) {
 
                 Device.Android -> {}
                 Device.Web, Device.Desktop -> {
@@ -76,7 +76,7 @@ fun MainDropDown(
                         onClick = onBack
                     )
 
-                    if (DisplayManager.device == Device.Desktop)
+                    if (DisplayManager.device.value == Device.Desktop)
                         DropdownMenuItem(
                             text = { Text("Close app") },
                             onClick = onClose

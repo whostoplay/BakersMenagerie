@@ -123,7 +123,7 @@ fun RecipeDetailsLarge(
 
                         Row {
 
-                            if (DisplayManager.size == Size.Large) {
+                            if (DisplayManager.size.value == Size.Large) {
                                 Column(modifier = Modifier.weight(.5f)) {
                                     Box(modifier = Modifier.padding(32.dp)) {
                                         Image(

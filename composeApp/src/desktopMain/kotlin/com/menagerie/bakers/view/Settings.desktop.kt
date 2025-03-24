@@ -129,7 +129,7 @@ actual fun SettingsMenu(
                     }
                 }
             }
-            Column(modifier = Modifier.weight(if(DisplayManager.orientation == Orientation.Landscape) 4f else 2f)){ } //empty weight pusher
+            Column(modifier = Modifier.weight(if(DisplayManager.orientation.value == Orientation.Landscape) 4f else 2f)){ } //empty weight pusher
         }
     }
 }

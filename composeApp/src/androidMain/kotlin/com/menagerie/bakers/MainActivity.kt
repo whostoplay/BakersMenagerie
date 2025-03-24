@@ -13,13 +13,13 @@ class MainActivity : ComponentActivity() {
 
         WindowCompat.setDecorFitsSystemWindows(window, true)
 
-        DisplayManager.device = Device.Android
+        DisplayManager.device.value = Device.Android
 
         setContent {
 
-            DisplayManager.size = Size.Small
+            DisplayManager.size.value = Size.Small
 
-            DisplayManager.orientation = when(LocalConfiguration.current.orientation) {
+            DisplayManager.orientation.value = when(LocalConfiguration.current.orientation) {
                 Configuration.ORIENTATION_PORTRAIT -> Orientation.Portrait
                 Configuration.ORIENTATION_LANDSCAPE -> Orientation.Landscape
                 else -> Orientation.Landscape

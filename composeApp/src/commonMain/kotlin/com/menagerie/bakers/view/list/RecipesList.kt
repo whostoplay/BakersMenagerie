@@ -45,7 +45,7 @@ fun RecipesListScreen(
             LazyVerticalGrid(
                 state = listState, columns = GridCells.Adaptive(minSize = 400.dp)
             ) {
-                if (DisplayManager.device == Device.Android)
+                if (DisplayManager.device.value == Device.Android)
                     item {
                         Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
                     }
@@ -58,16 +58,16 @@ fun RecipesListScreen(
                             RecipeListItem(
                                 recipe = recipe,
                                 onClick = onClick,
-                                largeList = items.size > when(DisplayManager.size) {
+                                largeList = items.size > when(DisplayManager.size.value) {
 
                                     Size.Small -> 20
 
                                     Size.Medium ->
-                                        if (DisplayManager.orientation == Orientation.Portrait) 20
+                                        if (DisplayManager.orientation.value == Orientation.Portrait) 20
                                         else 50
 
                                     Size.Large ->
-                                        if (DisplayManager.orientation == Orientation.Portrait) 30
+                                        if (DisplayManager.orientation.value == Orientation.Portrait) 30
                                         else 70
                                 }
                             )

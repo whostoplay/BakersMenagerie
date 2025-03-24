@@ -74,7 +74,7 @@ object SettingsHolder {
     //END ANIMATE
 
     //DISCREET STEPS
-    private val initialDiscreet = (settings.getBoolean(SettingsKeys.DISCREET_KEY, DisplayManager.device == Device.Android))
+    private val initialDiscreet = (settings.getBoolean(SettingsKeys.DISCREET_KEY, DisplayManager.device.value == Device.Android))
 
     var discreet = mutableStateOf(initialDiscreet)
 
