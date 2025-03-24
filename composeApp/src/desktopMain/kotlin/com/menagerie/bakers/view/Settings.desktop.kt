@@ -21,26 +21,13 @@ import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.SettingsHolder
-import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.view.util.PartiallyClickableText
 
 @Composable
 actual fun SettingsMenu(
-    animate: Boolean,
-    onAnim: () -> Unit,
-    helpUs: Boolean,
-    onHelpToggle: (Boolean) -> Unit,
-    ttt: TTT,
-    onTTTToggle: () -> Unit,
-    andOr: Boolean,
-    onAndOr: () -> Unit,
-    descending: Boolean,
-    onDesc: () -> Unit,
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClear: () -> Unit,
-    discreet: Boolean,
-    onDiscreet: () -> Unit,
 ) {
     Box(
         modifier = Modifier.fillMaxSize()
@@ -71,8 +58,8 @@ actual fun SettingsMenu(
 
                         PartiallyClickableText(
                             "Play Animations: ",
-                            if (animate) "Yes" else "No",
-                            onAnim
+                            if (SettingsHolder.animate.value) "Yes" else "No",
+                            SettingsHolder.setAnimate
                         )
                         HorizontalDivider()
                         //END Display
@@ -85,8 +72,8 @@ actual fun SettingsMenu(
 
                         PartiallyClickableText(
                             "Filter Style:",
-                            if (andOr) "OR" else "AND",
-                            onAndOr
+                            if (SettingsHolder.AndOrState.value) "OR" else "AND",
+                            SettingsHolder.setAndOr
                         )
 
                         PartiallyClickableText(
@@ -97,8 +84,8 @@ actual fun SettingsMenu(
 
                         PartiallyClickableText(
                             "Sort Order:",
-                            if (descending) "DESC" else "ASC",
-                            onDesc
+                            if (SettingsHolder.descending.value) "DESC" else "ASC",
+                            SettingsHolder.setDescent
                         )
                         //END Filter
                         HorizontalDivider()
@@ -109,9 +96,9 @@ actual fun SettingsMenu(
                             style = MaterialTheme.typography.headlineSmall
                         )
 
-                        PartiallyClickableText("Use extra discreet steps for recipes?",  if (discreet) "Yes" else "No", onDiscreet)
+                        PartiallyClickableText("Use extra discreet steps for recipes?",  if (SettingsHolder.discreet.value) "Yes" else "No", SettingsHolder.setDiscreet)
 
-                        PartiallyClickableText("Show", ttt.name, onTTTToggle, "recipes or better")
+                        PartiallyClickableText("Show", SettingsHolder.tttLevel.value.name, SettingsHolder.setTTTLevel, "recipes or better")
 
                         Row {
                             Text(
@@ -119,8 +106,8 @@ actual fun SettingsMenu(
                                 modifier = Modifier.align(Alignment.CenterVertically)
                             )
                             Checkbox(
-                                checked = helpUs,
-                                onCheckedChange = onHelpToggle,
+                                checked = SettingsHolder.showBetaRecipes.value,
+                                onCheckedChange = {SettingsHolder.setShowBeta},
                                 modifier = Modifier.align(Alignment.CenterVertically)
                             )
                         }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import com.menagerie.bakers.SettingsHolder
 import kotlinx.coroutines.delay
 import com.menagerie.bakers.model.Recipe
 
@@ -17,10 +18,9 @@ fun AnimateInEffect(
     intervalStart: Float = 0f,
     content: @Composable () -> Unit,
     recipe: Recipe,
-    animate: Boolean,
 ) {
 
-    if (animate) {
+    if (SettingsHolder.animate.value) {
         val visibility = remember { Animatable(0f) }
         val offset = remember { Animatable(30f) }
 

@@ -15,10 +15,6 @@ fun getFilteredRecipeList(
     tags : List<String>,
     search : String,
     lockTag : String,
-    tttBy: TTT,
-    returnAny: Boolean,
-    reverse: Boolean,
-    showMissing: Boolean = false,
 ) : List<Recipe> {
     val items = getRecipeList()
 
@@ -26,7 +22,7 @@ fun getFilteredRecipeList(
 
 
     //First filter by tags
-    recipes = if (!returnAny)
+    recipes = if (!SettingsHolder.AndOrState.value)
         items.filter { it.tags.keys.containsAll(tags) }
     else if (tags.isNotEmpty())
         findMatchingStrings(items, tags)
@@ -40,7 +36,7 @@ fun getFilteredRecipeList(
 
     //trim out the missing recipes
     recipes =
-        if (showMissing)
+        if (SettingsHolder.showBetaRecipes.value)
             recipes.inverseFilter {
                 isMissing(it)
             }
@@ -80,12 +76,12 @@ fun getFilteredRecipeList(
         SortBy.Ingredients -> recipes.sortedBy { recipe -> recipe.ingredients.count() }
     }
 
-    if (reverse)
+    if (SettingsHolder.descending.value)
         recipes = recipes.reversed()
 
 
     //Filter by TTT Level
-    when(tttBy) {
+    when(SettingsHolder.tttLevel.value) {
         TTT.TRIED -> {}
         TTT.TESTED -> {recipes = recipes.filter { it.ttt == TTT.TESTED || it.ttt == TTT.TRUE }}
         TTT.TRUE -> {recipes = recipes.filter { it.ttt == TTT.TRUE }}

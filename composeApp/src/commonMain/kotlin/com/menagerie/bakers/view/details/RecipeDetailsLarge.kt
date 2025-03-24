@@ -48,10 +48,8 @@ fun RecipeDetailsLarge(
     recipe: Recipe,
     goForward: () -> Unit,
     multipleRecipes: Boolean,
-    animate: Boolean,
     navController: NavHostController,
     navTo: String,
-    discreet: Boolean
 ) {
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
@@ -141,7 +139,7 @@ fun RecipeDetailsLarge(
                             }
 
                             Column(modifier = Modifier.weight(.5f)) {
-                                ingredientsHeader(recipe, animate)
+                                ingredientsHeader(recipe)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),
                                     userScrollEnabled = true,
@@ -149,11 +147,11 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = ingredientState
                                 ) {
-                                    ingredients(recipe, slider, animate)
+                                    ingredients(recipe, slider)
                                 }
                             }
                             Column(modifier = Modifier.weight(1f)) {
-                                stepsHeader(recipe, animate)
+                                stepsHeader(recipe)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),
                                     userScrollEnabled = true,
@@ -161,7 +159,7 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = stepsState
                                 ) {
-                                    steps(recipe, slider, animate, discreet)
+                                    steps(recipe, slider)
                                 }
                             }
                         }

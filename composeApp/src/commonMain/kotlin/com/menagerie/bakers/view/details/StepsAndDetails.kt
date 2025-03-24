@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
 
@@ -99,11 +100,10 @@ fun DetailsTextStyle() : TextStyle {
 }
 
 @Composable
-fun ingredientsHeader(recipe: Recipe, animate: Boolean)
+fun ingredientsHeader(recipe: Recipe)
 {
     AnimateInEffect(
         recipe = recipe,
-        animate = animate,
         intervalStart = 0 / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
         content = {
             Text(
@@ -116,11 +116,10 @@ fun ingredientsHeader(recipe: Recipe, animate: Boolean)
 }
 
 @Composable
-fun stepsHeader(recipe: Recipe, animate: Boolean)
+fun stepsHeader(recipe: Recipe)
 {
     AnimateInEffect(
         recipe = recipe,
-        animate = animate,
         intervalStart = (recipe.ingredients.size + 1) / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
         content = {
             Text(
@@ -136,13 +135,11 @@ fun stepsHeader(recipe: Recipe, animate: Boolean)
 internal fun LazyListScope.ingredients(
     recipe: Recipe,
     slider: Float,
-    animate: Boolean
 ){
     itemsIndexed(recipe.ingredients) { index, value ->
         AnimateInEffect(
             intervalStart = (index + 1) / (recipe.ingredients.size + 1).toFloat(),
             recipe = recipe,
-            animate = animate,
             content = {
                 if (value.contains("HEADER-")) {
                     Column {
@@ -169,12 +166,10 @@ internal fun LazyListScope.ingredients(
 internal fun LazyListScope.steps(
     recipe: Recipe,
     slider: Float,
-    animate: Boolean,
-    discreet: Boolean,
 )
 {
 
-    val steps = if(discreet) {
+    val steps = if(SettingsHolder.discreet.value) {
         splitListByDelimiterIgnoringBrackets(recipe.instructions)
     } else {
         recipe.instructions
@@ -184,7 +179,6 @@ internal fun LazyListScope.steps(
     itemsIndexed(steps) { index, value ->
         AnimateInEffect(
             recipe = recipe,
-            animate = animate,
             intervalStart = (index + 1) / (steps.size + 1).toFloat(),
             content = {
                 if (value.contains("HEADER-")) {

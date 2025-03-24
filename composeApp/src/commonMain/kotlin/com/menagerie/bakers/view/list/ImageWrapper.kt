@@ -22,15 +22,15 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.menagerie.bakers.SettingsHolder
 
 @Composable
 fun RecipeListItemImageWrapper(
     modifier: Modifier,
     child: @Composable () -> Unit,
-    animate: Boolean,
 ) {
 
-    if(animate) {
+    if(SettingsHolder.animate.value) {
         val animationDuration = 700
         val scale = remember { Animatable(0.3f) }
         val rotation = remember { Animatable(20f) }

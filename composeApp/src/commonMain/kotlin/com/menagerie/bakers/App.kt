@@ -43,26 +43,20 @@ import bakersmenagerie.composeapp.generated.resources.history_android
 import bakersmenagerie.composeapp.generated.resources.light_mode
 import bakersmenagerie.composeapp.generated.resources.shuffle
 import bakersmenagerie.composeapp.generated.resources.tune
-import com.menagerie.bakers.SettingsKeys.ANIM_KEY
-import com.menagerie.bakers.SettingsKeys.AON_KEY
-import com.menagerie.bakers.SettingsKeys.DESC_KEY
-import com.menagerie.bakers.SettingsKeys.DISCREET_KEY
-import com.menagerie.bakers.SettingsKeys.TTT_KEY
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TagType
 import com.menagerie.bakers.ui.theme.MainTheme
-import com.menagerie.bakers.view.details.RecipeDetails
-import org.jetbrains.compose.resources.painterResource
-import com.menagerie.bakers.view.list.RecipesListScreen
 import com.menagerie.bakers.view.BookShelf
-import com.menagerie.bakers.view.util.FilterCard
 import com.menagerie.bakers.view.HomeScreen
+import com.menagerie.bakers.view.SettingsMenu
+import com.menagerie.bakers.view.details.RecipeDetails
+import com.menagerie.bakers.view.list.RecipesListScreen
+import com.menagerie.bakers.view.util.FilterCard
 import com.menagerie.bakers.view.util.InputFieldState
 import com.menagerie.bakers.view.util.getFilteredRecipeList
 import com.menagerie.bakers.view.util.getRecipeList
-import com.menagerie.bakers.model.Recipe
-import com.menagerie.bakers.model.TTT
-import com.menagerie.bakers.model.TagType
-import com.menagerie.bakers.view.SettingsMenu
 import com.russhwolf.settings.Settings
+import org.jetbrains.compose.resources.painterResource
 
 
 enum class Theme {
@@ -107,51 +101,6 @@ fun App(
     // END Theme
 
 
-    //Grab and set TTT Level from Settings
-    val tttSetting by remember { mutableStateOf(settings.getString(TTT_KEY, TTT.TESTED.name)) }
-    var tttBy by remember {
-        mutableStateOf(
-            when (tttSetting) {
-                TTT.TRIED.name -> TTT.TRIED
-                TTT.TESTED.name -> TTT.TESTED
-                TTT.TRUE.name -> TTT.TRUE
-                else -> TTT.TESTED
-            }
-        )
-    }
-
-    val onTTTToggle = {
-        tttBy = when (tttBy) {
-            TTT.TRIED -> TTT.TESTED
-            TTT.TESTED -> TTT.TRUE
-            TTT.TRUE -> TTT.TRIED
-        }
-
-        when (tttBy) {
-            TTT.TRIED -> settings.putString(TTT_KEY, TTT.TRIED.name)
-            TTT.TESTED -> settings.putString(TTT_KEY, TTT.TESTED.name)
-            TTT.TRUE -> settings.putString(TTT_KEY, TTT.TRUE.name)
-        }
-    }
-    // END TTT
-
-    //Grab and set And/Or/Not from Settings
-    val returnSetting by remember { mutableStateOf(settings.getBoolean(AON_KEY, false)) }
-    var returnAnyMatch by remember { mutableStateOf(returnSetting) }
-    //END AON
-
-    //Grab and set Display Order from Settings
-    val descSetting by remember { mutableStateOf(settings.getBoolean(DESC_KEY, false)) }
-    var descending by remember { mutableStateOf(descSetting) }
-    //END Display Order
-
-    //Grab and set Animation State from Settings
-    val animSetting by remember { mutableStateOf(settings.getBoolean(ANIM_KEY, true)) }
-    var animate by remember { mutableStateOf(animSetting) }
-
-    val discreetSetting by remember {mutableStateOf(settings.getBoolean(DISCREET_KEY, false))}
-    var discreet by remember { mutableStateOf(discreetSetting) }
-
     MainTheme(useDarkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
 
 
@@ -164,7 +113,6 @@ fun App(
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
         var book by remember { mutableStateOf("") }
         val remove = remember { mutableStateListOf<String>() }
-        var helpUs by remember { mutableStateOf(false) }
 
         val histogram = remember { mutableListOf<Recipe>() }
 
@@ -172,10 +120,6 @@ fun App(
             tags = tags,
             search = search,
             lockTag = book,
-            tttBy = tttBy,
-            showMissing = helpUs,
-            returnAny = returnAnyMatch,
-            reverse = descending,
         )
 
         recipeTags.clear()
@@ -227,25 +171,6 @@ fun App(
                             Column {
                                 Row {
                                     SettingsMenu(
-                                        animate = animate,
-                                        onAnim = {
-                                            animate = !animate
-                                            settings.putBoolean(ANIM_KEY, animate)
-                                        },
-                                        helpUs = helpUs,
-                                        onHelpToggle = { helpUs = !helpUs },
-                                        ttt = tttBy,
-                                        onTTTToggle = { onTTTToggle.invoke() },
-                                        andOr = returnAnyMatch,
-                                        onAndOr = {
-                                            returnAnyMatch = !returnAnyMatch
-                                            settings.putBoolean(AON_KEY, returnAnyMatch)
-                                        },
-                                        descending = descending,
-                                        onDesc = {
-                                            descending = !descending
-                                            settings.putBoolean(DESC_KEY, descending)
-                                        },
                                         onRandom = {
                                             currentRecipe = filteredItems.random()
                                             navController.navigate(
@@ -256,11 +181,6 @@ fun App(
                                         },
                                         onBack = {},
                                         onClear = {settings.clear()},
-                                        discreet = discreet,
-                                        onDiscreet = {
-                                            discreet = !discreet
-                                            settings.putBoolean(DISCREET_KEY, discreet)
-                                        }
                                     )
 
                                     Spacer(modifier = Modifier.weight(1f))
@@ -568,7 +488,6 @@ fun App(
 
                             RecipesListScreen(
                                 items = filteredItems,
-                                animate = animate,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
                                     navController.navigate(RecipeAppScreen.Details.name.plus("/${recipe.title}"))
@@ -582,7 +501,6 @@ fun App(
 
                             RecipesListScreen(
                                 items = histogram,
-                                animate = animate,
                                 onClick = { recipe ->
                                     currentRecipe = recipe
                                     navController.navigate(RecipeAppScreen.DetailHistory.name.plus("/${recipe.title}"))
@@ -606,8 +524,6 @@ fun App(
                                     RecipeDetails(
                                         navController = navController,
                                         recipe = it1,
-                                        animate = animate,
-                                        discreet = discreet,
                                         multipleRecipes = filteredItems.size > 1,
                                         navTo = RecipeAppScreen.List.name,
                                         goForward = {
@@ -638,8 +554,6 @@ fun App(
                                     RecipeDetails(
                                         navController = navController,
                                         recipe = it1,
-                                        animate = animate,
-                                        discreet = discreet,
                                         multipleRecipes = histogram.size > 1,
                                         navTo = RecipeAppScreen.History.name,
                                         goForward = {
@@ -663,33 +577,9 @@ fun App(
                             menuBar = false
                             history = false
                             SettingsMenu(
-                                animate = animate,
-                                onAnim = {
-                                    animate = !animate
-                                    settings.putBoolean(ANIM_KEY, animate)
-                                },
-                                helpUs = helpUs,
-                                onHelpToggle = { helpUs = !helpUs },
-                                ttt = tttBy,
-                                onTTTToggle = { onTTTToggle.invoke() },
-                                andOr = returnAnyMatch,
-                                onAndOr = {
-                                    returnAnyMatch = !returnAnyMatch
-                                    settings.putBoolean(AON_KEY, returnAnyMatch)
-                                },
-                                descending = descending,
-                                onDesc = {
-                                    descending = !descending
-                                    settings.putBoolean(DESC_KEY, descending)
-                                },
                                 onRandom = {},
                                 onBack = { navController.popBackStack() },
                                 onClear = {settings.clear()},
-                                discreet = discreet,
-                                onDiscreet = {
-                                    discreet = !discreet
-                                    settings.putBoolean(DISCREET_KEY, discreet)
-                                }
                             )
                         }
                     }

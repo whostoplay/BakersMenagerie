@@ -21,24 +21,11 @@ import androidx.compose.ui.Modifier
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.SettingsHolder
-import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.isDebug
 
 @Composable
 fun MainDropDown(
     modifier : Modifier,
-    andOr: Boolean,
-    descending: Boolean,
-    helpUs: Boolean,
-    animate: Boolean,
-    discreet: Boolean,
-    ttt: TTT,
-    onHelp: (Boolean) -> Unit,
-    onTTTToggle: () -> Unit,
-    onTag: () -> Unit,
-    onDesc: () -> Unit,
-    onAnim: () -> Unit,
-    onDiscreet: () -> Unit,
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
@@ -62,26 +49,15 @@ fun MainDropDown(
             )
 
             DropdownMenuItem(
-                text = { Text("Play Animations? ".plus(animate)) },
-                onClick = onAnim
+                text = { Text("Play Animations? ".plus(if(SettingsHolder.animate.value) "Yes" else "No")) },
+                onClick = SettingsHolder.setAnimate
             )
 
             HorizontalDivider()
 
 
             if (DisplayManager.device != Device.Web)
-                nonWebDropdown(
-                    onTag = onTag,
-                    onDesc = onDesc,
-                    andOr = andOr,
-                    descending = descending,
-                    onHelp = onHelp,
-                    helpUs = helpUs,
-                    ttt = ttt,
-                    onTTTToggle = onTTTToggle,
-                    discreet = discreet,
-                    onDiscreet = onDiscreet,
-                )
+                nonWebDropdown()
 
             HorizontalDivider()
 
@@ -114,13 +90,7 @@ fun MainDropDown(
 @Composable
 fun innerDropDown(
     onDismiss: () -> Unit,
-    onHelp: (Boolean) -> Unit,
-    helpUs: Boolean,
-    ttt: TTT,
-    onTTTToggle: () -> Unit,
     expandedDebug: Boolean,
-    onDiscreet: () -> Unit,
-    discreet: Boolean,
 ) {
     Column {
         DropdownMenu(
@@ -131,45 +101,34 @@ fun innerDropDown(
             DropdownMenuItem(
                 text = {
                     Text(
-                        text = "Show Extra Discreet Recipe Steps?: ".plus(discreet.toString())
+                        text = "Show Extra Discreet Recipe Steps?: ".plus(if(SettingsHolder.discreet.value) "Yes" else "No")
                     )
                 },
-                onClick = onDiscreet
+                onClick = SettingsHolder.setDiscreet
             )
 
             DropdownMenuItem(
                 text = {
                     Text(
                         text = "Help Us Improve! Show Only Recipes with Missing Info?: ".plus(
-                            helpUs.toString()
+                            if(SettingsHolder.showBetaRecipes.value) "Yes" else "No"
                         )
                     )
                 },
-                onClick = {onHelp(helpUs)}
+                onClick = SettingsHolder.setShowBeta
             )
             DropdownMenuItem(
                 text = {
-                    Text(text = "Show ".plus(ttt.name).plus(" recipes or better"))
+                    Text(text = "Show ".plus(SettingsHolder.tttLevel.value.name).plus(" recipes or better"))
                 },
-                onClick = onTTTToggle
+                onClick = SettingsHolder.setTTTLevel
             )
         }
     }
 }
 
 @Composable
-fun nonWebDropdown(
-    onTag: () -> Unit,
-    onDesc: () -> Unit,
-    andOr: Boolean,
-    descending: Boolean,
-    onHelp: (Boolean) -> Unit,
-    helpUs: Boolean,
-    ttt: TTT,
-    onTTTToggle: () -> Unit,
-    discreet: Boolean,
-    onDiscreet: () -> Unit,
-) {
+fun nonWebDropdown() {
 
     var expandedFilter by remember { mutableStateOf(false) }
 
@@ -185,10 +144,6 @@ fun nonWebDropdown(
 
     if(expandedFilter)
         FilterDropdown(
-            onTag = onTag,
-            onDesc = onDesc,
-            andOr = andOr,
-            descending = descending,
             expanded = expandedFilter,
         ) {expandedFilter = false}
 
@@ -208,22 +163,12 @@ fun nonWebDropdown(
     if(expandedDebug)
         innerDropDown(
             onDismiss = {expandedDebug = false},
-            onHelp = onHelp,
-            helpUs = helpUs,
-            ttt = ttt,
-            onTTTToggle = onTTTToggle,
             expandedDebug = expandedDebug,
-            discreet = discreet,
-            onDiscreet = onDiscreet,
         )
 }
 
 @Composable
 fun FilterDropdown(
-    onTag: () -> Unit,
-    onDesc: () -> Unit,
-    andOr: Boolean,
-    descending: Boolean,
     expanded: Boolean,
     onDismiss: () -> Unit
 ){
@@ -233,16 +178,16 @@ fun FilterDropdown(
             expanded = expanded
         ) {
             DropdownMenuItem(
-                text = { Text("Filter Style: ".plus(if (andOr) "OR" else "AND")) },
-                onClick = onTag
+                text = { Text("Filter Style: ".plus(if (SettingsHolder.AndOrState.value) "OR" else "AND")) },
+                onClick = SettingsHolder.setAndOr
             )
             DropdownMenuItem(
                 text = { Text(text = "Sort By: ".plus(SettingsHolder.sortBy.value.name)) },
                 onClick = SettingsHolder.setSortBy
             )
             DropdownMenuItem(
-                text = { Text(text = "Sort Order: ".plus(if (descending) "DESC" else "ASC")) },
-                onClick = onDesc
+                text = { Text(text = "Sort Order: ".plus(if (SettingsHolder.descending.value) "DESC" else "ASC")) },
+                onClick = SettingsHolder.setDescent
             )
         }
     }

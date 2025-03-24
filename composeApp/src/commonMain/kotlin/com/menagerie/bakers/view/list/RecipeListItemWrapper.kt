@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import com.menagerie.bakers.SettingsHolder
 
 const val rotateX = 9f
 
@@ -22,9 +23,8 @@ const val rotateX = 9f
 fun RecipeListItemWrapper(
     child: @Composable () -> Unit,
     scrollDirection: Boolean,
-    animate: Boolean
 ) {
-    if(animate) {
+    if(SettingsHolder.animate.value) {
         val scaleAnimatable = remember { Animatable(initialValue = 0.75f) }
         val rotateXAnimatable =
             remember { Animatable(initialValue = if (scrollDirection) rotateX else -rotateX) }
