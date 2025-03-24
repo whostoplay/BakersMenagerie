@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +27,7 @@ import bakersmenagerie.composeapp.generated.resources.chef
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.util.rememberClipboardController
 import org.jetbrains.compose.resources.painterResource
 
 
@@ -72,12 +74,21 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                         CircleShape
                     ),
             ) {
-                Image(
-                    painter = painterResource(Res.drawable.chef),
-                    contentDescription = null,
-                    modifier = Modifier.padding(12.dp).rotate(-30f),
-                    colorFilter = ColorFilter.tint(if (recipe.bgColor.luminance() > 0.3) Color.Companion.Black else Color.White)
-                )
+
+                val clipboardController = rememberClipboardController()
+
+                IconButton(onClick = {
+                    val actualIngredient = ingredient.split(' ', ',', limit = 3).getOrElse(2) { ingredient }
+                    clipboardController.copyToClipboard(actualIngredient)
+
+                }) {
+                    Image(
+                        painter = painterResource(Res.drawable.chef),
+                        contentDescription = null,
+                        modifier = Modifier.padding(12.dp).rotate(-30f),
+                        colorFilter = ColorFilter.tint(if (recipe.bgColor.luminance() > 0.3) Color.Companion.Black else Color.White)
+                    )
+                }
 
             }
         }

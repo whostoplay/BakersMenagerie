@@ -74,7 +74,7 @@ fun InstructionItem(
 
 
                 Text(
-                    text = "${index + 1}",
+                    text = getOffsetIndex(recipe.instructions, recipe.instructions[index]),
                     style = MaterialTheme.typography.displayMedium.copy(
                         lineHeightStyle = LineHeightStyle(
                             alignment = LineHeightStyle.Alignment.Center,
@@ -89,4 +89,21 @@ fun InstructionItem(
             }
         }
     }
+}
+
+fun getOffsetIndex(instructions: List<String>, s: String): String {
+
+    var realIndex = 0
+
+    for(str in instructions)
+    {
+        if(str.contains("HEADER-").not())
+            realIndex++
+
+        if(str == s)
+            break
+    }
+
+    return realIndex.toString()
+
 }
