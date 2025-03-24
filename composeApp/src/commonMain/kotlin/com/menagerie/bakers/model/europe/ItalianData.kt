@@ -53,21 +53,21 @@ val italianList = listOf(
         servings = "Makes 4 Cutlets",
         ingredients = listOf(
             "2 Large Chicken Breasts",
-            ".5 Cup Flour",
+            "0.5 Cups Flour",
             "1 Tsp Salt",
-            ".5 Tsp Pepper",
+            "0.5 Tsp Pepper",
             "2 Eggs, Beaten",
-            ".5 Cup Panko",
-            ".5 Cup Parmesan, grated",
+            "0.5 Cups Panko",
+            "0.5 Cups Parmesan, grated",
             "2 Tbsp Olive Oil",
             "24 Oz Marinara Sauce",
-            "1.5 Cup Shredded Mozzarella Cheese",
+            "1.5 Cups Shredded Mozzarella Cheese",
             "1 Tbsp Fresh Basil Leaves, Chopped",
         ),
         instructions = listOf(
             "Heat the Oven to 425F",
             "Slice the Chicken Breasts [2] in half lengthwise to make [4] Cutlets",
-            "Stir together Flour [.5 Cup], Salt [1 Tsp], Pepper [.5 Tsp]. In another bowl, Stir together Panko [.5 Cup] and Parmesan [.5 Cup]",
+            "Stir together Flour [0.5 Cups], Salt [1 Tsp], Pepper [0.5 Tsp]. In another bowl, Stir together Panko [0.5 Cups] and Parmesan [0.5 Cups]",
             "Coat Chicken in Flour Mixture, then Beaten Eggs, then Panko-Parm Mixture. Heat Olive Oil [2 Tbsp] in a shallow pan and saute the Chicken 3-4 min" +
                     " per side, until Golden Brown",
             "Pour Half the Marinara [12 Oz] into a 9x13 Casserole Dish. Arrange Cutlets in a single layer. Slather each with the rest of the Marinara [12 Oz] then" +
@@ -127,7 +127,7 @@ val italianList = listOf(
     ),
     Recipe(
         title = "Cacio e Pepe",
-        description = "A simple yet flavorful Italian pasta dish with Pecorino Romano cheese and black pepper.",
+        description = "A simple yet flavorful Italian pasta dish with Pecorino Romano Cheese and Black Pepper.",
         prepTime = Duration.parse("5m"),
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",
@@ -164,7 +164,7 @@ val italianList = listOf(
     ),
     Recipe(
         title = "Chicken Cacciatore",
-        description = "A hearty Italian stew with bone-in Chicken Thighs, Mushrooms, Onions, and Bell Peppers in a rich tomato and wine sauce.",
+        description = "A hearty Italian stew with bone-in Chicken Thighs, Mushrooms, Onions, and Bell Peppers in a rich Tomato and Wine sauce.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("45m"),
         servings = "Serves 4-6",
@@ -188,10 +188,14 @@ val italianList = listOf(
             "1 Large Red Bell Pepper, ribs and seeds removed, chopped"
         ),
         instructions = listOf(
-            "Heat a large Dutch oven or skillet over medium heat. Add the Olive Oil [1 Tbsp]. Season the Chicken pieces with Salt and Pepper. Add half the Chicken and Cook, skin side down, until crisp and browned. Turn the pieces over and Cook another 5 minutes. Remove to a plate and continue Browning in small batches until all Chicken is browned. Reserve 1 tablespoon of the drippings in the pan.",
+            "Heat a large Dutch oven or skillet over medium heat. Add the Olive Oil [1 Tbsp].",
+            "Season the Chicken pieces with Salt and Pepper. Add half the Chicken and Cook, skin side down, until crisp and browned.",
+            "Turn the pieces over and Cook another 5 minutes. Remove to a plate and continue Browning in small batches until all Chicken is browned. Reserve [1 Tbsp] of the drippings in the pan.",
             "Add the Onions [1 Large], Mushrooms [8 Ounces] and a pinch of Salt to the pan with the reserved drippings. Cook over medium-high heat until the vegetables begin to brown and the moisture evaporates.",
-            "Add the Garlic [3 Cloves] and Red Pepper Flakes [0.5 Tsp] to the pan and sauté until fragrant, about 30 seconds. Stir in the Flour [2 Tbsp] and continuing Cooking and stirring for 1 more minute. Add the Wine [1 Cup], Tomatoes [14.5 Ounce], Tomato Paste [2 Tbsp], Bay Leaves [3], Parmesan Rind [1], Thyme [1 Tbsp or 1 Tsp], Oregano [1 Tsp] and Red Bell Pepper [1 Large].",
-            "Remove the skin from the Chicken and discard. Add the skinless Chicken pieces to the pan, pressing them down into the sauce so they are covered. Bring to a boil, cover and reduce the heat to low. Simmer until the Chicken is tender, about 40-45 minutes. Halfway through cooking, move the Chicken pieces around and/or turn them over to ensure even cooking.",
+            "Add the Garlic [3 Cloves] and Red Pepper Flakes [0.5 Tsp] to the pan and sauté until fragrant, about 30 seconds. Stir in the Flour [2 Tbsp] and continuing Cooking and stirring for 1 more minute.",
+            "Add the Wine [1 Cup], Tomatoes [14.5 Ounce], Tomato Paste [2 Tbsp], Bay Leaves [3], Parmesan Rind [1], Thyme [1 Tbsp or 1 Tsp], Oregano [1 Tsp] and Red Bell Pepper [1 Large].",
+            "Remove the skin from the Chicken and discard. Add the skinless Chicken pieces to the pan, pressing them down into the sauce so they are covered. ",
+            "Bring to a boil, cover and reduce the heat to low. Simmer until the Chicken is tender, about 40-45 minutes. Halfway through cooking, move the Chicken pieces around and/or turn them over to ensure even cooking.",
             "Remove the Bay Leaves [3] and Parmesan Rind [1] and discard. Check seasoning and add Salt and Pepper if needed. Garnish with fresh chopped Parsley leaves. Serve over hot cooked Spaghetti or Polenta."
         ),
         tags = mapOf(

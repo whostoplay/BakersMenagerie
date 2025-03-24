@@ -46,6 +46,7 @@ import bakersmenagerie.composeapp.generated.resources.tune
 import com.menagerie.bakers.SettingsKeys.ANIM_KEY
 import com.menagerie.bakers.SettingsKeys.AON_KEY
 import com.menagerie.bakers.SettingsKeys.DESC_KEY
+import com.menagerie.bakers.SettingsKeys.DISCREET_KEY
 import com.menagerie.bakers.SettingsKeys.SORT_BY_KEY
 import com.menagerie.bakers.SettingsKeys.THEME_KEY
 import com.menagerie.bakers.SettingsKeys.TTT_KEY
@@ -204,6 +205,9 @@ fun App(
     val animSetting by remember { mutableStateOf(settings.getBoolean(ANIM_KEY, true)) }
     var animate by remember { mutableStateOf(animSetting) }
 
+    val discreetSetting by remember {mutableStateOf(settings.getBoolean(DISCREET_KEY, false))}
+    var discreet by remember { mutableStateOf(discreetSetting) }
+
     MainTheme(useDarkTheme = isDarkTheme ?: isSystemInDarkTheme()) {
 
 
@@ -287,6 +291,11 @@ fun App(
                                         helpUs = helpUs,
                                         descending = descending,
                                         animate = animate,
+                                        discreet = discreet,
+                                        onDiscreet = {
+                                            discreet = !discreet
+                                            settings.putBoolean(DISCREET_KEY, discreet)
+                                        },
                                         onAndOr = {
                                             returnAnyMatch = !returnAnyMatch
                                             settings.putBoolean(AON_KEY, returnAnyMatch)
@@ -659,6 +668,7 @@ fun App(
                                         navController = navController,
                                         recipe = it1,
                                         animate = animate,
+                                        discreet = discreet,
                                         multipleRecipes = filteredItems.size > 1,
                                         navTo = RecipeAppScreen.List.name,
                                         goForward = {
@@ -690,6 +700,7 @@ fun App(
                                         navController = navController,
                                         recipe = it1,
                                         animate = animate,
+                                        discreet = discreet,
                                         multipleRecipes = histogram.size > 1,
                                         navTo = RecipeAppScreen.History.name,
                                         goForward = {
@@ -713,32 +724,37 @@ fun App(
                             menuBar = false
                             history = false
                             SettingsMenu(
-                                andOr = returnAnyMatch,
                                 theme = theme,
-                                sortBy = sortBy,
-                                ttt = tttBy,
-                                helpUs = helpUs,
-                                descending = descending,
+                                onTheme = { onThemeToggle.invoke() },
                                 animate = animate,
-                                onAndOr = {
-                                    returnAnyMatch = !returnAnyMatch
-                                    settings.putBoolean(AON_KEY, returnAnyMatch)
-                                },
-                                onSortToggle = { onSortToggle.invoke() },
-                                onDesc = {
-                                    descending = !descending
-                                    settings.putBoolean(DESC_KEY, descending)
-                                },
                                 onAnim = {
                                     animate = !animate
                                     settings.putBoolean(ANIM_KEY, animate)
                                 },
-                                onTheme = { onThemeToggle.invoke() },
+                                helpUs = helpUs,
                                 onHelpToggle = { helpUs = !helpUs },
+                                ttt = tttBy,
                                 onTTTToggle = { onTTTToggle.invoke() },
+                                andOr = returnAnyMatch,
+                                onAndOr = {
+                                    returnAnyMatch = !returnAnyMatch
+                                    settings.putBoolean(AON_KEY, returnAnyMatch)
+                                },
+                                sortBy = sortBy,
+                                onSortToggle = { onSortToggle.invoke() },
+                                descending = descending,
+                                onDesc = {
+                                    descending = !descending
+                                    settings.putBoolean(DESC_KEY, descending)
+                                },
                                 onRandom = {},
                                 onBack = { navController.popBackStack() },
-                                onClear = {settings.clear()}
+                                onClear = {settings.clear()},
+                                discreet = discreet,
+                                onDiscreet = {
+                                    discreet = !discreet
+                                    settings.putBoolean(DISCREET_KEY, discreet)
+                                }
                             )
                         }
                     }

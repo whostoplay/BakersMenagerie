@@ -89,7 +89,7 @@ val SCPBP = listOf(
         servings = "Makes about 4 Cups",
         ingredients = listOf(
             "4 Tbsp Butter",
-            "1 Small Onion, fine diced",
+            "1 Small Onion, finely Diced",
             "4 Tbsp Flour",
             "2 Cups Light Beer",
             "1.5 Cups Heavy Cream",
@@ -102,7 +102,7 @@ val SCPBP = listOf(
             "Melt Butter [4 Tbsp] in a large saucepan over medium. Add Onion [1] and cook until softened, 2-3 minutes.",
             "Add Flour [4 Tbsp] and stir to a Roux. Let it start to Brown, about 2 minutes.",
             "Whisk in Beer [2 Cups] until Smooth.",
-            "Simmer out the alcohol, about 5 minutes.",
+            "Simmer out the Alcohol, about 5 minutes.",
             "Add Cream [1.5 Cups] and Garlic [2 Cloves], and stir frequently as sauce thickens, about 10 minutes.",
             "Remove from heat, season to taste, and stir in the Cheddar [6 oz] and Swiss [6oz] until completely melted.",
         ),

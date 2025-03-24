@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -26,7 +27,8 @@ import com.menagerie.bakers.model.Recipe
 
 @Composable
 fun InstructionItem(
-    recipe: Recipe,
+    bgColor: Color,
+    steps: List<String>,
     index: Int,
     slider: Float) {
     Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
@@ -36,7 +38,18 @@ fun InstructionItem(
                 .padding(top = 8.dp)
                 .border(
                     width = 2.dp,
-                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                    color = if (bgColor != MaterialTheme.colorScheme.primaryContainer) {
+                        if (index % 2 == 0) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onBackground
+                        }
+                    } else
+                        if (index % 2 == 0) {
+                            MaterialTheme.colorScheme.background
+                        } else {
+                            MaterialTheme.colorScheme.onBackground
+                        },
                     shape = RoundedCornerShape(35.dp)
                 )
         ) {
@@ -49,7 +62,7 @@ fun InstructionItem(
                 }
 
                 Text(
-                    text = scaleRecipeServingsInstructions(recipe.instructions[index], slider),
+                    text = scaleRecipeServingsInstructions(steps[index], slider),
                     style = style,
                     modifier = Modifier
                         .fillMaxWidth().fillMaxHeight()
@@ -66,7 +79,7 @@ fun InstructionItem(
                     .size(50.dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
-                        if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                        if (bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
                         CircleShape
                     ),
                 contentAlignment = Alignment.Center
@@ -74,14 +87,14 @@ fun InstructionItem(
 
 
                 Text(
-                    text = getOffsetIndex(recipe.instructions, recipe.instructions[index]),
+                    text = getOffsetIndex(steps, steps[index]),
                     style = MaterialTheme.typography.displayMedium.copy(
                         lineHeightStyle = LineHeightStyle(
                             alignment = LineHeightStyle.Alignment.Center,
                             trim = LineHeightStyle.Trim.None
                         )
                     ),
-                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onBackground,
+                    color = if (bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(5.dp).rotate(-30f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
