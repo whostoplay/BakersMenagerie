@@ -3,14 +3,11 @@ package com.menagerie.bakers.view
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.menagerie.bakers.SortBy
-import com.menagerie.bakers.Theme
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.view.util.MainDropDown
 
 @Composable
 actual fun SettingsMenu(
-    theme: Theme,
-    onTheme: () -> Unit,
     animate: Boolean,
     onAnim: () -> Unit,
     helpUs: Boolean,
@@ -33,7 +30,6 @@ actual fun SettingsMenu(
         modifier = Modifier,
         andOr = andOr,
         descending = descending,
-        theme = theme,
         sortBy = sortBy,
         helpUs = helpUs,
         animate = animate,
@@ -43,7 +39,6 @@ actual fun SettingsMenu(
         onTag = onAndOr,
         onSortBy = onSortToggle,
         onDesc = onDesc,
-        onTheme = onTheme,
         onAnim = onAnim,
         onRandom = onRandom,
         onBack = {},

@@ -20,8 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.SortBy
-import com.menagerie.bakers.Theme
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.isDebug
 
@@ -30,7 +30,6 @@ fun MainDropDown(
     modifier : Modifier,
     andOr: Boolean,
     descending: Boolean,
-    theme: Theme,
     sortBy: SortBy,
     helpUs: Boolean,
     animate: Boolean,
@@ -41,7 +40,6 @@ fun MainDropDown(
     onTag: () -> Unit,
     onSortBy: () -> Unit,
     onDesc: () -> Unit,
-    onTheme: () -> Unit,
     onAnim: () -> Unit,
     onDiscreet: () -> Unit,
     onRandom: () -> Unit,
@@ -62,8 +60,8 @@ fun MainDropDown(
             onDismissRequest = { expanded = false }
         ) {
             DropdownMenuItem(
-                text = { Text("Current Theme: ".plus(theme.name)) },
-                onClick = onTheme
+                text = { Text("Current Theme: ".plus(SettingsHolder.theme.value.name)) },
+                onClick = SettingsHolder.setTheme
             )
 
             DropdownMenuItem(

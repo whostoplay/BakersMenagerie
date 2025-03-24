@@ -14,21 +14,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import com.menagerie.bakers.Theme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.view.util.PartiallyClickableText
 
 @Composable
 actual fun SettingsMenu(
-    theme: Theme,
-    onTheme: () -> Unit,
     animate: Boolean,
     onAnim: () -> Unit,
     helpUs: Boolean,
@@ -72,7 +70,7 @@ actual fun SettingsMenu(
                             style = MaterialTheme.typography.headlineSmall
                         )
 
-                        PartiallyClickableText("Current Theme: ", theme.name, onTheme)
+                        PartiallyClickableText("Current Theme: ", SettingsHolder.theme.value.name, SettingsHolder.setTheme)
 
                         PartiallyClickableText(
                             "Play Animations: ",

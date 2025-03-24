@@ -48,7 +48,6 @@ import com.menagerie.bakers.SettingsKeys.AON_KEY
 import com.menagerie.bakers.SettingsKeys.DESC_KEY
 import com.menagerie.bakers.SettingsKeys.DISCREET_KEY
 import com.menagerie.bakers.SettingsKeys.SORT_BY_KEY
-import com.menagerie.bakers.SettingsKeys.THEME_KEY
 import com.menagerie.bakers.SettingsKeys.TTT_KEY
 import com.menagerie.bakers.ui.theme.MainTheme
 import com.menagerie.bakers.view.details.RecipeDetails
@@ -99,17 +98,7 @@ fun App(
     val navController = rememberNavController()
 
     //Grab and set Theme from Settings
-    val themeSetting by remember { mutableStateOf(settings.getStringOrNull(THEME_KEY)) }
-    var theme by remember {
-        mutableStateOf(
-
-            when (themeSetting) {
-                Theme.Dark.name -> Theme.Dark
-                Theme.Light.name -> Theme.Light
-                else -> Theme.Auto
-            }
-        )
-    }
+    val theme = SettingsHolder.theme.value
 
     val isDarkTheme: Boolean? = when (theme) {
         Theme.Dark -> true
@@ -117,19 +106,6 @@ fun App(
         Theme.Auto -> null
     }
 
-    val onThemeToggle = {
-        theme = when (theme) {
-            Theme.Auto -> Theme.Light
-            Theme.Light -> Theme.Dark
-            Theme.Dark -> Theme.Auto
-        }
-
-        when (theme) {
-            Theme.Auto -> settings.putString(THEME_KEY, Theme.Auto.name)
-            Theme.Light -> settings.putString(THEME_KEY, Theme.Light.name)
-            Theme.Dark -> settings.putString(THEME_KEY, Theme.Dark.name)
-        }
-    }
     // END Theme
 
 
@@ -284,34 +260,27 @@ fun App(
                             Column {
                                 Row {
                                     SettingsMenu(
-                                        andOr = returnAnyMatch,
-                                        theme = theme,
-                                        sortBy = sortBy,
-                                        ttt = tttBy,
-                                        helpUs = helpUs,
-                                        descending = descending,
                                         animate = animate,
-                                        discreet = discreet,
-                                        onDiscreet = {
-                                            discreet = !discreet
-                                            settings.putBoolean(DISCREET_KEY, discreet)
-                                        },
-                                        onAndOr = {
-                                            returnAnyMatch = !returnAnyMatch
-                                            settings.putBoolean(AON_KEY, returnAnyMatch)
-                                        },
-                                        onSortToggle = { onSortToggle.invoke() },
-                                        onDesc = {
-                                            descending = !descending
-                                            settings.putBoolean(DESC_KEY, descending)
-                                        },
                                         onAnim = {
                                             animate = !animate
                                             settings.putBoolean(ANIM_KEY, animate)
                                         },
-                                        onTheme = { onThemeToggle.invoke() },
+                                        helpUs = helpUs,
                                         onHelpToggle = { helpUs = !helpUs },
+                                        ttt = tttBy,
                                         onTTTToggle = { onTTTToggle.invoke() },
+                                        andOr = returnAnyMatch,
+                                        onAndOr = {
+                                            returnAnyMatch = !returnAnyMatch
+                                            settings.putBoolean(AON_KEY, returnAnyMatch)
+                                        },
+                                        sortBy = sortBy,
+                                        onSortToggle = { onSortToggle.invoke() },
+                                        descending = descending,
+                                        onDesc = {
+                                            descending = !descending
+                                            settings.putBoolean(DESC_KEY, descending)
+                                        },
                                         onRandom = {
                                             currentRecipe = filteredItems.random()
                                             navController.navigate(
@@ -321,7 +290,12 @@ fun App(
                                             )
                                         },
                                         onBack = {},
-                                        onClear = {settings.clear()}
+                                        onClear = {settings.clear()},
+                                        discreet = discreet,
+                                        onDiscreet = {
+                                            discreet = !discreet
+                                            settings.putBoolean(DISCREET_KEY, discreet)
+                                        }
                                     )
 
                                     Spacer(modifier = Modifier.weight(1f))
@@ -399,7 +373,7 @@ fun App(
                                         }
                                     )
                                     IconButton(
-                                        onClick = {onThemeToggle.invoke()},
+                                        onClick = {SettingsHolder.setTheme()},
                                         content = {
                                             Icon(
                                                 painter = painterResource(
@@ -550,7 +524,7 @@ fun App(
                                     }
                                 )
                                 IconButton(
-                                    onClick = {onThemeToggle.invoke()},
+                                    onClick = {SettingsHolder.setTheme()},
                                     content = {
                                         Icon(
                                             painter = painterResource(
@@ -724,8 +698,6 @@ fun App(
                             menuBar = false
                             history = false
                             SettingsMenu(
-                                theme = theme,
-                                onTheme = { onThemeToggle.invoke() },
                                 animate = animate,
                                 onAnim = {
                                     animate = !animate
