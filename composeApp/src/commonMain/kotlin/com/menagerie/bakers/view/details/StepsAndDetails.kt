@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.util.scaleRecipeServings
 
 
 @Composable
@@ -196,27 +197,4 @@ internal fun LazyListScope.steps(
                 }
             })
     }
-}
-
-fun scaleRecipeServingsInstructions(input: String, value: Float): String {
-    val regex = Regex("\\[[+-]?([0-9]*[.])?[0-9]+")
-    return regex.replace(input) { matchResult ->
-        val number = matchResult.value.removePrefix("[").toFloat()
-        "[".plus(removeTrailingZeros(number * value))
-    }
-}
-
-fun scaleRecipeServings(input: String, value: Float): String {
-    val regex = Regex("[+-]?([0-9]*[.])?[0-9]+")
-    return regex.replace(input) { matchResult ->
-        val number = matchResult.value.toFloat()
-        removeTrailingZeros(number * value)
-    }
-}
-
-fun removeTrailingZeros(number: Float): String {
-    return if(number.toInt().toFloat() == number)
-        number.toInt().toString()
-    else
-        number.toString()
 }

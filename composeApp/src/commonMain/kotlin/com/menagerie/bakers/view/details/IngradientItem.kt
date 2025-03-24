@@ -78,7 +78,8 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                 val clipboardController = rememberClipboardController()
 
                 IconButton(onClick = {
-                    val actualIngredient = ingredient.split(' ', ',', limit = 3).getOrElse(2) { ingredient }
+                    val actualIngredient = ingredient //TODO : STORM REGEX
+
                     clipboardController.copyToClipboard(actualIngredient)
 
                 }) {

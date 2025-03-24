@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.util.scaleRecipeServingsInstructions
 
 @Composable
 fun InstructionItem(
