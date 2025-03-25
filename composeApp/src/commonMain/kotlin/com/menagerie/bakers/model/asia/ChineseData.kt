@@ -74,20 +74,20 @@ val chineseList = listOf(
             "1 Tsp Sesame Oil",
             "3 Tbsp Brown Sugar",
             "1 Tbsp Cornstarch",
-            ".75 Cup Chicken Broth",
+            "0.75 Cups Chicken Broth",
 
             "HEADER-Chicken",
             "600g Protein, cut into bite sized pieces",
             "1 Tsp Ginger",
             "1 Tsp Garlic",
-            "1 Cup Cornstarch",
-            "1-3 Cups Oil for Frying",
+            "1 Cups Cornstarch",
+            "1.5 Cups Oil for Frying",
 
             "HEADER-Stir Fry Sauce",
             "2 Tbsp Oil",
             "2 Tsp Ginger",
             "2 Cloves Garlic",
-            ".5 Tsp Red Chilli Flakes",
+            "0.5 Tsp Red Chilli Flakes",
 
             "HEADER-Garnishes",
             "Sesame Seeds",
@@ -95,14 +95,14 @@ val chineseList = listOf(
         ),
         instructions = listOf(
             "HEADER-Marinade and Sauce",
-            "Mix Soy [3 Tbsp], Hoisin [1 Tbsp], Vinegar [1 Tbsp], Chilli [2 Tsp], and Sesame Oil [1 Tsp]",
+            "Mix Soy [3 Tbsp], Hoisin [1 Tbsp], Vinegar [1 Tbsp], Chilli [2 Tsp], and Sesame Oil [1 Tsp].",
             "Take [2 Tbsp] of the Marinade to mix with the Protein. Add the Ginger [1 Tsp] and Garlic [1 Tsp] and Marinate for 30 minutes.",
-            "For the rest of the Sauce, add Brown Sugar [3 Tbsp] and Cornstarch [1 Tbsp]. Mix, and then add Chicken Broth [.75 Cup]",
+            "For the rest of the Sauce, add Brown Sugar [3 Tbsp] and Cornstarch [1 Tbsp]. Mix, and then add Chicken Broth [0.75 Cups]",
 
             "HEADER-Protein Fry",
-            "Add Cornstarch [1 Cup] into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
-                    " Shake off the excess. A colander or mesh strainer can help.",
-            "Heat Oil to 350-370F",
+            "Add Cornstarch [1 Cups] into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
+                    " Shake off the excess.",
+            "Heat Oil to 350F",
             "Fry Protein until cooked through, and golden brown on the outside",
 
             "HEADER-Stir Fry",
@@ -508,56 +508,57 @@ val chineseList = listOf(
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",
         ingredients = listOf(
-            "1.5 lbs Boneless Chicken (preferably dark meat)",
+            "1.5 lbs Boneless Chicken Thighs",
             "0.5 Green Pepper",
-            "0.5 Onion",
+            "0.5 Onions",
             "2 Tbsp Garlic-Ginger-Onion Mix (reserved from marinade)",
 
             "HEADER-Chicken Marinade",
-            "0.5 Small Onion",
-            "3-4 Slices Ginger",
-            "2-3 Cloves Garlic",
+            "0.5 White Onions",
+            "4 Slices Ginger",
+            "3 Cloves Garlic",
             "1 Tsp Black Pepper",
-            "0.5 Tbsp Chilli Powder (or Cayenne Pepper)",
+            "0.5 Tbsp Chilli Powder",
             "1.5 Tbsp Soy Sauce",
             "3-4 Tbsp Water",
             "6-7 Tbsp Corn Starch (mix this in with the Chicken after marinating, right before deep frying)",
 
             "HEADER-Sauce",
-            "5-6 Green Chilli (or Green Thai Chillis)",
-            "1.5 Tbsp Dark Soy",
+            "6 Thai Green Chillis",
+            "1.5 Tbsp Kecap Manis",
             "2.5 Tbsp Soy Sauce",
             "1 Tbsp Rice Vinegar",
             "1 Tbsp Honey",
             "2 Tsp Corn Starch (mixed with 4 Tsp of Water)",
-            "1.5 Tsp Chilli Powder (or Cayenne Pepper)",
-            "0.5 Cup Water"
+            "1.5 Tsp Chilli Powder",
+            "0.5 Cups Water"
         ),
         instructions = listOf(
-            "HEADER-Preparation",
-            "With a food processor, Blitz the Ginger [3-4 Slices], Garlic [2-3 Cloves] and half a Small Onion [0.5] until it is a fine paste. Reserve 2 tablespoons of this for Browning the Onions [0.5] and Green Peppers [0.5] later.",
-            "Cut up the Chicken [1.5 lbs] into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, Soy Sauce [1.5 Tbsp], Chilli Powder [0.5 Tbsp], Black Pepper [1 Tsp], and Water [3-4 Tbsp]. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour or overnight.",
+            "HEADER-Prep",
+            "With a food processor, Blitz the Ginger [4 Slices], Garlic [3 Cloves] and Onions [0.5] until it is a fine paste. Reserve 2 tablespoons of this for Browning the Onions [0.5] and Green Peppers [0.5] later.",
+            "Cut up the Chicken [1.5 lbs] into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, Kecap Manis [1.5 Tbsp], Chilli Powder [0.5 Tbsp], Black Pepper [1 Tsp], and Water [3-4 Tbsp]. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour.",
             "Chop the Green Peppers [0.5] and remaining Onion [0.5] into bite-sized pieces and set aside.",
 
-            "HEADER-Making the Sauce",
+            "HEADER-Sauce",
             "Chop up the Chillis [5-6] in the slices (keep the seeds) and add it to a small bowl.",
             "Add in the rest of the ingredients in the sauce ingredient list except the Corn Starch [2 Tsp].",
-            "In a small bowl, mix 2 teaspoons of Corn Starch [2 Tsp] with 4 teaspoons of cold Water [4 Tsp], then add it to the sauce and stir to combine.",
+            "In a small bowl, mix Corn Starch [2 Tsp] with Cold Water [4 Tsp], then add it to the sauce and stir to combine.",
             "Set the sauce aside.",
 
-            "HEADER-Putting it Together",
+            "HEADER-Deep Fry",
             "Add Corn Starch [6-7 Tbsp] to the Chicken and mix until combined and Chicken is coated lightly.",
             "In a wok, frying pan or deep fryer set the oil to 350F (177C).",
-            "When the oil is hot, add the Chicken into the oil to Cook in batches (careful not to over crowd the oil, which can drop the oil temperature).",
-            "Cook the Chicken for about 5-6 minutes and set aside on a plate with paper towel or newspaper when it is done.",
-            "In a wok or frying pan, set the stove to medium to medium high heat and add 2 tablespoons of oil.",
-            "When the oil is hot, add in the Ginger-Garlic-Onion mix [2 Tbsp] that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes. Careful not to burn it.",
+            "When the oil is hot, add the Chicken into the oil to Cook in batches.",
+            "Cook the Chicken for about 5-6 minutes and set aside on a plate with paper towel.",
+
+            "HEADER-Stir Fry",
+            "In a wok, set the stove medium high heat and add 2 tablespoons of oil.",
+            "When the oil is hot, add in the Ginger-Garlic-Onion mix [2 Tbsp] that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes.",
             "Add in the Onions [0.5] and Green Pepper [0.5] chunks and Cook it for about 2 minutes. We want to keep the veggies somewhat crisp still, so do not overcook the Peppers.",
             "Give the sauce a quick stir (the Corn Starch likes to settle at the bottom) and add it to the pan.",
             "Keep stirring the sauce until it thickens and becomes thick.",
             "Once the sauce has thickened, turn off the heat.",
             "Add in Chicken and mix everything together until the Chicken is coated with the sauce.",
-            "Enjoy it with some rice!"
         ),
         tags = mapOf(
             "Chinese-Indian" to TagType.CUISINE,
@@ -568,6 +569,9 @@ val chineseList = listOf(
             "Carnivorous" to TagType.PROTEIN,
         ),
         image = Res.drawable.chilli_chicken,
+        linkedRecipes = listOf(
+            kecapManis
+        ),
         ttt = TTT.TRUE
     ),
 
