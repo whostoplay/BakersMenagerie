@@ -53,12 +53,16 @@ val italianList = listOf(
         servings = "Makes 4 Cutlets",
         ingredients = listOf(
             "2 Large Chicken Breasts",
+
+            "HEADER-Breading",
             "0.5 Cups Flour",
             "1 Tsp Salt",
             "0.5 Tsp Pepper",
             "2 Eggs, Beaten",
             "0.5 Cups Panko",
             "0.5 Cups Parmesan, grated",
+
+            "HEADER-Finishing",
             "2 Tbsp Olive Oil",
             "24 Oz Marinara Sauce",
             "1.5 Cups Shredded Mozzarella Cheese",

@@ -22,13 +22,13 @@ val sengaleseList = listOf(
             ".5 Green Chili, Rough Chopped",
             "15g Ginger, Grated",
             "1 Scotch Bonnet",
-            ".25 Cup Parsley",
-            "Juice of 2 Lemons",
+            ".25 Cups Parsley",
+            "3 Tbsp Lemon Juice",
             "1 Tbsp Dijon Mustard",
-            "1.5 lbs Protein of Choice",
+            "1.5 lbs Protein of Choice (Originally Chicken)",
 
             "HEADER-Curry",
-            "2 Onions, thin Sliced",
+            "2 Onions, Thin Sliced",
             "3 Tbsp Oil",
             "2 Tbsp Red Wine Vinegar",
             "1 Bay Leaf",
@@ -37,7 +37,7 @@ val sengaleseList = listOf(
 
             "HEADER-Marinade and Bake",
             "Add all the Marinade Ingredients except the Protein to a Blender. Pulse until smooth, and season with Salt as needed.",
-            "Marinade the Protein overnight (8 hours is really all you need, so I tend to do this the morning of rather than the night before).",
+            "Marinade the Protein overnight.",
             "Heat an Oven to 400F. Shake off the Protein, reserving the Marinade, and Bake for about 45 minutes (or until cooked through and Golden Brown).",
 
             "HEADER-Curry",

@@ -59,32 +59,32 @@ val japaneseList = listOf(
         servings = "Serves 4",
         ingredients = listOf(
             "HEADER-Marinade",
-            "1.5 Tsp grated fresh Ginger, with its juice",
-            "6 cloves Garlic",
+            "1.5 Tsp Ginger, Grated",
+            "6 Cloves Garlic",
             "2 Tbsp Dry Sake",
             "3 Tbsp Soy Sauce",
             "2 Tsp Sugar",
-            "1 lb Protein of Choice (originally Chicken Breasts)",
+            "1 lbs Protein of Choice (Originally Chicken)",
 
             "HEADER-Coating",
-            "1 cup Potato Starch (Katakuriko)",
+            "1 Cups Potato Starch",
             "0.25 Tsp Fine Sea Salt",
             "0.5 Tsp Black Pepper",
 
             "HEADER-Frying",
-            "Flying Oil (Vegetable, Canola, Peanut, etc.)"
+            "Frying Oil"
         ),
         instructions = listOf(
             "HEADER-Marinade",
-            "In a shallow baking dish large enough to hold the Protein, combine Ginger [1.5 Tsp], Garlic [6 cloves], Sake [2 Tbsp], Soy Sauce [3 Tbsp], and Sugar [2 Tsp]. Toss Protein pieces [1 lb] in marinade to coat. Cover and refrigerate for 1 day.",
+            "In a shallow baking dish large enough to hold the Protein, combine Ginger [1.5 Tsp], Garlic [6 Cloves], Sake [2 Tbsp], Soy Sauce [3 Tbsp], and Sugar [2 Tsp]. Toss Protein pieces [1 lb] in marinade to coat. Cover and refrigerate for 1 day.",
 
             "HEADER-First Fry",
             "Heat Oil in a fryer to 350°F (175°C).",
             "While the oil heats: In a bowl, combine Potato Starch [1 cup], Salt [0.25 Tsp], and Pepper [0.5 Tsp]. Coat the Protein.",
-            "Gently shake off excess Potato Starch before cooking each piece of Protein. Fry 3 or 4 pieces at a time, keeping oil temperature above 300°F (150°C). Fry until Protein is cooked through. Remove from oil using a wire-mesh spoon or long chopsticks, and cool on newsprint or paper towels.",
+            "Gently shake off excess Potato Starch before cooking each piece of Protein. Fry until cooked through, in small batches. Remove from oil and drain on paper towels.",
 
             "HEADER-Second Fry",
-            "When all the Protein has been fried once, increase the oil’s temperature to 375°F (190°C). Fry Protein pieces a second time, until the crust is deep golden brown, about 1 minute. Drain on newsprint or paper towels. This second frying makes the coating stay extra crisp, even if you don’t serve it immediately."
+            "When all the Protein has been fried once, increase the oil’s temperature to 375°F (190°C). Fry Protein pieces a second time, until the crust is deep golden brown, about 1 minute. Drain on paper towels. This second frying makes the coating stay extra crisp, even if you don’t serve it immediately."
         ),
         tags = mapOf(
             "Japanese" to TagType.CUISINE,

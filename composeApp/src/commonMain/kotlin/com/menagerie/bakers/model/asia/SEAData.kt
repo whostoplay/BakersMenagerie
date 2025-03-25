@@ -124,44 +124,44 @@ val seaList = listOf(
     ),
     Recipe(
         title = "Chicken Satay",
-        description = "Indonesian grilled chicken skewers marinated in coconut milk and spices, served with a creamy peanut sauce.",
-        prepTime = Duration.parse("2h 15m"), // 2 hours marinade + 15 min prep
+        description = "Indonesian grilled Chicken skewers marinated in Coconut Milk and Spices, served with a creamy Peanut Sauce.",
+        prepTime = Duration.parse("8h 15m"), // 2 hours marinade + 15 min prep
         cookTime = Duration.parse("15m"),
         servings = "Serves 6-8",
         ingredients = listOf(
             "HEADER-Chicken Satay",
-            "0.25 cup Coconut Milk",
-            "2 Tbsp Reduced Sodium Soy Sauce",
+            "0.25 Cups Coconut Milk",
+            "2 Tbsp Soy Sauce",
             "2.5 Tsp Yellow Curry Powder",
             "1.5 Tsp Turmeric",
-            "3 cloves Garlic, minced",
-            "1 Tbsp freshly grated Ginger",
+            "3 Cloves Garlic, Minced",
+            "1 Tbsp Ginger, Grated",
             "1 Tbsp Brown Sugar",
             "1 Tbsp Fish Sauce",
-            "2 pounds boneless, skinless Chicken Thighs, cut into 1-inch chunks",
+            "2 lbs boneless, skinless Chicken Thighs, cut into 1-inch chunks",
             "1 Tbsp Canola Oil",
-            "Kosher Salt and freshly ground Black Pepper, to taste",
+            "Salt",
 
             "HEADER-Peanut Sauce",
             "3 Tbsp Creamy Peanut Butter",
             "1 Tbsp Kecap Manis",
             "4 Tbsp Lime Juice",
             "3 Tsp Brown Sugar",
-            "2.5 Tbsp Chili Garlic Sauce, or more, to taste",
+            "2.5 Tbsp Chili Garlic Sauce",
             "1 Tsp freshly grated Ginger",
             "2-3 Tbsp Water (for consistency)"
         ),
         instructions = listOf(
             "HEADER-Peanut Sauce",
-            "In a small bowl, whisk together Peanut Butter [3 Tbsp], Kecap Manis [1 Tbsp], Lime Juice [4 Tbsp], Brown Sugar [3 Tsp], Chili Garlic Sauce [2.5 Tbsp], and Ginger [1 Tsp].",
+            "Whisk together Peanut Butter [3 Tbsp], Kecap Manis [1 Tbsp], Lime Juice [4 Tbsp], Brown Sugar [3 Tsp], Chili Garlic Sauce [2.5 Tbsp], and Ginger [1 Tsp].",
             "Whisk in Water [2-3 Tbsp] until desired consistency is reached; set aside.",
 
             "HEADER-Chicken Marinade",
-            "In a medium bowl, combine Coconut Milk [0.25 cup], Soy Sauce [2 Tbsp], Curry Powder [2.5 Tsp], Turmeric [1.5 Tsp], Garlic [3 cloves], Ginger [1 Tbsp], Brown Sugar [1 Tbsp], and Fish Sauce [1 Tbsp].",
-            "In a gallon size Ziploc bag or large bowl, combine Chicken [2 pounds] and Coconut Milk mixture; marinate for at least 2 hours to overnight, turning the bag occasionally.",
+            "Combine Coconut Milk [0.25 Cups], Soy Sauce [2 Tbsp], Curry Powder [2.5 Tsp], Turmeric [1.5 Tsp], Garlic [3 Cloves], Ginger [1 Tbsp], Brown Sugar [1 Tbsp], and Fish Sauce [1 Tbsp].",
+            "Combine Chicken [2 pounds] and Coconut Milk mixture; marinate overnight, turning occasionally.",
 
             "HEADER-Cooking",
-            "Drain the Chicken from the marinade, discarding the marinade.",
+            "Drain the Chicken from the Marinade, discarding the Marinade.",
             "Preheat grill to medium-high heat. Thread Chicken onto skewers. Brush with Canola Oil [1 Tbsp]; season with Salt and Pepper, to taste.",
             "Add skewers to grill, and cook, turning occasionally, until the Chicken is completely cooked through, reaching an internal temperature of 165 degrees F, about 12-15 minutes. [alternatively, bake on the skewer, then broil, or just broil].",
 
@@ -202,20 +202,20 @@ val seaList = listOf(
         "1 Tbsp Garlic, minced",
         "0.33 Cups Lemongrass, chopped",
         "0.5 Cups Coconut Vinegar",
-        "0.25 Cups Lemon or Calamansi Juice",
+        "0.25 Cups Lemon Juice",
         "0.5 Tbsp Salt",
         "0.125 Cups Brown Sugar",
         "0.5 Cups Lemon Soda",
         "0.25 Tbsp Ground Black Pepper",
 
         "HEADER-Basting Sauce",
-        "1.5 Tbsp Annatto Oil [See Annatto Substitute]",
+        "1.5 Tbsp Annatto Oil",
         "0.25 Cups Margarine, softened",
         "0.125 Tsp Salt",
-        "0.5 Tsp Lemon or Calamansi Juice"
+        "0.5 Tsp Lemon Juice"
     ),
     instructions = listOf(
-        "In a freezer bag or large bowl, combine Chicken [1 lbs], Lemongrass [0.33 Cups], Salt [0.5 Tbsp], Ground Black Pepper [0.25 Tbsp], Ginger [1 Tbsp], Garlic [1 Tbsp], Brown Sugar [0.125 Cups], Coconut Vinegar [0.5 Cups], Lemon Soda [0.5 Cups], and Lemon Juice [0.25 Cups].",
+        "Combine Chicken [1 lbs], Lemongrass [0.33 Cups], Salt [0.5 Tbsp], Ground Black Pepper [0.25 Tbsp], Ginger [1 Tbsp], Garlic [1 Tbsp], Brown Sugar [0.125 Cups], Coconut Vinegar [0.5 Cups], Lemon Soda [0.5 Cups], and Lemon Juice [0.25 Cups].",
         "Stir or shake the mixture until every ingredient is well incorporated. Marinade for 1 to 3 hours.",
         "In a bowl, combine Margarine [0.25 Cups], Annatto Oil [1.5 Tbsp], Salt [0.125 Tsp], and Lemon Juice [0.5 Tsp] then stir. Set aside.",
         "Grill the Chicken while basting generous amount of the Margarine mixture.",
