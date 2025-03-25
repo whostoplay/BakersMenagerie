@@ -4,21 +4,30 @@ package com.menagerie.bakers.view
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import bakersmenagerie.composeapp.generated.resources.Res
+import bakersmenagerie.composeapp.generated.resources.chef
+import bakersmenagerie.composeapp.generated.resources.history_android
+import bakersmenagerie.composeapp.generated.resources.tune
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
+import com.menagerie.bakers.model.TipType
+import com.menagerie.bakers.model.tipsTricksAndHelpers
+import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun HomeScreen(
@@ -63,6 +72,7 @@ fun HeaderText(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            TipTrickOrHelper(tipsTricksAndHelpers.random())
             Spacer(modifier = Modifier.weight(1f))
             Text (
                 text = "Baker's Menagerie",
@@ -99,5 +109,37 @@ fun HeaderText(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun TipTrickOrHelper(string: String)
+{
+    val type: TipType
+    val text: String
+
+    if(string.contains("REMINDER"))
+    {
+        text = string.removePrefix("REMINDER-")
+        type = TipType.Reminder
+    }
+    else if(string.contains("TIP"))
+    {
+        text = string.removePrefix("TIP-")
+        type = TipType.Tip
+    }
+    else {
+        text = string.removePrefix("TRICK-")
+        type = TipType.Trick
+    }
+
+    Row {
+        Icon(painter = painterResource(when (type) {
+            TipType.Reminder -> Res.drawable.tune
+            TipType.Tip -> Res.drawable.history_android
+            TipType.Helper -> Res.drawable.chef
+            TipType.Trick -> Res.drawable.chef
+        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically))
+        Text(text = text, modifier = Modifier.align(Alignment.CenterVertically))
     }
 }
