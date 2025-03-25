@@ -286,17 +286,17 @@ val americanList = listOf(
         ingredients = listOf(
 
             "HEADER-Dough",
-            "1.5 (360 ml) Cups Warm Water",
+            "1.5 Cups (360 ml) Warm Water",
             "2.75 Tsp Active Yeast (1 Packet)",
-            "4 Cups (520g) Bread Flour",
+            "4 Cups (520 g) Bread Flour",
             "1 Tbsp Brown Sugar",
             "2 Tsp Salt",
             "Olive Oil to Coat",
-            "1 Egg White, to wash",
+            "1 Egg Whites, to wash",
 
             "HEADER-Water Bath",
             "2 Quarts Water",
-            ".25 Cup (85g) Honey",
+            "0.25 Cups (85g) Honey",
 
             "HEADER-Topping",
             "Everything Seasoning",

@@ -3,7 +3,8 @@ package com.menagerie.bakers.model
 val tipsTricksAndHelpers = listOf(
     "REMINDER-All Protein Cook Times refer to their Original Protein (usually Chicken).",
     "TIP-Long Term Marinades can be done overnight, but most can also be done the morning of!",
-    "TIP-A mesh strainer or colander can help with shaking off access coatings."
+    "TIP-A mesh strainer or colander can help with shaking off access coatings.",
+    "TIP-Parsley is a great substitute for Cilantro!",
 )
 
 
