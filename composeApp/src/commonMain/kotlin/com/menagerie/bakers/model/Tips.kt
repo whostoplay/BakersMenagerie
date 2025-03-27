@@ -5,6 +5,7 @@ val tipsTricksAndHelpers = listOf(
     "TIP-Long Term Marinades can be done overnight, but most can also be done the morning of!",
     "TIP-A mesh strainer or colander can help with shaking off access coatings.",
     "TIP-Parsley is a great substitute for Cilantro!",
+    "TRICK-Use Tongs to transfer long Pasta straight from the pot to the sauce; the extra pasta water will help the sauce stick!",
 )
 
 

@@ -134,11 +134,11 @@ val SCPBP = listOf(
             "3 cups Oil, for Frying",
         ),
         instructions = listOf(
-            "Heat Frying Oil",
-            "Cut Onions [2 Cups] into Crescents",
+            "Heat Frying Oil.",
+            "Cut Onions [2 Cups] into Crescents.",
             "Soak Crescents in Buttermilk [1.25 Cups] for 10 minutes, tossing regularly.",
             "Drain the Buttermilk and add Flour [1.5 Cups], Salt [.5 Tsp], Pepper, tossing Onions until coated.",
-            "Fry Battered Onions in batches until Golden Brown, about 5-7 minutes"
+            "Fry Battered Onions in batches until Golden Brown, about 5-7 minutes."
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
