@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.DrawableResource
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import com.menagerie.bakers.SettingsHolder
 import kotlin.time.Duration
 
 enum class TagType {
@@ -35,6 +36,19 @@ data class Recipe(
     var bgColor: Color = Color.White,
     var favourite: Boolean = false,
     var iMadeThis: Boolean = false,
-    var ttt: TTT = TTT.TRIED
-)
+    var ttt: TTT = TTT.TRIED,
+) {
+
+    fun getFavouriteState(): Boolean {
+        SettingsHolder.getFavourite(title)?.let { favourite = it }
+        return favourite
+    }
+
+    val setFavourite = {
+        favourite = !favourite
+        SettingsHolder.setFavourite(title, favourite)
+    }
+
+
+}
 

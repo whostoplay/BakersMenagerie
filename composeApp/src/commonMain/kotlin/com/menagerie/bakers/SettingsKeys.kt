@@ -118,9 +118,9 @@ object SettingsHolder {
     //END TTT LEVEL
 
     //Whether to use AND or OR in filtering TAGS specifically
-    private val intialAndOrState = settings.getBoolean(SettingsKeys.AON_KEY, false)
+    private val initialAndOrState = settings.getBoolean(SettingsKeys.AON_KEY, false)
 
-    var AndOrState = mutableStateOf(intialAndOrState)
+    var AndOrState = mutableStateOf(initialAndOrState)
 
     val setAndOr = {
         AndOrState.value = !AndOrState.value
@@ -136,6 +136,14 @@ object SettingsHolder {
     val setDescent = {
         descending.value = !descending.value
         settings.putBoolean(SettingsKeys.DESC_KEY, descending.value)
+    }
+
+    fun getFavourite(key :String): Boolean? {
+        return settings.getBooleanOrNull(key)
+    }
+
+    fun setFavourite(key: String, value: Boolean) {
+        settings.putBoolean(key, value)
     }
 
 }

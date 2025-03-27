@@ -6,6 +6,7 @@ package com.menagerie.bakers.view.list
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,7 +20,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +46,9 @@ fun RecipeListItem(
     onClick: (recipe: Recipe) -> Unit,
     largeList: Boolean,
 ) {
+
+    var favorite by remember { mutableStateOf(recipe.getFavouriteState()) }
+
     Box(modifier = Modifier) {
         Box(modifier = Modifier.padding(top = 8.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
             .fillMaxWidth().aspectRatio(if (largeList) 6.5f else 1.5f)
@@ -83,15 +96,31 @@ fun RecipeListItem(
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 }
-                RecipeListItemImageWrapper(modifier = Modifier.align(Alignment.BottomEnd)
-                    .fillMaxWidth(0.45f).aspectRatio(1f),
-                    child = {
-                    RecipeImage(
-                        imageBitmap = recipe.image, modifier = Modifier.clip(
-                            CircleShape
-                        )
-                    )
-                })
+                Column(modifier = Modifier.align(Alignment.BottomEnd),
+                    horizontalAlignment = Alignment.End) {
+
+                    IconButton(
+                        onClick = {
+                            favorite = !favorite
+                            recipe.setFavourite.invoke()
+                                  },
+                        modifier = Modifier.padding(all = 4.dp)
+                    ){
+                        Icon(imageVector = if(favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = "")
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    RecipeListItemImageWrapper(
+                        modifier = Modifier
+                            .fillMaxWidth(0.45f).aspectRatio(1f),
+                        child = {
+                            RecipeImage(
+                                imageBitmap = recipe.image, modifier = Modifier.clip(
+                                    CircleShape
+                                )
+                            )
+                        })
+                }
             }
         }
     }
