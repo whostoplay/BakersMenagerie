@@ -131,19 +131,19 @@ val chineseList = listOf(
         ingredients = listOf(
 
             "HEADER-Marinade",
-            "1 Egg White",
+            "1 Egg Whites",
             "2 Tbsp Dark Soy",
             "2 Tbsp Shaoxing",
             "2 Tbsp Eighty Proof Vodka",
-            ".25 Tsp Baking Soda",
+            "0.25 Tsp Baking Soda",
             "3 Tbsp Cornstarch",
-            "1 lb Protein of Choice, cut into bite sized pieces",
+            "1 lbs Protein of Choice, cut into bite sized pieces",
 
             "HEADER-Coating",
-            ".5 Cup Flour",
-            ".5 Cup Cornstarch",
-            ".5 Tsp Baking Powder",
-            ".5 Tsp Salt",
+            "0.5 Cups Flour",
+            "0.5 Cups Cornstarch",
+            "0.5 Tsp Baking Powder",
+            "0.5 Tsp Salt",
 
             "HEADER-Sauce",
             "3 Tbsp Dark Soy",
@@ -170,7 +170,7 @@ val chineseList = listOf(
             "To the other half, add Baking Soda [.25 Tsp] and Cornstarch [3 Tbsp]. Add Protein [1 lb] and coat thoroughly. Cover and Set Aside.",
 
             "HEADER-Coating",
-            "Combine Flour [.5 Cup], Cornstarch [.5 Cup], Baking Powder [.5 Tsp], and Salt [.5 Tsp]. Add the reserved Half of the Marinade." +
+            "Combine Flour [.5 Cup], Cornstarch [0.5 Cups], Baking Powder [.5 Tsp], and Salt [.5 Tsp]. Add the reserved Half of the Marinade." +
                     " Expect Coarse, Mealy clumps.",
             "At this point, begin Heating the Deep Frying Oil, about 350F.",
 
@@ -326,7 +326,7 @@ val chineseList = listOf(
         cookTime = Duration.parse("15m"),
         servings = "Serves 3",
         ingredients = listOf(
-            "1 lb Protein of Choice",
+            "1 lbs Protein of Choice",
             "1 Tbsp Baking Soda",
             "2 Tbsp Toasted Sesame Oil",
             "2 in Piece of Ginger, Grated",
@@ -426,48 +426,52 @@ val chineseList = listOf(
 
     Recipe(
         title = "Schezwan Burnt Garlic Chicken",
-        description = "Crispy Chicken pieces tossed in a spicy Schezwan burnt garlic sauce with colorful bell peppers and spring onions.",
+        description = "Crispy Chicken pieces tossed in a spicy Schezwan burnt Garlic sauce with colorful Bell Peppers and Scallions.",
         prepTime = Duration.parse("2h 15m"), // 1-2 hours marinade + 15 mins prep
         cookTime = Duration.parse("20m"),
-        servings = "Serves 4",
+        servings = "Serves 3",
         ingredients = listOf(
+
             "HEADER-Protein & Marination",
             "250 gms Protein of Choice (originally boneless chicken)",
             "2-3 Tbsp Soy Sauce (for marination)",
-            "1 Tsp Green Chilly Sauce (for marination)",
+            "1 Tsp Green Chilli Sauce (for marination)",
             "0.25 Tsp Pepper Powder (for marination)",
             "Salt (for marination)",
-            "1 Egg",
-            "2 Tbsp Cornflour",
-            "2 Tbsp All Purpose Flour",
+            "1 Eggs",
+            "2 Tbsp Cornstarch",
+            "2 Tbsp Flour",
 
-            "HEADER-Sauce & Veggies",
-            "8-10 cloves Garlic (finely chopped)",
-            "1 Onion (chopped)",
-            "4-5 cloves Garlic",
-            "3-4 Red Whole Chilies",
+            "HEADER-Garlic Oil",
+            "5 cloves Garlic",
+            "4 Red Whole Chilies",
+            "2 Tbsp High Heat Oil",
+
+            "HEADER-Sauce",
+            "10 Cloves Garlic (finely chopped)",
+            "1 Onions (chopped)",
             "1 Tbsp Ginger (finely chopped)",
             "1 Green Chilly",
             "2 Tbsp Schezwan Chutney",
-            "2-3 Tbsp Soy Sauce",
-            "Vinegar",
+            "3 Tbsp Soy Sauce",
+            "1 Tbsp Vinegar",
             "0.5 Tsp Sugar",
             "1 Tbsp Cornflour (in 1 cup water)",
-            "1 Tsp Red Chilly Sauce",
-            "1 Tsp Green Chilly Sauce",
-            "0.5 cup Spring Onions (greens)",
-            "0.5 cup Red Bell Pepper (cubed)",
-            "0.5 cup Green Capsicum (cubed)",
-            "0.5 cup Yellow Bell Pepper (cubed)",
-            "0.125 Tsp Pepper Powder",
-            "Spring Onions (bulbs, halved)",
+            "1 Tsp Red Chilli Sauce",
+            "1 Tsp Green Chilli Sauce",
 
-            "HEADER-Frying",
-            "Oil / Butter"
+
+            "HEADER-Stir Fry",
+            "0.5 Cups Scallions (greens)",
+            "Scallions (bulbs, halved)",
+            "0.5 Cups Red Bell Pepper (cubed)",
+            "0.5 Cups Green Capsicum (cubed)",
+            "0.5 Cups Yellow Bell Pepper (cubed)",
+            "0.125 Tsp Pepper Powder",
         ),
         instructions = listOf(
             "HEADER-Marination",
-            "Clean, wash, and chop Protein [250 gms] into thick pieces and marinate with Soy Sauce [2-3 Tbsp], Green Chilly Sauce [1 Tsp], Pepper Powder [0.25 Tsp], and Salt for 1-2 hours.",
+            "Chop Protein [250 gms] into thick pieces and marinate with Soy Sauce [2-3 Tbsp], Green Chilli Sauce [1 Tsp], Pepper Powder [0.25 Tsp], and Salt for 1-2 hours.",
 
             "HEADER-Fry Protein",
             "In a kadhai, heat sufficient Oil for deep frying.",

@@ -98,13 +98,13 @@ val italianList = listOf(
         servings = "Serves 4",
         ingredients = listOf(
             "4 Cups Water",
-            "1 (28 Oz) Can Tomato Puree",
+            "28 oz Tomato Puree",
             "2 Tbsp Tomato Paste",
             "1 Tsp Salt",
             "2 Tbsp Olive Oil",
             "3 Cloves Garlic",
             "1 Tsp Red Pepper Flakes",
-            "16 Oz Spaghetti",
+            "16 oz Spaghetti",
         ),
         instructions = listOf(
             "Add Water [4 Cups] to a medium saucepan and bring to a boil. Add about 1/3rd of the Tomato Puree [9 oz] and the Tomato Paste [2 Tbsp]. " +

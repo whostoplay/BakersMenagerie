@@ -13,6 +13,8 @@ val japaneseList = listOf(
         title = "Teriyaki",
         description = "Protein grilled with a glaze of Soy Sauce, Mirin, and Sugar.",
         ingredients = listOf(
+
+            "HEADER-Marinade",
             "2 lbs Protein of Choice, cut to size",
             "3.5 Tbsp Mirin",
             "3.5 Tbsp Soy Sauce",
@@ -21,6 +23,7 @@ val japaneseList = listOf(
             "1 Tsp Ginger",
             "1.5 Tsp Sesame Oil",
             "1 Tbsp Cornstarch",
+            "HEADER-Fry",
             "2 Tbsp Oil",
         ),
         instructions = listOf(
