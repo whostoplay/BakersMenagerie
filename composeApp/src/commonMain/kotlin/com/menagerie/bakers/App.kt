@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -108,6 +109,8 @@ fun App(
         var menuBar by remember { mutableStateOf(false) }
         var searchBar by remember { mutableStateOf(false) }
         var history by remember { mutableStateOf(false) }
+        var favourites by remember { mutableStateOf(false) }
+        var favouritesOnly by remember { mutableStateOf(false) }
         var search by remember { mutableStateOf("") }
         val tags = remember { mutableStateListOf<String>() }
         val recipeTags by remember { mutableStateOf(mutableMapOf<String, TagType>()) }
@@ -117,10 +120,18 @@ fun App(
         val histogram = remember { mutableListOf<Recipe>() }
 
         val filteredItems = getFilteredRecipeList(
+            favouritesOnly = favouritesOnly,
             tags = tags,
             search = search,
             lockTag = book,
         )
+
+        favourites = getAnyTrue(filteredItems)
+
+        if(favourites.not())
+            favouritesOnly = false
+
+
 
         recipeTags.clear()
 
@@ -207,6 +218,15 @@ fun App(
                                             },
                                         ) {
                                             Icon(painter = painterResource(Res.drawable.history_android), "History")
+                                        }
+                                    }
+
+                                    if(favourites)
+                                    {
+                                        IconButton(
+                                            onClick = {favouritesOnly = !favouritesOnly},
+                                        ){
+                                            Icon(imageVector = Icons.Default.Favorite, contentDescription = "")
                                         }
                                     }
 
@@ -333,6 +353,16 @@ fun App(
                                             modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
                                         ) {
                                             Icon(painter = painterResource(Res.drawable.history), "History")
+                                        }
+                                    }
+
+                                    if(favourites)
+                                    {
+                                        IconButton(
+                                            onClick = {favouritesOnly = !favouritesOnly},
+                                            modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp),
+                                        ){
+                                            Icon(imageVector = Icons.Default.Favorite, contentDescription = "")
                                         }
                                     }
 
@@ -587,4 +617,17 @@ fun App(
             }
         }
     }
+}
+
+fun getAnyTrue(list: List<Recipe>): Boolean {
+    var anyChecked = false
+    for ((index, item) in list.withIndex()) {
+        if (item.getFavouriteState()) {
+            anyChecked = true
+        }
+        if (index == list.lastIndex && !anyChecked) {
+            return false
+        }
+    }
+    return anyChecked
 }

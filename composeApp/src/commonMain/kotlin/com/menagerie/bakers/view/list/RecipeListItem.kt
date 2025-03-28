@@ -47,7 +47,7 @@ fun RecipeListItem(
     largeList: Boolean,
 ) {
 
-    var favorite by remember { mutableStateOf(recipe.getFavouriteState()) }
+    var favorite = mutableStateOf(recipe.getFavouriteState())
 
     Box(modifier = Modifier) {
         Box(modifier = Modifier.padding(top = 8.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
@@ -101,12 +101,12 @@ fun RecipeListItem(
 
                     IconButton(
                         onClick = {
-                            favorite = !favorite
+                            favorite.value = !favorite.value
                             recipe.setFavourite.invoke()
                                   },
                         modifier = Modifier.padding(all = 4.dp)
                     ){
-                        Icon(imageVector = if(favorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = "")
+                        Icon(imageVector = if(favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = "")
                     }
                     Spacer(modifier = Modifier.weight(1f))
 

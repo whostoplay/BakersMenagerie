@@ -12,9 +12,10 @@ import kotlin.time.Duration
 
 
 fun getFilteredRecipeList(
-    tags : List<String>,
-    search : String,
-    lockTag : String,
+    tags: List<String>,
+    search: String,
+    lockTag: String,
+    favouritesOnly: Boolean,
 ) : List<Recipe> {
     val items = getRecipeList()
 
@@ -29,9 +30,12 @@ fun getFilteredRecipeList(
     else
         items
 
-    //trim everything down by the lock tag
-    if (lockTag != "" && lockTag != "SURPRISE") {
+    //trim everything down by the lock tag unless we're in the favourites list
+    if (lockTag != "" && lockTag != "SURPRISE" && !favouritesOnly) {
         recipes = recipes.filter { it.tags.contains(lockTag) }
+    }
+    else if(favouritesOnly) {
+        recipes = recipes.filter { it.getFavouriteState() }
     }
 
     //trim out the missing recipes

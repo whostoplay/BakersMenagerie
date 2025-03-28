@@ -1,5 +1,7 @@
 package com.menagerie.bakers.model
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.DrawableResource
 import bakersmenagerie.composeapp.generated.resources.Res
@@ -34,19 +36,19 @@ data class Recipe(
     val image: DrawableResource = Res.drawable._10_strawberries,
     val linkedRecipes : List<Recipe> = listOf(),
     var bgColor: Color = Color.White,
-    var favourite: Boolean = false,
+    var favourite: MutableState<Boolean> = mutableStateOf(false),
     var iMadeThis: Boolean = false,
     var ttt: TTT = TTT.TRIED,
 ) {
 
     fun getFavouriteState(): Boolean {
-        SettingsHolder.getFavourite(title)?.let { favourite = it }
-        return favourite
+        SettingsHolder.getFavourite(title)?.let { favourite.value = it }
+        return favourite.value
     }
 
     val setFavourite = {
-        favourite = !favourite
-        SettingsHolder.setFavourite(title, favourite)
+        favourite.value = !favourite.value
+        SettingsHolder.setFavourite(title, favourite.value)
     }
 
 
