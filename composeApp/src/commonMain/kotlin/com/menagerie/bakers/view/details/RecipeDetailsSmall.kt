@@ -13,10 +13,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -83,6 +86,7 @@ fun RecipeDetailsSmall(
     val listState = rememberLazyListState()
     var slider by remember { mutableFloatStateOf(1f) }
     var reduce by remember { mutableStateOf(true) }
+    var favorite = mutableStateOf(recipe.getFavouriteState())
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -123,13 +127,24 @@ fun RecipeDetailsSmall(
                                         }
                                     }
                                     Spacer(modifier = Modifier.weight(.125f))
+
+                                    IconButton(
+                                        onClick = {
+                                            favorite.value = !favorite.value
+                                            recipe.setFavourite.invoke()
+                                        },
+                                        modifier = Modifier.padding(all = 4.dp)
+                                    ){
+                                        Icon(imageVector = if(favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = "")
+                                    }
+
                                     if (recipe.linkedRecipes.isNotEmpty()) {
                                         Box(
                                             modifier = Modifier.weight(.125f),
                                             contentAlignment = Alignment.CenterEnd
                                         ) {
                                             IconButton(onClick = { expanded = !expanded }) {
-                                                androidx.compose.material3.Icon(
+                                                Icon(
                                                     imageVector = Icons.Default.Info,
                                                     contentDescription = "Linked Recipes",
                                                 )

@@ -133,13 +133,13 @@ fun TipTrickOrHelper(string: String)
         type = TipType.Trick
     }
 
-    Row {
+    Row (modifier = Modifier.padding(12.dp)) {
         Icon(painter = painterResource(when (type) {
             TipType.Reminder -> Res.drawable.tune
             TipType.Tip -> Res.drawable.history_android
             TipType.Helper -> Res.drawable.chef
             TipType.Trick -> Res.drawable.chef
-        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically))
+        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp))
         Text(text = text, modifier = Modifier.align(Alignment.CenterVertically))
     }
 }
