@@ -14,6 +14,7 @@ fun RecipeDetails(
     recipe: Recipe,
     multipleRecipes: Boolean,
     goForward: () -> Unit,
+    goBack: () -> Unit,
     navController: NavHostController,
     navTo: String,
 ) {
@@ -22,6 +23,7 @@ fun RecipeDetails(
             recipe = recipe,
             multipleRecipes = multipleRecipes,
             goForward = goForward,
+            goBack = goBack,
             navController = navController,
             navTo = navTo
         )
@@ -29,6 +31,9 @@ fun RecipeDetails(
         RecipeDetailsSmall(
             recipe = recipe,
             navController = navController,
+            goBack = goBack,
+            multipleRecipes = multipleRecipes,
+            goForward = goForward,
             navTo = navTo,
         )
 }

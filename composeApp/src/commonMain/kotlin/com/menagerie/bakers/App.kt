@@ -260,7 +260,11 @@ fun App(
                             Column {
                                 Row {
                                     IconButton(
-                                        onClick = { navController.popBackStack() },
+                                        onClick = {
+                                            navController.navigate("Bookshelf") {
+                                                popUpTo("Bookshelf") { inclusive = true }
+                                            }
+                                        },
                                         content = {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -414,7 +418,9 @@ fun App(
                         Column {
                             Row {
                                 IconButton(
-                                    onClick = { navController.popBackStack() },
+                                    onClick = {                    navController.navigate("Bookshelf") {
+                                        popUpTo("Bookshelf") { inclusive = true }
+                                    }},
                                     content = {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
@@ -567,7 +573,19 @@ fun App(
                                                     "/${recipe.title}"
                                                 )
                                             )
-                                        })
+                                        },
+                                        goBack = {
+
+                                            val index = filteredItems.indexOf(it1)
+                                            val recipe =
+                                                if(index == 0) filteredItems.last() else filteredItems[index - 1]
+                                            navController.navigate(
+                                                RecipeAppScreen.Details.name.plus(
+                                                    "/${recipe.title}"
+                                                )
+                                            )
+                                        }
+                                        )
                                 }
                         }
                         composable(
@@ -597,7 +615,19 @@ fun App(
                                                     "/${recipe.title}"
                                                 )
                                             )
-                                        })
+                                        },
+                                        goBack = {
+
+                                            val index = histogram.indexOf(it1)
+                                            val recipe =
+                                                if(index == 0) histogram.last() else histogram[index - 1]
+                                            navController.navigate(
+                                                RecipeAppScreen.Details.name.plus(
+                                                    "/${recipe.title}"
+                                                )
+                                            )
+                                        }
+                                        )
                                 }
                         }
 

@@ -33,12 +33,12 @@ fun BackForwardButton(
 ) {
 
     val start = when (DisplayManager.size.value) {
-        Size.Small -> 12.dp
-        Size.Medium -> 22.dp
-        Size.Large -> 32.dp
+        Size.Small -> 8.dp
+        Size.Medium -> 16.dp
+        Size.Large -> 24.dp
     }
     val top = when (DisplayManager.size.value) {
-        Size.Small -> 8.dp
+        Size.Small -> 16.dp
         Size.Medium -> 12.dp
         Size.Large -> 16.dp
     }
@@ -59,7 +59,8 @@ fun BackForwardButton(
             go()
         }.background(
             color = Color.Black, shape = RoundedCornerShape(50)
-        )
+        ),
+        contentAlignment = Alignment.CenterEnd
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
 

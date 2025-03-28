@@ -15,7 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +51,7 @@ import com.menagerie.bakers.view.util.BackForwardButton
 fun RecipeDetailsLarge(
     recipe: Recipe,
     goForward: () -> Unit,
+    goBack: () -> Unit,
     multipleRecipes: Boolean,
     navController: NavHostController,
     navTo: String,
@@ -168,15 +173,33 @@ fun RecipeDetailsLarge(
             }
         }
 
-        Row {
-            BackForwardButton(
-                {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+
+            val start = when (DisplayManager.size.value) {
+                Size.Small -> 12.dp
+                Size.Medium -> 22.dp
+                Size.Large -> 32.dp
+            }
+            val top = when (DisplayManager.size.value) {
+                Size.Small -> 8.dp
+                Size.Medium -> 12.dp
+                Size.Large -> 16.dp
+            }
+
+
+            IconButton(
+                modifier = Modifier.padding(start = start, top = top,),
+                onClick = {
                     navController.navigate(navTo) {
                         popUpTo(navTo) { inclusive = true }
                     }
-                },
-                text = if (navTo == RecipeAppScreen.History.name) "Back to History " else "Back to Recipes "
-            )
+                }
+            ) {
+                Icon(imageVector = Icons.Default.Home, "Home")
+            }
+
+            BackForwardButton( goBack, text = "Back ")
+
             Spacer(modifier = Modifier.weight(1f))
 
             if (multipleRecipes)

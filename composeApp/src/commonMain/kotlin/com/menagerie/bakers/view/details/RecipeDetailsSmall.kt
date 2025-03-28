@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,6 +14,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -39,12 +39,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.RecipeAppScreen
 import com.menagerie.bakers.model.Recipe
-import com.menagerie.bakers.view.util.RecipeScaleSlider
 import com.menagerie.bakers.view.util.BackForwardButton
+import com.menagerie.bakers.view.util.RecipeScaleSlider
 
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -53,6 +53,9 @@ fun RecipeDetailsSmall(
     recipe: Recipe,
     navController: NavHostController,
     navTo: String,
+    multipleRecipes: Boolean,
+    goForward: () -> Unit,
+    goBack: () -> Unit,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
 
@@ -86,7 +89,7 @@ fun RecipeDetailsSmall(
     val listState = rememberLazyListState()
     var slider by remember { mutableFloatStateOf(1f) }
     var reduce by remember { mutableStateOf(true) }
-    var favorite = mutableStateOf(recipe.getFavouriteState())
+    val favorite = mutableStateOf(recipe.getFavouriteState())
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -108,14 +111,25 @@ fun RecipeDetailsSmall(
                                     .background(color = if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
                             ) {
                                 Row {
-                                    if (DisplayManager.device.value != Device.Android)
-                                        BackForwardButton({
-                                            navController.navigate(navTo) {
-                                                popUpTo(navTo){inclusive = true}
-                                            }
-                                        }, text = "")
 
-                                    Box(modifier = Modifier.weight(1f)) {
+                                    if(DisplayManager.orientation.value == Orientation.Landscape) {
+                                        IconButton(
+                                            onClick = {
+                                                navController.navigate(navTo) {
+                                                    popUpTo(navTo) { inclusive = true }
+                                                }
+                                            }
+                                        ) {
+                                            Icon(imageVector = Icons.Default.Home, "Home")
+                                        }
+
+
+
+                                        BackForwardButton(goBack, text = "")
+                                    }
+
+
+                                    Box(modifier = Modifier.weight(1f).padding(4.dp)) {
                                         SelectionContainer {
                                             Text(
                                                 text = recipe.title.plus(" ").plus(slider)
@@ -126,7 +140,6 @@ fun RecipeDetailsSmall(
                                             )
                                         }
                                     }
-                                    Spacer(modifier = Modifier.weight(.125f))
 
                                     IconButton(
                                         onClick = {
@@ -134,13 +147,16 @@ fun RecipeDetailsSmall(
                                             recipe.setFavourite.invoke()
                                         },
                                         modifier = Modifier.padding(all = 4.dp)
-                                    ){
-                                        Icon(imageVector = if(favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = "")
+                                    ) {
+                                        Icon(
+                                            imageVector = if (favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                            contentDescription = ""
+                                        )
                                     }
 
                                     if (recipe.linkedRecipes.isNotEmpty()) {
                                         Box(
-                                            modifier = Modifier.weight(.125f),
+                                            modifier = Modifier.padding(all = 4.dp),
                                             contentAlignment = Alignment.CenterEnd
                                         ) {
                                             IconButton(onClick = { expanded = !expanded }) {
@@ -168,12 +184,16 @@ fun RecipeDetailsSmall(
                                             }
                                         }
                                     }
+                                    if(DisplayManager.orientation.value == Orientation.Landscape)
+                                    if (multipleRecipes)
+                                        BackForwardButton(goForward, true, " Next")
                                 }
                             }
                         }
                         HorizontalDivider(
                             thickness = 2.dp,
-                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,)
+                            color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                        )
                     }
                 }
 
