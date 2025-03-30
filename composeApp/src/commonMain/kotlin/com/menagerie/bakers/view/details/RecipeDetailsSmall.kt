@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -153,6 +154,9 @@ fun RecipeDetailsSmall(
                                             contentDescription = ""
                                         )
                                     }
+
+                                    if(DisplayManager.orientation.value == Orientation.Landscape)
+                                    Spacer(modifier = Modifier.weight(.5f))
 
                                     if (recipe.linkedRecipes.isNotEmpty()) {
                                         Box(
