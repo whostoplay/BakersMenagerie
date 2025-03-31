@@ -1,8 +1,12 @@
 package com.menagerie.bakers.model
 
 val tipsTricksAndHelpers = listOf(
-    "REMINDER-All Protein Cook Times refer to their Original Protein (usually Chicken).",
+    "REMINDER-All Protein Cook Times and Marinade Times refer to their Original Protein (usually Chicken).",
+    "REMINDER-When Marinading Tofu or Paneer, be sure not to leave them for too long, or they will fall apart in the marinade. (Overnight Marinades are not recommended).",
     "TIP-Long Term Marinades can be done overnight, but most can also be done the morning of!",
+    "TIP-A mesh strainer or colander can help with shaking off access coatings.",
+    "TIP-Parsley is a great substitute for Cilantro!",
+    "TRICK-Use Tongs to transfer long Pasta straight from the pot to the sauce; the extra pasta water will help the sauce stick!",
 )
 
 
@@ -24,6 +28,7 @@ val imperialToMetric = listOf(
 
 //TODO : Regex for converting F to C and replacing in text, just needs a direction and the formula °C = (°F − 32) × 5/9 or °F = (°C × 9/5) + 32
 // uses a lookahead to find numbers in the instructions set with F or C as a suffix, replace with formula output and alternate suffix
+
 //Temperature
 //fun fToC() {}
 

@@ -8,6 +8,7 @@ import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.assassins_pasta
 import bakersmenagerie.composeapp.generated.resources.cacciatore
 import bakersmenagerie.composeapp.generated.resources.chicken_parmesan
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val italianList = listOf(
@@ -19,19 +20,19 @@ val italianList = listOf(
         servings = "1 Batch",
         ingredients = listOf(
             "1 Bunch of Fresh Basil",
-            ".5 Cup to .75 Cup of fresh Mozzarella Cheese, hand shredded",
-            ".25 Cup Minced Garlic",
-            "Smoked Paprika",
-            ".25 Tsp Cayenne Powder",
-            "Salt and Pepper to taste",
-            "Olive Oil [as needed for consistency]",
-            "Garlic oil, for taste",
-            "White Wine, Fruity [such as layer cake]",
-            "2 caps of Lemon Juice",
+            "0.5 Cups Mozzarella Cheese, hand shredded",
+            "0.25 Cups Garlic, Minced",
+            "0.5 Tsp Smoked Paprika",
+            "0.25 Tsp Cayenne Powder",
+            "Salt to taste",
+            "Garlic Olive Oil [as needed for consistency]",
+            "2 Tbsp White Wine, Semi-Sweet",
+            "2 Tsp of Lemon Juice",
             ),
         instructions = listOf(
-            "Shred Basil in a blender, slowly adding Oil until it blends smooth",
-            "Add in Cheese, Garlic, and Spices, blend, adding more Oil as needed"
+            "Shred Basil [1 Bunch] in a blender, slowly adding Garlic Oil until it blends smooth",
+            "Add Wine [2 Tbsp] and Mozzarella [0.5 Cups] and blend again.",
+            "Add in Garlic [0.25 Cups], Paprika [0.5 Tsp], Cayenne [0.25 Tsp], and Lemon Juice [2 Tbsp], blend, adding more Oil as needed."
         ),
         tags = mapOf(
             "Italian" to TagType.CUISINE,
@@ -41,6 +42,7 @@ val italianList = listOf(
             "Tangy" to TagType.FLAVOUR,
         ),
         image = Res.drawable.Pesto,
+        ttt = TTT.TRUE,
     ),
 
     Recipe(
@@ -51,21 +53,25 @@ val italianList = listOf(
         servings = "Makes 4 Cutlets",
         ingredients = listOf(
             "2 Large Chicken Breasts",
-            ".5 Cup Flour",
+
+            "HEADER-Breading",
+            "0.5 Cups Flour",
             "1 Tsp Salt",
-            ".5 Tsp Pepper",
+            "0.5 Tsp Pepper",
             "2 Eggs, Beaten",
-            ".5 Cup Panko",
-            ".5 Cup Parmesan, grated",
+            "0.5 Cups Panko",
+            "0.5 Cups Parmesan, grated",
+
+            "HEADER-Finishing",
             "2 Tbsp Olive Oil",
             "24 Oz Marinara Sauce",
-            "1.5 Cup Shredded Mozzarella Cheese",
+            "1.5 Cups Shredded Mozzarella Cheese",
             "1 Tbsp Fresh Basil Leaves, Chopped",
         ),
         instructions = listOf(
             "Heat the Oven to 425F",
             "Slice the Chicken Breasts [2] in half lengthwise to make [4] Cutlets",
-            "Stir together Flour [.5 Cup], Salt [1 Tsp], Pepper [.5 Tsp]. In another bowl, Stir together Panko [.5 Cup] and Parmesan [.5 Cup]",
+            "Stir together Flour [0.5 Cups], Salt [1 Tsp], Pepper [0.5 Tsp]. In another bowl, Stir together Panko [0.5 Cups] and Parmesan [0.5 Cups]",
             "Coat Chicken in Flour Mixture, then Beaten Eggs, then Panko-Parm Mixture. Heat Olive Oil [2 Tbsp] in a shallow pan and saute the Chicken 3-4 min" +
                     " per side, until Golden Brown",
             "Pour Half the Marinara [12 Oz] into a 9x13 Casserole Dish. Arrange Cutlets in a single layer. Slather each with the rest of the Marinara [12 Oz] then" +
@@ -81,6 +87,7 @@ val italianList = listOf(
             "Creamy" to TagType.FLAVOUR
         ),
         image = Res.drawable.chicken_parmesan,
+        ttt = TTT.TESTED,
     ),
     
     Recipe(
@@ -91,13 +98,13 @@ val italianList = listOf(
         servings = "Serves 4",
         ingredients = listOf(
             "4 Cups Water",
-            "1 (28 Oz) Can Tomato Puree",
+            "28 oz Tomato Puree",
             "2 Tbsp Tomato Paste",
             "1 Tsp Salt",
             "2 Tbsp Olive Oil",
             "3 Cloves Garlic",
             "1 Tsp Red Pepper Flakes",
-            "16 Oz Spaghetti",
+            "16 oz Spaghetti",
         ),
         instructions = listOf(
             "Add Water [4 Cups] to a medium saucepan and bring to a boil. Add about 1/3rd of the Tomato Puree [9 oz] and the Tomato Paste [2 Tbsp]. " +
@@ -120,10 +127,11 @@ val italianList = listOf(
             "Burnt" to TagType.FLAVOUR,
         ),
         image = Res.drawable.assassins_pasta,
+        ttt = TTT.TESTED,
     ),
     Recipe(
         title = "Cacio e Pepe",
-        description = "A simple yet flavorful Italian pasta dish with Pecorino Romano cheese and black pepper.",
+        description = "A simple yet flavorful Italian pasta dish with Pecorino Romano Cheese and Black Pepper.",
         prepTime = Duration.parse("5m"),
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",
@@ -156,10 +164,11 @@ val italianList = listOf(
             "Tossed" to TagType.TECHNIQUE,
         ),
         image = Res.drawable._10_strawberries, // Replace with your image resource
+        ttt = TTT.TRIED
     ),
     Recipe(
         title = "Chicken Cacciatore",
-        description = "A hearty Italian stew with bone-in Chicken Thighs, Mushrooms, Onions, and Bell Peppers in a rich tomato and wine sauce.",
+        description = "A hearty Italian stew with bone-in Chicken Thighs, Mushrooms, Onions, and Bell Peppers in a rich Tomato and Wine sauce.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("45m"),
         servings = "Serves 4-6",
@@ -183,10 +192,14 @@ val italianList = listOf(
             "1 Large Red Bell Pepper, ribs and seeds removed, chopped"
         ),
         instructions = listOf(
-            "Heat a large Dutch oven or skillet over medium heat. Add the Olive Oil [1 Tbsp]. Season the Chicken pieces with Salt and Pepper. Add half the Chicken and Cook, skin side down, until crisp and browned. Turn the pieces over and Cook another 5 minutes. Remove to a plate and continue Browning in small batches until all Chicken is browned. Reserve 1 tablespoon of the drippings in the pan.",
+            "Heat a large Dutch oven or skillet over medium heat. Add the Olive Oil [1 Tbsp].",
+            "Season the Chicken pieces with Salt and Pepper. Add half the Chicken and Cook, skin side down, until crisp and browned.",
+            "Turn the pieces over and Cook another 5 minutes. Remove to a plate and continue Browning in small batches until all Chicken is browned. Reserve [1 Tbsp] of the drippings in the pan.",
             "Add the Onions [1 Large], Mushrooms [8 Ounces] and a pinch of Salt to the pan with the reserved drippings. Cook over medium-high heat until the vegetables begin to brown and the moisture evaporates.",
-            "Add the Garlic [3 Cloves] and Red Pepper Flakes [0.5 Tsp] to the pan and sauté until fragrant, about 30 seconds. Stir in the Flour [2 Tbsp] and continuing Cooking and stirring for 1 more minute. Add the Wine [1 Cup], Tomatoes [14.5 Ounce], Tomato Paste [2 Tbsp], Bay Leaves [3], Parmesan Rind [1], Thyme [1 Tbsp or 1 Tsp], Oregano [1 Tsp] and Red Bell Pepper [1 Large].",
-            "Remove the skin from the Chicken and discard. Add the skinless Chicken pieces to the pan, pressing them down into the sauce so they are covered. Bring to a boil, cover and reduce the heat to low. Simmer until the Chicken is tender, about 40-45 minutes. Halfway through cooking, move the Chicken pieces around and/or turn them over to ensure even cooking.",
+            "Add the Garlic [3 Cloves] and Red Pepper Flakes [0.5 Tsp] to the pan and sauté until fragrant, about 30 seconds. Stir in the Flour [2 Tbsp] and continuing Cooking and stirring for 1 more minute.",
+            "Add the Wine [1 Cup], Tomatoes [14.5 Ounce], Tomato Paste [2 Tbsp], Bay Leaves [3], Parmesan Rind [1], Thyme [1 Tbsp or 1 Tsp], Oregano [1 Tsp] and Red Bell Pepper [1 Large].",
+            "Remove the skin from the Chicken and discard. Add the skinless Chicken pieces to the pan, pressing them down into the sauce so they are covered. ",
+            "Bring to a boil, cover and reduce the heat to low. Simmer until the Chicken is tender, about 40-45 minutes. Halfway through cooking, move the Chicken pieces around and/or turn them over to ensure even cooking.",
             "Remove the Bay Leaves [3] and Parmesan Rind [1] and discard. Check seasoning and add Salt and Pepper if needed. Garnish with fresh chopped Parsley leaves. Serve over hot cooked Spaghetti or Polenta."
         ),
         tags = mapOf(
@@ -197,6 +210,7 @@ val italianList = listOf(
             "Herby" to TagType.FLAVOUR,
             "Carnivorous" to TagType.PROTEIN,
         ),
-        image = Res.drawable.cacciatore
+        image = Res.drawable.cacciatore,
+        ttt = TTT.TRIED,
     )
 )

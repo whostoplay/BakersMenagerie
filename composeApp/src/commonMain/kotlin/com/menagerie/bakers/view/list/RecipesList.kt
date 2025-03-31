@@ -32,6 +32,7 @@ import com.menagerie.bakers.model.Recipe
 fun RecipesListScreen(
     items: List<Recipe>,
     onClick: (recipe: Recipe) -> Unit,
+    animate: Boolean,
 ) {
     Box(
         modifier = Modifier.fillMaxSize()
@@ -54,11 +55,13 @@ fun RecipesListScreen(
                     recipe.bgColor = (if(item % 2 == 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer)
                     RecipeListItemWrapper(
                         scrollDirection = listState.isScrollingUp(),
+                        animate = animate,
                         child = {
                             RecipeListItem(
                                 recipe = recipe,
+                                animate = animate,
                                 onClick = onClick,
-                                items.size > when(DisplayManager.size) {
+                                largeList = items.size > when(DisplayManager.size) {
 
                                     Size.Small -> 20
 

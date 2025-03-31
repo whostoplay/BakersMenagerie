@@ -27,44 +27,61 @@ import androidx.compose.ui.unit.dp
 fun RecipeListItemImageWrapper(
     modifier: Modifier,
     child: @Composable () -> Unit,
+    animate: Boolean,
 ) {
-    val animationDuration = 700
-    val scale = remember { Animatable(0.3f) }
-    val rotation = remember { Animatable(20f) }
-    val offset = remember { Animatable(0f) }
 
-    LaunchedEffect(Unit) {
-        scale.animateTo(
-            targetValue = 1f, animationSpec = spring(
-                dampingRatio = 0.6f, stiffness = 200f
+    if(animate) {
+        val animationDuration = 700
+        val scale = remember { Animatable(0.3f) }
+        val rotation = remember { Animatable(20f) }
+        val offset = remember { Animatable(0f) }
+
+        LaunchedEffect(Unit) {
+            scale.animateTo(
+                targetValue = 1f, animationSpec = spring(
+                    dampingRatio = 0.6f, stiffness = 200f
+                )
             )
-        )
-    }
+        }
 
-    LaunchedEffect(Unit) {
-        rotation.animateTo(0f, animationSpec = tween(durationMillis = animationDuration))
-    }
+        LaunchedEffect(Unit) {
+            rotation.animateTo(0f, animationSpec = tween(durationMillis = animationDuration))
+        }
 
-    LaunchedEffect(Unit) {
-        offset.animateTo(
-            60f, animationSpec = tween(
-                durationMillis = animationDuration / 2, easing = FastOutSlowInEasing
+        LaunchedEffect(Unit) {
+            offset.animateTo(
+                60f, animationSpec = tween(
+                    durationMillis = animationDuration / 2, easing = FastOutSlowInEasing
+                )
             )
-        )
-        offset.animateTo(
-            targetValue = 0f, animationSpec = spring(
-                dampingRatio = DampingRatioLowBouncy, stiffness = 200f
+            offset.animateTo(
+                targetValue = 0f, animationSpec = spring(
+                    dampingRatio = DampingRatioLowBouncy, stiffness = 200f
+                )
             )
-        )
-    }
+        }
 
-    Box(modifier = modifier.offset(x = offset.value.dp).graphicsLayer {
+        Box(modifier = modifier.offset(x = offset.value.dp).graphicsLayer {
             this.rotationZ = rotation.value
         }) {
-        Box(
-            modifier = Modifier.wrapContentSize().scale(scale.value).rotate(rotation.value).align(Alignment.BottomEnd)
-        ) {
-            child()
+            Box(
+                modifier = Modifier.wrapContentSize().scale(scale.value).rotate(rotation.value)
+                    .align(Alignment.BottomEnd)
+            ) {
+                child()
+            }
+        }
+    }
+    else {
+        Box(modifier = modifier.offset(x = 0.dp).graphicsLayer {
+            this.rotationZ = 0f
+        }) {
+            Box(
+                modifier = Modifier.wrapContentSize().scale(1f).rotate(0f)
+                    .align(Alignment.BottomEnd)
+            ) {
+                child()
+            }
         }
     }
 }

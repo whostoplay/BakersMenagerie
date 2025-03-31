@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,11 +27,12 @@ import bakersmenagerie.composeapp.generated.resources.chef
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.util.rememberClipboardController
 import org.jetbrains.compose.resources.painterResource
 
 
 @Composable
-fun IngredientItem(recipe: Recipe, ingredient: String) {
+fun IngredientItem(recipe: Recipe, ingredient: String, index: Int) {
     Box(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
         Box(
             modifier = Modifier
@@ -38,13 +40,24 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                 .padding(top = 8.dp)
                 .border(
                     width = 2.dp,
-                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
+                    color = if (recipe.bgColor != MaterialTheme.colorScheme.primaryContainer) {
+                        if (index % 2 == 0) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onBackground
+                        }
+                    } else
+                        if (index % 2 == 0) {
+                            MaterialTheme.colorScheme.background
+                        } else {
+                            MaterialTheme.colorScheme.onBackground
+                        },
                     shape = RoundedCornerShape(35.dp)
                 )
         ) {
             SelectionContainer {
 
-                val style = when(DisplayManager.size) {
+                val style = when (DisplayManager.size) {
                     Size.Small -> MaterialTheme.typography.bodySmall
                     Size.Medium -> MaterialTheme.typography.bodyMedium
                     Size.Large -> MaterialTheme.typography.bodyLarge
@@ -72,12 +85,22 @@ fun IngredientItem(recipe: Recipe, ingredient: String) {
                         CircleShape
                     ),
             ) {
-                Image(
-                    painter = painterResource(Res.drawable.chef),
-                    contentDescription = null,
-                    modifier = Modifier.padding(12.dp).rotate(-30f),
-                    colorFilter = ColorFilter.tint(if (recipe.bgColor.luminance() > 0.3) Color.Companion.Black else Color.White)
-                )
+
+                val clipboardController = rememberClipboardController()
+
+                IconButton(onClick = {
+                    val actualIngredient =
+                        ingredient.split(' ', ',', limit = 3).getOrElse(2) { ingredient }
+                    clipboardController.copyToClipboard(actualIngredient)
+
+                }) {
+                    Image(
+                        painter = painterResource(Res.drawable.chef),
+                        contentDescription = null,
+                        modifier = Modifier.padding(12.dp).rotate(-30f),
+                        colorFilter = ColorFilter.tint(if (recipe.bgColor.luminance() > 0.3) Color.Companion.Black else Color.White)
+                    )
+                }
 
             }
         }

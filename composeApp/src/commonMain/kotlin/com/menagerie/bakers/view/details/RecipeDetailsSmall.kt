@@ -49,6 +49,9 @@ import com.menagerie.bakers.view.util.BackForwardButton
 fun RecipeDetailsSmall(
     recipe: Recipe,
     navController: NavHostController,
+    animate: Boolean,
+    discreet: Boolean,
+    navTo: String,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
 
@@ -104,7 +107,11 @@ fun RecipeDetailsSmall(
                             ) {
                                 Row {
                                     if (DisplayManager.device != Device.Android)
-                                        BackForwardButton({navController.popBackStack()})
+                                        BackForwardButton({
+                                            navController.navigate(navTo) {
+                                                popUpTo(navTo){inclusive = true}
+                                            }
+                                        }, text = "")
 
                                     Box(modifier = Modifier.weight(1f)) {
                                         SelectionContainer {
@@ -176,16 +183,16 @@ fun RecipeDetailsSmall(
                 }
 
                 item {
-                    ingredientsHeader(recipe)
+                    ingredientsHeader(recipe, animate)
                 }
 
-                ingredients(recipe, slider)
+                ingredients(recipe, slider, animate)
 
                 item {
-                    stepsHeader(recipe)
+                    stepsHeader(recipe, animate)
                 }
 
-                steps(recipe, slider)
+                steps(recipe, slider, animate, discreet)
             }
         }
     }

@@ -16,37 +16,43 @@ import com.menagerie.bakers.model.Recipe
 fun AnimateInEffect(
     intervalStart: Float = 0f,
     content: @Composable () -> Unit,
-    recipe: Recipe
+    recipe: Recipe,
+    animate: Boolean,
 ) {
-    val visibility = remember { Animatable(0f) }
-    val offset = remember { Animatable(30f) }
 
-    LaunchedEffect(recipe) {
-        delay((intervalStart * 1000).toLong())
-        visibility.animateTo(
-            targetValue = 1f,
-            animationSpec = tween(
-                durationMillis = 300,
-                easing = LinearEasing
-            )
-        )
-    }
-    LaunchedEffect(recipe) {
-        delay((intervalStart * 1000).toLong())
-        delay(intervalStart.toLong())
-        offset.animateTo(
-            targetValue = 0f,
-            animationSpec = tween(
-                durationMillis = 300,
-                easing = LinearEasing
-            )
-        )
-    }
+    if (animate) {
+        val visibility = remember { Animatable(0f) }
+        val offset = remember { Animatable(30f) }
 
-    Box(modifier = Modifier.graphicsLayer {
-        this.translationY = offset.value
-        this.alpha = visibility.value
-    }) {
-        content()
+        LaunchedEffect(recipe) {
+            delay((intervalStart * 1000).toLong())
+            visibility.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(
+                    durationMillis = 300,
+                    easing = LinearEasing
+                )
+            )
+        }
+        LaunchedEffect(recipe) {
+            delay((intervalStart * 1000).toLong())
+            delay(intervalStart.toLong())
+            offset.animateTo(
+                targetValue = 0f,
+                animationSpec = tween(
+                    durationMillis = 300,
+                    easing = LinearEasing
+                )
+            )
+        }
+
+        Box(modifier = Modifier.graphicsLayer {
+            this.translationY = offset.value
+            this.alpha = visibility.value
+        }) {
+            content()
+        }
+    } else {
+        Box { content() }
     }
 }

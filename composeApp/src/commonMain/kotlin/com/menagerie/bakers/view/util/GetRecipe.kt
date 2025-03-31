@@ -6,6 +6,7 @@ import com.menagerie.bakers.model.Recipe
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import com.menagerie.bakers.SortBy
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 
@@ -14,6 +15,7 @@ fun getFilteredRecipeList(
     search : String,
     lockTag : String,
     sortBy: SortBy,
+    tttBy: TTT,
     returnAny: Boolean,
     reverse: Boolean,
     showMissing: Boolean = false,
@@ -22,6 +24,8 @@ fun getFilteredRecipeList(
 
     var recipes: List<Recipe>
 
+
+    //First filter by tags
     recipes = if (!returnAny)
         items.filter { it.tags.keys.containsAll(tags) }
     else if (tags.isNotEmpty())
@@ -29,6 +33,24 @@ fun getFilteredRecipeList(
     else
         items
 
+    //trim everything down by the lock tag
+    if (lockTag != "" && lockTag != "SURPRISE") {
+        recipes = recipes.filter { it.tags.contains(lockTag) }
+    }
+
+    //trim out the missing recipes
+    recipes =
+        if (showMissing)
+            recipes.inverseFilter {
+                isMissing(it)
+            }
+        else
+            recipes.filter {
+                isMissing(it)
+            }
+
+
+    //then filter by the search bar search
     recipes = recipes.filter {
 
         it.ingredients.any { item ->
@@ -50,28 +72,25 @@ fun getFilteredRecipeList(
                 )
     }
 
-    if (lockTag != "" && lockTag != "SURPRISE") {
-        recipes = recipes.filter { it.tags.contains(lockTag) }
-    }
 
+    //Organise
     recipes = when (sortBy) {
         SortBy.Name -> recipes.sortedBy { recipe -> recipe.title }
         SortBy.Time -> recipes.sortedBy { recipe -> (recipe.prepTime + recipe.cookTime) }
         SortBy.Ingredients -> recipes.sortedBy { recipe -> recipe.ingredients.count() }
     }
 
-    recipes =
-        if (showMissing)
-            recipes.inverseFilter {
-                isMissing(it)
-            }
-        else
-            recipes.filter {
-               isMissing(it)
-            }
-
     if (reverse)
         recipes = recipes.reversed()
+
+
+    //Filter by TTT Level
+    when(tttBy) {
+        TTT.TRIED -> {}
+        TTT.TESTED -> {recipes = recipes.filter { it.ttt == TTT.TESTED || it.ttt == TTT.TRUE }}
+        TTT.TRUE -> {recipes = recipes.filter { it.ttt == TTT.TRUE }}
+    }
+
 
     return recipes
 }

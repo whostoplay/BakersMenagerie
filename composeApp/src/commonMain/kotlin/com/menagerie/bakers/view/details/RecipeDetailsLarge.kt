@@ -48,7 +48,10 @@ fun RecipeDetailsLarge(
     recipe: Recipe,
     goForward: () -> Unit,
     multipleRecipes: Boolean,
+    animate: Boolean,
     navController: NavHostController,
+    navTo: String,
+    discreet: Boolean
 ) {
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
@@ -57,6 +60,7 @@ fun RecipeDetailsLarge(
             ): Offset {
                 return Offset.Zero
             }
+
             override suspend fun onPreFling(available: Velocity): Velocity {
                 return super.onPreFling(available)
             }
@@ -67,7 +71,7 @@ fun RecipeDetailsLarge(
         modifier = Modifier.fillMaxSize()
             .background(if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
     ) {
-        var reduce by remember { mutableStateOf(false) }
+        var reduce by remember { mutableStateOf(true) }
         var slider by remember { mutableFloatStateOf(1f) }
 
         Row {
@@ -137,7 +141,7 @@ fun RecipeDetailsLarge(
                             }
 
                             Column(modifier = Modifier.weight(.5f)) {
-                                ingredientsHeader(recipe)
+                                ingredientsHeader(recipe, animate)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),
                                     userScrollEnabled = true,
@@ -145,11 +149,11 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = ingredientState
                                 ) {
-                                    ingredients(recipe, slider)
+                                    ingredients(recipe, slider, animate)
                                 }
                             }
                             Column(modifier = Modifier.weight(1f)) {
-                                stepsHeader(recipe)
+                                stepsHeader(recipe, animate)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),
                                     userScrollEnabled = true,
@@ -157,7 +161,7 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = stepsState
                                 ) {
-                                    steps(recipe, slider)
+                                    steps(recipe, slider, animate, discreet)
                                 }
                             }
                         }
@@ -167,15 +171,18 @@ fun RecipeDetailsLarge(
         }
 
         Row {
-            BackForwardButton({
-                navController.navigate(RecipeAppScreen.List.name) {
-                    popUpTo(RecipeAppScreen.List.name){inclusive = true}
-                }
-            })
+            BackForwardButton(
+                {
+                    navController.navigate(navTo) {
+                        popUpTo(navTo) { inclusive = true }
+                    }
+                },
+                text = if (navTo == RecipeAppScreen.History.name) "Back to History " else "Back to Recipes "
+            )
             Spacer(modifier = Modifier.weight(1f))
 
-            if(multipleRecipes)
-                BackForwardButton(goForward, true)
+            if (multipleRecipes)
+                BackForwardButton(goForward, true, " Next")
         }
     }
 }

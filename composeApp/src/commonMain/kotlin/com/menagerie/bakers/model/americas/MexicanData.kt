@@ -5,6 +5,7 @@ import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.tinga
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val mexicanList = listOf(
@@ -44,20 +45,21 @@ val mexicanList = listOf(
             "Creamy" to TagType.FLAVOUR,
             "Savory" to TagType.FLAVOUR
         ),
-        image = Res.drawable._10_strawberries
+        image = Res.drawable._10_strawberries,
+        ttt = TTT.TESTED
     ),
 
     Recipe(
         title = "Chicken Tinga",
-        description = "Shredded chicken in a smoky chipotle tomato sauce.",
+        description = "Shredded Chicken in a Smoky Chipotle Tomato sauce.",
         ingredients = listOf(
-            "3-4 medium Chicken breasts",
-            "4-5 Tbsp Oil (olive oil)",
-            "1-2 large Onions (sliced)",
-            "4-5 medium Roma Tomatoes (or Smoked tomato)",
-            "1 can Chipotle chiles in adobo (7oz)",
-            "2-3 cloves Garlic",
-            "1.5 Tsp Salt (or to taste)",
+            "4 Chicken Breasts",
+            "5 Tbsp Oil (olive oil)",
+            "1.5 Onions (sliced)",
+            "5 Roma Tomatoes",
+            "1 Can Chipotle chiles in adobo (7oz)",
+            "2-3 Cloves Garlic",
+            "1.5 Tsp Salt",
             "0.25 Tsp Mexican Oregano",
             "0.25 Tsp Dried Thyme",
             "0.25 Tsp Dried Marjoram",
@@ -66,12 +68,12 @@ val mexicanList = listOf(
             "Small, thick cut slices of Toast"
         ),
         instructions = listOf(
-            "Bring a pot of salty water to a boil and add the Chicken breasts. Let the Chicken simmer until cooked through. Skim the foam as it boils.",
-            "While the Chicken cooks, place the Tomatoes [4-5 medium] in a medium saucepan, cover with water, bring to a simmer and cook for 8-10 minutes, until soft.",
-            "Slice the Onions [1-2 large] thinly. Heat the Oil [4-5 Tbsp] in a large pan and add the Onions. Cook until soft and translucent for 5-6 minutes.",
-            "In a blender, throw the Tomatoes [4-5 medium], Garlic [2-3 cloves], Salt [1.5 Tsp], pepper [0.25 Tsp], and 2-3 Chipotle chiles. Blend.",
-            "Taste the salsa for Salt and pepper and adjust.",
-            "Pour the salsa over Onions [1-2 large]. Add oregano [0.25 Tsp], marjoram [0.25 Tsp], thyme [0.25 Tsp], and pepper [0.25 Tsp]. Simmer the sauce for 7-8 minutes, stirring occasionally.",
+            "Bring a pot of salty water to a boil and add the Chicken Breasts. Let the Chicken simmer until cooked through. Skim the foam as it boils.",
+            "While the Chicken cooks, place the Tomatoes [5] in a medium saucepan, cover with water, bring to a simmer and cook for 8-10 minutes, until soft.",
+            "Slice the Onions [1.5] thinly. Heat the Oil [5 Tbsp] in a large pan and add the Onions. Cook until soft and translucent for 5-6 minutes.",
+            "In a blender, throw the Tomatoes [5], Garlic [3 Cloves], Salt [1.5 Tsp], pepper [0.25 Tsp], and Chipotle chiles in their sauce [1 Can]. Blend.",
+            "Taste the Salsa for Salt and adjust.",
+            "Pour the Salsa over Onions [1.5]. Add Oregano [0.25 Tsp], Marjoram [0.25 Tsp], Thyme [0.25 Tsp], and Pepper [0.25 Tsp]. Simmer the sauce for 7-8 minutes, stirring occasionally.",
             "Take the Chicken out of the broth, and shred the meat with two forks. Add it to the sauce and mix well.",
             "Serve over fresh, hot toast, with a layer of Refried beans."
         ),
@@ -86,6 +88,7 @@ val mexicanList = listOf(
             "Carnivorous" to TagType.PROTEIN
         ),
         image = Res.drawable.tinga,
-        servings = "Serves 4-6"
+        servings = "Serves 5",
+        ttt = TTT.TESTED,
     )
 )

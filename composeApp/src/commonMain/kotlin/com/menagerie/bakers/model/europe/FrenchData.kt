@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.cordon_bleu
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val frenchList = listOf(
@@ -16,10 +17,10 @@ val frenchList = listOf(
         ingredients = listOf(
             "4 Chicken Breasts",
             ".25 Tsp Salt",
-            ".125 Tsp Pepper",
+            "0.125 Tsp Pepper",
             "6 Slices Swiss Cheese",
             "4 Slices Cooked Ham",
-            ".5 Cup Bread Crumbs",
+            "0.5 Cups Bread Crumbs",
         ),
         instructions = listOf(
             "Preheat oven to 350F.",
@@ -42,5 +43,6 @@ val frenchList = listOf(
             "Breaded" to TagType.TECHNIQUE
         ),
         image = Res.drawable.cordon_bleu,
+        ttt = TTT.TRIED,
     )
 )

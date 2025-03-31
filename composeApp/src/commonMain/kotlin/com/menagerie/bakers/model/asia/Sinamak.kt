@@ -4,10 +4,11 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val sinamak = Recipe(
-    title = "Sinamak [Filipino]",
+    title = "Sinamak",
     description = "A spicy Filipino condiment made with Cane Vinegar, Siling Labuyo [Red Chili], Ginger, and other spices. Best served with grilled or fried dishes.",
     prepTime = Duration.parse("10m"),
     cookTime = Duration.ZERO, // No cooking involved
@@ -34,5 +35,6 @@ val sinamak = Recipe(
         "Tangy" to TagType.FLAVOUR,
         "Vegan" to TagType.PROTEIN,
     ),
-    image = Res.drawable._10_strawberries // Replace with your image resource
+    image = Res.drawable._10_strawberries,
+    ttt = TTT.TRIED
 )

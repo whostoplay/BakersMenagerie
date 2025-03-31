@@ -47,7 +47,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
         modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
     )
 
-    val tags = recipe.tags.keys.toList()
+    val tags = recipe.tags.keys.toList().sorted()
 
     LazyRow (modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
         items(tags.size) { item ->
@@ -99,10 +99,11 @@ fun DetailsTextStyle() : TextStyle {
 }
 
 @Composable
-fun ingredientsHeader(recipe: Recipe)
+fun ingredientsHeader(recipe: Recipe, animate: Boolean)
 {
     AnimateInEffect(
         recipe = recipe,
+        animate = animate,
         intervalStart = 0 / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
         content = {
             Text(
@@ -115,10 +116,11 @@ fun ingredientsHeader(recipe: Recipe)
 }
 
 @Composable
-fun stepsHeader(recipe: Recipe)
+fun stepsHeader(recipe: Recipe, animate: Boolean)
 {
     AnimateInEffect(
         recipe = recipe,
+        animate = animate,
         intervalStart = (recipe.ingredients.size + 1) / (recipe.instructions.size + recipe.ingredients.size + 2).toFloat(),
         content = {
             Text(
@@ -133,14 +135,16 @@ fun stepsHeader(recipe: Recipe)
 
 internal fun LazyListScope.ingredients(
     recipe: Recipe,
-    slider: Float
+    slider: Float,
+    animate: Boolean
 ){
     itemsIndexed(recipe.ingredients) { index, value ->
         AnimateInEffect(
             intervalStart = (index + 1) / (recipe.ingredients.size + 1).toFloat(),
             recipe = recipe,
+            animate = animate,
             content = {
-                if (value.contains("HEADER-")) {
+                if (value.startsWith("HEADER-")) {
                     Column {
                         HorizontalDivider(
                             thickness = 2.dp,
@@ -155,7 +159,7 @@ internal fun LazyListScope.ingredients(
 
                     }
                 } else {
-                    IngredientItem(recipe, scaleRecipeServings(value, slider))
+                    IngredientItem(recipe, scaleRecipeServings(value, slider), index)
                 }
             }
         )
@@ -164,15 +168,26 @@ internal fun LazyListScope.ingredients(
 
 internal fun LazyListScope.steps(
     recipe: Recipe,
-    slider: Float
+    slider: Float,
+    animate: Boolean,
+    discreet: Boolean,
 )
 {
-    itemsIndexed(recipe.instructions) { index, value ->
+
+    val steps = if(discreet) {
+        splitListByDelimiterIgnoringBrackets(recipe.instructions)
+    } else {
+        recipe.instructions
+    }
+
+
+    itemsIndexed(steps) { index, value ->
         AnimateInEffect(
             recipe = recipe,
-            intervalStart = (index + 1) / (recipe.instructions.size + 1).toFloat(),
+            animate = animate,
+            intervalStart = (index + 1) / (steps.size + 1).toFloat(),
             content = {
-                if (value.contains("HEADER-")) {
+                if (value.startsWith("HEADER-")) {
                     Column {
                         HorizontalDivider(
                             thickness = 2.dp,
@@ -186,7 +201,7 @@ internal fun LazyListScope.steps(
                         )
                     }
                 }else {
-                InstructionItem(recipe, index, slider)
+                InstructionItem(recipe.bgColor, steps, index, slider)
                 }
             })
     }
@@ -213,4 +228,37 @@ fun removeTrailingZeros(number: Float): String {
         number.toInt().toString()
     else
         number.toString()
+}
+
+fun splitListByDelimiter(list: List<String>, delimiter: String = "."): List<String> {
+    return list.flatMap {it.split(delimiter).map { map -> map.trim() }.filter { filter -> filter.isNotEmpty() }.map { map1 -> map1 + delimiter } }
+}
+
+fun splitListByDelimiterIgnoringBrackets(
+    list: List<String>,
+    delimiter: String = "."
+): List<String> {
+    return list.flatMap { str ->
+        val parts = mutableListOf<String>()
+        var currentPart = StringBuilder()
+        var bracketLevel = 0
+
+        for (char in str) {
+            if (char == '[') {
+                bracketLevel++
+            } else if (char == ']') {
+                bracketLevel--
+            }
+
+            if (char.toString() == delimiter && bracketLevel == 0) {
+                parts.add(currentPart.toString().trim() + delimiter)
+                currentPart = StringBuilder()
+            } else {
+                currentPart.append(char)
+            }
+        }
+
+        parts.add(currentPart.toString().trim()) // Add the last part
+        parts.filter { it.isNotEmpty() }
+    }
 }

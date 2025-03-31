@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.jerk
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val jamaicanList = listOf(
@@ -14,21 +15,21 @@ val jamaicanList = listOf(
         cookTime = Duration.ZERO, // No cooking involved
         servings = "Makes about 2 cups",
         ingredients = listOf(
-            "4-6 Scotch Bonnet Peppers, chopped",
-            "1 Small Red Onion, chopped",
-            "4-6 Garlic Cloves, chopped",
-            "4 Stalks Scallions, end trimmed",
-            "0.25 Cup Soy Sauce",
-            "0.25 Cup Vinegar (White Vinegar or Apple Cider Vinegar)",
+            "6 Scotch Bonnet Peppers, Chopped",
+            "1 Small Red Onions, Chopped",
+            "6 Garlic Cloves, Chopped",
+            "4 Stalks Scallions, ends trimmed",
+            "0.25 Cups Soy Sauce",
+            "0.25 Cups Apple Cider Vinegar",
             "2 Tbsp Olive Oil",
-            "0.25 Cup Lime Juice (from half a Lime)",
-            "1 Tbsp Freshly Grated Ginger",
+            "0.25 Cups Lime Juice",
+            "1 Tbsp Ginger, Grated",
             "2 Tbsp Brown Sugar",
             "1 Tsp Nutmeg",
             "1 Tsp Allspice",
             "1 Tsp Cinnamon",
             "1 Tsp Dried Thyme",
-            "Salt and Pepper, to taste"
+            "Salt to taste"
         ),
         instructions = listOf(
             "Combine all ingredients in a food processor, Blend. Adjust Soy [0.25 Cup], Vinegar [0.25 Cup], and Oil [2 Tbsp] ratios accordingly for consistency."
@@ -40,6 +41,7 @@ val jamaicanList = listOf(
             "Savory" to TagType.FLAVOUR,
             "Vegan" to TagType.PROTEIN,
         ),
-        image = Res.drawable.jerk // Replace with your image resource
+        image = Res.drawable.jerk,
+        ttt = TTT.TRUE,
     )
 )

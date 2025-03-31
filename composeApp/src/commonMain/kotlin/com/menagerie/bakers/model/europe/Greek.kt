@@ -1,10 +1,11 @@
 package com.menagerie.bakers.model.europe
 
-import com.menagerie.bakers.model.Recipe
-import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
-import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import bakersmenagerie.composeapp.generated.resources.greek_chicken
 import bakersmenagerie.composeapp.generated.resources.gyros
+import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.model.TTT
+import com.menagerie.bakers.model.TagType
 import kotlin.time.Duration
 
 val greekList = listOf(
@@ -15,15 +16,15 @@ val greekList = listOf(
 
             "HEADER-Gyros",
             "2 Pieces of Pita Bread",
-            "10-12 Ounces Protein of Choice",
-            "3 Oz Arugula",
-            "1 Plum Tomato, sliced",
+            "12 oz Protein of Choice",
+            "3 oz Arugula",
+            "1 Plum Tomatoes, sliced",
             "Salt & Pepper to Taste",
 
             "HEADER-Tahini Sauce",
-            "2 Oz Sour Cream",
-            "2 Oz Tahini",
-            "1 Lemon",
+            "2 oz Sour Cream",
+            "2 oz Tahini",
+            "1 Lemons",
             "1 Tbsp Garlic, Minced",
 
             "HEADER-Pickled Shallots",
@@ -51,23 +52,24 @@ val greekList = listOf(
         servings = "Makes 2 Gyros",
         prepTime = Duration.parse("30m"),
         cookTime = Duration.parse("30m"),
-        image = Res.drawable.gyros
+        image = Res.drawable.gyros,
+        ttt = TTT.TRUE,
     ),
 
     Recipe(
         title = "Greek Balsamic Glazed Chicken",
-        description = "Strips of Chicken Breast grilled with a rich and tangy balsamic glaze.",
+        description = "Strips of Chicken Breast grilled with a rich and tangy Balsamic glaze.",
         ingredients = listOf(
             "2 Chicken Breasts",
-            ".25 Cup Olive Oil",
-            ".25 Cup Golden Balsamic",
-            ".125 Cup Garlic-Mustard",
+            "0.25 Cups Olive Oil",
+            "0.25 Cups Golden Balsamic",
+            "0.125 Cup Garlic-Mustard",
             "1.5 Tbsp Balsamic Glaze",
-            "3 Cloves Garlic, minced",
+            "3 Cloves Garlic, Minced",
             "Juice of 1 Lemon",
-            "1 Tbsp each Tarragon, Rosemary, Thyme, chopped",
+            "1 Tbsp EACH Tarragon, Rosemary, Thyme, Chopped",
             "2 Tsp Salt",
-            ".5 Tsp Black Pepper"
+            "0.5 Tsp Black Pepper"
         ),
         instructions = listOf(
             "Mix all ingredients together. Marinate for 4hs, up to overnight.",
@@ -87,6 +89,7 @@ val greekList = listOf(
         servings = "Serves 3 to 4",
         cookTime = Duration.parse("20m"),
         prepTime = Duration.parse("4h"),
-        image = Res.drawable._10_strawberries
+        image = Res.drawable.greek_chicken,
+        ttt = TTT.TRUE,
     )
 )

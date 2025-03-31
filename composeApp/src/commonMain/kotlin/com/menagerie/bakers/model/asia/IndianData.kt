@@ -4,6 +4,9 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import bakersmenagerie.composeapp.generated.resources.butter_chicken
+import bakersmenagerie.composeapp.generated.resources.chicken_65
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val indianList = listOf(
@@ -58,21 +61,22 @@ val indianList = listOf(
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("15m"),
         servings = "Makes 4 Wraps",
-        image = Res.drawable._10_strawberries
+        image = Res.drawable._10_strawberries,
+        ttt = TTT.TESTED
     ),
 
     Recipe(
         title = "Butter Chicken",
         description = "Creamy and aromatic chicken pieces in a rich tomato and cream sauce.",
-        prepTime = Duration.parse("1h 15m"), // 30 mins to 1 hour marinade + 15 mins prep
+        prepTime = Duration.parse("8h 15m"), // 30 mins to 1 hour marinade + 15 mins prep
         cookTime = Duration.parse("40m"),
         servings = "Serves 4-6",
         ingredients = listOf(
             "HEADER-Protein Marinade",
-            "28 oz (800g) Protein of Choice (cut into bite-sized pieces)",
-            "0.5 cup Plain Yogurt",
-            "1.5 Tbsp Minced Garlic",
-            "1 Tbsp Minced Ginger (or finely grated)",
+            "28 oz (800g) Protein of Choice\n (cut into bite-sized pieces)",
+            "0.5 Cups Cream Cheese, Softened",
+            "1.5 Tbsp Garlic, Minced",
+            "1 Tbsp Ginger, Grated",
             "2 Tsp Garam Masala",
             "1 Tsp Turmeric",
             "1 Tsp Ground Cumin",
@@ -81,32 +85,33 @@ val indianList = listOf(
 
             "HEADER-Sauce",
             "2 Tbsp Olive Oil",
-            "2 Tbsp Ghee (or 1 Tbsp Butter + 1 Tbsp Oil)",
-            "1 large Onion (sliced or chopped)",
-            "1.5 Tbsp Garlic (minced)",
-            "1 Tbsp Ginger (minced or finely grated)",
+            "2 Tbsp Ghee",
+            "1 large Onions, Chopped",
+            "1.5 Tbsp Garlic, Minced",
+            "1 Tbsp Ginger, Grated",
             "1.5 Tsp Ground Cumin",
             "1.5 Tsp Garam Masala",
             "1 Tsp Ground Coriander",
-            "14 oz (400 g) Crushed Tomatoes",
-            "1 Tsp Red Chili Powder (adjust to your taste preference)",
-            "1.25 Tsp Salt (or to taste)",
-            "1 cup Heavy or Thickened Cream (or evaporated milk)",
+            "14 oz (400 g) Crushed Smoked Tomatoes",
+            "1 Tsp Red Chili Powder",
+            "1.25 Tsp Salt",
+            "1 Cups Heavy Cream",
             "1 Tbsp Sugar",
-            "0.5 Tsp Kasoori Methi (or dried fenugreek leaves)"
+            "0.5 Tsp Kasoori Methi",
         ),
         instructions = listOf(
             "HEADER-Marinade",
             "In a bowl, combine Protein [28 oz] with all of the ingredients for the Protein Marinade; let marinate for 30 minutes to an hour (or overnight if time allows).",
 
             "HEADER-Fry Protein",
-            "Heat Olive Oil [2 Tbsp] in a large skillet or pot over medium-high heat. When sizzling, add Protein pieces in batches of two or three, making sure not to crowd the pan. Fry until browned for about 3 minutes on each side. Set aside and keep warm. (You will finish cooking the Protein in the sauce.)",
+            "Heat Olive Oil [2 Tbsp] in a large skillet or pot over medium-high heat. When sizzling, add Protein pieces in batches.",
+            "Fry until browned for about 3 minutes on each side. Set aside and keep warm. (You will finish cooking the Protein in the sauce.)",
 
             "HEADER-Make Sauce",
             "Heat Ghee [2 Tbsp] in the same pan. Fry the Onions [1] until they start to sweat (about 6 minutes) while scraping up any browned bits stuck on the bottom of the pan.",
             "Add Garlic [1.5 Tbsp] and Ginger [1 Tbsp] and sauté for 1 minute until fragrant, then add Ground Coriander [1 Tsp], Cumin [1.5 Tsp], and Garam Masala [1.5 Tsp]. Let cook for about 20 seconds until fragrant, while stirring occasionally.",
             "Add Crushed Tomatoes [14 oz], Chili Powder [1 Tsp], and Salt [1.25 Tsp]. Let simmer for about 10-15 minutes, stirring occasionally until sauce thickens and becomes a deep brown-red color.",
-            "Remove from heat, scoop mixture into a blender and blend until smooth. You may need to add a couple tablespoons of water to help it blend (up to 0.25 cup). Work in batches depending on the size of your blender.",
+            "Remove from heat, scoop mixture into a blender and blend until smooth. You may need to add a couple tablespoons of water to help it blend.",
 
             "HEADER-Finish & Serve",
             "Pour the puréed sauce back into the pan. Stir the Cream [1 cup], Sugar [1 Tbsp], and crushed Kasoori Methi [0.5 Tsp] through the sauce. Add the Protein with juices back into the pan and cook for an additional 8-10 minutes until Protein is cooked through and the sauce is thick and bubbling."
@@ -124,19 +129,20 @@ val indianList = listOf(
             "Garlic" to TagType.FLAVOUR,
             "Ginger" to TagType.FLAVOUR,
         ),
-        image = Res.drawable._10_strawberries, // Replace with your image resource
+        image = Res.drawable.butter_chicken,
+        ttt = TTT.TRUE
     ),
 
     Recipe(
         title = "Chicken 65",
-        description = "Spicy, crispy Chicken 65: Indian fried chicken marinated in Curd and spices, then tempered with Garlic, Ginger, and Chillies.",
+        description = "Spicy, crispy Chicken 65: Indian fried chicken marinated in Curd and Spices, then tempered with Garlic, Ginger, and Chillies.",
         prepTime = Duration.parse("8h"),
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",
         listOf(
             "HEADER-Chicken Marinade",
             "500 Grams Chicken Thighs, boneless, skinless, cut into approx 0.5 inch small cubes",
-            "0.25 Cup Curd",
+            "0.25 Cups Curd",
             "1 Tbsp Ginger Garlic Paste",
             "0.25 Tsp Turmeric Powder",
             "1 Tsp Kashmiri Red Chilli Powder",
@@ -144,15 +150,16 @@ val indianList = listOf(
             "0.5 Tsp Jeera Powder",
             "1 Tsp Sugar",
             "0.75 Tsp Salt",
-            "2 Sprigs Curry Leaves, chopped",
+            "2 Sprigs Curry Leaves, Chopped",
             "2 Tbsp Rice Flour",
-            "3 Tbsp Corn Flour",
+            "3 Tbsp Corn Starch",
             "Oil, for frying",
+
             "HEADER-Chicken 65 Fry",
             "1 Tbsp Oil",
-            "1 Tbsp Garlic, finely chopped",
-            "1 Tbsp Ginger, finely chopped",
-            "5 Green Chillies, halved",
+            "1 Tbsp Garlic, Finely Chopped",
+            "1 Tbsp Ginger, Finely Chopped",
+            "5 Green Chillies, Halved",
             "1 Tsp Red Chilli Powder",
             "2 Sprigs Curry Leaves"
         ),
@@ -174,6 +181,7 @@ val indianList = listOf(
             "Appetizer" to TagType.COURSE,
             "Carnivorous" to TagType.PROTEIN
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.chicken_65,
+        ttt = TTT.TRIED,
     )
 )

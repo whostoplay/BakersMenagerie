@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.kecap_manis
+import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val kecapManis = Recipe(
@@ -12,17 +13,17 @@ val kecapManis = Recipe(
     prepTime = Duration.parse("5h"),
     cookTime = Duration.parse("15m"),
     ingredients = listOf(
-        "1 Cup Soy Sauce",
-        "1.25 Cup Coconut Sugar",
+        "1 Cups Soy Sauce",
+        "1.25 Cups Coconut Sugar",
         "1 Tbsp Molasses",
         "6 Cloves Garlic",
-        "2 inch Piece Fresh Ginger",
+        "2 Inch Piece Fresh Ginger",
         "2 Whole Star Anise",
-        "2 Whole Clove",
+        "2 Whole Cloves",
     ),
     instructions = listOf(
         "Place all ingredients in a small saucepan and bring to a boil. Reduce the heat to medium-low and simmer uncovered, stirring frequently, until the Sugar is dissolved and Sauce begins to thicken, 10-15 minutes.",
-        "Turn off the heat, cover and let cool completely with the spices, garlic and ginger still in it so they can continue to release their flavors.  Once cool, discard the pieces, pour the sauce into an airtight jar and store in the fridge.  It will keep for several weeks",
+        "Turn off the heat, cover and let cool completely with the spices, garlic and ginger still in it so they can continue to release their flavors.  Once cool, strain into an airtight jar and store in the fridge.  It will keep for several weeks.",
     ),
     tags = mapOf(
         "SEA" to TagType.CUISINE,
@@ -37,5 +38,6 @@ val kecapManis = Recipe(
         "Condiment" to TagType.COURSE
     ),
     servings = "About 1 Cup",
-    image = Res.drawable.kecap_manis
+    image = Res.drawable.kecap_manis,
+    ttt = TTT.TRUE
 )

@@ -13,8 +13,11 @@ import com.menagerie.bakers.model.Recipe
 fun RecipeDetails(
     recipe: Recipe,
     multipleRecipes: Boolean,
+    animate: Boolean,
+    discreet: Boolean,
     goForward: () -> Unit,
     navController: NavHostController,
+    navTo: String,
 ) {
     if ((DisplayManager.size == Size.Large  || DisplayManager.size == Size.Medium) && DisplayManager.orientation == Orientation.Landscape)
         RecipeDetailsLarge(
@@ -22,10 +25,16 @@ fun RecipeDetails(
             multipleRecipes = multipleRecipes,
             goForward = goForward,
             navController = navController,
+            animate = animate,
+            discreet = discreet,
+            navTo = navTo
         )
     else
         RecipeDetailsSmall(
             recipe = recipe,
+            animate = animate,
+            discreet = discreet,
             navController = navController,
+            navTo = navTo,
         )
 }
