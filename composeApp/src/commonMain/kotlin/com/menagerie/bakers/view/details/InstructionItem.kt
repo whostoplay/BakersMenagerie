@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
@@ -65,7 +66,7 @@ fun InstructionItem(
                 }
 
                 Text(
-                    text = boldBracketedText(scaleRecipeServingsInstructions(steps[index], slider)),
+                    text = boldBracketedText(scaleRecipeServingsInstructions(steps[index], slider), style.fontSize),
                     style = style,
                     modifier = Modifier
                         .fillMaxWidth().fillMaxHeight()
@@ -113,7 +114,7 @@ fun getOffsetIndex(instructions: List<String>, s: String): String {
 
     for(str in instructions)
     {
-        if(str.contains("HEADER-").not())
+        if(str.startsWith("HEADER-").not())
             realIndex++
 
         if(str == s)
@@ -124,7 +125,7 @@ fun getOffsetIndex(instructions: List<String>, s: String): String {
 
 }
 
-fun boldBracketedText(inputText: String): AnnotatedString {
+fun boldBracketedText(inputText: String, fontSize: TextUnit): AnnotatedString {
     val builder = AnnotatedString.Builder()
     var currentIndex = 0
 
@@ -142,7 +143,7 @@ fun boldBracketedText(inputText: String): AnnotatedString {
         }
 
         builder.append(inputText.substring(currentIndex, startIndex))
-        builder.withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+        builder.withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, fontSize = fontSize.times(1.05f) )) {
             builder.append(inputText.substring(startIndex, endIndex + 1))
         }
 

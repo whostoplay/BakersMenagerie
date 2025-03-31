@@ -144,7 +144,7 @@ internal fun LazyListScope.ingredients(
             recipe = recipe,
             animate = animate,
             content = {
-                if (value.contains("HEADER-")) {
+                if (value.startsWith("HEADER-")) {
                     Column {
                         HorizontalDivider(
                             thickness = 2.dp,
@@ -187,7 +187,7 @@ internal fun LazyListScope.steps(
             animate = animate,
             intervalStart = (index + 1) / (steps.size + 1).toFloat(),
             content = {
-                if (value.contains("HEADER-")) {
+                if (value.startsWith("HEADER-")) {
                     Column {
                         HorizontalDivider(
                             thickness = 2.dp,

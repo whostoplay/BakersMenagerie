@@ -1,11 +1,11 @@
 package com.menagerie.bakers.model.europe
 
-import com.menagerie.bakers.model.Recipe
-import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
-import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import bakersmenagerie.composeapp.generated.resources.greek_chicken
 import bakersmenagerie.composeapp.generated.resources.gyros
+import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TTT
+import com.menagerie.bakers.model.TagType
 import kotlin.time.Duration
 
 val greekList = listOf(
@@ -89,7 +89,7 @@ val greekList = listOf(
         servings = "Serves 3 to 4",
         cookTime = Duration.parse("20m"),
         prepTime = Duration.parse("4h"),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.greek_chicken,
         ttt = TTT.TRUE,
     )
 )

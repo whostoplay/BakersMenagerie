@@ -23,6 +23,7 @@ val japaneseList = listOf(
             "1 Tsp Ginger",
             "1.5 Tsp Sesame Oil",
             "1 Tbsp Cornstarch",
+
             "HEADER-Fry",
             "2 Tbsp Oil",
         ),

@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import bakersmenagerie.composeapp.generated.resources.almond_chicken
 import bakersmenagerie.composeapp.generated.resources.burnt_garlic_chicken
 import bakersmenagerie.composeapp.generated.resources.chilli_chicken
 import bakersmenagerie.composeapp.generated.resources.kung_pao
@@ -644,7 +645,7 @@ val chineseList = listOf(
             "Entree" to TagType.COURSE,
             "Carnivorous" to TagType.PROTEIN
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.almond_chicken,
         ttt = TTT.TRIED,
     )
 )
