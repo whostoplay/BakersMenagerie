@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -139,7 +140,7 @@ fun TipTrickOrHelper(string: String)
             TipType.Tip -> Res.drawable.history_android
             TipType.Helper -> Res.drawable.chef
             TipType.Trick -> Res.drawable.chef
-        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp))
+        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp).size(48.dp))
         Text(text = text, modifier = Modifier.align(Alignment.CenterVertically))
     }
 }

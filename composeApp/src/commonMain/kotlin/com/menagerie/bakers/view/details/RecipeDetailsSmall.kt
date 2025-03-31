@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -40,12 +41,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import bakersmenagerie.composeapp.generated.resources.Res
+import bakersmenagerie.composeapp.generated.resources.chicken
+import bakersmenagerie.composeapp.generated.resources.cow
+import bakersmenagerie.composeapp.generated.resources.fish
+import bakersmenagerie.composeapp.generated.resources.paneer
+import bakersmenagerie.composeapp.generated.resources.pig
+import bakersmenagerie.composeapp.generated.resources.tofu
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.RecipeAppScreen
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.view.util.BackForwardButton
 import com.menagerie.bakers.view.util.RecipeScaleSlider
+import com.menagerie.bakers.view.util.TooltipIcon
+import org.jetbrains.compose.resources.painterResource
 
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -124,8 +135,6 @@ fun RecipeDetailsSmall(
                                             Icon(imageVector = Icons.Default.Home, "Home")
                                         }
 
-
-
                                         BackForwardButton(goBack, text = "")
                                     }
 
@@ -156,7 +165,27 @@ fun RecipeDetailsSmall(
                                     }
 
                                     if(DisplayManager.orientation.value == Orientation.Landscape)
-                                    Spacer(modifier = Modifier.weight(.5f))
+                                    {
+                                        for(protein in recipe.proteins)
+                                        {
+                                            val resource = when(protein) {
+                                                Protein.CHICKEN -> Res.drawable.chicken
+                                                Protein.PORK -> Res.drawable.pig
+                                                Protein.BEEF -> Res.drawable.cow
+                                                Protein.FISH -> Res.drawable.fish
+                                                Protein.TOFU -> Res.drawable.tofu
+                                                Protein.PANEER -> Res.drawable.paneer
+                                            }
+
+                                            TooltipIcon(painter = painterResource(resource), description = protein.name,
+                                                modifier = Modifier.size(50.dp)
+                                                    .padding(top = 4.dp, start = 4.dp, end = 4.dp)
+                                            )
+                                        }
+                                    }
+
+                                    if(DisplayManager.orientation.value == Orientation.Landscape)
+                                    Spacer(modifier = Modifier.weight(.25f))
 
                                     if (recipe.linkedRecipes.isNotEmpty()) {
                                         Box(

@@ -6,6 +6,7 @@ import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.butter_chicken
 import bakersmenagerie.composeapp.generated.resources.chicken_65
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
@@ -67,6 +68,11 @@ val indianList = listOf(
 
     Recipe(
         title = "Butter Chicken",
+        proteins = listOf(
+            Protein.CHICKEN,
+            Protein.TOFU,
+            Protein.PANEER,
+        ),
         description = "Creamy and aromatic chicken pieces in a rich tomato and cream sauce.",
         prepTime = Duration.parse("8h 15m"), // 30 mins to 1 hour marinade + 15 mins prep
         cookTime = Duration.parse("40m"),

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
@@ -18,23 +19,51 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import bakersmenagerie.composeapp.generated.resources.Res
+import bakersmenagerie.composeapp.generated.resources.chicken
+import bakersmenagerie.composeapp.generated.resources.cow
+import bakersmenagerie.composeapp.generated.resources.fish
+import bakersmenagerie.composeapp.generated.resources.paneer
+import bakersmenagerie.composeapp.generated.resources.pig
+import bakersmenagerie.composeapp.generated.resources.tofu
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.view.util.TooltipIcon
+import org.jetbrains.compose.resources.painterResource
 
 
 @Composable
 fun recipeHeader(recipe: Recipe, slider: Float)
 {
     if(DisplayManager.size.value == Size.Large || DisplayManager.size.value == Size.Medium) {
-        SelectionContainer {
-            Text(
-                text = recipe.title,
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.W700,
-                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-            )
+        Row {
+            SelectionContainer {
+                Text(
+                    text = recipe.title,
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.W700,
+                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                )
+            }
+            for(protein in recipe.proteins)
+            {
+                val resource = when(protein) {
+                    Protein.CHICKEN -> Res.drawable.chicken
+                    Protein.PORK -> Res.drawable.pig
+                    Protein.BEEF -> Res.drawable.cow
+                    Protein.FISH -> Res.drawable.fish
+                    Protein.TOFU -> Res.drawable.tofu
+                    Protein.PANEER -> Res.drawable.paneer
+                }
+
+                TooltipIcon(painter = painterResource(resource), description = protein.name,
+                    modifier = Modifier.size(84.dp)
+                    .padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                )
+            }
         }
     }
 
