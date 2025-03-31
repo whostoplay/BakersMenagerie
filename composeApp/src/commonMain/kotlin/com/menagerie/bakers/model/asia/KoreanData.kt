@@ -7,6 +7,7 @@ import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.dakkochi
 import bakersmenagerie.composeapp.generated.resources.oi_muchim
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
@@ -89,6 +90,7 @@ val koreanList = listOf(
 
     Recipe(
         title = "Bulgolgi",
+        proteins = listOf(Protein.TOFU, Protein.CHICKEN, Protein.PORK, Protein.BEEF),
         description = "Delicious Savory and Spicy (like all Korean food) Korean barbecue",
         ingredients = listOf(
             "2 Scallion",
@@ -129,6 +131,7 @@ val koreanList = listOf(
 
     Recipe(
         title = "Buldak | Fire Chicken",
+        proteins = listOf(Protein.CHICKEN, Protein.PANEER),
         description = "Spicy Korean Barbecued Chicken",
         ingredients = listOf(
 
@@ -182,6 +185,7 @@ val koreanList = listOf(
 
     Recipe(
         title = "Dakkochi | Korean Chicken Skewers",
+        proteins = listOf(Protein.CHICKEN),
         description = "Sweet, spicy, and savory Korean Chicken skewers with Green Onions, grilled and basted with a Gochujang sauce.",
         prepTime = Duration.parse("45m"), // 30 mins soak + 15 mins prep
         cookTime = Duration.parse("15m"),

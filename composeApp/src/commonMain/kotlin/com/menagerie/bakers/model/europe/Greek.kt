@@ -3,6 +3,7 @@ package com.menagerie.bakers.model.europe
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.greek_chicken
 import bakersmenagerie.composeapp.generated.resources.gyros
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.model.TagType
@@ -11,6 +12,7 @@ import kotlin.time.Duration
 val greekList = listOf(
     Recipe(
         title = "Perfect Street Gyros",
+        proteins = listOf(Protein.TOFU, Protein.PORK, Protein.CHICKEN),
         description = "Straight from a food truck, these gyros work with anything from falafal, tofu, shwarma, or our own Balsamic Glazed Chicken. Try it with chips on the side, or inside! Perfect for a couple's date.",
         ingredients = listOf(
 
@@ -58,6 +60,7 @@ val greekList = listOf(
 
     Recipe(
         title = "Greek Balsamic Glazed Chicken",
+        proteins = listOf(Protein.CHICKEN),
         description = "Strips of Chicken Breast grilled with a rich and tangy Balsamic glaze.",
         ingredients = listOf(
             "2 Chicken Breasts",

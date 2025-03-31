@@ -2,6 +2,7 @@ package com.menagerie.bakers.model.europe
 
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.paprikash
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.model.TagType
@@ -10,6 +11,7 @@ import kotlin.time.Duration
 val hungarianList = listOf(
     Recipe(
         title = "Paprikash",
+        proteins = listOf(Protein.CHICKEN),
         description = "A classic Hungarian stew with tender Chicken in a rich Paprika-infused Sour Cream sauce.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("1h 10m"),

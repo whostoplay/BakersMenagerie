@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.shkmeruli
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val georgianList = listOf(
     Recipe(
         title = "Shkmeruli",
+        proteins = listOf(Protein.CHICKEN),
         description = "Georgian chicken dish cooked in a creamy garlic sauce, known for its rich and flavorful broth.",
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("45m"),

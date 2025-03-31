@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.SCPBP
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
@@ -49,6 +50,7 @@ val SCPBP = listOf(
     ),
     Recipe(
         title = "Spicy Chicken Cutlets",
+        proteins = listOf(Protein.CHICKEN),
         description = "Spicy, Breaded, American style Chicken Cutlet.",
         prepTime = Duration.parse("4h 10m"),
         cookTime = Duration.parse("10m"),

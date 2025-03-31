@@ -5,6 +5,7 @@ import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.tinga
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
@@ -51,6 +52,7 @@ val mexicanList = listOf(
 
     Recipe(
         title = "Chicken Tinga",
+        proteins = listOf(Protein.CHICKEN),
         description = "Shredded Chicken in a Smoky Chipotle Tomato sauce.",
         ingredients = listOf(
             "4 Chicken Breasts",

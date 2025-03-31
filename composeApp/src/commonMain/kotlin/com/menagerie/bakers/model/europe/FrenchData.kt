@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.cordon_bleu
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val frenchList = listOf(
     Recipe(
         title = "Chicken Cordon Bleu",
+        proteins = listOf(Protein.CHICKEN, Protein.PORK),
         description = "Chicken Wrapped with Ham and Cheese, Breaded, and Baked",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("40m"),

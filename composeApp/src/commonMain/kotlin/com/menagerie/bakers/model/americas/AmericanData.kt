@@ -10,12 +10,14 @@ import bakersmenagerie.composeapp.generated.resources.bagels
 import bakersmenagerie.composeapp.generated.resources.chicken_and_dumplings
 import bakersmenagerie.composeapp.generated.resources.chicken_rochester
 import bakersmenagerie.composeapp.generated.resources.midnight_garlic_noodles
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val americanList = listOf(
     Recipe(
         title = "Chicken & Waffles",
+        proteins = listOf(Protein.CHICKEN),
         description = "Southern Fried Chicken served on a Buttermilk Waffle, drenched in a hot Honey Butter.",
         ingredients = listOf(
             "8 Chicken Breasts",
@@ -164,6 +166,7 @@ val americanList = listOf(
 
     Recipe(
         title = "Chicken and Dumpling Soup",
+        proteins = listOf(Protein.CHICKEN),
         description = "Southern Style Chicken and Biscuits in Soup.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("40m"),
@@ -237,6 +240,7 @@ val americanList = listOf(
     
     Recipe(
         title = "Spicy Chicken Pretzel Bacon Pub Sandwich",
+        proteins = listOf(Protein.CHICKEN),
         description = "Spicy Chicken Cutlets on a Pretzel Bun with Bacon, Muenster, Beer Cheese, and Onion Tangles. See Linked Recipes for Ingredients. Cook/Prep Times assume you've already started the pretzel dough rising.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("20m"),
@@ -324,6 +328,7 @@ val americanList = listOf(
 
     Recipe(
         title = "Outback Style Shrimp",
+        proteins = listOf(Protein.FISH),
         description = "Outback Style Shrimp on the Barbie with Remoulade Sauce.",
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("5m"),
@@ -365,6 +370,7 @@ val americanList = listOf(
 
     Recipe(
         title = "Chicken Rochester | Chicken French",
+        proteins = listOf(Protein.CHICKEN),
         description = "Pan-fried chicken cutlets in a rich lemon-butter sauce, often served with pasta.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("40m"),

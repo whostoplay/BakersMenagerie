@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.ostropel
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val romanianList = listOf(
     Recipe(
         title = "Ostropel | Romanian Chicken Stew",
+        proteins = listOf(Protein.CHICKEN),
         description = "A traditional Romanian chicken stew with tender chicken legs in a flavorful garlic and tomato sauce.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("45m"),

@@ -5,11 +5,15 @@ import com.menagerie.bakers.model.TagType
 import kotlin.time.Duration
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.kuku_no_nazi
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 
 val kenyanList = listOf(
     Recipe(
         title = "Kuku Na Nazi",
+        proteins = listOf(
+            Protein.CHICKEN,
+        ),
         description = "Kenyan coconut chicken curry with aromatic spices and a creamy coconut milk and heavy cream sauce.",
         prepTime = Duration.parse("30m"),
         cookTime = Duration.parse("45m"),

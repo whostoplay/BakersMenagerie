@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.yassa
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val sengaleseList = listOf(
     Recipe(
         title = "Chicken Yassa",
+        proteins = listOf(Protein.CHICKEN),
         description = "Spicy Sengalese Chicken with a heavy Onion Sauce with Lemon, Baked.",
         prepTime = Duration.parse("8h"),
         cookTime = Duration.parse("1h"),

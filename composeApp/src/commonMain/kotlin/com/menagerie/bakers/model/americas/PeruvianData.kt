@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.aji_de_gallina
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val peruvianList = listOf(
     Recipe(
         title = "Ají de Gallina",
+        proteins = listOf(Protein.CHICKEN),
         description = "A Peruvian stew made with Ají Amarillo paste, giving it a rich yellow colour. Served with Walnuts, Black Olives, and Potatoes.",
         prepTime = Duration.parse("30m"),
         cookTime = Duration.parse("30m"),

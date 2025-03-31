@@ -13,6 +13,7 @@ import bakersmenagerie.composeapp.generated.resources.san_bei_ji
 import bakersmenagerie.composeapp.generated.resources.sesame
 import bakersmenagerie.composeapp.generated.resources.taiwanese_popcorn_chicken
 import bakersmenagerie.composeapp.generated.resources.tso
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
@@ -61,6 +62,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "General Tso's",
+        proteins = listOf(Protein.CHICKEN, Protein.PANEER, Protein.PORK, Protein.BEEF),
         description = "Chinese Crispy, Spicy, and Savory fried and sauced Chicken",
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("15m"),
@@ -125,6 +127,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Sesame Chicken",
+        proteins = listOf(Protein.CHICKEN, Protein.PANEER, Protein.PORK, Protein.BEEF, Protein.TOFU),
         description = "Chinese Deep Fried and Sauce Coated Savory Chicken with lots of Sesame.",
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("20m"),
@@ -204,6 +207,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Kung Pao Chicken",
+        proteins = listOf(Protein.CHICKEN, Protein.TOFU),
         description = "Spicy Chinese stir fry Chicken with Peanuts and Sichuan Peppercorns.",
         prepTime = Duration.parse("8h"),
         cookTime = Duration.parse("20m"),
@@ -270,6 +274,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Orange Chicken",
+        proteins = listOf(Protein.CHICKEN, Protein.PORK),
         description = "Another American-Chinese dish. This time, bits of battered and fried Chicken are served with a Orange-Soy glaze.",
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("20m"),
@@ -322,6 +327,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "San Bei Ji | Three Cup Chicken",
+        proteins = listOf(Protein.CHICKEN),
         description = "Chinese Chicken dish cooked in a 3 Cup Mixture of Soy, Kecap, Shaoxing Wine, and Basil.",
         prepTime = Duration.parse("10m"),
         cookTime = Duration.parse("15m"),
@@ -360,6 +366,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Taiwanese Fried Chicken",
+        proteins = listOf(Protein.CHICKEN),
         description = "Crispy and flavorful Taiwanese fried chicken, marinated in aromatic spices and fried to golden perfection.",
         prepTime = Duration.parse("2h 15m"), // 2 hours marinade + 15 mins prep
         cookTime = Duration.parse("15m"),
@@ -427,6 +434,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Schezwan Burnt Garlic Chicken",
+        proteins = listOf(Protein.CHICKEN, Protein.TOFU),
         description = "Crispy Chicken pieces tossed in a spicy Schezwan burnt Garlic sauce with colorful Bell Peppers and Scallions.",
         prepTime = Duration.parse("2h 15m"), // 1-2 hours marinade + 15 mins prep
         cookTime = Duration.parse("20m"),
@@ -510,6 +518,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Chilli Chicken",
+        proteins = listOf(Protein.CHICKEN),
         description = "Crispy fried Chicken pieces coated in a spicy and tangy sauce with Green Peppers and Onions.",
         prepTime = Duration.parse("1h 30m"), // Includes marinade time
         cookTime = Duration.parse("20m"),
@@ -584,6 +593,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Almond Chicken",
+        proteins = listOf(Protein.CHICKEN),
         description = "Crispy, golden Chicken, coated in Almond Flour and rice cereal, fried to perfection and tossed in a savory Garlic, Ginger, and Soy sauce. Garnished with toasted Almonds and Green Onions.",
         prepTime = Duration.parse("45m"),
         cookTime = Duration.parse("20m"),

@@ -2,6 +2,7 @@ package com.menagerie.bakers.model.asia
 
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.gai_yang
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.model.TagType
@@ -10,6 +11,7 @@ import kotlin.time.Duration
 val laoList = listOf(
     Recipe(
         title = "Gai Yang",
+        proteins = listOf(Protein.CHICKEN),
         description = "Spicy Grilled Lao Chicken.",
         prepTime = Duration.parse("2h 20m"),
         cookTime = Duration.parse("40m"),
@@ -41,7 +43,7 @@ val laoList = listOf(
             "3 sprigs Cilantro, Chopped",
             "1 Tbsp Toasted Rice Powder"
         ),
-        listOf(
+        instructions = listOf(
             "HEADER-Marinade",
             "Grind White Peppercorns [1.5 Tsp] and Coriander Seeds [2 Tsp] into a powder. Add Lemongrass [1 stalk] and Garlic [5 cloves] and pound into a paste.",
             "Transfer to a bowl. Add Soy Sauce [3 Tbsp], Fish Sauce [3 Tbsp], Black Soy Sauce [1 Tbsp], Sugar [1 Tbsp], Water [0.5 Cup], and Vegetable Oil [2 Tbsp]. Stir to dissolve Sugar.",

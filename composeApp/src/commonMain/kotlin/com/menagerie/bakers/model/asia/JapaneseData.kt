@@ -5,12 +5,14 @@ import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.karaage
 import bakersmenagerie.composeapp.generated.resources.teriyaki
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val japaneseList = listOf(
     Recipe(
         title = "Teriyaki",
+        proteins = listOf(Protein.CHICKEN, Protein.PORK, Protein.BEEF),
         description = "Protein grilled with a glaze of Soy Sauce, Mirin, and Sugar.",
         ingredients = listOf(
 
@@ -57,6 +59,7 @@ val japaneseList = listOf(
 
     Recipe(
         title = "Karaage",
+        proteins = listOf(Protein.CHICKEN),
         description = "Japanese fried chicken marinated in ginger, garlic, and soy sauce, then double-fried for extra crispiness.",
         prepTime = Duration.parse("1d 15m"), // 1 day marinade + 15 mins prep
         cookTime = Duration.parse("15m"),

@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.spiceBag
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val irishList = listOf(
     Recipe(
         title = "Spice Bag",
+        proteins = listOf(Protein.CHICKEN),
         description = "Irish-Chinese Takeaway Dish of Chicken, Chips, and Veg in a bag with Salt and Chili spice.",
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("15m"),

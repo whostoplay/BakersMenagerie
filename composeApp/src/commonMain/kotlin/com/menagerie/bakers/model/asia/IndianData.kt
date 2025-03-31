@@ -13,6 +13,7 @@ import kotlin.time.Duration
 val indianList = listOf(
     Recipe(
         title = "Street Food Jalfrezi",
+        proteins = listOf(Protein.CHICKEN, Protein.TOFU, Protein.PANEER),
         description = "This Dish, originally made with Chicken, is a chili and masala powder spiced flat bread wrap. Served with Yoghurt and mint herb," +
                 " and stuffed with peppers and tomatoes.",
         ingredients = listOf(
@@ -141,11 +142,12 @@ val indianList = listOf(
 
     Recipe(
         title = "Chicken 65",
+        proteins = listOf(Protein.CHICKEN),
         description = "Spicy, crispy Chicken 65: Indian fried chicken marinated in Curd and Spices, then tempered with Garlic, Ginger, and Chillies.",
         prepTime = Duration.parse("8h"),
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",
-        listOf(
+        ingredients = listOf(
             "HEADER-Chicken Marinade",
             "500 Grams Chicken Thighs, boneless, skinless, cut into approx 0.5 inch small cubes",
             "0.25 Cups Curd",

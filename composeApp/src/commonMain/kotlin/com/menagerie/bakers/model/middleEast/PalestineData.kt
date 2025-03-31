@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.mussakhan
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val palestineList = listOf(
     Recipe(
         title = "Musakhan",
+        proteins = listOf(Protein.CHICKEN),
         description = "Chicken and Onions on a Flatbread drenched in Oil, Sumac, and Almonds.",
         ingredients = listOf(
 

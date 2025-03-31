@@ -8,6 +8,7 @@ import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.assassins_pasta
 import bakersmenagerie.composeapp.generated.resources.cacciatore
 import bakersmenagerie.composeapp.generated.resources.chicken_parmesan
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
@@ -47,6 +48,7 @@ val italianList = listOf(
 
     Recipe(
         title = "Chicken Parmesan",
+        proteins = listOf(Protein.CHICKEN),
         description = "Chicken Breaded and Pan Fried, slathered in Marinara and Cheese and Baked.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("40m"),
@@ -168,6 +170,7 @@ val italianList = listOf(
     ),
     Recipe(
         title = "Chicken Cacciatore",
+        proteins = listOf(Protein.CHICKEN),
         description = "A hearty Italian stew with bone-in Chicken Thighs, Mushrooms, Onions, and Bell Peppers in a rich Tomato and Wine sauce.",
         prepTime = Duration.parse("20m"),
         cookTime = Duration.parse("45m"),

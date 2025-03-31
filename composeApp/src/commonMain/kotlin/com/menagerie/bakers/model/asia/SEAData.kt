@@ -7,12 +7,14 @@ import bakersmenagerie.composeapp.generated.resources.ayam_kecap
 import bakersmenagerie.composeapp.generated.resources.inasal
 import bakersmenagerie.composeapp.generated.resources.opor_ayam
 import bakersmenagerie.composeapp.generated.resources.satay
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val seaList = listOf(
         Recipe(
         title = "Opor Ayam",
+        proteins = listOf(Protein.CHICKEN, Protein.PORK),
         description = "Chicken with carmelised Onion in a rich Coconut gravy.",
         prepTime = Duration.parse("8h"),
         cookTime = Duration.parse("40m"),
@@ -80,6 +82,7 @@ val seaList = listOf(
 
     Recipe(
         title = "Ayam Kecap",
+        proteins = listOf(Protein.CHICKEN),
         description = "Indonesian Sweet Soy Chicken",
         ingredients = listOf(
             "800g Protein of Choice (Originally Chicken)",
@@ -124,12 +127,14 @@ val seaList = listOf(
     ),
     Recipe(
         title = "Chicken Satay",
+        proteins = listOf(Protein.CHICKEN),
         description = "Indonesian grilled Chicken skewers marinated in Coconut Milk and Spices, served with a creamy Peanut Sauce.",
         prepTime = Duration.parse("8h 15m"), // 2 hours marinade + 15 min prep
         cookTime = Duration.parse("15m"),
         servings = "Serves 6-8",
         ingredients = listOf(
             "HEADER-Chicken Satay",
+            "2 lbs boneless, skinless Chicken Thighs, cut into 1-inch chunks",
             "0.25 Cups Coconut Milk",
             "2 Tbsp Soy Sauce",
             "2.5 Tsp Yellow Curry Powder",
@@ -138,7 +143,6 @@ val seaList = listOf(
             "1 Tbsp Ginger, Grated",
             "1 Tbsp Brown Sugar",
             "1 Tbsp Fish Sauce",
-            "2 lbs boneless, skinless Chicken Thighs, cut into 1-inch chunks",
             "1 Tbsp Canola Oil",
             "Salt",
 
@@ -192,6 +196,7 @@ val seaList = listOf(
 
     Recipe(
     title = "Chicken Inasal",
+        proteins = listOf(Protein.CHICKEN),
     description = "Grilled Filipino Chicken marinated in Lemongrass, Vinegar, and Spices, basted with Annatto Oil.",
     prepTime = Duration.parse("3h"), // Assuming max marinade time
     cookTime = Duration.parse("20m"), // Approximate grilling time

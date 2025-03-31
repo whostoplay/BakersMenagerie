@@ -4,12 +4,14 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.coxhinas
+import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val brazilianList = listOf(
     Recipe(
         title = "Coxinha",
+        proteins = listOf(Protein.CHICKEN, Protein.PORK),
         description = "Brazilian style croquettes; Shredded chicken battered and fried.",
         prepTime = Duration.parse("2h"),
         cookTime = Duration.parse("1h"),
