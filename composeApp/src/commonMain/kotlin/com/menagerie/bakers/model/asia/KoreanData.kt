@@ -13,16 +13,20 @@ import kotlin.time.Duration
 val koreanList = listOf(
     Recipe(
         title = "Oi Muchim | Spicy Cucumber Salad",
-        description = "Cucumbers tossed in vinegar and chili spices.",
+        description = "Cucumbers tossed in Vinegar and Chili Spices.",
         ingredients = listOf(
-            "1 Cucumber",
+
+            "HEADER-Brine",
+            "1 Cucumbers",
             "1 Tsp Salt",
+
+            "HEADER-Season",
             "1 Tbsp Gochugaru",
-            "1 Tbsp Scallion, chopped",
+            "1 Tbsp Scallions, chopped",
             "1 Tsp Garlic, minced",
             "1 Tsp Vinegar",
-            "1/2 Tsp Sugar",
-            "1 tsp Sesame Seeds",
+            "0.5 Tsp Sugar",
+            "1 Tsp Sesame Seeds",
             "1 Tsp Sesame Oil",
         ),
         instructions = listOf(

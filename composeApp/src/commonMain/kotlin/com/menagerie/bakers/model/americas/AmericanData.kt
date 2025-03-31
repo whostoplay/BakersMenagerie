@@ -129,7 +129,7 @@ val americanList = listOf(
         description = "Garlicky, Oily, Rich Umami Noodles",
         ingredients = listOf(
             "Sea Salt",
-            "12 Ounces Wheat Pasta",
+            "12 oz Wheat Pasta",
             "2 Tbsp Burnt Miso",
             "15 Cloves Garlic Confit",
             "2 Tbsp Garlic Oil",
@@ -138,11 +138,11 @@ val americanList = listOf(
             "Parmesan Cheese",
         ),
         instructions = listOf(
-            "Cook Pasta [12 Ounces] to al dente",
+            "Cook Pasta [12 oz] to al dente",
             "Run Burnt Miso [2 Tbsp], Garlic [15 Cloves], and Garlic Oil [1 Tbsp] in blender until smooth.",
             "Add Butter [1 Tbsp] and [.25 Cups] of Pasta Water, blend again.",
             "Heat Garlic Oil [1 Tbsp] in a skillet. Add the Garlic-Miso Sauce from above. Use tongs to transfer Pasta directly to the skillet.",
-            "Season with Fleur de Sel and cover with Parmesan Cheese",
+            "Season with Fleur de Sel and cover with Parmesan Cheese.",
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,

@@ -10,7 +10,7 @@ import kotlin.time.Duration
 val irishList = listOf(
     Recipe(
         title = "Spice Bag",
-        description = "Irish-Chinese Takeaway Dish of Chicken, Chips, and Veg in a bag with salt and chili spice.",
+        description = "Irish-Chinese Takeaway Dish of Chicken, Chips, and Veg in a bag with Salt and Chili spice.",
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("15m"),
         servings = "Makes 10 Bags",
@@ -20,8 +20,8 @@ val irishList = listOf(
             "2 Kg Chicken Pieces",
             "4 Star Anise",
             "Juice of 2 Lemon",
-            "10 Beaten Eggs",
-            "200g Potato Flour",
+            "5 Beaten Eggs",
+            "250g Potato Flour",
             "Oil for Frying",
             "Salt",
 
@@ -34,7 +34,7 @@ val irishList = listOf(
             "2 Shallots",
             "Salt",
 
-            "HEADER-Spice Mix",
+            "HEADER-Spice Mix (Make Ahead)",
             "2 Tbsp Course Salt",
             "1 Tsp White Pepper",
             "1 Tsp Five Spice Powder",
@@ -42,8 +42,8 @@ val irishList = listOf(
             "4 Red Chillies, Fine Diced",
         ),
         instructions = listOf(
-            "Mix Egg Wash [10 Eggs], with Lemon Juice [1 Lemon], and ground Star Anise [4]. Coat the Chicken in this wash.",
-            "Toss the Chicken in the Potato Flour, shaking off the excess.",
+            "Mix Egg Wash [5 Eggs], with Lemon Juice [1 Lemon], and ground Star Anise [4]. Coat the Chicken in this wash.",
+            "Toss the Chicken in the Potato Flour [250g], shaking off the excess.",
             "Deep Fry Chicken at 360F for about 6 minutes",
             "Deep Fry The Chips.",
             "Fry Veg in a Wok. Add half the Spice Mix and toss to coat.",

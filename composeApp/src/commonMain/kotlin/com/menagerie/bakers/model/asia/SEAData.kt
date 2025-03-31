@@ -13,14 +13,14 @@ import kotlin.time.Duration
 val seaList = listOf(
         Recipe(
         title = "Opor Ayam",
-        description = "Chicken with carmelised Onion in a rich coconut gravy.",
+        description = "Chicken with carmelised Onion in a rich Coconut gravy.",
         prepTime = Duration.parse("8h"),
         cookTime = Duration.parse("40m"),
         servings = "Serves 4",
         ingredients = listOf(
 
             "HEADER-Marinade",
-            "1.5kg Protein of Choice (Originally Chicken)",
+            "1.5 kg Protein of Choice (Originally Chicken)",
             "2 Cloves Garlic",
             "8 Shallots",
             "1 cm piece Turmeric Root",

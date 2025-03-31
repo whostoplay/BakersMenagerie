@@ -18,12 +18,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
-import com.menagerie.bakers.model.Recipe
 
 @Composable
 fun InstructionItem(
@@ -62,7 +66,7 @@ fun InstructionItem(
                 }
 
                 Text(
-                    text = scaleRecipeServingsInstructions(steps[index], slider),
+                    text = boldBracketedText(scaleRecipeServingsInstructions(steps[index], slider), style.fontSize),
                     style = style,
                     modifier = Modifier
                         .fillMaxWidth().fillMaxHeight()
@@ -110,7 +114,7 @@ fun getOffsetIndex(instructions: List<String>, s: String): String {
 
     for(str in instructions)
     {
-        if(str.contains("HEADER-").not())
+        if(str.startsWith("HEADER-").not())
             realIndex++
 
         if(str == s)
@@ -119,4 +123,32 @@ fun getOffsetIndex(instructions: List<String>, s: String): String {
 
     return realIndex.toString()
 
+}
+
+fun boldBracketedText(inputText: String, fontSize: TextUnit): AnnotatedString {
+    val builder = AnnotatedString.Builder()
+    var currentIndex = 0
+
+    while (true) {
+        val startIndex = inputText.indexOf('[', currentIndex)
+        if (startIndex == -1) {
+            builder.append(inputText.substring(currentIndex))
+            break
+        }
+
+        val endIndex = inputText.indexOf(']', startIndex)
+        if (endIndex == -1) {
+            builder.append(inputText.substring(currentIndex))
+            break
+        }
+
+        builder.append(inputText.substring(currentIndex, startIndex))
+        builder.withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, fontSize = fontSize.times(1.05f) )) {
+            builder.append(inputText.substring(startIndex, endIndex + 1))
+        }
+
+        currentIndex = endIndex + 1
+    }
+
+    return builder.toAnnotatedString()
 }
