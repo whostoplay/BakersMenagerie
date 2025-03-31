@@ -8,7 +8,7 @@ import com.menagerie.bakers.model.TTT
 import kotlin.time.Duration
 
 val sinamak = Recipe(
-    title = "Sinamak [Filipino]",
+    title = "Sinamak",
     description = "A spicy Filipino condiment made with Cane Vinegar, Siling Labuyo [Red Chili], Ginger, and other spices. Best served with grilled or fried dishes.",
     prepTime = Duration.parse("10m"),
     cookTime = Duration.ZERO, // No cooking involved

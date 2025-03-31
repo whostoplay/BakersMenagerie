@@ -24,5 +24,7 @@ actual fun SettingsMenu(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClear: () -> Unit,
+    discreet: Boolean,
+    onDiscreet: () -> Unit,
 ) {
 }

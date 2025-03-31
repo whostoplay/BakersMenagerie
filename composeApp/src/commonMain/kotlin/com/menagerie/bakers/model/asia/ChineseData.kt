@@ -4,6 +4,7 @@ import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.TagType
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
+import bakersmenagerie.composeapp.generated.resources.almond_chicken
 import bakersmenagerie.composeapp.generated.resources.burnt_garlic_chicken
 import bakersmenagerie.composeapp.generated.resources.chilli_chicken
 import bakersmenagerie.composeapp.generated.resources.kung_pao
@@ -74,20 +75,20 @@ val chineseList = listOf(
             "1 Tsp Sesame Oil",
             "3 Tbsp Brown Sugar",
             "1 Tbsp Cornstarch",
-            ".75 Cup Chicken Broth",
+            "0.75 Cups Chicken Broth",
 
             "HEADER-Chicken",
             "600g Protein, cut into bite sized pieces",
             "1 Tsp Ginger",
             "1 Tsp Garlic",
-            "1 Cup Cornstarch",
-            "1-3 Cups Oil for Frying",
+            "1 Cups Cornstarch",
+            "1.5 Cups Oil for Frying",
 
             "HEADER-Stir Fry Sauce",
             "2 Tbsp Oil",
             "2 Tsp Ginger",
             "2 Cloves Garlic",
-            ".5 Tsp Red Chilli Flakes",
+            "0.5 Tsp Red Chilli Flakes",
 
             "HEADER-Garnishes",
             "Sesame Seeds",
@@ -95,14 +96,14 @@ val chineseList = listOf(
         ),
         instructions = listOf(
             "HEADER-Marinade and Sauce",
-            "Mix Soy [3 Tbsp], Hoisin [1 Tbsp], Vinegar [1 Tbsp], Chilli [2 Tsp], and Sesame Oil [1 Tsp]",
+            "Mix Soy [3 Tbsp], Hoisin [1 Tbsp], Vinegar [1 Tbsp], Chilli [2 Tsp], and Sesame Oil [1 Tsp].",
             "Take [2 Tbsp] of the Marinade to mix with the Protein. Add the Ginger [1 Tsp] and Garlic [1 Tsp] and Marinate for 30 minutes.",
-            "For the rest of the Sauce, add Brown Sugar [3 Tbsp] and Cornstarch [1 Tbsp]. Mix, and then add Chicken Broth [.75 Cup]",
+            "For the rest of the Sauce, add Brown Sugar [3 Tbsp] and Cornstarch [1 Tbsp]. Mix, and then add Chicken Broth [0.75 Cups]",
 
             "HEADER-Protein Fry",
-            "Add Cornstarch [1 Cup] into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
-                    " Shake off the excess. A colander or mesh strainer can help.",
-            "Heat Oil to 350-370F",
+            "Add Cornstarch [1 Cups] into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
+                    " Shake off the excess.",
+            "Heat Oil to 350F",
             "Fry Protein until cooked through, and golden brown on the outside",
 
             "HEADER-Stir Fry",
@@ -131,19 +132,19 @@ val chineseList = listOf(
         ingredients = listOf(
 
             "HEADER-Marinade",
-            "1 Egg White",
+            "1 Egg Whites",
             "2 Tbsp Dark Soy",
             "2 Tbsp Shaoxing",
             "2 Tbsp Eighty Proof Vodka",
-            ".25 Tsp Baking Soda",
+            "0.25 Tsp Baking Soda",
             "3 Tbsp Cornstarch",
-            "1 lb Protein of Choice, cut into bite sized pieces",
+            "1 lbs Protein of Choice, cut into bite sized pieces",
 
             "HEADER-Coating",
-            ".5 Cup Flour",
-            ".5 Cup Cornstarch",
-            ".5 Tsp Baking Powder",
-            ".5 Tsp Salt",
+            "0.5 Cups Flour",
+            "0.5 Cups Cornstarch",
+            "0.5 Tsp Baking Powder",
+            "0.5 Tsp Salt",
 
             "HEADER-Sauce",
             "3 Tbsp Dark Soy",
@@ -170,7 +171,7 @@ val chineseList = listOf(
             "To the other half, add Baking Soda [.25 Tsp] and Cornstarch [3 Tbsp]. Add Protein [1 lb] and coat thoroughly. Cover and Set Aside.",
 
             "HEADER-Coating",
-            "Combine Flour [.5 Cup], Cornstarch [.5 Cup], Baking Powder [.5 Tsp], and Salt [.5 Tsp]. Add the reserved Half of the Marinade." +
+            "Combine Flour [.5 Cup], Cornstarch [0.5 Cups], Baking Powder [.5 Tsp], and Salt [.5 Tsp]. Add the reserved Half of the Marinade." +
                     " Expect Coarse, Mealy clumps.",
             "At this point, begin Heating the Deep Frying Oil, about 350F.",
 
@@ -219,7 +220,7 @@ val chineseList = listOf(
             "2.5 Tbsp (31g) Shaoxing Wine",
 
             "HEADER-Marinade",
-            "2 lbs Protein of Choice, bite sized",
+            "2 lbs Protein of Choice, bite sized (Originally Chicken)",
             "1 Tsp (4g) Corn Starch",
             "Pinch of White Pepper",
             "2 Tbsp (36g) Soy Sauce",
@@ -227,19 +228,21 @@ val chineseList = listOf(
 
             "HEADER-Stir Fry",
             "3.5 tablespoons (53g) Vegetable Oil",
-            ".25 cup (48g) Raw Peanuts",
+            "0.25 cup (48g) Raw Peanuts",
             "8 dried Chilies",
-            ".25 bunch Scallions",
-            "1-inch knob Ginger, minced",
-            "8 cloves Garlic, minced and divided",
-            ".25 Tsp, (1g) ground Sichuan Peppercorn",
-            "Additional Sliced Scallion for garnishing",
-            "Additional Peanuts, crushed for garnishing",
+            "3 Stalks Scallions",
+            "1 inch knob Ginger, Minced",
+            "8 Cloves Garlic, Minced",
+            ".25 Tsp, (1g) Sichuan Peppercorn, Ground",
+
+            "HEADER-Garnish",
+            "Additional Sliced Scallion",
+            "Additional Peanuts, Crushed",
         ),
         instructions = listOf(
 
             "HEADER-Sauce",
-            "Combine all ingredients in a medium bowl and Set Aside.",
+            "Combine all ingredients in a bowl and Set Aside.",
 
             "HEADER-Stir Fry",
             "Combine Protein [2 lb] with Cornstarch [1 Tsp], White Pepper, and toss to coat. Add Soy Sauce [2 Tbsp], Shaoxing [1 Tbsp], mix and let Marinate overnight.",
@@ -267,7 +270,7 @@ val chineseList = listOf(
 
     Recipe(
         title = "Orange Chicken",
-        description = "Another American-Chinese dish. This time, bits of battered and fried chicken are served with a orange flavored glaze.",
+        description = "Another American-Chinese dish. This time, bits of battered and fried Chicken are served with a Orange-Soy glaze.",
         prepTime = Duration.parse("15m"),
         cookTime = Duration.parse("20m"),
         servings = "Serves 5",
@@ -275,31 +278,31 @@ val chineseList = listOf(
             "HEADER-Protein",
             "2 lbs Protein, bite-sized",
             "3 Eggs, whisked",
-            ".33 Cup Cornstarch",
-            ".33 Cup Flour",
+            "0.33 Cups Cornstarch",
+            "0.33 Cups Flour",
             "Salt",
             "Oil For Frying",
 
             "HEADER-Orange Sauce",
-            "1 Cup Orange Juice",
-            ".5 Cup Sugar",
+            "1 Cups Orange Juice",
+            "0.33 Cups Sugar",
             "2 Tbsp Rice Vinegar",
             "2 Tbsp Soy Sauce",
-            ".25 Tsp Ginger",
-            ".25 Tsp Garlic Powder",
-            ".5 Tsp Red Chili Flakes",
-            "Orange Zest",
+            "1 Tsp Orange Zest, grated",
+            "0.5 Tsp Red Chili Flakes",
+            "0.25 Tsp Garlic Powder",
+            "0.25 Tsp Ginger",
             "1 Tbsp Cornstarch",
         ),
         instructions = listOf(
             "HEADER-Orange Sauce",
-            "Add Orange Juice [1 Cup], Sugar [.5 Cup], Vinegar [2 Tbsp], Soy [2 Tbsp], Ginger [.25 Tsp], Garlic [.25 Tsp], and Chili Flakes [.5 Tsp] to a pot." +
+            "Add Orange Juice [1 Cup], Sugar [0.33 Cup], Vinegar [2 Tbsp], Soy [2 Tbsp], Ginger [0.25 Tsp], Garlic [0.25 Tsp], and Chili Flakes [0.5 Tsp] to a pot." +
                     " Heat over medium for about 3 minutes",
-            "Combine Cornstarch [1 Tbsp] with Water [2 Tbsp] to form a paste. Add to Sauce and stir until it thickens. Remove from heat and add Orange Zest [].",
+            "Combine Cornstarch [1 Tbsp] with Water [2 Tbsp] to form a paste. Add to Sauce and stir until it thickens. Remove from heat and add Orange Zest [0.5 Tsp].",
 
             "HEADER-Stir Fry",
             "Heat Oil to 350F",
-            "Mix Flour [.33 Cup] and Cornstarch [.33 Cup] in a shallow bowl with Salt.",
+            "Mix Flour [0.33 Cups] and Cornstarch [0.33 Cups] in a shallow bowl with Salt.",
             "Dredge Protein in Eggs, then Flour Mixture.",
             "Fry Protein in Batches until Golden Brown and Cooked through",
             "Toss Protein in Orange Sauce and Serve",
@@ -324,7 +327,7 @@ val chineseList = listOf(
         cookTime = Duration.parse("15m"),
         servings = "Serves 3",
         ingredients = listOf(
-            "1 lb Protein of Choice",
+            "1 lbs Protein of Choice",
             "1 Tbsp Baking Soda",
             "2 Tbsp Toasted Sesame Oil",
             "2 in Piece of Ginger, Grated",
@@ -424,48 +427,52 @@ val chineseList = listOf(
 
     Recipe(
         title = "Schezwan Burnt Garlic Chicken",
-        description = "Crispy Chicken pieces tossed in a spicy Schezwan burnt garlic sauce with colorful bell peppers and spring onions.",
+        description = "Crispy Chicken pieces tossed in a spicy Schezwan burnt Garlic sauce with colorful Bell Peppers and Scallions.",
         prepTime = Duration.parse("2h 15m"), // 1-2 hours marinade + 15 mins prep
         cookTime = Duration.parse("20m"),
-        servings = "Serves 4",
+        servings = "Serves 3",
         ingredients = listOf(
+
             "HEADER-Protein & Marination",
             "250 gms Protein of Choice (originally boneless chicken)",
             "2-3 Tbsp Soy Sauce (for marination)",
-            "1 Tsp Green Chilly Sauce (for marination)",
+            "1 Tsp Green Chilli Sauce (for marination)",
             "0.25 Tsp Pepper Powder (for marination)",
             "Salt (for marination)",
-            "1 Egg",
-            "2 Tbsp Cornflour",
-            "2 Tbsp All Purpose Flour",
+            "1 Eggs",
+            "2 Tbsp Cornstarch",
+            "2 Tbsp Flour",
 
-            "HEADER-Sauce & Veggies",
-            "8-10 cloves Garlic (finely chopped)",
-            "1 Onion (chopped)",
-            "4-5 cloves Garlic",
-            "3-4 Red Whole Chilies",
+            "HEADER-Garlic Oil",
+            "5 cloves Garlic",
+            "4 Red Whole Chilies",
+            "2 Tbsp High Heat Oil",
+
+            "HEADER-Sauce",
+            "10 Cloves Garlic (finely chopped)",
+            "1 Onions (chopped)",
             "1 Tbsp Ginger (finely chopped)",
             "1 Green Chilly",
             "2 Tbsp Schezwan Chutney",
-            "2-3 Tbsp Soy Sauce",
-            "Vinegar",
+            "3 Tbsp Soy Sauce",
+            "1 Tbsp Vinegar",
             "0.5 Tsp Sugar",
             "1 Tbsp Cornflour (in 1 cup water)",
-            "1 Tsp Red Chilly Sauce",
-            "1 Tsp Green Chilly Sauce",
-            "0.5 cup Spring Onions (greens)",
-            "0.5 cup Red Bell Pepper (cubed)",
-            "0.5 cup Green Capsicum (cubed)",
-            "0.5 cup Yellow Bell Pepper (cubed)",
-            "0.125 Tsp Pepper Powder",
-            "Spring Onions (bulbs, halved)",
+            "1 Tsp Red Chilli Sauce",
+            "1 Tsp Green Chilli Sauce",
 
-            "HEADER-Frying",
-            "Oil / Butter"
+
+            "HEADER-Stir Fry",
+            "0.5 Cups Scallions (greens)",
+            "Scallions (bulbs, halved)",
+            "0.5 Cups Red Bell Pepper (cubed)",
+            "0.5 Cups Green Capsicum (cubed)",
+            "0.5 Cups Yellow Bell Pepper (cubed)",
+            "0.125 Tsp Pepper Powder",
         ),
         instructions = listOf(
             "HEADER-Marination",
-            "Clean, wash, and chop Protein [250 gms] into thick pieces and marinate with Soy Sauce [2-3 Tbsp], Green Chilly Sauce [1 Tsp], Pepper Powder [0.25 Tsp], and Salt for 1-2 hours.",
+            "Chop Protein [250 gms] into thick pieces and marinate with Soy Sauce [2-3 Tbsp], Green Chilli Sauce [1 Tsp], Pepper Powder [0.25 Tsp], and Salt for 1-2 hours.",
 
             "HEADER-Fry Protein",
             "In a kadhai, heat sufficient Oil for deep frying.",
@@ -508,56 +515,57 @@ val chineseList = listOf(
         cookTime = Duration.parse("20m"),
         servings = "Serves 4",
         ingredients = listOf(
-            "1.5 lbs Boneless Chicken (preferably dark meat)",
+            "1.5 lbs Boneless Chicken Thighs",
             "0.5 Green Pepper",
-            "0.5 Onion",
+            "0.5 Onions",
             "2 Tbsp Garlic-Ginger-Onion Mix (reserved from marinade)",
 
             "HEADER-Chicken Marinade",
-            "0.5 Small Onion",
-            "3-4 Slices Ginger",
-            "2-3 Cloves Garlic",
+            "0.5 White Onions",
+            "4 Slices Ginger",
+            "3 Cloves Garlic",
             "1 Tsp Black Pepper",
-            "0.5 Tbsp Chilli Powder (or Cayenne Pepper)",
+            "0.5 Tbsp Chilli Powder",
             "1.5 Tbsp Soy Sauce",
             "3-4 Tbsp Water",
             "6-7 Tbsp Corn Starch (mix this in with the Chicken after marinating, right before deep frying)",
 
             "HEADER-Sauce",
-            "5-6 Green Chilli (or Green Thai Chillis)",
-            "1.5 Tbsp Dark Soy",
+            "6 Thai Green Chillis",
+            "1.5 Tbsp Kecap Manis",
             "2.5 Tbsp Soy Sauce",
             "1 Tbsp Rice Vinegar",
             "1 Tbsp Honey",
             "2 Tsp Corn Starch (mixed with 4 Tsp of Water)",
-            "1.5 Tsp Chilli Powder (or Cayenne Pepper)",
-            "0.5 Cup Water"
+            "1.5 Tsp Chilli Powder",
+            "0.5 Cups Water"
         ),
         instructions = listOf(
-            "HEADER-Preparation",
-            "With a food processor, Blitz the Ginger [3-4 Slices], Garlic [2-3 Cloves] and half a Small Onion [0.5] until it is a fine paste. Reserve 2 tablespoons of this for Browning the Onions [0.5] and Green Peppers [0.5] later.",
-            "Cut up the Chicken [1.5 lbs] into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, Soy Sauce [1.5 Tbsp], Chilli Powder [0.5 Tbsp], Black Pepper [1 Tsp], and Water [3-4 Tbsp]. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour or overnight.",
+            "HEADER-Prep",
+            "With a food processor, Blitz the Ginger [4 Slices], Garlic [3 Cloves] and Onions [0.5] until it is a fine paste. Reserve 2 tablespoons of this for Browning the Onions [0.5] and Green Peppers [0.5] later.",
+            "Cut up the Chicken [1.5 lbs] into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, Kecap Manis [1.5 Tbsp], Chilli Powder [0.5 Tbsp], Black Pepper [1 Tsp], and Water [3-4 Tbsp]. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour.",
             "Chop the Green Peppers [0.5] and remaining Onion [0.5] into bite-sized pieces and set aside.",
 
-            "HEADER-Making the Sauce",
+            "HEADER-Sauce",
             "Chop up the Chillis [5-6] in the slices (keep the seeds) and add it to a small bowl.",
             "Add in the rest of the ingredients in the sauce ingredient list except the Corn Starch [2 Tsp].",
-            "In a small bowl, mix 2 teaspoons of Corn Starch [2 Tsp] with 4 teaspoons of cold Water [4 Tsp], then add it to the sauce and stir to combine.",
+            "In a small bowl, mix Corn Starch [2 Tsp] with Cold Water [4 Tsp], then add it to the sauce and stir to combine.",
             "Set the sauce aside.",
 
-            "HEADER-Putting it Together",
+            "HEADER-Deep Fry",
             "Add Corn Starch [6-7 Tbsp] to the Chicken and mix until combined and Chicken is coated lightly.",
             "In a wok, frying pan or deep fryer set the oil to 350F (177C).",
-            "When the oil is hot, add the Chicken into the oil to Cook in batches (careful not to over crowd the oil, which can drop the oil temperature).",
-            "Cook the Chicken for about 5-6 minutes and set aside on a plate with paper towel or newspaper when it is done.",
-            "In a wok or frying pan, set the stove to medium to medium high heat and add 2 tablespoons of oil.",
-            "When the oil is hot, add in the Ginger-Garlic-Onion mix [2 Tbsp] that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes. Careful not to burn it.",
+            "When the oil is hot, add the Chicken into the oil to Cook in batches.",
+            "Cook the Chicken for about 5-6 minutes and set aside on a plate with paper towel.",
+
+            "HEADER-Stir Fry",
+            "In a wok, set the stove medium high heat and add 2 tablespoons of oil.",
+            "When the oil is hot, add in the Ginger-Garlic-Onion mix [2 Tbsp] that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes.",
             "Add in the Onions [0.5] and Green Pepper [0.5] chunks and Cook it for about 2 minutes. We want to keep the veggies somewhat crisp still, so do not overcook the Peppers.",
             "Give the sauce a quick stir (the Corn Starch likes to settle at the bottom) and add it to the pan.",
             "Keep stirring the sauce until it thickens and becomes thick.",
             "Once the sauce has thickened, turn off the heat.",
             "Add in Chicken and mix everything together until the Chicken is coated with the sauce.",
-            "Enjoy it with some rice!"
         ),
         tags = mapOf(
             "Chinese-Indian" to TagType.CUISINE,
@@ -568,6 +576,9 @@ val chineseList = listOf(
             "Carnivorous" to TagType.PROTEIN,
         ),
         image = Res.drawable.chilli_chicken,
+        linkedRecipes = listOf(
+            kecapManis
+        ),
         ttt = TTT.TRUE
     ),
 
@@ -634,7 +645,7 @@ val chineseList = listOf(
             "Entree" to TagType.COURSE,
             "Carnivorous" to TagType.PROTEIN
         ),
-        image = Res.drawable._10_strawberries,
+        image = Res.drawable.almond_chicken,
         ttt = TTT.TRIED,
     )
 )

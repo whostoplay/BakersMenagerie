@@ -13,16 +13,20 @@ import kotlin.time.Duration
 val koreanList = listOf(
     Recipe(
         title = "Oi Muchim | Spicy Cucumber Salad",
-        description = "Cucumbers tossed in vinegar and chili spices.",
+        description = "Cucumbers tossed in Vinegar and Chili Spices.",
         ingredients = listOf(
-            "1 Cucumber",
+
+            "HEADER-Brine",
+            "1 Cucumbers",
             "1 Tsp Salt",
+
+            "HEADER-Season",
             "1 Tbsp Gochugaru",
-            "1 Tbsp Scallion, chopped",
+            "1 Tbsp Scallions, chopped",
             "1 Tsp Garlic, minced",
             "1 Tsp Vinegar",
-            "1/2 Tsp Sugar",
-            "1 tsp Sesame Seeds",
+            "0.5 Tsp Sugar",
+            "1 Tsp Sesame Seeds",
             "1 Tsp Sesame Oil",
         ),
         instructions = listOf(
@@ -141,8 +145,8 @@ val koreanList = listOf(
             "HEADER-Fire Sauce",
             "3 Tbsp Gochugaru",
             "2 Jalapenos",
-            ".5 Cup Korean Pear",
-            ".25 White Onion",
+            ".5 Cups Korean Pear",
+            ".25 White Onions",
             "3 Tbsp Garlic, minced",
             "2 Tbsp Soy Sauce",
             "1 Tsp Spicy Yellow Mustard",
@@ -150,7 +154,7 @@ val koreanList = listOf(
             "1 Tbsp Honey",
         ),
         instructions = listOf(
-            "Cut the Protein into Bite-sized pieces",
+            "Cut the Protein into Bite-sized pieces.",
             "In a bowl, mix Soy [2 Tbsp], Sugar [1 Tbsp], Honey [1 Tbsp], Rice Wine [2 Tbsp], and Black Pepper. Toss the Protein in this mixture; marinate for 30m.",
             "Puree all the Fire Sauce ingredients together in a blender. Set Aside.",
             "Heat a wok over medium heat, cooking Protein to just underdone in batches as needed.",
@@ -177,39 +181,38 @@ val koreanList = listOf(
     ),
 
     Recipe(
-        title = "Dakkochi (Korean Chicken Skewers)",
+        title = "Dakkochi | Korean Chicken Skewers",
         description = "Sweet, spicy, and savory Korean Chicken skewers with Green Onions, grilled and basted with a Gochujang sauce.",
         prepTime = Duration.parse("45m"), // 30 mins soak + 15 mins prep
         cookTime = Duration.parse("15m"),
         servings = "Serves 6",
         ingredients = listOf(
-            "900 g Chicken Breast (boneless, skinless, cubed)",
-            "290 g Green Onion (cut into 4-5 cm / 1.5-2 inch lengths)",
+            "900 g Chicken Breast, bite sized",
+            "290 g Green Onion, long slices",
             "2 Tbsp Rice Wine",
-            "Fine Sea Salt (to taste)",
-            "Freshly Ground Black Pepper (to taste)",
+            "Fine Sea Salt",
             "Cooking Oil Spray",
 
             "HEADER-Spicy Gochujang Sauce",
-            "0.25 cup Tomato Sauce / Ketchup",
-            "2 Tbsp Gochujang (Korean chili paste)",
+            "0.25 Cups Sriracha Ketchup",
+            "2 Tbsp Gochujang",
             "2 Tbsp Honey",
             "2 Tbsp Dark Brown Sugar",
             "1 Tbsp Soy Sauce",
             "2 Tsp Sesame Oil",
-            "0.5 Tsp Minced Garlic"
+            "0.5 Tsp Garlic, Minced"
         ),
         instructions = listOf(
             "HEADER-Prepare Skewers",
             "Immerse wooden skewers in water for 30 minutes.",
-            "Place Chicken pieces [900 g] in a bowl. Add Rice Wine [2 Tbsp], Salt, and Pepper. Mix well. Set aside for 5 minutes.",
-            "Remove skewers from water and wipe dry. Thread Chicken and Green Onion [290 g] pieces onto skewers, alternating. Pack tightly. You should have 12 skewers (25cm / 9.8 inch).",
+            "Place Chicken pieces [900 g] in a bowl. Add Rice Wine [2 Tbsp] and Salt. Mix well. Set aside until skewers are ready.",
+            "Remove skewers from water and wipe dry. Thread Chicken and Green Onion [290 g] pieces onto skewers, alternating. Pack tightly.",
 
             "HEADER-Make Gochujang Sauce",
-            "Combine Tomato Sauce [0.25 cup], Gochujang [2 Tbsp], Honey [2 Tbsp], Brown Sugar [2 Tbsp], Soy Sauce [1 Tbsp], Sesame Oil [2 Tsp], and Garlic [0.5 Tsp] in a bowl. Mix well.",
+            "Combine Sriracha Ketchup [0.25 cup], Gochujang [2 Tbsp], Honey [2 Tbsp], Brown Sugar [2 Tbsp], Soy Sauce [1 Tbsp], Sesame Oil [2 Tsp], and Garlic [0.5 Tsp] in a bowl. Mix well.",
 
             "HEADER-Cook Skewers",
-            "Spray Cooking Oil on a grill, skillet, or sheet pan. Place skewers and cook over medium-high heat. After 3 minutes, turn skewers and brush with Gochujang Sauce.",
+            "Prep a grill. Place skewers and cook over medium-high heat. After 3 minutes, turn skewers and brush with Gochujang Sauce.",
             "After 2 minutes, reduce heat to medium, turn skewers, and brush with sauce again. Reduce heat to low.",
             "Continue turning and brushing skewers until Chicken is cooked through and charred to your liking. Serve immediately."
         ),

@@ -26,6 +26,8 @@ actual fun SettingsMenu(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClear: () -> Unit,
+    discreet: Boolean,
+    onDiscreet: () -> Unit,
 ) {
     MainDropDown(
         modifier = Modifier,
@@ -44,6 +46,8 @@ actual fun SettingsMenu(
         onTheme = onTheme,
         onAnim = onAnim,
         onRandom = onRandom,
-        onBack = {}
+        onBack = {},
+        onDiscreet = onDiscreet,
+        discreet = discreet,
     ) { }
 }

@@ -17,10 +17,10 @@ val frenchList = listOf(
         ingredients = listOf(
             "4 Chicken Breasts",
             ".25 Tsp Salt",
-            ".125 Tsp Pepper",
+            "0.125 Tsp Pepper",
             "6 Slices Swiss Cheese",
             "4 Slices Cooked Ham",
-            ".5 Cup Bread Crumbs",
+            "0.5 Cups Bread Crumbs",
         ),
         instructions = listOf(
             "Preheat oven to 350F.",

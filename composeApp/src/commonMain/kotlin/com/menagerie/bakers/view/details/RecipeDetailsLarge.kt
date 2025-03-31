@@ -50,7 +50,8 @@ fun RecipeDetailsLarge(
     multipleRecipes: Boolean,
     animate: Boolean,
     navController: NavHostController,
-    navTo: String
+    navTo: String,
+    discreet: Boolean
 ) {
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
@@ -70,7 +71,7 @@ fun RecipeDetailsLarge(
         modifier = Modifier.fillMaxSize()
             .background(if (recipe.bgColor == MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background)
     ) {
-        var reduce by remember { mutableStateOf(false) }
+        var reduce by remember { mutableStateOf(true) }
         var slider by remember { mutableFloatStateOf(1f) }
 
         Row {
@@ -160,7 +161,7 @@ fun RecipeDetailsLarge(
                                     modifier = Modifier.nestedScroll(nestedScrollConnection),
                                     state = stepsState
                                 ) {
-                                    steps(recipe, slider, animate)
+                                    steps(recipe, slider, animate, discreet)
                                 }
                             }
                         }

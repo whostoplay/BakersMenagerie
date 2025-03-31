@@ -7,4 +7,5 @@ object SettingsKeys {
     const val AON_KEY = "aon"
     const val DESC_KEY = "desc"
     const val ANIM_KEY = "animate"
+    const val DISCREET_KEY = "discreet"
 }

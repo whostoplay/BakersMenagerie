@@ -50,6 +50,7 @@ fun RecipeDetailsSmall(
     recipe: Recipe,
     navController: NavHostController,
     animate: Boolean,
+    discreet: Boolean,
     navTo: String,
 ) {
     val imageRotation = remember { mutableStateOf(0) }
@@ -191,7 +192,7 @@ fun RecipeDetailsSmall(
                     stepsHeader(recipe, animate)
                 }
 
-                steps(recipe, slider, animate)
+                steps(recipe, slider, animate, discreet)
             }
         }
     }

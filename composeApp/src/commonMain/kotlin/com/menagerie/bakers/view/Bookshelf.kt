@@ -42,7 +42,7 @@ fun BookShelf(
 
         Column(
             modifier = Modifier
-                .padding(top = 10.dp)
+                .padding(top = 10.dp, start = 20.dp, end = 20.dp)
                 .align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,

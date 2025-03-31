@@ -34,6 +34,7 @@ fun MainDropDown(
     sortBy: SortBy,
     helpUs: Boolean,
     animate: Boolean,
+    discreet: Boolean,
     ttt: TTT,
     onHelp: (Boolean) -> Unit,
     onTTTToggle: () -> Unit,
@@ -42,6 +43,7 @@ fun MainDropDown(
     onDesc: () -> Unit,
     onTheme: () -> Unit,
     onAnim: () -> Unit,
+    onDiscreet: () -> Unit,
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
@@ -83,7 +85,9 @@ fun MainDropDown(
                     onHelp = onHelp,
                     helpUs = helpUs,
                     ttt = ttt,
-                    onTTTToggle = onTTTToggle
+                    onTTTToggle = onTTTToggle,
+                    discreet = discreet,
+                    onDiscreet = onDiscreet,
                 )
 
             HorizontalDivider()
@@ -122,13 +126,24 @@ fun innerDropDown(
     ttt: TTT,
     onTTTToggle: () -> Unit,
     expandedDebug: Boolean,
-
+    onDiscreet: () -> Unit,
+    discreet: Boolean,
 ) {
     Column {
         DropdownMenu(
             expanded = expandedDebug,
             onDismissRequest = onDismiss
         ) {
+
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        text = "Show Extra Discreet Recipe Steps?: ".plus(discreet.toString())
+                    )
+                },
+                onClick = onDiscreet
+            )
+
             DropdownMenuItem(
                 text = {
                     Text(
@@ -160,7 +175,9 @@ fun nonWebDropdown(
     onHelp: (Boolean) -> Unit,
     helpUs: Boolean,
     ttt: TTT,
-    onTTTToggle: () -> Unit
+    onTTTToggle: () -> Unit,
+    discreet: Boolean,
+    onDiscreet: () -> Unit,
 ) {
 
     var expandedFilter by remember { mutableStateOf(false) }
@@ -206,7 +223,9 @@ fun nonWebDropdown(
             helpUs = helpUs,
             ttt = ttt,
             onTTTToggle = onTTTToggle,
-            expandedDebug = expandedDebug
+            expandedDebug = expandedDebug,
+            discreet = discreet,
+            onDiscreet = onDiscreet,
         )
 }
 

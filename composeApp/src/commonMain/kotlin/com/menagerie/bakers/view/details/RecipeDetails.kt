@@ -14,6 +14,7 @@ fun RecipeDetails(
     recipe: Recipe,
     multipleRecipes: Boolean,
     animate: Boolean,
+    discreet: Boolean,
     goForward: () -> Unit,
     navController: NavHostController,
     navTo: String,
@@ -25,12 +26,14 @@ fun RecipeDetails(
             goForward = goForward,
             navController = navController,
             animate = animate,
+            discreet = discreet,
             navTo = navTo
         )
     else
         RecipeDetailsSmall(
             recipe = recipe,
             animate = animate,
+            discreet = discreet,
             navController = navController,
             navTo = navTo,
         )

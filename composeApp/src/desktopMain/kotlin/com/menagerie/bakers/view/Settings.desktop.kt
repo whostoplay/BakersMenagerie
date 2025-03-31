@@ -19,6 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.SortBy
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.view.util.PartiallyClickableText
@@ -42,6 +44,8 @@ actual fun SettingsMenu(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClear: () -> Unit,
+    discreet: Boolean,
+    onDiscreet: () -> Unit,
 ) {
     Box(
         modifier = Modifier.fillMaxSize()
@@ -110,6 +114,8 @@ actual fun SettingsMenu(
                             style = MaterialTheme.typography.headlineSmall
                         )
 
+                        PartiallyClickableText("Use extra discreet steps for recipes?",  if (discreet) "Yes" else "No", onDiscreet)
+
                         PartiallyClickableText("Show", ttt.name, onTTTToggle, "recipes or better")
 
                         Row {
@@ -141,7 +147,7 @@ actual fun SettingsMenu(
                     }
                 }
             }
-            Column(modifier = Modifier.weight(4f)){ } //empty weight pusher
+            Column(modifier = Modifier.weight(if(DisplayManager.orientation == Orientation.Landscape) 4f else 2f)){ } //empty weight pusher
         }
     }
 }

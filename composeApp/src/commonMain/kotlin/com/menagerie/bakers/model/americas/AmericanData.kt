@@ -19,19 +19,19 @@ val americanList = listOf(
         description = "Southern Fried Chicken served on a Buttermilk Waffle, drenched in a hot Honey Butter.",
         ingredients = listOf(
             "8 Chicken Breasts",
-            "4 Waffles",
+            "8 Waffles",
 
             "HEADER-Buttermilk Brine",
             "2 Cups (480 mL) Buttermilk",
             "1 Tbsp Kosher Salt",
-            ".5 Tbsp Garlic Powder",
-            ".5 Tbsp Onion Powder",
+            "0.5 Tbsp Garlic Powder",
+            "0.5 Tbsp Onion Powder",
             "1 Tbsp Hot Sauce or Chili Powder",
             "1 Tsp Smoked Paprika",
 
             "HEADER-Flour Crust",
             "3 Cups (384 g) Flour",
-            ".33 Cup (43 g) Cornstarch",
+            "0.33 Cup (43 g) Cornstarch",
             "2 Tsp Baking Powder",
             "2 Tsp Garlic Powder",
             "2 Tsp Onion Powder",
@@ -39,25 +39,30 @@ val americanList = listOf(
             "2 Tsp freshly cracked Black Pepper",
 
             "HEADER-Spicy Honey Butter",
-            ".25 Cup (85 g)Honey",
-            ".5 Tsp Chili Powder",
+            "0.25 Cups (85 g) Honey",
+            "0.5 Tsp Chili Powder",
             "4 Tbsp (57 g) Unsalted Butter",
-            ".5 Tsp Kosher Salt",
+            "0.5 Tsp Kosher Salt",
         ),
         instructions = listOf(
-            "Whisk the Buttermilk [2 Cups], Kosher Salt [1 Tbsp], Garlic Powder [.5 Tbsp], Onion Powder [.5 Tbsp], Hot Sauce [1 Tbsp], and Smoked Paprika" +
+
+            "HEADER-Brine",
+            "Whisk the Buttermilk [2 Cups], Kosher Salt [1 Tbsp], Garlic Powder [0.5 Tbsp], Onion Powder [0.5 Tbsp], Hot Sauce [1 Tbsp], and Smoked Paprika" +
                     " [1 Tsp] together in a large mixing bowl.",
-            "Add the Chicken Breast [8] to the bowl, making sure every piece is covered in the Brine. Cover the bowl and let the Chicken marinate in the " +
-                    "Buttermilk Brine from 1 hour to overnight in the fridge.",
+            "Add the Chicken Breast [8] to the bowl, making sure every piece is covered in the Brine.",
+            "Cover the bowl and let the Chicken marinate in the Buttermilk Brine from 1 hour to overnight in the fridge.",
+
+            "HEADER-Coat & Fry",
             "In a dutch oven pot, heat up about half the pot's worth of Vegetable Oil. Allow the Oil to reach 350 degrees F.",
-            "While the Oil is heating up, in a mixing bowl whisk together Flour [3 Cups], Cornstarch [.333 Cup], Baking Powder [2 Tsp], and Seasonings. Take " +
-                    "each Chicken piece from the Brine and dredge into the seasoned Flour. Thoroughly coat the Chicken all over, then let rest on a plate for " +
+            "In a mixing bowl whisk together Flour [3 Cups], Cornstarch [0.33 Cups], Baking Powder [2 Tsp], and Seasonings.",
+            "Take each Chicken piece from the Brine and dredge into the seasoned Flour. Thoroughly coat the Chicken all over, then let rest on a plate for " +
                     "five minutes before frying.",
             "Fry the Chicken in the hot Oil (no more than about 4 per batch) until golden brown, crispy, and cooked through completely, about 8-9 minutes.",
             "Carefully take the Chicken out of the oil and place them on a baking sheet fitted with a wire rack and let cool slightly before serving. Repeat " +
                     "until all the Chicken is fried.",
-            "In a small saucepan, melt butter over medium heat with honey, chili powder, and kosher salt. Whisk well until the mixture is incorporated and " +
-                    "homogenized.",
+
+            "HEADER-Finish & Serve",
+            "In a small saucepan, melt Butter [4 Tbsp] over medium heat with Honey [0.25 Cups], Chili Powder [0.5 Tsp], and Salt [ 0.5 Tsp]. Whisk well.",
             "Lower the temperature to 'warm/low' heat and keep for serving. [Make sure to keep warm, as sauce will solidify very quickly]",
             "Make the Belgian Waffles and serve the Chicken on top of the waffles, then drizzle generously with Spicy Honey Butter Sauce.",
             ),
@@ -73,7 +78,7 @@ val americanList = listOf(
         image = Res.drawable.Chicken_And_Waffles,
         cookTime = Duration.parse("20m"),
         prepTime = Duration.parse("8h"),
-        servings = "Serves 4",
+        servings = "Serves 6",
         ttt = TTT.TESTED,
     ),
 
@@ -124,7 +129,7 @@ val americanList = listOf(
         description = "Garlicky, Oily, Rich Umami Noodles",
         ingredients = listOf(
             "Sea Salt",
-            "12 Ounces Wheat Pasta",
+            "12 oz Wheat Pasta",
             "2 Tbsp Burnt Miso",
             "15 Cloves Garlic Confit",
             "2 Tbsp Garlic Oil",
@@ -133,11 +138,11 @@ val americanList = listOf(
             "Parmesan Cheese",
         ),
         instructions = listOf(
-            "Cook Pasta [12 Ounces] to al dente",
+            "Cook Pasta [12 oz] to al dente",
             "Run Burnt Miso [2 Tbsp], Garlic [15 Cloves], and Garlic Oil [1 Tbsp] in blender until smooth.",
             "Add Butter [1 Tbsp] and [.25 Cups] of Pasta Water, blend again.",
             "Heat Garlic Oil [1 Tbsp] in a skillet. Add the Garlic-Miso Sauce from above. Use tongs to transfer Pasta directly to the skillet.",
-            "Season with Fleur de Sel and cover with Parmesan Cheese",
+            "Season with Fleur de Sel and cover with Parmesan Cheese.",
         ),
         tags = mapOf(
             "American" to TagType.CUISINE,
@@ -169,16 +174,16 @@ val americanList = listOf(
             "1 Tbsp Olive Oil",
             "2 lbs Chicken Breast",
             "5 Tbsp Butter",
-            "1 Yellow Onion, diced",
-            "1 Cup Carrot, diced",
-            "2 Sticks Celery, diced",
+            "1 Cups Yellow Onion, Diced",
+            "1 Cups Carrot, Diced",
+            "1 Cups Celery, Diced",
             "3 Cloves Garlic",
             "1 Tsp Worcestershire Sauce",
             "1 Tsp Hot Sauce",
-            ".33 Cup Flour",
+            ".33 Cups Flour",
             "4.5 Cups Chicken Broth",
             "1.5 Cups Half and Half",
-            ".75 Cup Peas",
+            ".75 Cups Peas",
 
             "HEADER-Seasonings",
             "1 Tsp Onion Powder",
@@ -195,18 +200,18 @@ val americanList = listOf(
             "1 Tsp Salt",
             ".5 Tsp Garlic Powder",
             "2 Tsp Sugar",
-            ".75 Cup Cold Sour Cream",
-            ".25 Cup Cold Milk",
+            ".75 Cups Sour Cream, Cold",
+            ".25 Cups Cold Milk",
             "4 Tbsp Butter, Melted",
 
         ),
         instructions = listOf(
             "HEADER-Prep",
-            "Cook the Chicken however you prefer. Season to taste and shred.",
+            "Boil the Chicken. Season to taste and shred.",
             "Combine All from Seasonings and Set Aside",
 
             "HEADER-Soup",
-            "Melt the Butter [5 Tbsp] in a large pot. Add the Onions, Carrots, and Celery and cook for about 5 minutes.",
+            "Melt the Butter [5 Tbsp] in a large pot. Add the Onions [1 Cups], Carrots [1 Cups], and Celery [1 Cups] and cook for about 5 minutes.",
             "Add the Garlic [3 Cloves], Worcestershire Sauce [1 Tsp], Hot Sauce [1 Tsp], and the Seasonings, and cook for another minute.",
             "Add the Flour [.33 Cups] and toss to coat. Cook for another 2 minutes.",
             "Add the Chicken Broth [4.5 Cups] and stir thoroughly. Add the Half and Half [1.5 Cups].",
@@ -215,7 +220,7 @@ val americanList = listOf(
             "HEADER-Dumplings",
             "Combine Cake Flour [2 Cups], Baking Powder [2 Tsp], Salt [1 Tsp], Garlic Powder[.5 Tsp], and Sugar[2 Tsp] in a bowl.",
             "Add Milk [.25 Cups], Sour Cream [.75 Cups], and Melted Butter [4 Tbsp] to the bowl and fold into a light dough.",
-            "(At this point, you should add the Chicken into the Soup.)",
+            "At this point, you should add the Chicken into the Soup.",
             "Using a Scoop, take a ball of Dumpling Dough and drop it into the Soup. Ladle a bit of liquid over each.",
             "Cover and Simmer for 15 minutes, or until everything is cooked through.",
         ),
@@ -281,17 +286,17 @@ val americanList = listOf(
         ingredients = listOf(
 
             "HEADER-Dough",
-            "1.5 (360 ml) Cups Warm Water",
+            "1.5 Cups (360 ml) Warm Water",
             "2.75 Tsp Active Yeast (1 Packet)",
-            "4 Cups (520g) Bread Flour",
+            "4 Cups (520 g) Bread Flour",
             "1 Tbsp Brown Sugar",
             "2 Tsp Salt",
             "Olive Oil to Coat",
-            "1 Egg White, to wash",
+            "1 Egg Whites, to wash",
 
             "HEADER-Water Bath",
             "2 Quarts Water",
-            ".25 Cup (85g) Honey",
+            "0.25 Cups (85g) Honey",
 
             "HEADER-Topping",
             "Everything Seasoning",
@@ -367,21 +372,21 @@ val americanList = listOf(
         ingredients = listOf(
             "HEADER-Chicken",
             "4 Chicken Breasts (8 Chicken Cutlets)",
-            "1 large Egg",
+            "1 large Eggs",
             "1 Tbsp Milk",
             "0.25 Tsp Salt",
             "0.25 Tsp Pepper",
-            "0.5 cup All-Purpose Flour",
+            "0.5 Cups All-Purpose Flour",
             "1 Tbsp Unsalted Butter",
             "1 Tbsp Olive Oil",
 
             "HEADER-Sauce",
             "4 Tbsp Unsalted Butter, divided",
-            "0.25 cup Minced Sweet Onion",
+            "0.25 Cups Minced Sweet Onion",
             "2 Tbsp All-Purpose Flour",
-            "0.5 cup Dry White Wine",
-            "0.25 cup Fresh Squeezed Lemon Juice (about 2 juicy lemons)",
-            "2 cups Low-Sodium Chicken Broth (or Chicken Stock)",
+            "0.5 Cups Dry White Wine",
+            "0.25 Cups Lemon Juice, fresh Squeezed",
+            "2 Cups Chicken Broth",
             "Salt and Pepper to taste",
             "Minced Fresh Parsley Leaves, for garnish",
             "Sliced Lemon, for garnish"
@@ -389,15 +394,15 @@ val americanList = listOf(
         instructions = listOf(
             "HEADER-Chicken",
             "In a shallow bowl, whisk together the Egg [1] and Milk [1 Tbsp]. Set aside.",
-            "Combine the Salt [0.25 Tsp], Pepper [0.25 Tsp], and Flour [0.5 cup] in a separate shallow bowl and place next to the egg wash. Line a baking sheet with paper towels and set aside.",
-            "In a large skillet, heat 2 Tbsp Butter and 2 Tbsp Olive Oil over medium heat until the butter is melted and the foaming stops.",
-            "Using tongs, dredge the Chicken Cutlets in the Flour mixture, shaking off the excess. Dip the Chicken in the Egg mixture, allowing the extra egg to drip back into the bowl. Transfer to the Flour once again, turning to coat. Shake off the extra Flour and place in the hot skillet.",
+            "Combine the Salt [0.25 Tsp], Pepper [0.25 Tsp], and Flour [0.5 Cups] in a separate shallow bowl and place next to the egg wash. Line a baking sheet with paper towels and set aside.",
+            "In a large skillet, heat 2 Tbsp Butter and 2 Tbsp Olive Oil over medium heat until the Butter is melted and the foaming stops.",
+            "Using tongs, dredge the Chicken Cutlets in the Flour mixture, shaking off the excess. Dip the Chicken in the Egg mixture, allowing the extra Egg to drip back into the bowl. Transfer to the Flour once again, turning to coat. Shake off the extra Flour and place in the hot skillet.",
             "Cook 2 or 3 Cutlets at a time, turning once, until the Chicken is well browned, about 3 minutes on each side. Transfer to the prepared paper-towel lined baking sheet. Repeat, adding more Butter and Olive Oil if needed until all Chicken is cooked. Set Chicken aside. Discard the grease and wipe out the skillet with clean paper towels.",
 
             "HEADER-Sauce",
-            "Add 3 Tbsp Butter to the now empty skillet over medium heat. Add the Minced Onion [0.25 cup] and cook, stirring occasionally, until soft.",
-            "Add 2 Tbsp Flour and stir for 2 minutes. Add the Wine [0.5 cup], Lemon Juice [0.25 cup], and Chicken Broth [2 cups]. Increase the temperature to medium-high and bring to a boil, stirring constantly.",
-            "Reduce the heat to medium and cook the Sauce, stirring frequently, until it is reduced to about 1.5 cups and slightly thickened, about 10 minutes.",
+            "Add Butter [3 Tbsp] to the now empty skillet over medium heat. Add the Minced Onion [0.25 Cups] and cook, stirring occasionally, until soft.",
+            "Add Flour [2 Tbsp] and stir for 2 minutes. Add the Wine [0.5 Cups], Lemon Juice [0.25 Cups], and Chicken Broth [2 Cups]. Increase the temperature to medium-high and bring to a boil, stirring constantly.",
+            "Reduce the heat to medium and cook the Sauce, stirring frequently, until it is reduced to about [1.5 Cups] and slightly thickened, about 10 minutes.",
             "Pour the Sauce through a fine mesh sieve to remove the onions if desired. Return the Sauce to the pan and reduce the heat to low. Add the last 1 Tbsp of Butter to the Sauce. Stir gently until melted. Check the seasoning and add Salt and Pepper as needed. The Lemon flavor will be intense.",
             "Reserve Half the Sauce for Pasta.",
             "Add the Chicken Cutlets to the Sauce and heat gently for 4 to 5 minutes, turning once, or until heated through. Top the Chicken with sautéed Lemon slices and garnish with minced Parsley and plenty of fresh ground Black Pepper.",
