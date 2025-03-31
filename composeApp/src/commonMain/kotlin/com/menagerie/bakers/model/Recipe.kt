@@ -17,6 +17,15 @@ enum class TagType {
     PROTEIN,
 }
 
+enum class Protein {
+    CHICKEN,
+    PORK,
+    BEEF,
+    FISH,
+    TOFU,
+    PANEER,
+}
+
 //For internal use and display purposes only (see get Recipe)
 enum class TTT {
     TRIED,  //We've picked up a new recipe!
@@ -37,8 +46,9 @@ data class Recipe(
     val linkedRecipes : List<Recipe> = listOf(),
     var bgColor: Color = Color.White,
     var favourite: MutableState<Boolean> = mutableStateOf(false),
-    var iMadeThis: Boolean = false,
     var ttt: TTT = TTT.TRIED,
+    val proteins: List<Protein> = listOf()
+
 ) {
 
     fun getFavouriteState(): Boolean {
