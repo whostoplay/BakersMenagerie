@@ -1,6 +1,7 @@
 package com.menagerie.bakers.util
 
 import androidx.compose.ui.graphics.vector.PathNode
+import kotlin.math.floor
 
 /**
  * Helper object; pair Data with Unit
@@ -180,11 +181,56 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
         }
     }
     override fun toString(): String {
-        if (this.unit == null) return this.amount.toString()
+        val printAmount: String
+        if (this.amount  % 1.0 == 0.0) {
+            //If the number is a whole number, just print the whole number
+            printAmount = floor(this.amount).toInt().toString()
+        } else if (METRIC_UNITS.contains(this.unit)) {
+            //Allow decimals for metric values
+            //TODO: Format decimals reasonably, so that fully extended decimals are not shown.
+            // Consider regex for this purpose, if necessary
+            printAmount = this.amount.toString()
+        } else if ((this.amount * 2) % 1.0 == 0.0) {
+            //If multiplying by 2 is a whole number
+            //Since the previous clause parses whole numbers already, this will only resolve on
+            //values that contain a 1/2
+            if (this.amount > 1)
+                printAmount = floor(this.amount).toString().plus(SpecialCharacters.ONE_HALF.toString())
+            else
+                printAmount = SpecialCharacters.ONE_HALF.toString()
+        } else if ((this.amount * 3) % 1.0 == 0.0) {
+            //If multiplying by 3 is a whole number
+            //Since the previous clause parses whole numbers already, this will only resolve on
+            //values that contain a 1/3
+            // Compare against 1/2
+            if (floor(this.amount) > 1) {
+                if (floor(this.amount) + 0.5  == this.amount)
+                    printAmount = floor(this.amount).toString().plus(SpecialCharacters.TWO_THIRD)
+                else
+                    printAmount = floor(this.amount).toString().plus(SpecialCharacters.ONE_THIRD)
+            } else {
+                if (floor(this.amount * 3).toInt() == 1)
+                    printAmount = SpecialCharacters.ONE_THIRD.toString()
+                else
+                    printAmount = SpecialCharacters.TWO_THIRD.toString()
+            }
+        } else if ((this.amount * 4) % 1.0 == 0.0) {
+            //If multiplying by 4 is a whole number
+            //Since 1/2 has already been removed, this will resolve on values that contain 1/4 or 3/4
+            // Compare against 1/2
+            if(floor(this.amount) + 0.5 > this.amount)
+                printAmount = SpecialCharacters.ONE_QUARTER.toString()
+            else
+                printAmount = SpecialCharacters.THREE_QUARTER.toString()
+        } else {
+            printAmount = this.amount.toString()
+        }
+        if (this.unit == null) return printAmount
 
-        return this.amount.toString().
-        plus(" ").
-        plus(this.unit?.abbreviation)
+
+        return printAmount.
+                plus(" ").
+                plus(this.unit?.abbreviation)
     }
 
     fun debugPrint(): String{
