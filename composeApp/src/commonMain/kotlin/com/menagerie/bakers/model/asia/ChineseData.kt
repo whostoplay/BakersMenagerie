@@ -224,7 +224,7 @@ val chineseList = listOf(
             "2.5 Tbsp (31g) Shaoxing Wine",
 
             "HEADER-Marinade",
-            "2 lbs Protein of Choice, bite sized (Originally Chicken)",
+            "2 lbs Protein of Choice, bite sized",
             "1 Tsp (4g) Corn Starch",
             "Pinch of White Pepper",
             "2 Tbsp (36g) Soy Sauce",
@@ -442,7 +442,7 @@ val chineseList = listOf(
         ingredients = listOf(
 
             "HEADER-Protein & Marination",
-            "250 gms Protein of Choice (originally boneless chicken)",
+            "250 gms Protein of Choice",
             "2-3 Tbsp Soy Sauce (for marination)",
             "1 Tsp Green Chilli Sauce (for marination)",
             "0.25 Tsp Pepper Powder (for marination)",

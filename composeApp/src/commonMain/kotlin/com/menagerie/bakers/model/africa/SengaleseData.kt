@@ -27,7 +27,7 @@ val sengaleseList = listOf(
             ".25 Cups Parsley",
             "3 Tbsp Lemon Juice",
             "1 Tbsp Dijon Mustard",
-            "1.5 lbs Protein of Choice (Originally Chicken)",
+            "1.5 lbs Protein of Choice",
 
             "HEADER-Curry",
             "2 Onions, Thin Sliced",

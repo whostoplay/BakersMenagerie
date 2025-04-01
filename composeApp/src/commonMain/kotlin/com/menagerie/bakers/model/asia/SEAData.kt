@@ -22,7 +22,7 @@ val seaList = listOf(
         ingredients = listOf(
 
             "HEADER-Marinade",
-            "1.5 kg Protein of Choice (Originally Chicken)",
+            "1.5 kg Protein of Choice",
             "2 Cloves Garlic",
             "8 Shallots",
             "1 cm piece Turmeric Root",
@@ -85,7 +85,7 @@ val seaList = listOf(
         proteins = listOf(Protein.CHICKEN),
         description = "Indonesian Sweet Soy Chicken",
         ingredients = listOf(
-            "800g Protein of Choice (Originally Chicken)",
+            "800g Protein of Choice",
             "3 Tbsp Tamarind juice",
             "1 Tsp Salt (for marinade)",
             "2 medium Onions, Sliced",

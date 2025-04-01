@@ -136,7 +136,7 @@ val koreanList = listOf(
         ingredients = listOf(
 
             "HEADER-Barbecue",
-            "1 lb Protein of Choice (Originally Chicken)",
+            "1 lb Protein of Choice",
             "2 Tbsp Soy",
             "1 Tbsp Sugar",
             "1 Tbsp Honey",

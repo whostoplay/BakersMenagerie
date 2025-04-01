@@ -18,7 +18,7 @@ val peruvianList = listOf(
         servings = "Serves 5",
         ingredients = listOf(
 
-            "1.5 lbs Protein of Choice (Originally Chicken)",
+            "1.5 lbs Protein of Choice",
             "4 Yellow Potatoes",
 
             "HEADER-Thickener",

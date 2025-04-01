@@ -71,7 +71,7 @@ val japaneseList = listOf(
             "2 Tbsp Dry Sake",
             "3 Tbsp Soy Sauce",
             "2 Tsp Sugar",
-            "1 lbs Protein of Choice (Originally Chicken)",
+            "1 lbs Protein of Choice",
 
             "HEADER-Coating",
             "1 Cups Potato Starch",
