@@ -134,13 +134,19 @@ fun TipTrickOrHelper(string: String)
         type = TipType.Trick
     }
 
+    val size = when (DisplayManager.size.value) {
+        Size.Small -> 20.dp
+        Size.Medium -> 25.dp
+        Size.Large -> 30.dp
+    }
+
     Row (modifier = Modifier.padding(12.dp)) {
         Icon(painter = painterResource(when (type) {
             TipType.Reminder -> Res.drawable.tune
             TipType.Tip -> Res.drawable.history_android
             TipType.Helper -> Res.drawable.chef
             TipType.Trick -> Res.drawable.chef
-        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp).size(48.dp))
+        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp).size(size))
         Text(text = text, modifier = Modifier.align(Alignment.CenterVertically))
     }
 }

@@ -124,8 +124,9 @@ fun RecipeDetailsSmall(
                             ) {
                                 Row {
 
-                                    if(DisplayManager.orientation.value == Orientation.Landscape) {
+
                                         IconButton(
+                                            modifier = Modifier.padding(4.dp),
                                             onClick = {
                                                 navController.navigate(navTo) {
                                                     popUpTo(navTo) { inclusive = true }
@@ -134,7 +135,7 @@ fun RecipeDetailsSmall(
                                         ) {
                                             Icon(imageVector = Icons.Default.Home, "Home")
                                         }
-
+                                    if(DisplayManager.orientation.value == Orientation.Landscape) {
                                         BackForwardButton(goBack, text = "")
                                     }
 
