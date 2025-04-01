@@ -1,5 +1,7 @@
 package com.menagerie.bakers.util
 
+import androidx.compose.ui.graphics.vector.PathNode
+
 /**
  * Helper object; pair Data with Unit
  *
@@ -10,12 +12,187 @@ package com.menagerie.bakers.util
  * @since To Be Merged
  */
 data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
-
     override fun equals(other: Any?): Boolean {
-        return super.equals(other)
+        if (other !is DataWithUnit) { return false }
+        val castOther = other as DataWithUnit
+        if (castOther.unit === this.unit) { return this.amount.equals(castOther.amount) }
+
+        //Null unit check
+        if (castOther.unit == null || this.unit == null) {
+            return false
+        }
+
+        //Units are not equal and not null, must cast to same unit if possible
+        if(IMPERIAL_UNITS.contains(castOther.unit) && IMPERIAL_UNITS.contains(this.unit)) {
+           //Common imperial units. Resolve further
+            when (this.unit) {
+                Unit.TEASPOON -> {
+                    return when (castOther.unit){
+                        Unit.TABLESPOON ->
+                            this.amount == (castOther.amount * ConversionFactors.TBSP_TO_TSP)
+                        Unit.CUP ->
+                            this.amount == (castOther.amount * ConversionFactors.CUP_TO_TSP)
+                        Unit.FLUID_OUNCE ->
+                            (this.amount / ConversionFactors.TBSP_TO_TSP) == (castOther.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)
+                        Unit.PINT ->
+                            (this.amount / ConversionFactors.CUP_TO_TSP) == (castOther.amount * ConversionFactors.PINT_TO_CUP)
+                        Unit.QUART ->
+                            (this.amount / ConversionFactors.CUP_TO_TSP) == (castOther.amount * ConversionFactors.QUART_TO_CUP)
+                        Unit.GALLON ->
+                            (this.amount / ConversionFactors.CUP_TO_TSP) == (castOther.amount * ConversionFactors.GALLON_TO_CUP)
+                        else -> false
+                    }
+                }
+                Unit.TABLESPOON -> {
+                    return when (castOther.unit){
+                        Unit.TEASPOON ->
+                            this.amount == (castOther.amount / ConversionFactors.TBSP_TO_TSP)
+                        Unit.CUP ->
+                            this.amount == (castOther.amount * ConversionFactors.CUP_TO_TBSP)
+                        Unit.FLUID_OUNCE ->
+                            this.amount == (castOther.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)
+                        Unit.PINT ->
+                            (this.amount / ConversionFactors.CUP_TO_TBSP) == (castOther.amount * ConversionFactors.PINT_TO_CUP)
+                        Unit.QUART ->
+                            (this.amount / ConversionFactors.CUP_TO_TBSP) == (castOther.amount * ConversionFactors.QUART_TO_CUP)
+                        Unit.GALLON ->
+                            (this.amount / ConversionFactors.CUP_TO_TBSP) == (castOther.amount * ConversionFactors.GALLON_TO_CUP)
+                        else -> false
+                    }
+                }
+                Unit.CUP -> {
+                    return when (castOther.unit){
+                        Unit.TEASPOON ->
+                            this.amount == (castOther.amount / ConversionFactors.CUP_TO_TSP)
+                        Unit.TABLESPOON ->
+                            this.amount == (castOther.amount / ConversionFactors.CUP_TO_TBSP)
+                        Unit.FLUID_OUNCE ->
+                            (this.amount * ConversionFactors.CUP_TO_TBSP) == (castOther.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)
+                        Unit.PINT ->
+                            this.amount == (castOther.amount * ConversionFactors.PINT_TO_CUP)
+                        Unit.QUART ->
+                            this.amount == (castOther.amount * ConversionFactors.QUART_TO_CUP)
+                        Unit.GALLON ->
+                            this.amount == (castOther.amount * ConversionFactors.GALLON_TO_CUP)
+                        else -> false
+                    }
+                }
+                Unit.FLUID_OUNCE -> {
+                    return when (castOther.unit){
+                        Unit.TEASPOON ->
+                            (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP) == (castOther.amount * ConversionFactors.TBSP_TO_TSP)
+                        Unit.TABLESPOON ->
+                            (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP) == castOther.amount
+                        Unit.CUP ->
+                            (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP) == (castOther.amount * ConversionFactors.CUP_TO_TBSP)
+                        Unit.PINT ->
+                            (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)== (castOther.amount * ConversionFactors.PINT_TO_CUP * ConversionFactors.CUP_TO_TBSP)
+                        Unit.QUART ->
+                            (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)== (castOther.amount * ConversionFactors.QUART_TO_CUP * ConversionFactors.CUP_TO_TBSP)
+                        Unit.GALLON ->
+                            (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)== (castOther.amount * ConversionFactors.GALLON_TO_CUP * ConversionFactors.CUP_TO_TBSP)
+                        else -> false
+                    }
+                }
+                Unit.PINT -> {
+                    return when (castOther.unit){
+                        Unit.TEASPOON ->
+                            (this.amount * ConversionFactors.PINT_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TSP)
+                        Unit.TABLESPOON ->
+                            (this.amount * ConversionFactors.PINT_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TBSP)
+                        Unit.FLUID_OUNCE ->
+                            (this.amount * ConversionFactors.PINT_TO_CUP * ConversionFactors.CUP_TO_TBSP) == (castOther.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP)
+                        Unit.CUP ->
+                            (this.amount * ConversionFactors.PINT_TO_CUP)== castOther.amount
+                        Unit.QUART ->
+                            (this.amount * ConversionFactors.PINT_TO_CUP)== (castOther.amount * ConversionFactors.QUART_TO_CUP)
+                        Unit.GALLON ->
+                            (this.amount * ConversionFactors.PINT_TO_CUP)== (castOther.amount * ConversionFactors.GALLON_TO_CUP)
+                        else -> false
+                    }
+                }
+                Unit.QUART -> {
+                    return when (castOther.unit){
+                        Unit.TEASPOON ->
+                            (this.amount * ConversionFactors.QUART_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TSP)
+                        Unit.TABLESPOON ->
+                            (this.amount * ConversionFactors.QUART_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TBSP)
+                        Unit.FLUID_OUNCE ->
+                            (this.amount * ConversionFactors.QUART_TO_CUP) == (castOther.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP / ConversionFactors.CUP_TO_TBSP)
+                        Unit.CUP ->
+                            (this.amount * ConversionFactors.QUART_TO_CUP)== castOther.amount
+                        Unit.PINT ->
+                            (this.amount * ConversionFactors.QUART_TO_CUP)== (castOther.amount * ConversionFactors.PINT_TO_CUP)
+                        Unit.GALLON ->
+                            (this.amount * ConversionFactors.QUART_TO_CUP)== (castOther.amount * ConversionFactors.GALLON_TO_CUP)
+                        else -> false
+                    }
+                }
+                Unit.GALLON -> {
+                    return when (castOther.unit){
+                        Unit.TEASPOON ->
+                            (this.amount * ConversionFactors.GALLON_TO_CUP) == (castOther.amount * ConversionFactors.TBSP_TO_TSP)
+                        Unit.TABLESPOON ->
+                            (this.amount * ConversionFactors.GALLON_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TBSP)
+                        Unit.FLUID_OUNCE ->
+                            (this.amount * ConversionFactors.GALLON_TO_CUP) == (castOther.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP / ConversionFactors.CUP_TO_TBSP)
+                        Unit.CUP ->
+                            (this.amount * ConversionFactors.GALLON_TO_CUP)== castOther.amount
+                        Unit.PINT ->
+                            (this.amount * ConversionFactors.GALLON_TO_CUP)== (castOther.amount * ConversionFactors.PINT_TO_CUP * ConversionFactors.CUP_TO_TBSP)
+                        Unit.QUART ->
+                            (this.amount * ConversionFactors.GALLON_TO_CUP)== (castOther.amount * ConversionFactors.QUART_TO_CUP * ConversionFactors.CUP_TO_TBSP)
+                        else -> false
+                    }
+                }
+                Unit.POUND -> {
+                    if (castOther.unit == Unit.OUNCE)
+                        return castOther.amount == (this.amount * ConversionFactors.LB_TO_OZ)
+                    return false
+                }
+                Unit.OUNCE -> {
+                    if (castOther.unit == Unit.POUND) {
+                        return this.amount == (castOther.amount * ConversionFactors.LB_TO_OZ)
+                    }
+                    return false
+                }
+                Unit.FAHRENHEIT -> return false
+                else -> return false
+            }
+        }
+        else if (METRIC_UNITS.contains(castOther.unit) && METRIC_UNITS.contains(this.unit)) {
+            return if (this.unit == Unit.KILOGRAM && castOther.unit == Unit.GRAM){
+                this.amount == castOther.amount * ConversionFactors.BASE_TO_KILO
+            }
+            else if (this.unit == Unit.GRAM && castOther.unit == Unit.KILOGRAM){
+                this.amount * ConversionFactors.BASE_TO_KILO == castOther.amount
+            }
+            else if (this.unit == Unit.MILLILITER && castOther.unit == Unit.LITER){
+                this.amount * ConversionFactors.MILLI_TO_BASE == castOther.amount
+            }
+            else if (this.unit == Unit.LITER && castOther.unit == Unit.MILLILITER){
+                this.amount == castOther.amount * ConversionFactors.MILLI_TO_BASE
+            }
+            else false
+        } else {
+            //Both units are not in the same group of units, try again with converted type
+            return castOther.imperialMetricConvert() == this
+        }
     }
     override fun toString(): String {
-        return super.toString()
+        if (this.unit == null) return this.amount.toString()
+
+        return this.amount.toString().
+        plus(" ").
+        plus(this.unit?.abbreviation)
+    }
+
+    fun debugPrint(): String{
+        return "DataWithUnit[amount: ".
+        plus(this.amount).
+        plus("; Unit: ").
+        plus(this.unit?.abbreviation).
+        plus("]")
     }
     /**
      * Simplify data to the most readable unit. Value is reduced in toString override
@@ -242,9 +419,9 @@ Conversions:
  * All Values stored within are multiplicative from the larger unit to the smaller
  * i.e. TBSP_TO_TSP is used as tablespoon * TBSP_TO_TSP = teaspoon
  */
-private data object CONVERSION_FACTORS {
+private data object ConversionFactors {
     const val TBSP_TO_TSP = 3.0 as Double
-    const val CUP_TO_TABLESPOON = 16.0 as Double
+    const val CUP_TO_TBSP = 16.0 as Double
     const val CUP_TO_TSP = 48.0 as Double
     const val TSP_TO_ML = 4.928922 as Double
     const val FLUID_OUNCE_TO_TBSP = 2.0 as Double
@@ -253,6 +430,8 @@ private data object CONVERSION_FACTORS {
     const val GALLON_TO_CUP = 16.0 as Double
     const val LB_TO_OZ = 16.0 as Double
     const val KG_TO_OZ = 35.27396195 as Double
+    const val BASE_TO_KILO = 1000.0 as Double
+    const val MILLI_TO_BASE = 1000.0 as Double
 }
 
 /**
@@ -271,8 +450,8 @@ const val F_TO_C_CONVERT_OFFSET = 32
 
 /**
  * Commonly used units in cooking. New units added here should also add the relevant data to
- * the [CONVERSION_FACTORS], [METRIC_TO_IMPERIAL], [METRIC_UNITS], [IMPERIAL_TO_METRIC], and
- * [IMPERIAL_UNITS] as appropriate.
+ * the [ConversionFactors], [METRIC_TO_IMPERIAL], [METRIC_UNITS], [IMPERIAL_TO_METRIC], and
+ * [IMPERIAL_UNITS] as appropriate. Update to [DataWithUnit.equals] may also be necessary
  *
  * Enum also includes printable string with appropriate abbreviation.
  */
