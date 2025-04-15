@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -49,15 +49,15 @@ fun HeaderText(
 ) {
 
     val header = when(DisplayManager.size.value){
-        Size.Small -> MaterialTheme.typography.h2
-        Size.Medium -> MaterialTheme.typography.h2
-        Size.Large -> MaterialTheme.typography.h1
+        Size.Small -> MaterialTheme.typography.headlineMedium
+        Size.Medium -> MaterialTheme.typography.headlineLarge
+        Size.Large -> MaterialTheme.typography.headlineLarge
     }
 
     val lowHead = when(DisplayManager.size.value) {
-        Size.Small -> MaterialTheme.typography.h4
-        Size.Medium -> MaterialTheme.typography.h4
-        Size.Large -> MaterialTheme.typography.h3
+        Size.Small -> MaterialTheme.typography.headlineSmall
+        Size.Medium -> MaterialTheme.typography.headlineSmall
+        Size.Large -> MaterialTheme.typography.headlineSmall
     }
 
     Box(

@@ -13,6 +13,7 @@ object SettingsKeys {
     const val ANIM_KEY = "animate"
     const val DISCREET_KEY = "discreet"
     const val BETA_KEY = "betaRecipes"
+    const val SCALE_KEY = "textScale"
 }
 
 object SettingsHolder {
@@ -137,6 +138,18 @@ object SettingsHolder {
         descending.value = !descending.value
         settings.putBoolean(SettingsKeys.DESC_KEY, descending.value)
     }
+    //END DESC
+
+    //Text Scale
+    private val initialScale = settings.getFloat(SettingsKeys.SCALE_KEY, 1f)
+
+    var textScale = mutableStateOf(initialScale)
+
+    fun setScale(scale: Float) {
+        textScale.value = scale
+        settings.putFloat(SettingsKeys.SCALE_KEY, scale)
+    }
+    //END Scale
 
     fun getFavourite(key :String): Boolean? {
         return settings.getBooleanOrNull(key)
@@ -145,5 +158,6 @@ object SettingsHolder {
     fun setFavourite(key: String, value: Boolean) {
         settings.putBoolean(key, value)
     }
+
 
 }

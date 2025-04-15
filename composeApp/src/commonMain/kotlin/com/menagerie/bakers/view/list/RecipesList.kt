@@ -21,10 +21,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
 
@@ -43,7 +45,7 @@ fun RecipesListScreen(
         else {
 
             LazyVerticalGrid(
-                state = listState, columns = GridCells.Adaptive(minSize = 400.dp)
+                state = listState, columns = GridCells.Adaptive(minSize = (400 * SettingsHolder.textScale.value).dp)
             ) {
                 if (DisplayManager.device.value == Device.Android)
                     item {
@@ -78,6 +80,7 @@ fun RecipesListScreen(
         }
     }
 }
+
 
 @Composable
 private fun LazyGridState.isScrollingUp(): Boolean {

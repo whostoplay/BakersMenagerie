@@ -9,12 +9,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -23,12 +29,14 @@ import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.view.util.PartiallyClickableText
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 actual fun SettingsMenu(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClear: () -> Unit,
 ) {
+
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -113,6 +121,25 @@ actual fun SettingsMenu(
                         }
                         //END BETA
 
+                        Row {
+
+                            var slider by remember { mutableFloatStateOf(SettingsHolder.textScale.value) }
+
+                            Text(
+                                text = "Text Scale: ".plus(slider).plus("x"),
+                                modifier = Modifier.align(Alignment.CenterVertically)
+                            )
+                            Slider(
+                                value = slider,
+                                steps = 3,
+                                valueRange = .5f .. 2.5f ,
+                                onValueChange = {
+                                    slider = it
+                                    SettingsHolder.setScale(it)
+                                }
+                            )
+                        }
+
                         HorizontalDivider()
 
                         //DANGER
@@ -129,7 +156,7 @@ actual fun SettingsMenu(
                     }
                 }
             }
-            Column(modifier = Modifier.weight(if(DisplayManager.orientation.value == Orientation.Landscape) 4f else 2f)){ } //empty weight pusher
+            Column(modifier = Modifier.weight(if(DisplayManager.orientation.value == Orientation.Landscape) 3f / SettingsHolder.textScale.value else 1.5f / SettingsHolder.textScale.value)){ } //empty weight pusher
         }
     }
 }
