@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +35,7 @@ fun RecipeScaleSlider(
                 modifier = Modifier.padding(start = 16.dp))
             Spacer(modifier = Modifier.weight(1f))
             Button(onClick = onClick) {
-                Text(text = if (reduce) "Reducing" else "Increasing")
+                Text(text = if (reduce) "Reducing" else "Increasing", style = MaterialTheme.typography.bodySmall )
             }
         }
     }

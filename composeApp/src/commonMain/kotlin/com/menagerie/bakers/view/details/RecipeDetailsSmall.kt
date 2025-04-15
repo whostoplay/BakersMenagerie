@@ -51,6 +51,7 @@ import bakersmenagerie.composeapp.generated.resources.tofu
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.RecipeAppScreen
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.view.util.BackForwardButton
@@ -133,7 +134,7 @@ fun RecipeDetailsSmall(
                                                 }
                                             }
                                         ) {
-                                            Icon(imageVector = Icons.Default.Home, "Home")
+                                            Icon(imageVector = Icons.Default.Home, "Home", modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp))
                                         }
                                     if(DisplayManager.orientation.value == Orientation.Landscape) {
                                         BackForwardButton(goBack, text = "")
@@ -161,7 +162,8 @@ fun RecipeDetailsSmall(
                                     ) {
                                         Icon(
                                             imageVector = if (favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                            contentDescription = ""
+                                            contentDescription = "",
+                                            modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp)
                                         )
                                     }
 
@@ -197,6 +199,7 @@ fun RecipeDetailsSmall(
                                                 Icon(
                                                     imageVector = Icons.Default.Info,
                                                     contentDescription = "Linked Recipes",
+                                                    modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp)
                                                 )
                                             }
                                             DropdownMenu(

@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +25,7 @@ import bakersmenagerie.composeapp.generated.resources.history_android
 import bakersmenagerie.composeapp.generated.resources.tune
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.TipType
 import com.menagerie.bakers.model.tipsTricksAndHelpers
@@ -90,7 +91,7 @@ fun HeaderText(
                 modifier = Modifier.padding(12.dp),
                 onClick = onGo
             ) {
-                Text(text = text)
+                Text(text = text, style = MaterialTheme.typography.bodySmall)
             }
             if(DisplayManager.device.value == Device.Web)
             {
@@ -98,7 +99,7 @@ fun HeaderText(
                     modifier = Modifier.padding(12.dp),
                     onClick = onSurprise
                 ){
-                    Text("Surprise Me!")
+                    Text("Surprise Me!", style = MaterialTheme.typography.bodySmall)
                 }
             }
             if(DisplayManager.device.value == Device.Desktop)
@@ -106,7 +107,7 @@ fun HeaderText(
                 Button(modifier = Modifier.padding(12.dp),
                     onClick = onClose
                 ) {
-                    Text("Close")
+                    Text("Close", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -146,7 +147,7 @@ fun TipTrickOrHelper(string: String)
             TipType.Tip -> Res.drawable.history_android
             TipType.Helper -> Res.drawable.chef
             TipType.Trick -> Res.drawable.chef
-        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp).size(size))
+        }), contentDescription = "", modifier = Modifier.align(Alignment.CenterVertically).padding(end = 4.dp).size(size * SettingsHolder.textScale.value))
         Text(text = text, modifier = Modifier.align(Alignment.CenterVertically))
     }
 }

@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.RecipeAppScreen
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Recipe
 import org.jetbrains.compose.resources.painterResource
@@ -107,7 +108,7 @@ fun RecipeDetailsLarge(
                                                 )
                                             )
                                         }) {
-                                            Text(text = link.title)
+                                            Text(text = link.title, style = MaterialTheme.typography.bodySmall)
                                         }
                                     }
                                 }
@@ -195,7 +196,7 @@ fun RecipeDetailsLarge(
                     }
                 }
             ) {
-                Icon(imageVector = Icons.Default.Home, "Home")
+                Icon(imageVector = Icons.Default.Home, "Home", modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp))
             }
 
             BackForwardButton( goBack, text = "Previous ")

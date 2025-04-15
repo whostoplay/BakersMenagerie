@@ -60,7 +60,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
                 }
 
                 TooltipIcon(painter = painterResource(resource), description = protein.name,
-                    modifier = Modifier.size(84.dp)
+                    modifier = Modifier.size((84 * SettingsHolder.textScale.value).dp)
                     .padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )
             }
@@ -89,7 +89,7 @@ fun recipeHeader(recipe: Recipe, slider: Float)
                     Size.Large -> MaterialTheme.typography.bodyLarge
                 }
             )
-            Spacer(modifier = Modifier.width(3.dp))
+            Spacer(modifier = Modifier.width((3 * SettingsHolder.textScale.value).dp))
         }
     }
 

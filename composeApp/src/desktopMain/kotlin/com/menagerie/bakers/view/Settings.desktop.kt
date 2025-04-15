@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,19 +31,17 @@ import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.view.util.PartiallyClickableText
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 actual fun SettingsMenu(
     onRandom: () -> Unit,
     onBack: () -> Unit,
     onClear: () -> Unit,
 ) {
-
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
         Row {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 Row {
                     IconButton(
                         onClick = onBack,
@@ -116,17 +116,21 @@ actual fun SettingsMenu(
                             Checkbox(
                                 checked = SettingsHolder.showBetaRecipes.value,
                                 onCheckedChange = {SettingsHolder.setShowBeta},
-                                modifier = Modifier.align(Alignment.CenterVertically)
+                                modifier = Modifier.align(Alignment.CenterVertically).size((20 * SettingsHolder.textScale.value ).dp)
                             )
                         }
                         //END BETA
+
+                        HorizontalDivider()
+
+                        Text("Accessibility", style = MaterialTheme.typography.headlineSmall)
 
                         Row {
 
                             var slider by remember { mutableFloatStateOf(SettingsHolder.textScale.value) }
 
                             Text(
-                                text = "Text Scale: ".plus(slider).plus("x"),
+                                text = "UI Scale: ".plus(slider).plus("x"),
                                 modifier = Modifier.align(Alignment.CenterVertically)
                             )
                             Slider(

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -15,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.TagType
 
@@ -59,11 +62,11 @@ fun BookShelf(
             Row(modifier = Modifier.weight(.25f)) {
                 Button( modifier = Modifier.padding(start = 3.dp, end = 3.dp),
                     onClick = { onClick("") }) {
-                    Text("Everything!")
+                    Text("Everything!", style = MaterialTheme.typography.bodySmall)
                 }
                 Button( modifier = Modifier.padding(start = 3.dp, end = 3.dp),
                     onClick = {onClick("SURPRISE")}) {
-                    Text("Anything!")
+                    Text("Anything!", style = MaterialTheme.typography.bodySmall)
                 }
             }
             Spacer(modifier = Modifier.weight(when(DisplayManager.size.value){
@@ -90,7 +93,7 @@ fun BookShelf(
                                     modifier = Modifier.clickable {
                                         show = !show
                                     })
-                                Icon(imageVector = Icons.Default.ArrowDropDown, "Open")
+                                Icon(imageVector = Icons.Default.ArrowDropDown, "Open", modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp))
                             }
                             else -> {
                                 Text("Cook By ".plus(type.name))
@@ -101,7 +104,7 @@ fun BookShelf(
 
                         if(show) {
                             LazyVerticalGrid(
-                                columns = GridCells.Adaptive(minSize = 140.dp),
+                                columns = GridCells.Adaptive(minSize = (140 * SettingsHolder.textScale.value).dp),
                                 state = listState,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -109,9 +112,9 @@ fun BookShelf(
                                     val tag = list[item]
                                     Button(
                                         onClick = { onClick(tag) },
-                                        modifier = Modifier.padding(start = 3.dp, end = 3.dp)
+                                        modifier = Modifier.padding(start = 3.dp, end = 3.dp, bottom = 3.dp)
                                     ) {
-                                        Text(tag)
+                                        Text(tag, style = MaterialTheme.typography.bodySmall)
                                     }
                                 }
                             }

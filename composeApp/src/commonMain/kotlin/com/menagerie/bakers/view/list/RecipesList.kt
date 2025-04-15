@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.Device
 import com.menagerie.bakers.DisplayManager
@@ -45,7 +44,7 @@ fun RecipesListScreen(
         else {
 
             LazyVerticalGrid(
-                state = listState, columns = GridCells.Adaptive(minSize = (400 * SettingsHolder.textScale.value).dp)
+                state = listState, columns = GridCells.Adaptive(minSize = (minOf((400 * SettingsHolder.textScale.value).dp,  800.dp)))
             ) {
                 if (DisplayManager.device.value == Device.Android)
                     item {

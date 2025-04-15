@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -268,7 +270,8 @@ fun App(
                                         content = {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                                contentDescription = "Back"
+                                                contentDescription = "Back",
+                                                modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                             )
                                         }
                                     )
@@ -277,7 +280,8 @@ fun App(
                                         content = {
                                             Icon(
                                                 imageVector = Icons.Default.Settings,
-                                                contentDescription = ""
+                                                contentDescription = "",
+                                                modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                             )
                                         }
                                     )
@@ -292,7 +296,8 @@ fun App(
                                                         Theme.Dark -> Res.drawable.dark_mode
                                                     }
                                                 ),
-                                                contentDescription = "theme"
+                                                contentDescription = "theme",
+                                                modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                             )
                                         }
                                     )
@@ -310,7 +315,8 @@ fun App(
                                     content = {
                                         Icon(
                                             painter = painterResource(Res.drawable.shuffle),
-                                            contentDescription = "random"
+                                            contentDescription = "random",
+                                            modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                         )
                                     }
                                     )
@@ -327,7 +333,8 @@ fun App(
                                         content = {
                                             Icon(
                                                 painter = painterResource(Res.drawable.shuffle),
-                                                contentDescription = "random"
+                                                contentDescription = "random",
+                                                modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                             )
                                         }
                                     )
@@ -356,7 +363,7 @@ fun App(
                                             },
                                             modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
                                         ) {
-                                            Icon(painter = painterResource(Res.drawable.history), "History")
+                                            Icon(painter = painterResource(Res.drawable.history), "History", modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),)
                                         }
                                     }
 
@@ -366,7 +373,7 @@ fun App(
                                             onClick = {favouritesOnly = !favouritesOnly},
                                             modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp),
                                         ){
-                                            Icon(imageVector = Icons.Default.Favorite, contentDescription = "")
+                                            Icon(imageVector = Icons.Default.Favorite, contentDescription = "", modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),)
                                         }
                                     }
 
@@ -376,7 +383,7 @@ fun App(
                                         modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
                                     ) {
                                         Icon(
-                                            painter = painterResource(Res.drawable.tune), "Filter",
+                                            painter = painterResource(Res.drawable.tune), "Filter", modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                         )
                                     }
                                     IconButton(
@@ -384,7 +391,7 @@ fun App(
                                         modifier = Modifier.align(Alignment.CenterVertically).padding(bottom = 8.dp)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.ExitToApp, "Close",
+                                            imageVector = Icons.AutoMirrored.Filled.ExitToApp, "Close", modifier = Modifier.size(20.dp * SettingsHolder.textScale.value),
                                         )
                                     }
                                 }
@@ -402,12 +409,12 @@ fun App(
                                 if(searchBar)
                                 LazyVerticalGrid(
                                     state = listState,
-                                    columns = GridCells.Adaptive(minSize = 125.dp)
+                                    columns = GridCells.Adaptive(minSize = (125 * SettingsHolder.textScale.value).dp)
                                 )
                                 {
                                     items(tags.size) {
                                         Button(onClick = { tags.remove(tags[it]) }) {
-                                            Text(text = tags[it])
+                                            Text(text = tags[it], style = MaterialTheme.typography.bodySmall)
                                         }
                                     }
                                 }

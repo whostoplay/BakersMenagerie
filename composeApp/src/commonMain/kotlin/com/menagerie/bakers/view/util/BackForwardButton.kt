@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Orientation
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 
 
@@ -69,7 +70,7 @@ fun BackForwardButton(
                     imageVector = Icons.AutoMirrored.Default.ArrowBack,
                     contentDescription = null,
                     tint = Color.White,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp)
                 )
 
             when (DisplayManager.size.value) {
@@ -79,7 +80,7 @@ fun BackForwardButton(
                         Spacer(Modifier.padding(start = 8.dp))
                         Text(
                             text = text,
-                            style = MaterialTheme.typography.headlineSmall,
+                            style = MaterialTheme.typography.bodyLarge,
                             color = Color.White
                         )
                     }
@@ -91,7 +92,7 @@ fun BackForwardButton(
                     imageVector = Icons.AutoMirrored.Default.ArrowForward,
                     contentDescription = null,
                     tint = Color.White,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp)
                 )
         }
     }
