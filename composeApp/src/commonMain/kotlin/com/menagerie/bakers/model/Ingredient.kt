@@ -52,8 +52,9 @@ class Ingredient(
      * @param scaleFactor Factor to scale the measure by.
      * @return new measure object with the data scaled by the factor passed in
      */
-    fun scale(scaleFactor: Double) : DataWithUnit{
-        TODO()
+    fun scale(scaleFactor: Double) : Ingredient{
+        val returnValue =  Ingredient(this.measure.scale(scaleFactor), this.name, this.extraInfo )
+        return returnValue
     }
 
     /**

@@ -10,7 +10,7 @@ import kotlin.math.floor
  * @property unit Optional unit
  *
  * @author Blizzard Finnegan
- * @since To Be Merged
+ * @since v1.1.0
  */
 data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
     override fun equals(other: Any?): Boolean {
@@ -233,6 +233,9 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
 
         return printAmount.plus(this.unit?.abbreviation)
     }
+    override fun hashCode(): Int {
+        return this.amount.hashCode() * 31 + this.unit.hashCode()
+    }
 
     fun debugPrint(): String{
         return "DataWithUnit[amount: ".
@@ -388,7 +391,17 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
         }
         return null
     }
+
+    fun scale(factor: Double): DataWithUnit{
+        val returnVar = DataWithUnit(this.amount*factor, this.unit)
+        returnVar.simplifyUnit()
+        return returnVar
+    }
+
+
 }
+
+
 
 /**
  * Map of imperial units, and their most reasonable metric conversion
