@@ -182,6 +182,9 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
     }
     override fun toString(): String {
         val printAmount: String
+
+        if (this.amount == -1.0) return ""
+
         if (this.amount  % 1.0 == 0.0) {
             //If the number is a whole number, just print the whole number
             printAmount = floor(this.amount).toInt().toString()
@@ -195,7 +198,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
             //Since the previous clause parses whole numbers already, this will only resolve on
             //values that contain a 1/2
             if (this.amount > 1)
-                printAmount = floor(this.amount).toString().plus(SpecialCharacters.ONE_HALF.toString())
+                printAmount = floor(this.amount).toInt().toString().plus(SpecialCharacters.ONE_HALF.toString())
             else
                 printAmount = SpecialCharacters.ONE_HALF.toString()
         } else if ((this.amount * 3) % 1.0 == 0.0) {
@@ -205,9 +208,9 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
             // Compare against 1/2
             if (floor(this.amount) > 1) {
                 if (floor(this.amount) + 0.5  == this.amount)
-                    printAmount = floor(this.amount).toString().plus(SpecialCharacters.TWO_THIRD)
+                    printAmount = floor(this.amount).toInt().toString().plus(SpecialCharacters.TWO_THIRD)
                 else
-                    printAmount = floor(this.amount).toString().plus(SpecialCharacters.ONE_THIRD)
+                    printAmount = floor(this.amount).toInt().toString().plus(SpecialCharacters.ONE_THIRD)
             } else {
                 if (floor(this.amount * 3).toInt() == 1)
                     printAmount = SpecialCharacters.ONE_THIRD.toString()
@@ -228,9 +231,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
         if (this.unit == null) return printAmount
 
 
-        return printAmount.
-                plus(" ").
-                plus(this.unit?.abbreviation)
+        return printAmount.plus(this.unit?.abbreviation)
     }
 
     fun debugPrint(): String{

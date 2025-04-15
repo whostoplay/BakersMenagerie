@@ -53,10 +53,9 @@ fun getFilteredRecipeList(
     //then filter by the search bar search
     recipes = recipes.filter {
 
-        it.ingredients.any { item ->
+        it.ingredients.values.toList().any { item ->
 
-            val actualIngredient = item.split(' ', limit = 3).getOrElse(2) { "" }
-
+            val actualIngredient = item.name
             fuzzyPartialMatch(
                 actualIngredient.lowercase(),
                 search.lowercase(),

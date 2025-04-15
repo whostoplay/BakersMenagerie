@@ -16,7 +16,12 @@ class Ingredient(
     var extraInfo : String = ""
 ){
     override fun toString(): String {
-        return super.toString()
+        if (extraInfo.isNotBlank()) {
+            return this.measure.toString() + " " + name + " (" + extraInfo + ")"
+        } else {
+            return this.measure.toString() + " " + name
+        }
+
     }
 
     /**
@@ -34,6 +39,10 @@ class Ingredient(
      */
     fun fullPrint(): String{
         TODO()
+    }
+
+    fun recipeName(): String{
+        return this.measure.toString() + " " + this.name
     }
 
     /**
