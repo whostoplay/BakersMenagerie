@@ -235,7 +235,7 @@ fun RecipeDetailsSmall(
                 }
 
                 item {
-                    recipeHeader(recipe, slider)
+                    recipeHeader(recipe, slider) {}
                 }
 
                 item {

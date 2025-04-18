@@ -3,6 +3,7 @@ package com.menagerie.bakers.view.details
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 
 @Composable
@@ -80,7 +82,7 @@ fun InstructionItem(
         ) {
             Box(
                 modifier = Modifier
-                    .size(50.dp)
+                    .size((50 * SettingsHolder.textScale.value).dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
                         if (bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
@@ -102,6 +104,7 @@ fun InstructionItem(
                     modifier = Modifier.padding(5.dp).rotate(-30f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+
                 )
             }
         }

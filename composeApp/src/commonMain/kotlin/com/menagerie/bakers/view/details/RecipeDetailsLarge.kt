@@ -93,9 +93,10 @@ fun RecipeDetailsLarge(
                     Column(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
-                        recipeHeader(recipe, slider)
+                        var show by remember { mutableStateOf(true) }
+                        recipeHeader(recipe, slider) {show = it}
 
-                        if (recipe.linkedRecipes.isNotEmpty()) {
+                        if (recipe.linkedRecipes.isNotEmpty() && show) {
                             Column(modifier = Modifier.padding(all = 16.dp)) {
                                 Text(text = "Recipes Referenced in this Recipe:")
 
@@ -115,20 +116,21 @@ fun RecipeDetailsLarge(
                             }
                         }
 
-                        RecipeScaleSlider(
-                            sliderPosition = slider,
-                            steps = if (reduce) 2 else 5,
-                            rangeEnd = if (reduce) 1f else 4f,
-                            rangeStart = if (reduce) .25f else 1f,
-                            reduce = reduce,
-                            onClick = {
-                                reduce = !reduce
-                                slider = 1f
-                            }
-                        ) { slider = it }
+                        if(show) {
+                            RecipeScaleSlider(
+                                sliderPosition = slider,
+                                steps = if (reduce) 2 else 5,
+                                rangeEnd = if (reduce) 1f else 4f,
+                                rangeStart = if (reduce) .25f else 1f,
+                                reduce = reduce,
+                                onClick = {
+                                    reduce = !reduce
+                                    slider = 1f
+                                }
+                            ) { slider = it }
+                        }
 
                         Row {
-
                             if (DisplayManager.size.value == Size.Large) {
                                 Column(modifier = Modifier.weight(.5f)) {
                                     Box(modifier = Modifier.padding(32.dp)) {
@@ -144,7 +146,7 @@ fun RecipeDetailsLarge(
                                 }
                             }
 
-                            Column(modifier = Modifier.weight(.5f)) {
+                            Column(modifier = Modifier.weight(.65f)) {
                                 ingredientsHeader(recipe)
                                 LazyColumn(
                                     contentPadding = PaddingValues(64.dp),

@@ -1,5 +1,6 @@
 package com.menagerie.bakers.view.details
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -36,8 +42,10 @@ import org.jetbrains.compose.resources.painterResource
 
 
 @Composable
-fun recipeHeader(recipe: Recipe, slider: Float)
+fun recipeHeader(recipe: Recipe, slider: Float, onShow: (Boolean) -> Unit)
 {
+    var show by remember { mutableStateOf(true) }
+
     if(DisplayManager.size.value == Size.Large || DisplayManager.size.value == Size.Medium) {
         Row {
             SelectionContainer {
@@ -45,7 +53,9 @@ fun recipeHeader(recipe: Recipe, slider: Float)
                     text = recipe.title,
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.W700,
-                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp).clickable { show = !show
+                        onShow(show)
+                    }
                 )
             }
             for(protein in recipe.proteins)
@@ -67,55 +77,58 @@ fun recipeHeader(recipe: Recipe, slider: Float)
         }
     }
 
-    Text(
-        text = recipe.description,
-        style = when(DisplayManager.size.value) {
-            Size.Small -> MaterialTheme.typography.bodyMedium
-            Size.Medium -> MaterialTheme.typography.headlineSmall
-            Size.Large -> MaterialTheme.typography.headlineSmall
-        },
-        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-    )
+    if(show) {
+        Text(
+            text = recipe.description,
+            style = when (DisplayManager.size.value) {
+                Size.Small -> MaterialTheme.typography.bodyMedium
+                Size.Medium -> MaterialTheme.typography.headlineSmall
+                Size.Large -> MaterialTheme.typography.headlineSmall
+            },
+            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+        )
 
-    val tags = recipe.tags.keys.toList().sorted()
+        val tags = recipe.tags.keys.toList().sorted()
 
-    LazyRow (modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
-        items(tags.size) { item ->
-            Text(text = tags[item].plus( if(item == tags.size - 1) "" else ","),
-                fontStyle = FontStyle.Italic,
-                style = when(DisplayManager.size.value) {
-                    Size.Small ->  MaterialTheme.typography.bodySmall
-                    Size.Medium -> MaterialTheme.typography.bodyLarge
-                    Size.Large -> MaterialTheme.typography.bodyLarge
-                }
-            )
-            Spacer(modifier = Modifier.width((3 * SettingsHolder.textScale.value).dp))
+        LazyRow(modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
+            items(tags.size) { item ->
+                Text(
+                    text = tags[item].plus(if (item == tags.size - 1) "" else ","),
+                    fontStyle = FontStyle.Italic,
+                    style = when (DisplayManager.size.value) {
+                        Size.Small -> MaterialTheme.typography.bodySmall
+                        Size.Medium -> MaterialTheme.typography.bodyLarge
+                        Size.Large -> MaterialTheme.typography.bodyLarge
+                    }
+                )
+                Spacer(modifier = Modifier.width((3 * SettingsHolder.textScale.value).dp))
+            }
         }
-    }
 
-    Row {
-        Text(
-            text = "Prep Time: ".plus(recipe.prepTime.toString()),
-            style = DetailsTextStyle(),
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
-        Text(
-            text = "Cook Time: ".plus(recipe.cookTime.toString()),
-            style = DetailsTextStyle(),
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
-    }
-    Row {
-        Text(
-            text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
-            style = DetailsTextStyle(),
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
-        Text(
-            text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
-            style = DetailsTextStyle(),
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
+        Row {
+            Text(
+                text = "Prep Time: ".plus(recipe.prepTime.toString()),
+                style = DetailsTextStyle(),
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+            Text(
+                text = "Cook Time: ".plus(recipe.cookTime.toString()),
+                style = DetailsTextStyle(),
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+        }
+        Row {
+            Text(
+                text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
+                style = DetailsTextStyle(),
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+            Text(
+                text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
+                style = DetailsTextStyle(),
+                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+            )
+        }
     }
 }
 
