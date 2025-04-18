@@ -123,6 +123,17 @@ fun innerDropDown(
                 },
                 onClick = SettingsHolder.setTTTLevel
             )
+            DropdownMenuItem(
+                text = {
+                    Text(text = "Text Scale")
+                       },
+                onClick = {
+                    SettingsHolder.setScale(
+                        if(SettingsHolder.textScale.value >= 2f) {.5f}
+                        else {SettingsHolder.textScale.value + .5f}
+                    )
+                }
+            )
         }
     }
 }
