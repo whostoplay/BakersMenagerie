@@ -292,7 +292,6 @@ val americanList = listOf(
             "1 Tbsp Brown Sugar",
             "2 Tsp Salt",
             "Olive Oil to Coat",
-            "1 Egg Whites, to wash",
 
             "HEADER-Water Bath",
             "2 Quarts Water",
@@ -300,6 +299,7 @@ val americanList = listOf(
 
             "HEADER-Topping",
             "Everything Seasoning",
+            "1 Egg Whites, to wash",
         ),
         instructions = listOf(
             "Whisk together Water [1.5 Cups] and Yeast [2.75 Tsp] in Stand Mixer Bowl. Let Stand for 5 minutes.",
