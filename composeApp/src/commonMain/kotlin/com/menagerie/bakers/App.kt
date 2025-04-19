@@ -201,7 +201,7 @@ fun App(
                                     if(searchBar)
                                     InputFieldState(
                                         value = search,
-                                        label = "Search ".plus(book),
+                                        label = "Search ".plus(if(book != "SURPRISE")book else ""),
                                         modifier = Modifier
                                             .width(if (DisplayManager.size.value == Size.Large || DisplayManager.orientation.value == Orientation.Landscape) 400.dp else 250.dp)
                                             .align(Alignment.CenterVertically)
@@ -344,7 +344,7 @@ fun App(
                                     if(searchBar)
                                     InputFieldState(
                                         value = search,
-                                        label = "Search ".plus(book),
+                                        label = "Search ".plus(if(book != "SURPRISE") book else ""),
                                         modifier = Modifier
                                             .width(if (DisplayManager.size.value == Size.Large || DisplayManager.orientation.value == Orientation.Landscape) 400.dp else 250.dp)
                                             .align(Alignment.CenterVertically)
