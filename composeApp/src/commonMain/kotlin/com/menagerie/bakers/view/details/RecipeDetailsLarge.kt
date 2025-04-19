@@ -201,7 +201,8 @@ fun RecipeDetailsLarge(
                 Icon(imageVector = Icons.Default.Home, "Home", modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp))
             }
 
-            BackForwardButton( goBack, text = "Previous ")
+            if(multipleRecipes)
+                BackForwardButton( goBack, text = "Previous ")
 
             Spacer(modifier = Modifier.weight(1f))
 

@@ -82,7 +82,7 @@ fun InstructionItem(
         ) {
             Box(
                 modifier = Modifier
-                    .size((50 * SettingsHolder.textScale.value).dp)
+                    .size((50).dp)
                     .shadow(elevation = 10.dp, shape = CircleShape)
                     .background(
                         if (bgColor != MaterialTheme.colorScheme.primaryContainer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.background,
