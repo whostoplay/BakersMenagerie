@@ -151,6 +151,7 @@ object SettingsHolder {
     }
     //END Scale
 
+    //Favourites
     fun getFavourite(key :String): Boolean? {
         return settings.getBooleanOrNull(key)
     }
@@ -158,6 +159,17 @@ object SettingsHolder {
     fun setFavourite(key: String, value: Boolean) {
         settings.putBoolean(key, value)
     }
+    //END Favourites
+
+    //Notes
+    fun getNotes(key: String): String? {
+        return settings.getStringOrNull(key)
+    }
+
+    fun setNotes(key: String, value: String) {
+        settings.putString(key, value)
+    }
+    //END Notes
 
 
 }

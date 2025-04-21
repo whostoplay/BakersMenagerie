@@ -46,6 +46,7 @@ data class Recipe(
     val linkedRecipes : List<Recipe> = listOf(),
     var bgColor: Color = Color.White,
     var favourite: MutableState<Boolean> = mutableStateOf(false),
+    var notes: MutableState<String> = mutableStateOf(""),
     var ttt: TTT = TTT.TRIED,
     val proteins: List<Protein> = listOf()
 
@@ -61,6 +62,15 @@ data class Recipe(
         SettingsHolder.setFavourite(title, favourite.value)
     }
 
+    fun getNoteState(): String {
+        SettingsHolder.getNotes(title)?.let {notes.value = it}
+        return notes.value
+    }
+
+    fun setNotes(notesStr: String) {
+        notes.value = notesStr
+        SettingsHolder.setNotes(title, notes.value)
+    }
 
 }
 

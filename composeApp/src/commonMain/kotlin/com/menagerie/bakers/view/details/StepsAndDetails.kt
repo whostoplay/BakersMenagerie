@@ -11,15 +11,18 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -33,6 +36,7 @@ import bakersmenagerie.composeapp.generated.resources.paneer
 import bakersmenagerie.composeapp.generated.resources.pig
 import bakersmenagerie.composeapp.generated.resources.tofu
 import com.menagerie.bakers.DisplayManager
+import com.menagerie.bakers.Orientation
 import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Protein
@@ -42,25 +46,25 @@ import org.jetbrains.compose.resources.painterResource
 
 
 @Composable
-fun recipeHeader(recipe: Recipe, slider: Float, onShow: (Boolean) -> Unit)
-{
+fun recipeHeader(recipe: Recipe, slider: Float, onShow: (Boolean) -> Unit) {
     var show by remember { mutableStateOf(true) }
+    val showNotes by remember { mutableStateOf(false) }
 
-    if(DisplayManager.size.value == Size.Large || DisplayManager.size.value == Size.Medium) {
+    if (DisplayManager.size.value == Size.Large || DisplayManager.size.value == Size.Medium) {
         Row {
             SelectionContainer {
                 Text(
                     text = recipe.title,
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.W700,
-                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp).clickable { show = !show
+                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp).clickable {
+                        show = !show
                         onShow(show)
                     }
                 )
             }
-            for(protein in recipe.proteins)
-            {
-                val resource = when(protein) {
+            for (protein in recipe.proteins) {
+                val resource = when (protein) {
                     Protein.CHICKEN -> Res.drawable.chicken
                     Protein.PORK -> Res.drawable.pig
                     Protein.BEEF -> Res.drawable.cow
@@ -69,65 +73,141 @@ fun recipeHeader(recipe: Recipe, slider: Float, onShow: (Boolean) -> Unit)
                     Protein.PANEER -> Res.drawable.paneer
                 }
 
-                TooltipIcon(painter = painterResource(resource), description = protein.name,
+                TooltipIcon(
+                    painter = painterResource(resource), description = protein.name,
                     modifier = Modifier.size((84 * SettingsHolder.textScale.value).dp)
-                    .padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                        .padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )
             }
         }
     }
 
-    if(show) {
-        Text(
-            text = recipe.description,
-            style = when (DisplayManager.size.value) {
-                Size.Small -> MaterialTheme.typography.bodyMedium
-                Size.Medium -> MaterialTheme.typography.headlineSmall
-                Size.Large -> MaterialTheme.typography.headlineSmall
-            },
-            modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-        )
-
-        val tags = recipe.tags.keys.toList().sorted()
-
-        LazyRow(modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
-            items(tags.size) { item ->
+    if (show) {
+        Row {
+            Column(modifier = Modifier.weight(1.5f)) {
                 Text(
-                    text = tags[item].plus(if (item == tags.size - 1) "" else ","),
-                    fontStyle = FontStyle.Italic,
+                    text = recipe.description,
                     style = when (DisplayManager.size.value) {
-                        Size.Small -> MaterialTheme.typography.bodySmall
-                        Size.Medium -> MaterialTheme.typography.bodyLarge
-                        Size.Large -> MaterialTheme.typography.bodyLarge
-                    }
+                        Size.Small -> MaterialTheme.typography.bodyMedium
+                        Size.Medium -> MaterialTheme.typography.headlineSmall
+                        Size.Large -> MaterialTheme.typography.headlineSmall
+                    },
+                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                 )
-                Spacer(modifier = Modifier.width((3 * SettingsHolder.textScale.value).dp))
-            }
-        }
 
-        Row {
-            Text(
-                text = "Prep Time: ".plus(recipe.prepTime.toString()),
-                style = DetailsTextStyle(),
-                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-            )
-            Text(
-                text = "Cook Time: ".plus(recipe.cookTime.toString()),
-                style = DetailsTextStyle(),
-                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-            )
-        }
-        Row {
-            Text(
-                text = "Total Time: ".plus(recipe.cookTime.plus(recipe.prepTime).toString()),
-                style = DetailsTextStyle(),
-                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-            )
-            Text(
-                text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
-                style = DetailsTextStyle(),
-                modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
-            )
+                val tags = recipe.tags.keys.toList().sorted()
+
+                LazyRow(modifier = Modifier.padding(start = 16.dp, top = 16.dp)) {
+                    items(tags.size) { item ->
+                        Text(
+                            text = tags[item].plus(if (item == tags.size - 1) "" else ","),
+                            fontStyle = FontStyle.Italic,
+                            style = when (DisplayManager.size.value) {
+                                Size.Small -> MaterialTheme.typography.bodySmall
+                                Size.Medium -> MaterialTheme.typography.bodyLarge
+                                Size.Large -> MaterialTheme.typography.bodyLarge
+                            }
+                        )
+                        Spacer(modifier = Modifier.width((3 * SettingsHolder.textScale.value).dp))
+                    }
+                }
+
+                Row {
+                    Text(
+                        text = "Prep Time: ".plus(recipe.prepTime.toString()),
+                        style = DetailsTextStyle(),
+                        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                    )
+                    Text(
+                        text = "Cook Time: ".plus(recipe.cookTime.toString()),
+                        style = DetailsTextStyle(),
+                        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                    )
+                }
+                Row {
+                    Text(
+                        text = "Total Time: ".plus(
+                            recipe.cookTime.plus(recipe.prepTime).toString()
+                        ),
+                        style = DetailsTextStyle(),
+                        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                    )
+                    Text(
+                        text = "Serving Size: ".plus(scaleRecipeServings(recipe.servings, slider)),
+                        style = DetailsTextStyle(),
+                        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
+                    )
+                }
+            }
+
+            if (DisplayManager.orientation.value == Orientation.Landscape) {
+                Column(modifier = Modifier.weight(1f)) {
+                    var text by remember { mutableStateOf(recipe.getNoteState()) }
+                    val maxLength = 500
+
+                    TextField(
+                        value = text,
+                        onValueChange = { newText ->
+                            if (newText.length <= maxLength) {
+                                text = newText
+                            }
+                        },
+                        textStyle = MaterialTheme.typography.bodySmall,
+                        label = { Text("Recipe Notes") },
+                        modifier = Modifier.padding(16.dp).size(1000.dp, 250.dp)
+                    )
+                    Column {
+
+                        Text(
+                            style = MaterialTheme.typography.labelLarge,
+                            modifier = Modifier.padding(start = 20.dp),
+                            text = text.length.toString().plus("/").plus(maxLength)
+                        )
+
+                        Button(
+                            onClick = {
+                                recipe.setNotes(text)
+                            },
+                            modifier = Modifier.padding(all = 12.dp)
+                        ) {
+                            Text("Save")
+                        }
+                    }
+                }
+            } else if (showNotes) {
+                Card {
+                    var text by remember { mutableStateOf(recipe.getNoteState()) }
+                    val maxLength = 500
+
+                    TextField(
+                        value = text,
+                        onValueChange = { newText ->
+                            if (newText.length <= maxLength) {
+                                text = newText
+                            }
+                        },
+                        textStyle = MaterialTheme.typography.bodySmall,
+                        label = { Text("Recipe Notes") },
+                        modifier = Modifier.padding(16.dp).size(1000.dp, 250.dp)
+                    )
+                    Row(modifier = Modifier.align(Alignment.End)) {
+
+                        Text(
+                            style = MaterialTheme.typography.labelLarge,
+                            text = text.length.toString().plus("/").plus(maxLength)
+                        )
+
+                        Button(
+                            onClick = {
+                                recipe.setNotes(text)
+                            },
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            Text("Save")
+                        }
+                    }
+                }
+            }
         }
     }
 }
