@@ -97,16 +97,22 @@ fun RecipeListItem(
                 Column(modifier = Modifier.align(Alignment.BottomEnd),
                     horizontalAlignment = Alignment.End) {
 
-                    IconButton(
-                        onClick = {
-                            favorite.value = !favorite.value
-                            recipe.setFavourite.invoke()
-                                  },
-                        modifier = Modifier.padding(all = 4.dp)
-                    ){
-                        Icon(imageVector = if(favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = "", modifier = Modifier.size((20 * SettingsHolder.textScale.value ).dp))
+                    if(!largeList) {
+                        IconButton(
+                            onClick = {
+                                favorite.value = !favorite.value
+                                recipe.setFavourite.invoke()
+                            },
+                            modifier = Modifier.padding(all = 4.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (favorite.value) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                contentDescription = "",
+                                modifier = Modifier.size((20 * SettingsHolder.textScale.value).dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.weight(1f))
                     }
-                    Spacer(modifier = Modifier.weight(1f))
 
                     RecipeListItemImageWrapper(
                         modifier = Modifier
