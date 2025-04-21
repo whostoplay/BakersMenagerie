@@ -14,6 +14,9 @@ object SettingsKeys {
     const val DISCREET_KEY = "discreet"
     const val BETA_KEY = "betaRecipes"
     const val SCALE_KEY = "textScale"
+    const val FAV_KEY = "favourites"
+    const val NOTES_KEY = "notes"
+
 }
 
 object SettingsHolder {
@@ -153,21 +156,21 @@ object SettingsHolder {
 
     //Favourites
     fun getFavourite(key :String): Boolean {
-        return settings.getBoolean(key, false)
+        return settings.getBoolean(key.plus(SettingsKeys.FAV_KEY), false)
     }
 
     fun setFavourite(key: String, value: Boolean) {
-        settings.putBoolean(key, value)
+        settings.putBoolean(key.plus(SettingsKeys.FAV_KEY), value)
     }
     //END Favourites
 
     //Notes
     fun getNotes(key: String): String? {
-        return settings.getStringOrNull(key)
+        return settings.getStringOrNull(key.plus(SettingsKeys.NOTES_KEY))
     }
 
     fun setNotes(key: String, value: String) {
-        settings.putString(key, value)
+        settings.putString(key.plus(SettingsKeys.NOTES_KEY), value)
     }
     //END Notes
 
