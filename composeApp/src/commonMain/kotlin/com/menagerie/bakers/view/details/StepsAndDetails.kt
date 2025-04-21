@@ -28,6 +28,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources.chicken
 import bakersmenagerie.composeapp.generated.resources.cow
@@ -41,14 +42,20 @@ import com.menagerie.bakers.SettingsHolder
 import com.menagerie.bakers.Size
 import com.menagerie.bakers.model.Protein
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.view.util.FeedbackToast
 import com.menagerie.bakers.view.util.TooltipIcon
 import org.jetbrains.compose.resources.painterResource
 
 
 @Composable
-fun recipeHeader(recipe: Recipe, slider: Float, onShow: (Boolean) -> Unit) {
+fun recipeHeader(
+    recipe: Recipe,
+    slider: Float,
+    onShow: (Boolean) -> Unit,
+    onNotes:() -> Unit,
+    showNotes: Boolean,
+) {
     var show by remember { mutableStateOf(true) }
-    val showNotes by remember { mutableStateOf(false) }
 
     if (DisplayManager.size.value == Size.Large || DisplayManager.size.value == Size.Medium) {
         Row {
@@ -164,46 +171,68 @@ fun recipeHeader(recipe: Recipe, slider: Float, onShow: (Boolean) -> Unit) {
                             text = text.length.toString().plus("/").plus(maxLength)
                         )
 
+                        var showFeedback by remember { mutableStateOf(false) }
+
                         Button(
                             onClick = {
                                 recipe.setNotes(text)
+                                showFeedback = true
+                                onNotes.invoke()
                             },
                             modifier = Modifier.padding(all = 12.dp)
                         ) {
                             Text("Save")
                         }
+
+                        if(showFeedback)
+                            FeedbackToast("Saved!") {
+                                showFeedback = false
+                            }
                     }
                 }
-            } else if (showNotes) {
-                Card {
-                    var text by remember { mutableStateOf(recipe.getNoteState()) }
-                    val maxLength = 500
+            }
+            if (showNotes) {
+                Dialog(
+                    onDismissRequest = onNotes,
+                ) {
+                    Card {
+                        var text by remember { mutableStateOf(recipe.getNoteState()) }
+                        val maxLength = 500
 
-                    TextField(
-                        value = text,
-                        onValueChange = { newText ->
-                            if (newText.length <= maxLength) {
-                                text = newText
-                            }
-                        },
-                        textStyle = MaterialTheme.typography.bodySmall,
-                        label = { Text("Recipe Notes") },
-                        modifier = Modifier.padding(16.dp).size(1000.dp, 250.dp)
-                    )
-                    Row(modifier = Modifier.align(Alignment.End)) {
-
-                        Text(
-                            style = MaterialTheme.typography.labelLarge,
-                            text = text.length.toString().plus("/").plus(maxLength)
-                        )
-
-                        Button(
-                            onClick = {
-                                recipe.setNotes(text)
+                        TextField(
+                            value = text,
+                            onValueChange = { newText ->
+                                if (newText.length <= maxLength) {
+                                    text = newText
+                                }
                             },
-                            modifier = Modifier.padding(16.dp)
-                        ) {
-                            Text("Save")
+                            textStyle = MaterialTheme.typography.bodySmall,
+                            label = { Text("Recipe Notes") },
+                            modifier = Modifier.padding(16.dp).size(1000.dp, 250.dp)
+                        )
+                        Row(modifier = Modifier.align(Alignment.End)) {
+
+                            Text(
+                                style = MaterialTheme.typography.labelLarge,
+                                text = text.length.toString().plus("/").plus(maxLength)
+                            )
+
+                            var showFeedback by remember { mutableStateOf(false) }
+
+                            Button(
+                                onClick = {
+                                    recipe.setNotes(text)
+                                    showFeedback = true
+                                },
+                                modifier = Modifier.padding(all = 12.dp)
+                            ) {
+                                Text("Save")
+                            }
+
+                            if(showFeedback)
+                                FeedbackToast("Saved!") {
+                                    showFeedback = false
+                                }
                         }
                     }
                 }

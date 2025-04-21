@@ -53,7 +53,7 @@ data class Recipe(
 ) {
 
     fun getFavouriteState(): Boolean {
-        SettingsHolder.getFavourite(title)?.let { favourite.value = it }
+        SettingsHolder.getFavourite(title).let { favourite.value = it }
         return favourite.value
     }
 

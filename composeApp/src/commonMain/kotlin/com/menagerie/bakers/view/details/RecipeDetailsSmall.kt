@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Home
@@ -103,6 +104,8 @@ fun RecipeDetailsSmall(
     var slider by remember { mutableFloatStateOf(1f) }
     var reduce by remember { mutableStateOf(true) }
     val favorite = mutableStateOf(recipe.getFavouriteState())
+    var show by remember {mutableStateOf(true)}
+    var showNotes by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -117,6 +120,7 @@ fun RecipeDetailsSmall(
 
                 stickyHeader {
                     var expanded by remember { mutableStateOf(false) }
+
                     Column {
                         Row {
                             Box(
@@ -151,6 +155,17 @@ fun RecipeDetailsSmall(
                                                 overflow = TextOverflow.Visible
                                             )
                                         }
+                                    }
+
+                                    IconButton(
+                                        onClick = {
+                                            showNotes = !showNotes
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Edit,
+                                            contentDescription = "",
+                                        )
                                     }
 
                                     IconButton(
@@ -235,21 +250,23 @@ fun RecipeDetailsSmall(
                 }
 
                 item {
-                    recipeHeader(recipe, slider) {}
+                    recipeHeader(recipe, slider,{show = it}, {showNotes = !showNotes}, showNotes)
                 }
 
-                item {
-                    RecipeScaleSlider(
-                        sliderPosition = slider,
-                        steps = if (reduce) 2 else 5,
-                        reduce = reduce,
-                        onClick = {
-                            reduce = !reduce
-                            slider = 1f
-                        },
-                        rangeEnd = if (reduce) 1f else 4f,
-                        rangeStart = if (reduce) .25f else 1f,
-                    ) { slider = it }
+                if(show) {
+                    item {
+                        RecipeScaleSlider(
+                            sliderPosition = slider,
+                            steps = if (reduce) 2 else 5,
+                            reduce = reduce,
+                            onClick = {
+                                reduce = !reduce
+                                slider = 1f
+                            },
+                            rangeEnd = if (reduce) 1f else 4f,
+                            rangeStart = if (reduce) .25f else 1f,
+                        ) { slider = it }
+                    }
                 }
 
                 item {

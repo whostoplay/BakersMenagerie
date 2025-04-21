@@ -152,8 +152,8 @@ object SettingsHolder {
     //END Scale
 
     //Favourites
-    fun getFavourite(key :String): Boolean? {
-        return settings.getBooleanOrNull(key)
+    fun getFavourite(key :String): Boolean {
+        return settings.getBoolean(key, false)
     }
 
     fun setFavourite(key: String, value: Boolean) {

@@ -94,7 +94,7 @@ fun RecipeDetailsLarge(
                         modifier = Modifier.padding(top = 64.dp)
                     ) {
                         var show by remember { mutableStateOf(true) }
-                        recipeHeader(recipe, slider) {show = it}
+                        recipeHeader(recipe, slider, {show = it}, {}, false)
 
                         if (recipe.linkedRecipes.isNotEmpty() && show) {
                             Column(modifier = Modifier.padding(all = 16.dp)) {
