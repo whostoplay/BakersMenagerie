@@ -12,17 +12,39 @@ import com.menagerie.bakers.util.Unit
  */
 class Ingredient(
     var measure : DataWithUnit = DataWithUnit(0.0,null),
+    var scalar: Double = 1.0,
     var name : String = "Undefined",
     var extraInfo : String = ""
 ){
     override fun toString(): String {
-        if (extraInfo.isNotBlank()) {
-            return this.measure.toString() + " " + name + " (" + extraInfo + ")"
+        return if (extraInfo.isNotBlank()) {
+            this.measure.scale(scalar).toString() + " " + name + " (" + extraInfo + ")"
         } else {
-            return this.measure.toString() + " " + name
+            this.measure.scale(scalar).toString() + " " + name
         }
 
     }
+
+    constructor(old: Ingredient) : this(
+        old.measure,
+        old.scalar,
+        old.name,
+        old.extraInfo,
+    )
+
+    constructor(measure: DataWithUnit, name:String) : this(
+        measure,
+        1.0,
+        name,
+        ""
+    )
+
+    constructor(measure: DataWithUnit, name:String, extraInfo:String) : this(
+        measure,
+        1.0,
+        name,
+        extraInfo
+    )
 
     /**
      * Function for use in debugging.
@@ -52,9 +74,9 @@ class Ingredient(
      * @param scaleFactor Factor to scale the measure by.
      * @return new measure object with the data scaled by the factor passed in
      */
-    fun scale(scaleFactor: Double) : Ingredient{
-        val returnValue =  Ingredient(this.measure.scale(scaleFactor), this.name, this.extraInfo )
-        return returnValue
+    fun set_scale(scaleFactor: Double) : Ingredient{
+        this.scalar = scaleFactor
+        return this
     }
 
     /**

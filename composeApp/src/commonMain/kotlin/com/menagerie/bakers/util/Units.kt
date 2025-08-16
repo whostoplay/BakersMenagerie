@@ -15,7 +15,7 @@ import kotlin.math.floor
 data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
     override fun equals(other: Any?): Boolean {
         if (other !is DataWithUnit) { return false }
-        val castOther = other as DataWithUnit
+        val castOther:DataWithUnit = other
         if (castOther.unit === this.unit) { return this.amount.equals(castOther.amount) }
 
         //Null unit check
@@ -24,11 +24,11 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
         }
 
         //Units are not equal and not null, must cast to same unit if possible
-        if(IMPERIAL_UNITS.contains(castOther.unit) && IMPERIAL_UNITS.contains(this.unit)) {
+        return if(IMPERIAL_UNITS.contains(castOther.unit) && IMPERIAL_UNITS.contains(this.unit)) {
            //Common imperial units. Resolve further
             when (this.unit) {
                 Unit.TEASPOON -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TABLESPOON ->
                             this.amount == (castOther.amount * ConversionFactors.TBSP_TO_TSP)
                         Unit.CUP ->
@@ -45,7 +45,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                     }
                 }
                 Unit.TABLESPOON -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TEASPOON ->
                             this.amount == (castOther.amount / ConversionFactors.TBSP_TO_TSP)
                         Unit.CUP ->
@@ -62,7 +62,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                     }
                 }
                 Unit.CUP -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TEASPOON ->
                             this.amount == (castOther.amount / ConversionFactors.CUP_TO_TSP)
                         Unit.TABLESPOON ->
@@ -79,7 +79,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                     }
                 }
                 Unit.FLUID_OUNCE -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TEASPOON ->
                             (this.amount * ConversionFactors.FLUID_OUNCE_TO_TBSP) == (castOther.amount * ConversionFactors.TBSP_TO_TSP)
                         Unit.TABLESPOON ->
@@ -96,7 +96,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                     }
                 }
                 Unit.PINT -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TEASPOON ->
                             (this.amount * ConversionFactors.PINT_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TSP)
                         Unit.TABLESPOON ->
@@ -113,7 +113,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                     }
                 }
                 Unit.QUART -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TEASPOON ->
                             (this.amount * ConversionFactors.QUART_TO_CUP) == (castOther.amount / ConversionFactors.CUP_TO_TSP)
                         Unit.TABLESPOON ->
@@ -130,7 +130,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                     }
                 }
                 Unit.GALLON -> {
-                    return when (castOther.unit){
+                    when (castOther.unit){
                         Unit.TEASPOON ->
                             (this.amount * ConversionFactors.GALLON_TO_CUP) == (castOther.amount * ConversionFactors.TBSP_TO_TSP)
                         Unit.TABLESPOON ->
@@ -148,21 +148,20 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                 }
                 Unit.POUND -> {
                     if (castOther.unit == Unit.OUNCE)
-                        return castOther.amount == (this.amount * ConversionFactors.LB_TO_OZ)
-                    return false
+                        castOther.amount == (this.amount * ConversionFactors.LB_TO_OZ)
+                    else false
                 }
                 Unit.OUNCE -> {
                     if (castOther.unit == Unit.POUND) {
-                        return this.amount == (castOther.amount * ConversionFactors.LB_TO_OZ)
+                        this.amount == (castOther.amount * ConversionFactors.LB_TO_OZ)
                     }
-                    return false
+                    else false
                 }
-                Unit.FAHRENHEIT -> return false
-                else -> return false
+                else -> false
             }
         }
         else if (METRIC_UNITS.contains(castOther.unit) && METRIC_UNITS.contains(this.unit)) {
-            return if (this.unit == Unit.KILOGRAM && castOther.unit == Unit.GRAM){
+            if (this.unit == Unit.KILOGRAM && castOther.unit == Unit.GRAM){
                 this.amount == castOther.amount * ConversionFactors.BASE_TO_KILO
             }
             else if (this.unit == Unit.GRAM && castOther.unit == Unit.KILOGRAM){
@@ -177,64 +176,118 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
             else false
         } else {
             //Both units are not in the same group of units, try again with converted type
-            return castOther.imperialMetricConvert() == this
+            castOther.imperialMetricConvert() == this
         }
     }
     override fun toString(): String {
-        val printAmount: String
-
         if (this.amount == -1.0) return ""
 
-        if (this.amount  % 1.0 == 0.0) {
-            //If the number is a whole number, just print the whole number
-            printAmount = floor(this.amount).toInt().toString()
-        } else if (METRIC_UNITS.contains(this.unit)) {
-            //Allow decimals for metric values
-            //TODO: Format decimals reasonably, so that fully extended decimals are not shown.
-            // Consider regex for this purpose, if necessary
-            printAmount = this.amount.toString()
-        } else if ((this.amount * 2) % 1.0 == 0.0) {
-            //If multiplying by 2 is a whole number
-            //Since the previous clause parses whole numbers already, this will only resolve on
-            //values that contain a 1/2
-            if (this.amount > 1)
-                printAmount = floor(this.amount).toInt().toString().plus(SpecialCharacters.ONE_HALF.toString())
-            else
-                printAmount = SpecialCharacters.ONE_HALF.toString()
-        } else if ((this.amount * 3) % 1.0 == 0.0) {
-            //If multiplying by 3 is a whole number
-            //Since the previous clause parses whole numbers already, this will only resolve on
-            //values that contain a 1/3
-            // Compare against 1/2
-            if (floor(this.amount) > 1) {
-                if (floor(this.amount) + 0.5  == this.amount)
-                    printAmount = floor(this.amount).toInt().toString().plus(SpecialCharacters.TWO_THIRD)
-                else
-                    printAmount = floor(this.amount).toInt().toString().plus(SpecialCharacters.ONE_THIRD)
-            } else {
-                if (floor(this.amount * 3).toInt() == 1)
-                    printAmount = SpecialCharacters.ONE_THIRD.toString()
-                else
-                    printAmount = SpecialCharacters.TWO_THIRD.toString()
+        val floorAmount = floor(this.amount)
+
+        var printAmount: String = when {
+            this.amount % 1.0 == 0.0 ->
+                floorAmount.toInt().toString()
+
+            frac_has_denominator(this.amount, 2) -> {
+                when (mixed_fraction(this.amount)) {
+                    true -> floorAmount.toInt().toString().plus(SpecialCharacters.ONE_HALF.toString())
+                    false -> SpecialCharacters.ONE_HALF.toString()
+                }
             }
-        } else if ((this.amount * 4) % 1.0 == 0.0) {
-            //If multiplying by 4 is a whole number
-            //Since 1/2 has already been removed, this will resolve on values that contain 1/4 or 3/4
-            // Compare against 1/2
-            if(floor(this.amount) + 0.5 > this.amount)
-                printAmount = SpecialCharacters.ONE_QUARTER.toString()
-            else
-                printAmount = SpecialCharacters.THREE_QUARTER.toString()
-        } else {
-            printAmount = this.amount.toString()
-        }
-        if (this.unit == null) return printAmount
 
+            frac_has_denominator(this.amount, 3) -> {
+                when (mixed_fraction(this.amount) to is_less_than_half(this.amount)) {
+                    Pair(true, true) ->
+                        floorAmount.toInt().toString().plus(SpecialCharacters.ONE_THIRD)
 
-        return printAmount.plus(this.unit?.abbreviation)
+                    Pair(true, false) ->
+                        floorAmount.toInt().toString().plus(SpecialCharacters.TWO_THIRD)
+
+                    Pair(false, true) ->
+                        SpecialCharacters.ONE_THIRD.toString()
+
+                    Pair(false, false) ->
+                        SpecialCharacters.TWO_THIRD.toString()
+                    // Above is exhaustive, so this will never happen.
+                    // However, Kotlin requires an else statement in every switch statement.
+                    else -> this.amount.toString()
+                }
+            }
+
+            frac_has_denominator(this.amount, 4) -> {
+                when (mixed_fraction(this.amount) to is_less_than_half(this.amount)) {
+                    Pair(true, true) ->
+                        floorAmount.toInt().toString().plus(SpecialCharacters.ONE_QUARTER)
+
+                    Pair(true, false) ->
+                        floorAmount.toInt().toString().plus(SpecialCharacters.THREE_QUARTER)
+
+                    Pair(false, true) ->
+                        SpecialCharacters.ONE_QUARTER.toString()
+
+                    Pair(false, false) ->
+                        SpecialCharacters.THREE_QUARTER.toString()
+
+                    else -> this.amount.toString()
+                }
+            }
+
+            frac_has_denominator(this.amount, 8) -> {
+                when (mixed_fraction(this.amount) to is_less_than_half(this.amount)) {
+                    Pair(true, true) ->
+                        if(floorAmount + 0.25 < this.amount) {
+                            floorAmount.toInt().toString().plus(SpecialCharacters.ONE_EIGHTH)
+                        } else {
+                            floorAmount.toInt().toString().plus(SpecialCharacters.THREE_EIGHTH)
+                        }
+
+                    Pair(true, false) ->
+                        if(floorAmount + 0.75 < this.amount) {
+                            floorAmount.toInt().toString().plus(SpecialCharacters.FIVE_EIGHTH)
+                        } else {
+                            floorAmount.toInt().toString().plus(SpecialCharacters.SEVEN_EIGHTH)
+                        }
+
+                    Pair(false, true) ->
+                        if(floorAmount + 0.25 < this.amount) {
+                            SpecialCharacters.ONE_EIGHTH.toString()
+                        } else {
+                            SpecialCharacters.THREE_EIGHTH.toString()
+                        }
+
+                    Pair(false, false) ->
+                        if(floorAmount + 0.75 < this.amount) {
+                            SpecialCharacters.FIVE_EIGHTH.toString()
+                        } else {
+                            SpecialCharacters.SEVEN_EIGHTH.toString()
+                        }
+
+                    else -> this.amount.toString()
+                }
+            }
+
+            else ->
+                this.amount.toString()
+        } 
+
+        if (this.unit != null) printAmount = printAmount.plus(this.unit!!.abbreviation)
+        return printAmount 
     }
+
     override fun hashCode(): Int {
         return this.amount.hashCode() * 31 + this.unit.hashCode()
+    }
+
+    fun mixed_fraction(check_val:Double): Boolean {
+        return check_val > 1.0
+    }
+
+    fun is_less_than_half(check_val: Double): Boolean {
+        return floor(check_val) + 0.5 > check_val
+    }
+
+    fun frac_has_denominator(check_val: Double, denominator:Int): Boolean {
+        return (check_val * denominator) % 1.0 == 0.0
     }
 
     fun debugPrint(): String{
@@ -480,29 +533,33 @@ Conversions:
  * i.e. TBSP_TO_TSP is used as tablespoon * TBSP_TO_TSP = teaspoon
  */
 private data object ConversionFactors {
-    const val TBSP_TO_TSP = 3.0 as Double
-    const val CUP_TO_TBSP = 16.0 as Double
-    const val CUP_TO_TSP = 48.0 as Double
-    const val TSP_TO_ML = 4.928922 as Double
-    const val FLUID_OUNCE_TO_TBSP = 2.0 as Double
-    const val PINT_TO_CUP = 2.0 as Double
-    const val QUART_TO_CUP = 4.0 as Double
-    const val GALLON_TO_CUP = 16.0 as Double
-    const val LB_TO_OZ = 16.0 as Double
-    const val KG_TO_OZ = 35.27396195 as Double
-    const val BASE_TO_KILO = 1000.0 as Double
-    const val MILLI_TO_BASE = 1000.0 as Double
+    const val TBSP_TO_TSP: Double = 3.0
+    const val CUP_TO_TBSP: Double = 16.0
+    const val CUP_TO_TSP: Double = 48.0
+    const val TSP_TO_ML: Double = 4.928922
+    const val FLUID_OUNCE_TO_TBSP: Double = 2.0
+    const val PINT_TO_CUP: Double = 2.0
+    const val QUART_TO_CUP: Double = 4.0
+    const val GALLON_TO_CUP: Double = 16.0
+    const val LB_TO_OZ: Double = 16.0
+    const val KG_TO_OZ: Double = 35.27396195
+    const val BASE_TO_KILO: Double = 1000.0
+    const val MILLI_TO_BASE: Double = 1000.0
 }
 
 /**
  * Unicode codepoints used for displaying fractions. Stored here for general use
  */
 data object SpecialCharacters {
+    const val ONE_EIGHTH = '\u215b'
     const val ONE_QUARTER = '\u00bc'
+    const val THREE_EIGHTH = '\u215c'
     const val ONE_THIRD = '\u2153'
     const val ONE_HALF = '\u00bd'
+    const val FIVE_EIGHTH = '\u215d'
     const val TWO_THIRD = '\u2154'
     const val THREE_QUARTER = '\u00be'
+    const val SEVEN_EIGHTH = '\u215e'
 }
 
 const val F_TO_C_CONVERT_RATIO = 9.0 / 5.0
