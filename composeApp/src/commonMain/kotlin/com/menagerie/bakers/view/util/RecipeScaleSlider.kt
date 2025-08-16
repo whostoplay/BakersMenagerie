@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.menagerie.bakers.model.Recipe
 
 @Composable
 fun RecipeScaleSlider(
@@ -27,9 +26,7 @@ fun RecipeScaleSlider(
             value = sliderPosition,
             steps = steps,
             valueRange = rangeStart..rangeEnd,
-            onValueChange = { value -> run {
-                onChange(value)
-            } },
+            onValueChange = { onChange(it) },
             modifier = Modifier.padding(start = 16.dp, end = 16.dp)
         )
         Row {
