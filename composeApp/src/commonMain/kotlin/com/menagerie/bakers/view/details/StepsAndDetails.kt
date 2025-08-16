@@ -161,7 +161,7 @@ internal fun LazyListScope.ingredients(
 
                     }
                 } else {
-                    IngredientItem(recipe, value.scale(slider.toDouble()).toString(), index)
+                    IngredientItem(recipe, value.set_scale(slider.toDouble()).toString(), index)
                 }
             }
         )
