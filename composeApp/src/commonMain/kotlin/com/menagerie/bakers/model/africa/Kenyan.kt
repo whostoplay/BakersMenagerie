@@ -21,8 +21,8 @@ val kenyanList = listOf(
         ingredients = mapOf(
             "garlic" to Ingredient(DataWithUnit(3.0),"garlic cloves"),
             //"2 Lemons, divided",
-            "lemon" to Ingredient( DataWithUnit(1.0),"lemon", "juiced"),
-            "lemon garnish" to Ingredient( DataWithUnit(1.0),"lemon", "wedged, as garnish"),
+            "lemon" to Ingredient( DataWithUnit(1.0),"lemon", "juiced", "lemon juice"),
+            "lemon garnish" to Ingredient( DataWithUnit(1.0),"lemon", "wedged, as garnish", "lemon wedges"),
             //"2.5 Tsp Diamond Crystal or 1.25 Tsp Morton Kosher Salt, divided, plus more",
             "marinade salt" to Ingredient( DataWithUnit(1.0, Unit.TEASPOON),"salt", "marinade"),
             "curry salt" to Ingredient( DataWithUnit(1.5, Unit.TEASPOON),"salt", "curry"),
@@ -76,7 +76,7 @@ val kenyanList = listOf(
             "HEADER-Marinade",
             //"Finely grate Garlic [3 Cloves]. Cut Lemons [1] in half and squeeze juice through a fine-mesh sieve. Mix in Salt [1 Tsp] and Kashmiri Chile Powder [0.25 Tsp]. ",
             //Lemon portion of the instruction omitted, as listed in the instructions
-            "Finely grate "  + r.getIngr("garlic") + ". Mix in lemon juice, " + r.getIngr("marinade salt") + ", and " + r.getIngr("chile powder") + ".",
+            "Finely grate ${r.getIngr("garlic")}. Mix in ${r.getIngr("lemon")}, ${r.getIngr("marinade salt")}, and ${r.getIngr("chile powder")}.",
             //"Add Chicken Thighs [2.5 lb] and toss to evenly coat. Cover bowl and let sit at room temperature 30 minutes.",
             "Add ${r.getIngr("chicken")} and toss evenly to coat. Cover bowl and let sit at room temperature for 30 minutes.",
 

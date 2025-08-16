@@ -15,6 +15,7 @@ class Ingredient(
     var scalar: Double = 1.0,
     var name : String = "Undefined",
     var extraInfo : String = ""
+    var instructionName: String? = null
 ){
     override fun toString(): String {
         return if (extraInfo.isNotBlank()) {
@@ -30,20 +31,31 @@ class Ingredient(
         old.scalar,
         old.name,
         old.extraInfo,
+        null,
     )
 
     constructor(measure: DataWithUnit, name:String) : this(
         measure,
         1.0,
         name,
-        ""
+        "",
+        null
+    )
+
+    constructor(measure: DataWithUnit, name: String, extraInfo: String, instructionName: String) : this(
+        measure,
+        1.0,
+        name,
+        extraInfo,
+        instructionName,
     )
 
     constructor(measure: DataWithUnit, name:String, extraInfo:String) : this(
         measure,
         1.0,
         name,
-        extraInfo
+        extraInfo,
+        null,
     )
 
     /**
@@ -61,10 +73,6 @@ class Ingredient(
      */
     fun fullPrint(): String{
         TODO()
-    }
-
-    fun recipeName(): String{
-        return this.measure.toString() + " " + this.name
     }
 
     /**
@@ -88,5 +96,13 @@ class Ingredient(
      */
     fun imperialMetricConvert(): Ingredient{
         TODO()
+    }
+
+    fun instructionString(): String {
+        if (this.instructionName.isNullOrBlank()) {
+            return this.toString()
+        } else {
+            return this.instructionName!!
+        }
     }
 }
