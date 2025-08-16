@@ -14,7 +14,8 @@ class Ingredient(
     var measure : DataWithUnit = DataWithUnit(0.0,null),
     var scalar: Double = 1.0,
     var name : String = "Undefined",
-    var extraInfo : String = ""
+    var extraInfo : String = "",
+    var instructionsName: String? = null
 ){
     override fun toString(): String {
         return if (extraInfo.isNotBlank()) {
@@ -64,7 +65,10 @@ class Ingredient(
     }
 
     fun recipeName(): String{
-        return this.measure.toString() + " " + this.name
+         if(instructionsName == null)
+            return this.measure.toString() + " " + this.name
+        else
+            return this.instructionsName!!
     }
 
     /**

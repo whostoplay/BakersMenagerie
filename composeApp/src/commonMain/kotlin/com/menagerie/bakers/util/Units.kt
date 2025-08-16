@@ -268,10 +268,10 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
 
             else ->
                 this.amount.toString()
-        } 
+        }
 
         if (this.unit != null) printAmount = printAmount.plus(this.unit!!.abbreviation)
-        return printAmount 
+        return printAmount
     }
 
     override fun hashCode(): Int {
@@ -533,18 +533,18 @@ Conversions:
  * i.e. TBSP_TO_TSP is used as tablespoon * TBSP_TO_TSP = teaspoon
  */
 private data object ConversionFactors {
-    const val TBSP_TO_TSP: Double = 3.0
-    const val CUP_TO_TBSP: Double = 16.0
-    const val CUP_TO_TSP: Double = 48.0
-    const val TSP_TO_ML: Double = 4.928922
-    const val FLUID_OUNCE_TO_TBSP: Double = 2.0
-    const val PINT_TO_CUP: Double = 2.0
-    const val QUART_TO_CUP: Double = 4.0
-    const val GALLON_TO_CUP: Double = 16.0
-    const val LB_TO_OZ: Double = 16.0
-    const val KG_TO_OZ: Double = 35.27396195
-    const val BASE_TO_KILO: Double = 1000.0
-    const val MILLI_TO_BASE: Double = 1000.0
+    const val TBSP_TO_TSP = 3.0 as Double
+    const val CUP_TO_TBSP = 16.0 as Double
+    const val CUP_TO_TSP = 48.0 as Double
+    const val TSP_TO_ML = 4.928922 as Double
+    const val FLUID_OUNCE_TO_TBSP = 2.0 as Double
+    const val PINT_TO_CUP = 2.0 as Double
+    const val QUART_TO_CUP = 4.0 as Double
+    const val GALLON_TO_CUP = 16.0 as Double
+    const val LB_TO_OZ = 16.0 as Double
+    const val KG_TO_OZ = 35.27396195 as Double
+    const val BASE_TO_KILO = 1000.0 as Double
+    const val MILLI_TO_BASE = 1000.0 as Double
 }
 
 /**

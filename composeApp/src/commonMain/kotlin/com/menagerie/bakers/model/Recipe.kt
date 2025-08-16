@@ -36,7 +36,6 @@ data class Recipe(
     var favourite: Boolean = false,
     var iMadeThis: Boolean = false,
     var ttt: TTT = TTT.TRIED
-
 ){
     /**
      * Getter for ingredients from the HashMap.
@@ -47,7 +46,7 @@ data class Recipe(
      * @return a formatted string from the ingredient object with important info
      */
     fun getIngr(ingredientKey: String) : String {
-        return this.ingredients[ingredientKey]!!.recipeName()
+        return "[${this.ingredients[ingredientKey]!!.recipeName()}]"
     }
 }
 

@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
-import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.util.scaleRecipeServingsInstructions
 
 @Composable
@@ -68,7 +67,7 @@ fun InstructionItem(
                 }
 
                 Text(
-                    text = boldBracketedText(scaleRecipeServingsInstructions(steps[index], slider), style.fontSize),
+                    text = scaleRecipeServingsInstructions(steps[index], slider),
                     style = style,
                     modifier = Modifier
                         .fillMaxWidth().fillMaxHeight()
