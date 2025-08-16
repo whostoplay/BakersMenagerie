@@ -182,93 +182,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
     override fun toString(): String {
         if (this.amount == -1.0) return ""
 
-        val floorAmount = floor(this.amount)
-
-        var printAmount: String = when {
-            this.amount % 1.0 == 0.0 ->
-                floorAmount.toInt().toString()
-
-            frac_has_denominator(this.amount, 2) -> {
-                when (mixed_fraction(this.amount)) {
-                    true -> floorAmount.toInt().toString().plus(SpecialCharacters.ONE_HALF.toString())
-                    false -> SpecialCharacters.ONE_HALF.toString()
-                }
-            }
-
-            frac_has_denominator(this.amount, 3) -> {
-                when (mixed_fraction(this.amount) to is_less_than_half(this.amount)) {
-                    Pair(true, true) ->
-                        floorAmount.toInt().toString().plus(SpecialCharacters.ONE_THIRD)
-
-                    Pair(true, false) ->
-                        floorAmount.toInt().toString().plus(SpecialCharacters.TWO_THIRD)
-
-                    Pair(false, true) ->
-                        SpecialCharacters.ONE_THIRD.toString()
-
-                    Pair(false, false) ->
-                        SpecialCharacters.TWO_THIRD.toString()
-                    // Above is exhaustive, so this will never happen.
-                    // However, Kotlin requires an else statement in every switch statement.
-                    else -> this.amount.toString()
-                }
-            }
-
-            frac_has_denominator(this.amount, 4) -> {
-                when (mixed_fraction(this.amount) to is_less_than_half(this.amount)) {
-                    Pair(true, true) ->
-                        floorAmount.toInt().toString().plus(SpecialCharacters.ONE_QUARTER)
-
-                    Pair(true, false) ->
-                        floorAmount.toInt().toString().plus(SpecialCharacters.THREE_QUARTER)
-
-                    Pair(false, true) ->
-                        SpecialCharacters.ONE_QUARTER.toString()
-
-                    Pair(false, false) ->
-                        SpecialCharacters.THREE_QUARTER.toString()
-
-                    else -> this.amount.toString()
-                }
-            }
-
-            frac_has_denominator(this.amount, 8) -> {
-                when (mixed_fraction(this.amount) to is_less_than_half(this.amount)) {
-                    Pair(true, true) ->
-                        if(floorAmount + 0.25 < this.amount) {
-                            floorAmount.toInt().toString().plus(SpecialCharacters.ONE_EIGHTH)
-                        } else {
-                            floorAmount.toInt().toString().plus(SpecialCharacters.THREE_EIGHTH)
-                        }
-
-                    Pair(true, false) ->
-                        if(floorAmount + 0.75 < this.amount) {
-                            floorAmount.toInt().toString().plus(SpecialCharacters.FIVE_EIGHTH)
-                        } else {
-                            floorAmount.toInt().toString().plus(SpecialCharacters.SEVEN_EIGHTH)
-                        }
-
-                    Pair(false, true) ->
-                        if(floorAmount + 0.25 < this.amount) {
-                            SpecialCharacters.ONE_EIGHTH.toString()
-                        } else {
-                            SpecialCharacters.THREE_EIGHTH.toString()
-                        }
-
-                    Pair(false, false) ->
-                        if(floorAmount + 0.75 < this.amount) {
-                            SpecialCharacters.FIVE_EIGHTH.toString()
-                        } else {
-                            SpecialCharacters.SEVEN_EIGHTH.toString()
-                        }
-
-                    else -> this.amount.toString()
-                }
-            }
-
-            else ->
-                this.amount.toString()
-        } 
+        var printAmount = doubleToString(this.amount)
 
         if (this.unit != null) printAmount = printAmount.plus(this.unit!!.abbreviation)
         return printAmount 
@@ -278,17 +192,6 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
         return this.amount.hashCode() * 31 + this.unit.hashCode()
     }
 
-    fun mixed_fraction(check_val:Double): Boolean {
-        return check_val > 1.0
-    }
-
-    fun is_less_than_half(check_val: Double): Boolean {
-        return floor(check_val) + 0.5 > check_val
-    }
-
-    fun frac_has_denominator(check_val: Double, denominator:Int): Boolean {
-        return (check_val * denominator) % 1.0 == 0.0
-    }
 
     fun debugPrint(): String{
         return "DataWithUnit[amount: ".
@@ -308,13 +211,19 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
             null -> return this
             Unit.TEASPOON -> {
                 /*
-                Fractions acceptable
                 Compatible:
                 Tablespoon, cup
 
                 If num > 48, convert to cup
                 else if num > 3 and num % 3 = 0, convert to tbsp
                */
+                if (this.amount % ConversionFactors.CUP_TO_TSP == 0.0) {
+                    return DataWithUnit(this.amount / ConversionFactors.CUP_TO_TSP, Unit.CUP)
+                } else if (this.amount > 3.0 && this.amount % 3 == 0.0) {
+                    return DataWithUnit(this.amount / ConversionFactors.TBSP_TO_TSP, Unit.TABLESPOON)
+                } else {
+                    return this
+                }
             }
             Unit.TABLESPOON -> {
                 /*
@@ -324,18 +233,28 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
                 if num < 1, convert to teaspoon
                 if num > 4 and num % 4 = 0, convert to cup
                  */
+                if (this.amount < 1.0) {
+                    return DataWithUnit(this.amount * 3, Unit.TEASPOON)
+                } else if (this.amount > 4.0 && this.amount % 4 == 0.0) {
+                    return DataWithUnit(this.amount / 4, Unit.CUP)
+                } else {
+                    return this
+                }
             }
             Unit.CUP -> {
                 /*
-                fractions acceptable
                 Compatible:
                 Tablespoon, Teaspoon
                 if num < 1, always convert to tablespoon; recurse
                  */
+                if (this.amount < 1.0) {
+                    return DataWithUnit(this.amount * 4.0, Unit.TABLESPOON).simplifyUnit()
+                } else {
+                    return this
+                }
             }
             Unit.FLUID_OUNCE -> {
                 /*
-                fractions don't make sense
                 Compatible:
                 Cup, Teaspoon, Tablespoon
                 convert to teaspoon, recurse
@@ -343,7 +262,6 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
             }
             Unit.PINT -> {
                 /*
-                fractions don't make sense
                 Compatible:
                 cup, quart, gallon
                 if num < 1, convert to quart
@@ -695,3 +613,101 @@ enum class Unit (val abbreviation: String){
     FAHRENHEIT("\u00b0F") //Decimals only
 }
 
+fun doubleToString(amount:Double): String {
+    val floorAmount = floor(amount)
+    
+    return when {
+        amount % 1.0 == 0.0 ->
+            floorAmount.toInt().toString()
+    
+        frac_has_denominator(amount, 2) -> {
+            when (mixed_fraction(amount)) {
+                true -> floorAmount.toInt().toString().plus(SpecialCharacters.ONE_HALF.toString())
+                false -> SpecialCharacters.ONE_HALF.toString()
+            }
+        }
+    
+        frac_has_denominator(amount, 3) -> {
+            when (mixed_fraction(amount) to is_less_than_half(amount)) {
+                Pair(true, true) ->
+                    floorAmount.toInt().toString().plus(SpecialCharacters.ONE_THIRD)
+    
+                Pair(true, false) ->
+                    floorAmount.toInt().toString().plus(SpecialCharacters.TWO_THIRD)
+    
+                Pair(false, true) ->
+                    SpecialCharacters.ONE_THIRD.toString()
+    
+                Pair(false, false) ->
+                    SpecialCharacters.TWO_THIRD.toString()
+                // Above is exhaustive, so will never happen.
+                // However, Kotlin requires an else statement in every switch statement.
+                else -> amount.toString()
+            }
+        }
+    
+        frac_has_denominator(amount, 4) -> {
+            when (mixed_fraction(amount) to is_less_than_half(amount)) {
+                Pair(true, true) ->
+                    floorAmount.toInt().toString().plus(SpecialCharacters.ONE_QUARTER)
+    
+                Pair(true, false) ->
+                    floorAmount.toInt().toString().plus(SpecialCharacters.THREE_QUARTER)
+    
+                Pair(false, true) ->
+                    SpecialCharacters.ONE_QUARTER.toString()
+    
+                Pair(false, false) ->
+                    SpecialCharacters.THREE_QUARTER.toString()
+    
+                else -> amount.toString()
+            }
+        }
+    
+        frac_has_denominator(amount, 8) -> {
+            when (mixed_fraction(amount) to is_less_than_half(amount)) {
+                Pair(true, true) ->
+                    if(floorAmount + 0.25 < amount) {
+                        floorAmount.toInt().toString().plus(SpecialCharacters.ONE_EIGHTH)
+                    } else {
+                        floorAmount.toInt().toString().plus(SpecialCharacters.THREE_EIGHTH)
+                    }
+    
+                Pair(true, false) ->
+                    if(floorAmount + 0.75 < amount) {
+                        floorAmount.toInt().toString().plus(SpecialCharacters.FIVE_EIGHTH)
+                    } else {
+                        floorAmount.toInt().toString().plus(SpecialCharacters.SEVEN_EIGHTH)
+                    }
+    
+                Pair(false, true) ->
+                    if(floorAmount + 0.25 < amount) {
+                        SpecialCharacters.ONE_EIGHTH.toString()
+                    } else {
+                        SpecialCharacters.THREE_EIGHTH.toString()
+                    }
+    
+                Pair(false, false) ->
+                    if(floorAmount + 0.75 < amount) {
+                        SpecialCharacters.FIVE_EIGHTH.toString()
+                    } else {
+                        SpecialCharacters.SEVEN_EIGHTH.toString()
+                    }
+    
+                else -> amount.toString()
+            }
+        }
+        else -> amount.toString()
+    }
+}
+fun mixed_fraction(check_val:Double): Boolean {
+    return check_val > 1.0
+}
+
+fun is_less_than_half(check_val: Double): Boolean {
+    return floor(check_val) + 0.5 > check_val
+}
+
+fun frac_has_denominator(check_val: Double, denominator:Int): Boolean {
+    return (check_val * denominator) % 1.0 == 0.0
+}

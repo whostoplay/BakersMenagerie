@@ -47,7 +47,7 @@ data class Recipe(
      * @return a formatted string from the ingredient object with important info
      */
     fun getIngr(ingredientKey: String) : String {
-        return this.ingredients[ingredientKey]!!.recipeName()
+        return this.ingredients[ingredientKey]?.recipeName() ?:"UNDEFINED"
     }
 }
 
