@@ -48,7 +48,7 @@ data class Recipe(
      */
     fun getIngr(ingredientKey: String) : String {
 
-        var testValue = this.ingredients[ingredientKey]?
+        var testValue = this.ingredients[ingredientKey]
         return if (testValue == null) {
             "UNDEFINED"
         } else {

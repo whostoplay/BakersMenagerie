@@ -178,6 +178,7 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
             //Both units are not in the same group of units, try again with converted type
             castOther.imperialMetricConvert() == this
         }
+        
     }
     override fun toString(): String {
         if (this.amount == -1.0) return ""
@@ -200,6 +201,13 @@ data class DataWithUnit(var amount: Double = 0.0, var unit: Unit? = null){
         plus(this.unit?.abbreviation).
         plus("]")
     }
+
+    operator fun div(other: Double) : DataWithUnit {
+        var newObj = DataWithUnit(this.amount, this.unit)
+        newObj.amount = newObj.amount / other
+        return newObj
+    }
+
     /**
      * Simplify data to the most readable unit. Value is reduced in toString override
      * @return copy of this object with the reduced units

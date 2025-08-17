@@ -31,36 +31,36 @@ import com.menagerie.bakers.model.middleEast.palestineList
 object Globe {
 
     fun getAllRecipes() : List<Recipe> {
-        //return EuropeRecipes.getAllRecipes() +
+        return EuropeRecipes.getAllRecipes() +
         //        AsiaRecipes.getAllRecipes() +
         //        NorthAmericaRecipes.getAllRecipes() +
         //        SouthAmericaRecipes.getAllRecipes() +
-        //        MiddleEastRecipes.getAllRecipes() +
-                return AfricaRecipes.getAllRecipes()
+                MiddleEastRecipes.getAllRecipes() +
+                AfricaRecipes.getAllRecipes()
     }
 }
 
-//private object EuropeRecipes {
-//
-//    private val frenchRecipes = frenchList
-//    private val irishRecipes = irishList
-//    private val italianRecipes = italianList
-//    private val greekRecipes = greekList
-//    private val georgianRecipes = georgianList
-//    private val romanianRecipes = romanianList
-//    private val hungarianRecipes = hungarianList
-//
-//    fun getAllRecipes() : List<Recipe> {
-//        return italianRecipes +
-//                greekRecipes +
-//                irishRecipes +
-//                frenchRecipes +
-//                georgianRecipes +
-//                romanianRecipes +
-//                hungarianRecipes
-//    }
-//}
-//
+private object EuropeRecipes {
+
+    private val frenchRecipes = frenchList
+    private val irishRecipes = irishList
+    private val italianRecipes = italianList
+    private val greekRecipes = greekList
+    private val georgianRecipes = georgianList
+    private val romanianRecipes = romanianList
+    private val hungarianRecipes = hungarianList
+
+    fun getAllRecipes() : List<Recipe> {
+        return italianRecipes +
+                greekRecipes +
+                irishRecipes +
+                frenchRecipes +
+                georgianRecipes +
+                romanianRecipes +
+                hungarianRecipes
+    }
+}
+
 //private object AsiaRecipes {
 //    private val chineseRecipes = chineseList
 //    private val indianRecipes = indianList
@@ -117,26 +117,26 @@ object Globe {
 //    }
 //}
 //
-//private object MiddleEastRecipes {
-//
-//    private val palestineRecipes = palestineList
-//
-//    fun getAllRecipes() : List<Recipe>
-//    {
-//        return palestineRecipes
-//    }
-//
-//}
+private object MiddleEastRecipes {
+
+    private val palestineRecipes = palestineList
+
+    fun getAllRecipes() : List<Recipe>
+    {
+        return palestineRecipes
+    }
+
+}
 
 private object AfricaRecipes {
 
-    //private val senegalRecipes = sengaleseList
+    private val senegalRecipes = sengaleseList
     private val kenyanRecipes = kenyanList
 
 
     fun getAllRecipes() : List<Recipe>
     {
-        //return senegalRecipes +
-                return kenyanRecipes
+        return senegalRecipes +
+                kenyanRecipes
     }
 }

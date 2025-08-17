@@ -19,10 +19,10 @@ val kenyanList = listOf(
         cookTime = Duration.parse("45m"),
         servings = "Serves 4-6",
         ingredients = mapOf(
-            "garlic" to Ingredient(DataWithUnit(3.0),"garlic cloves"),
+            "garlic" to Ingredient(3.0,"garlic cloves"),
             //"2 Lemons, divided",
-            "lemon" to Ingredient( DataWithUnit(1.0),"lemon", "juiced", "lemon juice"),
-            "lemon garnish" to Ingredient( DataWithUnit(1.0),"lemon", "wedged, as garnish", "lemon wedges"),
+            "lemon" to Ingredient(1.0,"lemon", "juiced", "lemon juice"),
+            "lemon garnish" to Ingredient(1.0,"lemon", "wedged, as garnish", "lemon wedges"),
             //"2.5 Tsp Diamond Crystal or 1.25 Tsp Morton Kosher Salt, divided, plus more",
             "marinade salt" to Ingredient( DataWithUnit(1.0, Unit.TEASPOON),"salt", "marinade"),
             "curry salt" to Ingredient( DataWithUnit(1.5, Unit.TEASPOON),"salt", "curry"),
@@ -31,11 +31,11 @@ val kenyanList = listOf(
             //"2.5 lbs Chicken Thighs, Skinless, Boneless",
             "chicken" to Ingredient(DataWithUnit(2.5,Unit.POUND),"chicken thighs", "skinless, boneless"),
             //"1 medium Onions",
-            "onion" to Ingredient(DataWithUnit(1.0),"onion", "medium"),
+            "onion" to Ingredient(1.0,"onion", "medium"),
             //"1 Roma Tomatoes",
-            "tomato" to Ingredient(DataWithUnit(1.0),"Roma tomato"),
+            "tomato" to Ingredient(1.0,"Roma tomato"),
             //"2 Green Thai Chiles",
-            "chile" to Ingredient(DataWithUnit(2.0),"Green Thai chile"),
+            "chile" to Ingredient(2.0,"Green Thai chile"),
             //"0.25 Cups Cilantro Leaves",
             "cilantro" to Ingredient(DataWithUnit(1.0/4.0,Unit.CUP),"cilantro leaves"),
             //"2 Tbsp Extra-Virgin Olive Oil",
@@ -51,7 +51,7 @@ val kenyanList = listOf(
             //"0.25 Cups Heavy Cream",
             "cream" to Ingredient(DataWithUnit(1.0/4.0,Unit.CUP), "heavy cream"),
             //"Basmati Rice and/or Crusty Bread (for serving)"
-            "side" to Ingredient(DataWithUnit(-1.0),"Basmati rice / Crusty Bread", "for serving")
+            "side" to Ingredient("Basmati rice / Crusty Bread", "for serving")
         ),
         instructions = listOf(),
         tags = mapOf(

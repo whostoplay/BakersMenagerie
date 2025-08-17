@@ -11,47 +11,175 @@ import com.menagerie.bakers.util.Unit
  * @since To Be Merged
  */
 class Ingredient(
-    var measure : DataWithUnit = DataWithUnit(0.0,null),
+    var minMeasure : DataWithUnit = DataWithUnit(0.0,null),
+    var maxMeasure: DataWithUnit? = null,
     var scalar: Double = 1.0,
     var name : String = "Undefined",
-    var extraInfo : String = ""
-    var instructionName: String? = null
+    var extraInfo : String = "",
+    var instructionName: String? = null,
 ){
     override fun toString(): String {
-        return if (extraInfo.isNotBlank()) {
-            this.measure.scale(scalar).toString() + " " + name + " (" + extraInfo + ")"
-        } else {
-            this.measure.scale(scalar).toString() + " " + name
+        var returnVal = this.minMeasure.scale(scalar).toString()
+        if (this.maxMeasure != null) {
+            returnVal = returnVal + "-" + this.maxMeasure?.scale(scalar).toString()
         }
-
+        returnVal = returnVal + " " + this.name
+        if (this.extraInfo.isNotBlank()) {
+            returnVal = returnVal + "(" + this.extraInfo + ")"
+        }
+        return returnVal
     }
 
+    /**
+     * Deep copy constructor
+     */
     constructor(old: Ingredient) : this(
-        old.measure,
+        old.minMeasure,
+        old.maxMeasure,
         old.scalar,
         old.name,
         old.extraInfo,
         null,
     )
 
+    /**
+     * Simple constructor for an ingredient with a unit
+     */
     constructor(measure: DataWithUnit, name:String) : this(
         measure,
+        null,
         1.0,
         name,
         "",
         null
     )
 
+    /**
+     * Simple constructor for a ranged ingredient with a unit
+     */
+    constructor(minMeasure: DataWithUnit, maxMeasure: DataWithUnit, name:String) : this(
+        minMeasure,
+        maxMeasure,
+        1.0,
+        name,
+        "",
+        null
+    )
+
+    /**
+     * Simple constructor for a unitless ingredient
+     */
+    constructor(count: Double, name: String) : this(
+        DataWithUnit(count),
+        null,
+        1.0,
+        name,
+        "",
+        null
+    )
+
+    /**
+     * Simple constructor for a unitless ranged ingredient
+     */
+    constructor(minCount: Double, maxCount: Double, name: String) : this(
+        DataWithUnit(minCount),
+        DataWithUnit(maxCount),
+        1.0,
+        name,
+        "",
+        null
+    )
+
+    /**
+     * Constructor that includes a custom name for the object to be used in the steps of the recipe
+     */
     constructor(measure: DataWithUnit, name: String, extraInfo: String, instructionName: String) : this(
         measure,
+        null,
         1.0,
         name,
         extraInfo,
         instructionName,
     )
 
+    /**
+     * Constructor that includes a custom name for the object to be used in the steps of the recipe
+     */
+    constructor(count: Double, name: String, extraInfo: String, instructionName: String) : this(
+        DataWithUnit(count),
+        null,
+        1.0,
+        name,
+        extraInfo,
+        instructionName,
+    )
+
+    /**
+     *Constructor for an ingredient that includes a clarification on it's prep instructions or subtype
+     */
     constructor(measure: DataWithUnit, name:String, extraInfo:String) : this(
         measure,
+        null,
+        1.0,
+        name,
+        extraInfo,
+        null,
+    )
+
+    /**
+     *Constructor for a ranged ingredient that includes a clarification on it's prep instructions or subtype
+     */
+    constructor(minMeasure: DataWithUnit, maxMeasure: DataWithUnit, name:String, extraInfo:String) : this(
+        minMeasure,
+        maxMeasure,
+        1.0,
+        name,
+        extraInfo,
+        null,
+    )
+
+    /**
+     *Constructor for a unitless ingredient that includes a clarification on it's prep instructions or subtype
+     */
+    constructor(count: Double, name:String, extraInfo:String) : this(
+        DataWithUnit(count),
+        null,
+        1.0,
+        name,
+        extraInfo,
+        null,
+    )
+
+    /**
+     *Constructor for a unitless ingredient that includes a clarification on it's prep instructions or subtype
+     */
+    constructor(minCount: Double, maxCount: Double, name:String, extraInfo:String) : this(
+        DataWithUnit(minCount),
+        DataWithUnit(maxCount),
+        1.0,
+        name,
+        extraInfo,
+        null,
+    )
+
+    /**
+     * Simplistic constructor; generally used for headers and sides
+     */
+    constructor(name: String) : this(
+        DataWithUnit(-1.0),
+        null,
+        1.0,
+        name,
+        "",
+        null,
+    )
+
+    /**
+     * Constructor for sides that includes extra info
+     */
+    constructor(name:String, extraInfo:String) : this(
+        DataWithUnit(-1.0),
+        null,
         1.0,
         name,
         extraInfo,
@@ -83,7 +211,9 @@ class Ingredient(
      * @return new measure object with the data scaled by the factor passed in
      */
     fun set_scale(scaleFactor: Double) : Ingredient{
-        this.scalar = scaleFactor
+        if (this.minMeasure != DataWithUnit(-1.0)) {
+            this.scalar = scaleFactor
+        }
         return this
     }
 
@@ -99,10 +229,22 @@ class Ingredient(
     }
 
     fun instructionString(): String {
-        if (this.instructionName.isNullOrBlank()) {
-            return this.toString()
+        //var returnString = this.minMeasure.scale(scalar).toString()
+        var returnString = if (this.instructionName.isNullOrBlank()) {
+            this.minMeasure.scale(scalar).toString()
         } else {
             return this.instructionName!!
         }
+        if (this.maxMeasure != null) {
+            returnString = returnString + "-" + this.maxMeasure?.scale(scalar).toString()
+        }
+        returnString = returnString + " " + this.name
+        return returnString
+    }
+
+    fun div(other: Double) : Ingredient {
+        val newObj = Ingredient(this)
+        newObj.minMeasure = newObj.minMeasure / other
+        return newObj
     }
 }

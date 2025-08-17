@@ -154,7 +154,7 @@ internal fun LazyListScope.ingredients(
                             modifier = Modifier.padding(top = 16.dp)
                         )
                         Text(
-                            text = value.toString().removePrefix("HEADER-"),
+                            text = value.name.removePrefix("HEADER-"),
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                         )
