@@ -14,11 +14,11 @@ import com.menagerie.bakers.model.americas.peruvianList
 import com.menagerie.bakers.model.asia.chineseList
 import com.menagerie.bakers.model.asia.indianList
 import com.menagerie.bakers.model.asia.japaneseList
-//import com.menagerie.bakers.model.asia.kecapManis
+import com.menagerie.bakers.model.asia.kecapManis
 import com.menagerie.bakers.model.asia.koreanList
 import com.menagerie.bakers.model.asia.laoList
 import com.menagerie.bakers.model.asia.seaList
-//import com.menagerie.bakers.model.asia.sinamak
+import com.menagerie.bakers.model.asia.sinamak
 import com.menagerie.bakers.model.europe.frenchList
 import com.menagerie.bakers.model.europe.georgianList
 import com.menagerie.bakers.model.europe.greekList
@@ -61,28 +61,28 @@ private object EuropeRecipes {
     }
 }
 
-//private object AsiaRecipes {
-//    private val chineseRecipes = chineseList
-//    private val indianRecipes = indianList
-//    private val japaneseRecipes = japaneseList
-//    private val koreanRecipes = koreanList
-//    private val seaRecipes = seaList
-//    private val kecapRecipe = kecapManis
-//    private val sinamakRecipe = sinamak
-//    private val laoRecipes = laoList
-//
-//    fun getAllRecipes() : List<Recipe>
-//    {
-//        return chineseRecipes +
-//                indianRecipes +
-//                japaneseRecipes +
-//                koreanRecipes +
-//                seaRecipes +
-//                kecapRecipe +
-//                sinamakRecipe +
-//                laoRecipes
-//    }
-//}
+private object AsiaRecipes {
+    private val chineseRecipes = chineseList
+    private val indianRecipes = indianList
+    private val japaneseRecipes = japaneseList
+    private val koreanRecipes = koreanList
+    private val seaRecipes = seaList
+    private val kecapRecipe = kecapManis
+    private val sinamakRecipe = sinamak
+    private val laoRecipes = laoList
+
+    fun getAllRecipes() : List<Recipe>
+    {
+        return chineseRecipes +
+                indianRecipes +
+                japaneseRecipes +
+                koreanRecipes +
+                seaRecipes +
+                kecapRecipe +
+                sinamakRecipe +
+                laoRecipes
+    }
+}
 //
 //private object NorthAmericaRecipes {
 //    private val americanRecipes = americanList
