@@ -18,22 +18,22 @@ val greekList = listOf<Recipe>(
         description = "Straight from a food truck, these gyros work with anything from falafal, tofu, shwarma, or our own Balsamic Glazed Chicken. Try it with chips on the side, or inside! Perfect for a couple's date.",
         ingredients = mapOf(
             "gyro header" to Ingredient("HEADER-Gyros"),
-            "pita" to Ingredient("2 Pieces of Pita Bread"),
-            "protein" to Ingredient("12 oz Protein of Choice"),
-            "arugula" to Ingredient("3 oz Arugula"),
-            "tomatoes" to Ingredient("1 Plum Tomatoes, sliced"),
+            "pita" to Ingredient(2.0, "Pieces of Pita Bread"),
+            "protein" to Ingredient(DataWithUnit(12.0, Unit.OUNCE), "Protein of Choice"),
+            "arugula" to Ingredient(DataWithUnit(3.0, Unit.OUNCE), "Arugula"),
+            "tomatoes" to Ingredient(1.0, "Plum Tomatoes", "sliced"),
             "spices" to Ingredient("Salt & Pepper to Taste"),
 
             "tahini header" to Ingredient("HEADER-Tahini Sauce"),
-            "sour cream" to Ingredient("2 oz Sour Cream"),
-            "tahini" to Ingredient("2 oz Tahini"),
-            "lemons" to Ingredient("1 Lemons"),
-            "garlic" to Ingredient("1 Tbsp Garlic, Minced"),
+            "sour cream" to Ingredient(DataWithUnit(2.0, Unit.OUNCE), "Sour Cream"),
+            "tahini" to Ingredient(DataWithUnit(2.0, Unit.OUNCE), "Tahini"),
+            "lemons" to Ingredient(1.0, "Lemons", "juiced"),
+            "garlic" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Garlic", "Minced"),
 
             "shallots header" to Ingredient("HEADER-Pickled Shallots"),
-            "shallots" to Ingredient("2 Shallots, sliced"),
-            "vinegar" to Ingredient("2 Tbsp Vinegar"),
-            "sugar" to Ingredient("1 Tsp Sugar"),
+            "shallots" to Ingredient(2.0, "Shallots", "sliced"),
+            "vinegar" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Vinegar"),
+            "sugar" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Sugar"),
         ),
         instructions = listOf(),
         tags = mapOf(
@@ -56,7 +56,7 @@ val greekList = listOf<Recipe>(
         r.instructions = listOf(
             "Toss Shallots in Vinegar and Sugar, Set Aside",
             "Cook Protein as needed.",
-            "Mix Lemon Juice [2 Tbsp], Sour Cream [2 Oz], Tahini [2 Oz], and Garlic [1 Tbsp]. Add up to [1.5 Tbsp] of water as needed for consistency.",
+            "Mix ${r.getIngr("lemons")}, Sour Cream [2 Oz], Tahini [2 Oz], and Garlic [1 Tbsp]. Add up to [1.5 Tbsp] of water as needed for consistency.",
             "Heat Pitas and Assemble"
         )
     },

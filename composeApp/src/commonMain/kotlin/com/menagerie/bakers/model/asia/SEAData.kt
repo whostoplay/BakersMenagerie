@@ -77,10 +77,10 @@ val seaList = listOf<Recipe>(
             "Marinate Protein for several hours, up to overnight.",
 
             "HEADER-Curry",
-            "Fry ${r.getIngr("shallots")} in a wok until brown and crispy. Drain from Oil.",
+            "Fry [${r.getIngr("shallots")}] in a wok until brown and crispy. Drain from Oil.",
             "Add Protein to Wok and Fry until Firm.",
-            "Add the ${r.getIngr("lemongrass")}, ${r.getIngr("cinnamon")}, ${r.getIngr("anise")}, ${r.getIngr("bay")}, and ${r.getIngr("thick coconut milk")} and Simmer for 15-20 Minutes",
-            "Add ${r.getIngr("tamarind")} and ${r.getIngr("thin coconut milk")}. Cook another 10-15 minutes. Halfway through, add ${r.getIngr("salt")}, ${r.getIngr("brown sugar")}, and ${r.getIngr("lime leaves")}",
+            "Add the [${r.getIngr("lemongrass")}], [${r.getIngr("cinnamon")}], [${r.getIngr("anise")}], [${r.getIngr("bay")}], and [${r.getIngr("thick coconut milk")}] and Simmer for 15-20 Minutes",
+            "Add [${r.getIngr("tamarind")}] and [${r.getIngr("thin coconut milk")}]. Cook another 10-15 minutes. Halfway through, add [${r.getIngr("salt")}], [${r.getIngr("brown sugar")}], and [${r.getIngr("lime leaves")}]",
             "Serve Garnished with Crispy Shallots",
         )
     },
@@ -124,11 +124,11 @@ val seaList = listOf<Recipe>(
         )
     ).also{ r -> 
         r.instructions = listOf(
-            "Marinate the Protein with ${r.getIngr("tamarind")} and ${r.getIngr("salt")}. if using, pierce Meat with a skewer or fork. Set aside for 30 minutes.",
+            "Marinate the Protein with [${r.getIngr("tamarind")}] and [${r.getIngr("salt")}]. if using, pierce Meat with a skewer or fork. Set aside for 30 minutes.",
             "Heat oil in a wok or frying pan. Deep-fry or steam-fry the Protein until cooked.",
             "For steam-frying, Heat oil and fry Protein until opaque. Cover and steam-cook until done (15 minutes). Set aside.",
-            "Fry ${r.getIngr("onions")} in oil until light golden. Add ${r.getIngr("garlic")} and ${r.getIngr("chiles")}. Fry for 3 minutes.",
-            "Add ${r.getIngr("kecap manis")}, ${r.getIngr("pepper")}, and ${r.getIngr("salt")}. Cook for 3-5 minutes until sauce bubbles.",
+            "Fry [${r.getIngr("onions")}] in oil until light golden. Add [${r.getIngr("garlic")}] and [${r.getIngr("chiles")}]. Fry for 3 minutes.",
+            "Add [${r.getIngr("kecap manis")}], [${r.getIngr("pepper")}], and [${r.getIngr("salt")}]. Cook for 3-5 minutes until sauce bubbles.",
             "Add fried Protein. Stir until coated with sauce. Simmer for 3 minutes. Turn off heat."
         )
     },
@@ -186,16 +186,16 @@ val seaList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Peanut Sauce",
-            "Whisk together ${r.getIngr("peanut butter")}, ${r.getIngr("kecap manis")}, ${r.getIngr("lime juice")}, ${r.getIngr("sauce brown sugar")}, ${r.getIngr("chili garlic sauce")}, and ${r.getIngr("sauce ginger")}.",
-            "Whisk in ${r.getIngr("water")} until desired consistency is reached; set aside.",
+            "Whisk together [${r.getIngr("peanut butter")}], [${r.getIngr("kecap manis")}], [${r.getIngr("lime juice")}], [${r.getIngr("sauce brown sugar")}], [${r.getIngr("chili garlic sauce")}], and [${r.getIngr("sauce ginger")}].",
+            "Whisk in [${r.getIngr("water")}] until desired consistency is reached; set aside.",
 
             "HEADER-Chicken Marinade",
-            "Combine ${r.getIngr("coconut milk")}, ${r.getIngr("soy sauce")}, ${r.getIngr("curry powder")}, ${r.getIngr("turmeric")}, ${r.getIngr("garlic")}, ${r.getIngr("ginger")}, ${r.getIngr("brown sugar")}, and ${r.getIngr("fish sauce")}.",
-            "Combine ${r.getIngr("chicken")} and Coconut Milk mixture; marinate overnight, turning occasionally.",
+            "Combine [${r.getIngr("coconut milk")}], [${r.getIngr("soy sauce")}], [${r.getIngr("curry powder")}], [${r.getIngr("turmeric")}], [${r.getIngr("garlic")}], [${r.getIngr("ginger")}], [${r.getIngr("brown sugar")}], and [${r.getIngr("fish sauce")}].",
+            "Combine [${r.getIngr("chicken")}] and Coconut Milk mixture; marinate overnight, turning occasionally.",
 
             "HEADER-Cooking",
             "Drain the Chicken from the Marinade, discarding the Marinade.",
-            "Preheat grill to medium-high heat. Thread Chicken onto skewers. Brush with ${r.getIngr("oil")}; season with Salt and Pepper, to taste.",
+            "Preheat grill to medium-high heat. Thread Chicken onto skewers. Brush with [${r.getIngr("oil")}]; season with Salt and Pepper, to taste.",
             "Add skewers to grill, and cook, turning occasionally, until the Chicken is completely cooked through, reaching an internal temperature of 165 degrees F, about 12-15 minutes. [alternatively, bake on the skewer, then broil, or just broil].",
 
             "HEADER-Serving",
@@ -242,9 +242,9 @@ val seaList = listOf<Recipe>(
         linkedRecipes = listOf(sinamak)
     ).also{ r -> 
         r.instructions = listOf(
-            "Combine ${r.getIngr("protein")}, ${r.getIngr("lemongrass")}, ${r.getIngr("salt")}, ${r.getIngr("pepper")}, ${r.getIngr("ginger")}, ${r.getIngr("garlic")}, ${r.getIngr("brown sugar")}, ${r.getIngr("coconut vinegar")}, ${r.getIngr("lemon soda")}, and ${r.getIngr("lemon juice")}.",
+            "Combine [${r.getIngr("protein")}], [${r.getIngr("lemongrass")}], [${r.getIngr("salt")}], [${r.getIngr("pepper")}], [${r.getIngr("ginger")}], [${r.getIngr("garlic")}], [${r.getIngr("brown sugar")}], [${r.getIngr("coconut vinegar")}], [${r.getIngr("lemon soda")}], and [${r.getIngr("lemon juice")}].",
             "Stir or shake the mixture until every ingredient is well incorporated. Marinade for 1 to 3 hours.",
-            "In a bowl, combine ${r.getIngr("margarine")}, ${r.getIngr("annatto oil")}, ${r.getIngr("basting salt")}, and ${r.getIngr("basting lemon juice")} then stir. Set aside.",
+            "In a bowl, combine [${r.getIngr("margarine")}], [${r.getIngr("annatto oil")}], [${r.getIngr("basting salt")}], and [${r.getIngr("basting lemon juice")}] then stir. Set aside.",
             "Grill the Chicken while basting generous amount of the Margarine mixture.",
             "Transfer the grilled Chicken to a serving plate.",
             "Serve with Sinamak. [Recipe included]"

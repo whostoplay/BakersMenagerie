@@ -45,9 +45,9 @@ val italianList = listOf<Recipe>(
         ttt = TTT.TRUE,
     ).also { r -> 
         r.instructions = listOf(
-            "Shred ${r.getIngr("basil")} in a blender, slowly adding ${r.getIngr("oil")} until it blends smooth",
-            "Add ${r.getIngr("wine")} and ${r.getIngr("mozarrella")} and blend again.",
-            "Add in ${r.getIngr("garlic")}, ${r.getIngr("paprika")}, ${r.getIngr("cayenne")}, and ${r.getIngr("lemon juice")}, blend, adding more oil as needed."
+            "Shred [${r.getIngr("basil")}] in a blender, slowly adding [${r.getIngr("oil")}] until it blends smooth",
+            "Add [${r.getIngr("wine")}] and [${r.getIngr("mozarrella")}] and blend again.",
+            "Add in [${r.getIngr("garlic")}], [${r.getIngr("paprika")}], [${r.getIngr("cayenne")}], and [${r.getIngr("lemon juice")}], blend, adding more oil as needed."
         )
     },
 
@@ -89,10 +89,10 @@ val italianList = listOf<Recipe>(
     ).also { r ->
         r.instructions = listOf(
             "Heat the Oven to 425F",
-            "Slice the ${r.getIngr("chicken")} in half lengthwise.",
-            "Stir together ${r.getIngr("flour")}, ${r.getIngr("salt")}, ${r.getIngr("pepper")}. In another bowl, Stir together ${r.getIngr("panko")} and ${r.getIngr("parmesan")}.",
-            "Coat Chicken in Flour Mixture, then Beaten Eggs, then Panko-Parm Mixture. Heat ${r.getIngr("oil")} in a shallow pan and saute the Chicken 3-4 min per side, until Golden Brown",
-            "Pour Half the ${r.getIngr("marinara")} into a 9x13 Casserole Dish. Arrange Cutlets in a single layer. Slather each with the rest of the ${r.getIngr("marinara")} then cover with ${r.getIngr("mozzarella")}. Bake for 15 minutes, then Garnish with ${r.getIngr("basil")} and Serve.",
+            "Slice the [${r.getIngr("chicken")}] in half lengthwise.",
+            "Stir together [${r.getIngr("flour")}], [${r.getIngr("salt")}], [${r.getIngr("pepper")}]. In another bowl, Stir together [${r.getIngr("panko")}] and [${r.getIngr("parmesan")}].",
+            "Coat Chicken in Flour Mixture, then Beaten Eggs, then Panko-Parm Mixture. Heat [${r.getIngr("oil")}] in a shallow pan and saute the Chicken 3-4 min per side, until Golden Brown",
+            "Pour Half the [${r.getIngr("marinara")}] into a 9x13 Casserole Dish. Arrange Cutlets in a single layer. Slather each with the rest of the [${r.getIngr("marinara")}] then cover with [${r.getIngr("mozzarella")}]. Bake for 15 minutes, then Garnish with [${r.getIngr("basil")}] and Serve.",
         )
     },
     
@@ -126,12 +126,12 @@ val italianList = listOf<Recipe>(
         ttt = TTT.TESTED,
     ).also { r -> 
         r.instructions = listOf(
-            "Add ${r.getIngr("water")} to a medium saucepan and bring to a boil. Add about 1/3 of the ${r.getIngr("tomato puree") } and all of the ${r.getIngr("tomato paste")}. " +
-                    "Season with ${r.getIngr("salt")} and reduce heat to low. Keep hot, Set Aside.",
-            "In a pan large enough to lay the ${r.getIngr("pasta")} in a flat layer, heat ${r.getIngr("oil")}.",
-            "Add ${r.getIngr("garlic")}, ${r.getIngr("red pepper flakes")}, and cook until fragrant, about 30 seconds.",
-            "Add the rest of the ${r.getIngr("tomato puree")} and season with Salt.",
-            "Add the ${r.getIngr("pasta")} and spread out into a flat layer. Add water as needed to cover the Pasta.",
+            "Add [${r.getIngr("water")}] to a medium saucepan and bring to a boil. Add about 1/3 of the ${r.getIngr("tomato puree") } and all of the [${r.getIngr("tomato paste")}]. " +
+                    "Season with [${r.getIngr("salt")}] and reduce heat to low. Keep hot, Set Aside.",
+            "In a pan large enough to lay the [${r.getIngr("pasta")}] in a flat layer, heat [${r.getIngr("oil")}].",
+            "Add [${r.getIngr("garlic")}], [${r.getIngr("red pepper flakes")}], and cook until fragrant, about 30 seconds.",
+            "Add the rest of the [${r.getIngr("tomato puree")}] and season with Salt.",
+            "Add the [${r.getIngr("pasta")}] and spread out into a flat layer. Add water as needed to cover the Pasta.",
             "Cook the Pasta, undisturbed, for about 5 minutes. The Sauce should look pretty dry.",
             "Once the Pasta has burnt on the bottom, flip, scraping the burnt bits and covering with more Broth.",
             "Repeat until all the Broth has been absorbed by the Pasta.",
@@ -167,11 +167,11 @@ val italianList = listOf<Recipe>(
         ttt = TTT.TRIED
     ).also { r -> 
         r.instructions = listOf(
-            "Add ${r.getIngr("water")} to a Dutch oven (or stockpot wide enough to fit Spaghetti). The water will be very shallow because we want it to be very starchy. Cover and bring to a boil. Uncover and stir in ${r.getIngr("salt")} then add ${r.getIngr("pasta")}. Cook pasta until barely al dente (usually a few minutes less than package directions), stirring often so the pasta doesn’t stick. See next step to complete while pasta is cooking.",
-            "While the pasta is cooking, melt ${r.getIngr("butter")} with ${r.getIngr("oil")} in a large skillet over medium heat. Add ${r.getIngr("pepper")}, then cook for one minute. Set aside until pasta is done cooking.",
+            "Add [${r.getIngr("water")}] to a Dutch oven (or stockpot wide enough to fit Spaghetti). The water will be very shallow because we want it to be very starchy. Cover and bring to a boil. Uncover and stir in [${r.getIngr("salt")}] then add [${r.getIngr("pasta")}]. Cook pasta until barely al dente (usually a few minutes less than package directions), stirring often so the pasta doesn’t stick. See next step to complete while pasta is cooking.",
+            "While the pasta is cooking, melt [${r.getIngr("butter")}] with [${r.getIngr("oil")}] in a large skillet over medium heat. Add [${r.getIngr("pepper")}], then cook for one minute. Set aside until pasta is done cooking.",
             "Once pasta is al dente, reserve Pasta Water [.75 Cups], then drain pasta in a colander and set aside.",
             "Slowly whisk in [.5 Cups] reserved Pasta Water into the Butter off heat. Let stand 3 minutes.",
-            "Gradually whisk ${r.getIngr("pecorino")} into Butter water a little at a time until combined. Turn heat to LOW and whisk constantly until Cheese is completely melted and smooth.",
+            "Gradually whisk [${r.getIngr("pecorino")}] into Butter water a little at a time until combined. Turn heat to LOW and whisk constantly until Cheese is completely melted and smooth.",
             "Add half of the Pasta to the skillet and stir to coat. Add remaining Pasta and toss until evenly combined, adding additional pasta water if needed to loosen pasta.",
             "Taste, and season with extra Salt and Pepper if desired. Serve warm."
         )
@@ -214,12 +214,12 @@ val italianList = listOf<Recipe>(
         ttt = TTT.TRIED,
     ).also { r -> 
         r.instructions = listOf(
-            "Heat a large Dutch oven or skillet over medium heat. Add the ${r.getIngr("oil")}.",
+            "Heat a large Dutch oven or skillet over medium heat. Add the [${r.getIngr("oil")}].",
             "Season the Chicken pieces with salt and pepper. Add half the Chicken and Cook, skin side down, until crisp and browned.",
             "Turn the pieces over and Cook another 5 minutes. Remove to a plate and continue Browning in small batches until all Chicken is browned. Reserve [1 Tbsp] of the drippings in the pan.",
-            "Add the ${r.getIngr("onion")}, ${r.getIngr("mushrooms")} and a pinch of Salt to the pan with the reserved drippings. Cook over medium-high heat until the vegetables begin to brown and the moisture evaporates.",
-            "Add the ${r.getIngr("garlic")} and ${r.getIngr("pepper flakes")} to the pan and sauté until fragrant, about 30 seconds. Stir in the ${r.getIngr("flour")} and continuing Cooking and stirring for 1 more minute.",
-            "Add the ${r.getIngr("wine")}, ${r.getIngr("tomatoes")}, ${r.getIngr("tomato paste")}, ${r.getIngr("bay leaf")}, ${r.getIngr("parmesan")}, ${r.getIngr("thyme")}, ${r.getIngr("oregano")} and ${r.getIngr("bell pepper")}.",
+            "Add the [${r.getIngr("onion")}], [${r.getIngr("mushrooms")}] and a pinch of Salt to the pan with the reserved drippings. Cook over medium-high heat until the vegetables begin to brown and the moisture evaporates.",
+            "Add the [${r.getIngr("garlic")}] and [${r.getIngr("pepper flakes")}] to the pan and sauté until fragrant, about 30 seconds. Stir in the [${r.getIngr("flour")}] and continuing Cooking and stirring for 1 more minute.",
+            "Add the [${r.getIngr("wine")}], [${r.getIngr("tomatoes")}], [${r.getIngr("tomato paste")}], [${r.getIngr("bay leaf")}], [${r.getIngr("parmesan")}], [${r.getIngr("thyme")}], [${r.getIngr("oregano")}] and [${r.getIngr("bell pepper")}].",
             "Remove the skin from the Chicken and discard. Add the skinless Chicken pieces to the pan, pressing them down into the sauce so they are covered. ",
             "Bring to a boil, cover and reduce the heat to low. Simmer until the Chicken is tender, about 40-45 minutes. Halfway through cooking, move the Chicken pieces around and/or turn them over to ensure even cooking.",
             "Remove the bay leaves and parmesan rind and discard. Check seasoning and add Salt and Pepper if needed. Garnish with fresh chopped Parsley leaves. Serve over hot cooked Spaghetti or Polenta."

@@ -67,13 +67,13 @@ val americanList = listOf<Recipe>(
     ).also { r -> 
         r.instructions = listOf(
             "HEADER-Brine",
-            "Whisk the ${r.getIngr("buttermilk")}, ${r.getIngr("brine salt")}, ${r.getIngr("brine garlic")}, ${r.getIngr("brine onion")}, ${r.getIngr("brine spicy")}, and ${r.getIngr("brine paprika")} together in a large mixing bowl.",
-            "Add the ${r.getIngr("chicken")} to the bowl, making sure every piece is covered in the Brine.",
+            "Whisk the [${r.getIngr("buttermilk")}], [${r.getIngr("brine salt")}], [${r.getIngr("brine garlic")}], [${r.getIngr("brine onion")}], [${r.getIngr("brine spicy")}], and [${r.getIngr("brine paprika")}] together in a large mixing bowl.",
+            "Add the [${r.getIngr("chicken")}] to the bowl, making sure every piece is covered in the Brine.",
             "Cover the bowl and let the Chicken marinate in the Buttermilk Brine from 1 hour to overnight in the fridge.",
 
             "HEADER-Coat & Fry",
             "In a dutch oven pot, heat up about half the pot's worth of Vegetable Oil. Allow the Oil to reach 350\u00b0F.",
-            "In a mixing bowl whisk together ${r.getIngr("crust flour")}, ${r.getIngr("crust cornstarch")}, ${r.getIngr("baking powder")}, ${r.getIngr("crust garlic")}, ${r.getIngr("crust onion")}, ${r.getIngr("crust salt")}, and ${r.getIngr("crust pepper")}.",
+            "In a mixing bowl whisk together [${r.getIngr("crust flour")}], [${r.getIngr("crust cornstarch")}], [${r.getIngr("baking powder")}], [${r.getIngr("crust garlic")}], [${r.getIngr("crust onion")}], [${r.getIngr("crust salt")}], and [${r.getIngr("crust pepper")}].",
             "Take each Chicken piece from the Brine and dredge into the seasoned Flour. Thoroughly coat the Chicken all over, then let rest on a plate for " +
                     "five minutes before frying.",
             "Fry the Chicken in the hot Oil (no more than about 4 per batch) until golden brown, crispy, and cooked through completely, about 8-9 minutes.",
@@ -81,7 +81,7 @@ val americanList = listOf<Recipe>(
                     "until all the Chicken is fried.",
 
             "HEADER-Finish & Serve",
-            "In a small saucepan, melt ${r.getIngr("butter")} over medium heat with ${r.getIngr("honey")}, ${r.getIngr("chili powder")}, and ${r.getIngr("honey salt")}. Whisk well.",
+            "In a small saucepan, melt [${r.getIngr("butter")}] over medium heat with [${r.getIngr("honey")}], [${r.getIngr("chili powder")}], and [${r.getIngr("honey salt")}]. Whisk well.",
             "Lower the temperature to 'warm/low' heat and keep for serving. [Make sure to keep warm, as sauce will solidify very quickly]",
             "Make the Belgian Waffles and serve the Chicken on top of the waffles, then drizzle generously with Spicy Honey Butter Sauce.",
         )
@@ -123,10 +123,10 @@ val americanList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "Cook Pasta to al dente.",
-            "In a saucepan, melt ${r.getIngr("butter")}, then add ${r.getIngr("flour")}.",
-            "Add ${r.getIngr("wine")}, reduce.",
-            "Add ${r.getIngr("cream")} and ${r.getIngr("tomato paste")}, reduce.",
-            "Add ${r.getIngr("onion")}, ${r.getIngr("garlic")}, ${r.getIngr("cajun")}, and ${r.getIngr("paprika")}.",
+            "In a saucepan, melt [${r.getIngr("butter")}], then add [${r.getIngr("flour")}].",
+            "Add [${r.getIngr("wine")}], reduce.",
+            "Add [${r.getIngr("cream")}] and [${r.getIngr("tomato paste")}], reduce.",
+            "Add [${r.getIngr("onion")}], [${r.getIngr("garlic")}], [${r.getIngr("cajun")}], and [${r.getIngr("paprika")}].",
             "Stir in Pasta",
         )
     },
@@ -165,9 +165,9 @@ val americanList = listOf<Recipe>(
         )
     ).also{ r -> 
         r.instructions = listOf(
-            "Cook ${r.getIngr("pasta")} to al dente",
-            "Run ${r.getIngr("miso")}, ${r.getIngr("garlic")}, and ${r.getIngr("garlic oil")} in blender until smooth.",
-            "Add ${r.getIngr("butter")} and ${r.getIngr("pasta water")}, blend again.",
+            "Cook [${r.getIngr("pasta")}] to al dente",
+            "Run [${r.getIngr("miso")}], [${r.getIngr("garlic")}], and [${r.getIngr("garlic oil")}] in blender until smooth.",
+            "Add [${r.getIngr("butter")}] and [${r.getIngr("pasta water")}], blend again.",
             "Heat ${r.getIngr("garlic oil2")} in a skillet. Add the Garlic-Miso Sauce from above. Use tongs to transfer Pasta directly to the skillet.",
             "Season with Fleur de Sel and cover with Parmesan Cheese.",
         )
@@ -232,15 +232,15 @@ val americanList = listOf<Recipe>(
             "Combine All from Seasonings and Set Aside",
 
             "HEADER-Soup",
-            "Melt the ${r.getIngr("butter")} in a large pot. Add the ${r.getIngr("onion")}, ${r.getIngr("carrot")}, and ${r.getIngr("celery")} and cook for about 5 minutes.",
-            "Add the ${r.getIngr("garlic")}, ${r.getIngr("worchestershire")}, ${r.getIngr("hot sauce")}, and the Seasonings, and cook for another minute.",
-            "Add the ${r.getIngr("flour")} and toss to coat. Cook for another 2 minutes.",
-            "Add the ${r.getIngr("broth")} and stir thoroughly. Add the ${r.getIngr("half and half")}.",
-            "Add the ${r.getIngr("peas")} and bring to a boil. Simmer while you make the Dumplings.",
+            "Melt the [${r.getIngr("butter")}] in a large pot. Add the [${r.getIngr("onion")}], [${r.getIngr("carrot")}], and [${r.getIngr("celery")}] and cook for about 5 minutes.",
+            "Add the [${r.getIngr("garlic")}], [${r.getIngr("worchestershire")}], [${r.getIngr("hot sauce")}], and the Seasonings, and cook for another minute.",
+            "Add the [${r.getIngr("flour")}] and toss to coat. Cook for another 2 minutes.",
+            "Add the [${r.getIngr("broth")}] and stir thoroughly. Add the [${r.getIngr("half and half")}].",
+            "Add the [${r.getIngr("peas")}] and bring to a boil. Simmer while you make the Dumplings.",
 
             "HEADER-Dumplings",
-            "Combine ${r.getIngr("dumpling flour")}, ${r.getIngr("baking soda")}, ${r.getIngr("baking powder")}, ${r.getIngr("salt")}, ${r.getIngr("garlic powder")}, and ${r.getIngr("sugar")} in a bowl.",
-            "Add ${r.getIngr("milk")}, ${r.getIngr("sour cream")}, and ${r.getIngr("dumpling butter")} to the bowl and fold into a light dough.",
+            "Combine [${r.getIngr("dumpling flour")}], [${r.getIngr("baking soda")}], [${r.getIngr("baking powder")}], [${r.getIngr("salt")}], [${r.getIngr("garlic powder")}], and [${r.getIngr("sugar")}] in a bowl.",
+            "Add [${r.getIngr("milk")}], [${r.getIngr("sour cream")}], and [${r.getIngr("dumpling butter")}] to the bowl and fold into a light dough.",
             "At this point, you should add the Chicken into the Soup.",
             "Using a Scoop, take a ball of Dumpling Dough and drop it into the Soup. Ladle a bit of liquid over each.",
             "Cover and Simmer for 15 minutes, or until everything is cooked through.",
@@ -324,13 +324,13 @@ val americanList = listOf<Recipe>(
         ttt = TTT.TRUE
     ).also{ r -> 
         r.instructions = listOf(
-            "Whisk together ${r.getIngr("water")} and ${r.getIngr("yeast")} in Stand Mixer Bowl. Let Stand for 5 minutes.",
-            "Add ${r.getIngr("flour")}, ${r.getIngr("sugar")}, and ${r.getIngr("salt")}. Beat on low for 2 minutes. Knead on Medium for 7 minutes.",
+            "Whisk together [${r.getIngr("water")}] and [${r.getIngr("yeast")}] in Stand Mixer Bowl. Let Stand for 5 minutes.",
+            "Add [${r.getIngr("flour")}], [${r.getIngr("sugar")}], and [${r.getIngr("salt")}]. Beat on low for 2 minutes. Knead on Medium for 7 minutes.",
             "Grease a bowl and turn out the Dough into it. Cover and let Rise for 2 Hours",
             "Preheat the Oven to 425F. Start Boiling the Water Bath.",
             "Shape Bagels, laying out on a parchment lined baking sheet.",
             "Boil each Bagel 1 minute per side.",
-            "Brush Bagel tops with ${r.getIngr("eggs")}, and cover with Seasoning, if using.",
+            "Brush Bagel tops with [${r.getIngr("eggs")}], and cover with Seasoning, if using.",
             "Bake for 23 minutes.",
         )
     },
@@ -373,7 +373,7 @@ val americanList = listOf<Recipe>(
     ).also{ r-> 
         r.instructions = listOf(
             "Preheat and grease the grill. Combine all Seasoning ingredients and Set Aside.",
-            "Combine ${r.getIngr("butter")} and ${r.getIngr("lemon")} and Toss with the ${r.getIngr("shrimp")}.",
+            "Combine [${r.getIngr("butter")}] and [${r.getIngr("lemon")}] and Toss with the [${r.getIngr("shrimp")}].",
             "Skewer the Shrimp and coat with seasoning. Grill about 2 minutes per side",
         )
     },
@@ -425,17 +425,17 @@ val americanList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Chicken",
-            "In a shallow bowl, whisk together the ${r.getIngr("egg")} and ${r.getIngr("milk")}. Set aside.",
-            "Combine the ${r.getIngr("salt")}, ${r.getIngr("pepper")}, and ${r.getIngr("flour")} in a separate shallow bowl and place next to the egg wash. Line a baking sheet with paper towels and set aside.",
-            "In a large skillet, heat ${r.getIngr("butter")} and ${r.getIngr("olive oil")} over medium heat until the Butter is melted and the foaming stops.",
+            "In a shallow bowl, whisk together the [${r.getIngr("egg")}] and [${r.getIngr("milk")}]. Set aside.",
+            "Combine the [${r.getIngr("salt")}], [${r.getIngr("pepper")}], and [${r.getIngr("flour")}] in a separate shallow bowl and place next to the egg wash. Line a baking sheet with paper towels and set aside.",
+            "In a large skillet, heat [${r.getIngr("butter")}] and [${r.getIngr("olive oil")}] over medium heat until the Butter is melted and the foaming stops.",
             "Using tongs, dredge the Chicken Cutlets in the Flour mixture, shaking off the excess. Dip the Chicken in the Egg mixture, allowing the extra Egg to drip back into the bowl. Transfer to the Flour once again, turning to coat. Shake off the extra Flour and place in the hot skillet.",
             "Cook 2 or 3 Cutlets at a time, turning once, until the Chicken is well browned, about 3 minutes on each side. Transfer to the prepared paper-towel lined baking sheet. Repeat, adding more Butter and Olive Oil if needed until all Chicken is cooked. Set Chicken aside. Discard the grease and wipe out the skillet with clean paper towels.",
 
             "HEADER-Sauce",
-            "Add ${r.getIngr("sauce butter")} to the now empty skillet over medium heat. Add the ${r.getIngr("sauce onion")} and cook, stirring occasionally, until soft.",
-            "Add ${r.getIngr("sauce flour")} and stir for 2 minutes. Add the ${r.getIngr("wine")}, ${r.getIngr("lemon")}, and ${r.getIngr("broth")}. Increase the temperature to medium-high and bring to a boil, stirring constantly.",
+            "Add [${r.getIngr("sauce butter")}] to the now empty skillet over medium heat. Add the [${r.getIngr("sauce onion")}] and cook, stirring occasionally, until soft.",
+            "Add [${r.getIngr("sauce flour")}] and stir for 2 minutes. Add the [${r.getIngr("wine")}], [${r.getIngr("lemon")}], and [${r.getIngr("broth")}]. Increase the temperature to medium-high and bring to a boil, stirring constantly.",
             "Reduce the heat to medium and cook the Sauce, stirring frequently, until it is reduced by half and slightly thickened, about 10 minutes.",
-            "Pour the Sauce through a fine mesh sieve to remove the onions if desired. Return the Sauce to the pan and reduce the heat to low. Add the ${r.getIngr("sauce butter finisher")} to the Sauce. Stir gently until melted. Check the seasoning and add Salt and Pepper as needed. The Lemon flavor will be intense.",
+            "Pour the Sauce through a fine mesh sieve to remove the onions if desired. Return the Sauce to the pan and reduce the heat to low. Add the [${r.getIngr("sauce butter finisher")}] to the Sauce. Stir gently until melted. Check the seasoning and add Salt and Pepper as needed. The Lemon flavor will be intense.",
             "Reserve Half the Sauce for Pasta.",
             "Add the Chicken Cutlets to the Sauce and heat gently for 4 to 5 minutes, turning once, or until heated through. Top the Chicken with sautéed Lemon slices and garnish with minced Parsley and plenty of fresh ground Black Pepper.",
 
@@ -479,11 +479,11 @@ val americanList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "Preheat oven with pizza stone to 500+ degrees F.",
-            "Follow instructions to activate ${r.getIngr("yeast")}, if any. If this involves soaking the yeast in liquid, add yeast into wet ingredients. Otherwise, add yeast to dry ingredients.",
-            "In a very large bowl, mix all of the dry ingredients (${r.getIngr("white flour")}, ${r.getIngr("wheat flour")}, ${r.getIngr("salt")}, ${r.getIngr("pepper")}, ${r.getIngr("yeast")}) together well.",
-            "In a separate bowl, mix together the wet ingredients, minus the honey (${r.getIngr("water")}, ${r.getIngr("olive oil")}, ${r.getIngr("yeast")}).",
+            "Follow instructions to activate [${r.getIngr("yeast")}], if any. If this involves soaking the yeast in liquid, add yeast into wet ingredients. Otherwise, add yeast to dry ingredients.",
+            "In a very large bowl, mix all of the dry ingredients ([${r.getIngr("white flour")}], [${r.getIngr("wheat flour")}], [${r.getIngr("salt")}], [${r.getIngr("pepper")}], [${r.getIngr("yeast")}]) together well.",
+            "In a separate bowl, mix together the wet ingredients, minus the honey ([${r.getIngr("water")}], [${r.getIngr("olive oil")}], [${r.getIngr("yeast")}]).",
             "While mixing, combine the wet and dry ingredients.",
-            "Add the ${r.getIngr("honey")}.",
+            "Add the [${r.getIngr("honey")}].",
             "Continue to mix (preferably with a dough hook) for 7-10 minutes. If needed, also knead by hand (like any other bread). The dough should be firm and not stick to your fingers.",
             "Roll the dough into a ball. Place it into a lightly-oiled bowl. Score the top, loosely cover with plastic wrap, and let rise for 20 minutes.",
             "Cut dough into 3 equal pieces. Take one piece, and keep the other two covered.",
@@ -528,10 +528,10 @@ val americanList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "Preheat oven to 375 degrees F. Line a baking sheet with foil or parchment paper.",
-            "Cut ${r.getIngr("baguette")} into 1 inch slices, but only cutting 3/4 of the way through. Be sure not to cut all the way through.",
-            "In a small bowl, combine ${r.getIngr("butter")}, ${r.getIngr("garlic powder")}, ${r.getIngr("seasoning")}, and ${r.getIngr("parsley")}. Mix well.",
+            "Cut [${r.getIngr("baguette")}] into 1 inch slices, but only cutting 3/4 of the way through. Be sure not to cut all the way through.",
+            "In a small bowl, combine [${r.getIngr("butter")}], [${r.getIngr("garlic powder")}], [${r.getIngr("seasoning")}], and [${r.getIngr("parsley")}]. Mix well.",
             "Using a brush or knife, spread Butter mixture evenly in between the slices and over the top of the loaf.",
-            "Sprinkle the top of the loaf with ${r.getIngr("parmesan")}.",
+            "Sprinkle the top of the loaf with [${r.getIngr("parmesan")}].",
             "Place Garlic Bread on prepared baking pan and bake for 8-10 minutes or until the Cheese is melted and the bread starts to turn golden brown.",
             "Tear or cut into pieces and serve warm."
         )

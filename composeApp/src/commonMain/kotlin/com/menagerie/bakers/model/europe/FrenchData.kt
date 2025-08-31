@@ -42,7 +42,7 @@ val frenchList = listOf<Recipe>(
     ).also { r -> 
         r.instructions = listOf(
             "Preheat oven to 350\u00b0F.",
-            "Pound ${r.getIngr("chicken")} to 1/4 inch. Season with Salt and Pepper.",
+            "Pound [${r.getIngr("chicken")}] to 1/4 inch. Season with Salt and Pepper.",
             "Place 1 Piece of Swiss and 1 Slice of Ham on each Breast.",
             "Wrap, securing with Toothpicks.",
             "Coat with Breadcrumbs, then place each Wrap onto a baking dish.",

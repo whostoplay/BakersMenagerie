@@ -60,14 +60,14 @@ val laoList = listOf<Recipe>(
     ).also { r ->
         r.instructions = listOf(
             "HEADER-Marinade",
-            "Grind ${r.getIngr("pepper")} and ${r.getIngr("coriander")} into a powder. Add ${r.getIngr("lemongrass")} and ${r.getIngr("garlic")} and pound into a paste.",
-            "Transfer to a bowl. Add ${r.getIngr("soy sauce")}, ${r.getIngr("fish sauce")}, ${r.getIngr("black soy sauce")}, ${r.getIngr("sugar")}, ${r.getIngr("water")}, and ${r.getIngr("oil")}. Stir to dissolve Sugar.",
-            "Split ${r.getIngr("breast")} into halves, separate ${r.getIngr("legs")} into thighs and drumsticks, and trim excess thigh skin.",
+            "Grind [${r.getIngr("pepper")}] and [${r.getIngr("coriander")}] into a powder. Add [${r.getIngr("lemongrass")}] and [${r.getIngr("garlic")}] and pound into a paste.",
+            "Transfer to a bowl. Add [${r.getIngr("soy sauce")}], [${r.getIngr("fish sauce")}], [${r.getIngr("black soy sauce")}], [${r.getIngr("sugar")}], [${r.getIngr("water")}], and [${r.getIngr("oil")}]. Stir to dissolve Sugar.",
+            "Split [${r.getIngr("breast")}] into halves, separate [${r.getIngr("legs")}] into thighs and drumsticks, and trim excess thigh skin.",
             "Place Chicken in a bag or dish, pour Marinade over, and ensure all pieces are coated. Marinate for 2 hours or overnight, flipping halfway.",
 
             "HEADER-Dipping Sauce - Nam Jim Jeaw",
-            "Combine ${r.getIngr("tamarind")}, ${r.getIngr("sauce fish sauce")}, ${r.getIngr("lime juice")}, and ${r.getIngr("palm sugar")}. Stir until Sugar dissolves.",
-            "Add ${r.getIngr("chili flakes")} and ${r.getIngr("shallots")}. Just before serving, stir in ${r.getIngr("green onion")}, ${r.getIngr("cilantro")}, and ${r.getIngr("rice powder")}.",
+            "Combine [${r.getIngr("tamarind")}], [${r.getIngr("sauce fish sauce")}], [${r.getIngr("lime juice")}], and [${r.getIngr("palm sugar")}]. Stir until Sugar dissolves.",
+            "Add [${r.getIngr("chili flakes")}] and [${r.getIngr("shallots")}]. Just before serving, stir in [${r.getIngr("green onion")}], [${r.getIngr("cilantro")}], and [${r.getIngr("rice powder")}].",
 
             "HEADER-Grilling",
             "Bring Chicken to room temperature 45 minutes before cooking. Preheat grill to medium.",

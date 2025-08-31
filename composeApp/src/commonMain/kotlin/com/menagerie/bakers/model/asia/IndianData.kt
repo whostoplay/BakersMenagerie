@@ -60,12 +60,12 @@ val indianList = listOf<Recipe>(
         ttt = TTT.TESTED
     ).also{ r -> 
         r.instructions = listOf(
-            "Combine ${r.getIngr("flour")}, ${r.getIngr("garam masala")}, ${r.getIngr("cumin")}, ${r.getIngr("chili flakes")}, and ${r.getIngr("onion seed")} in a bowl.",
-            "Add the ${r.getIngr("protein")} and toss to coat.",
-            "Heat ${r.getIngr("ghee")} in a nonstick pan. Cook Protein 6-8 minutes, or until done, depending.",
-            "Add ${r.getIngr("red pepper")} and ${r.getIngr("green pepper")}, cook for a further 2 minutes",
-            "Add ${r.getIngr("tomatoes")} and ${r.getIngr("brown sugar")} and cook for 2-3 minutes more, or until tomatoes are softened",
-            "Combine ${r.getIngr("yoghurt")} and ${r.getIngr("mint")}",
+            "Combine [${r.getIngr("flour")}], [${r.getIngr("garam masala")}], [${r.getIngr("cumin")}], [${r.getIngr("chili flakes")}], and [${r.getIngr("onion seed")}] in a bowl.",
+            "Add the [${r.getIngr("protein")}] and toss to coat.",
+            "Heat [${r.getIngr("ghee")}] in a nonstick pan. Cook Protein 6-8 minutes, or until done, depending.",
+            "Add [${r.getIngr("red pepper")}] and [${r.getIngr("green pepper")}], cook for a further 2 minutes",
+            "Add [${r.getIngr("tomatoes")}] and [${r.getIngr("brown sugar")}] and cook for 2-3 minutes more, or until tomatoes are softened",
+            "Combine [${r.getIngr("yoghurt")}] and [${r.getIngr("mint")}]",
             "To Serve, wrap naan around Protein-Pepper Mixture, drizzle with Yoghurt.",
         )
     },
@@ -123,20 +123,20 @@ val indianList = listOf<Recipe>(
     ).also{ r ->
         r.instructions = listOf(
             "HEADER-Marinade",
-            "In a bowl, combine ${r.getIngr("protein")} with all of the ingredients for the Protein Marinade; let marinate for 30 minutes to an hour (or overnight if time allows).",
+            "In a bowl, combine [${r.getIngr("protein")}] with all of the ingredients for the Protein Marinade; let marinate for 30 minutes to an hour (or overnight if time allows).",
 
             "HEADER-Fry Protein",
-            "Heat ${r.getIngr("olive oil")} in a large skillet or pot over medium-high heat. When sizzling, add Protein pieces in batches.",
+            "Heat [${r.getIngr("olive oil")}] in a large skillet or pot over medium-high heat. When sizzling, add Protein pieces in batches.",
             "Fry until browned for about 3 minutes on each side. Set aside and keep warm. (You will finish cooking the Protein in the sauce.)",
 
             "HEADER-Make Sauce",
-            "Heat ${r.getIngr("ghee")} in the same pan. Fry the ${r.getIngr("onions")} until they start to sweat (about 6 minutes) while scraping up any browned bits stuck on the bottom of the pan.",
-            "Add ${r.getIngr("garlic")} and ${r.getIngr("ginger")} and sauté for 1 minute until fragrant, then add ${r.getIngr("coriander")}, ${r.getIngr("cumin")}, and ${r.getIngr("garam masala")}. Let cook for about 20 seconds until fragrant, while stirring occasionally.",
-            "Add ${r.getIngr("tomatoes")}, ${r.getIngr("chili powder")}, and ${r.getIngr("salt")}. Let simmer for about 10-15 minutes, stirring occasionally until sauce thickens and becomes a deep brown-red color.",
+            "Heat [${r.getIngr("ghee")}] in the same pan. Fry the [${r.getIngr("onions")}] until they start to sweat (about 6 minutes) while scraping up any browned bits stuck on the bottom of the pan.",
+            "Add [${r.getIngr("garlic")}] and [${r.getIngr("ginger")}] and sauté for 1 minute until fragrant, then add [${r.getIngr("coriander")}], [${r.getIngr("cumin")}], and [${r.getIngr("garam masala")}]. Let cook for about 20 seconds until fragrant, while stirring occasionally.",
+            "Add [${r.getIngr("tomatoes")}], [${r.getIngr("chili powder")}], and [${r.getIngr("salt")}]. Let simmer for about 10-15 minutes, stirring occasionally until sauce thickens and becomes a deep brown-red color.",
             "Remove from heat, scoop mixture into a blender and blend until smooth. You may need to add a couple tablespoons of water to help it blend.",
 
             "HEADER-Finish & Serve",
-            "Pour the puréed sauce back into the pan. Stir the ${r.getIngr("heavy cream")}, ${r.getIngr("sugar")}, and ${r.getIngr("fenugreek")} through the sauce. Add the Protein with juices back into the pan and cook for an additional 8-10 minutes until Protein is cooked through and the sauce is thick and bubbling."
+            "Pour the puréed sauce back into the pan. Stir the [${r.getIngr("heavy cream")}], [${r.getIngr("sugar")}], and [${r.getIngr("fenugreek")}] through the sauce. Add the Protein with juices back into the pan and cook for an additional 8-10 minutes until Protein is cooked through and the sauce is thick and bubbling."
         )
     },
 
@@ -184,13 +184,13 @@ val indianList = listOf<Recipe>(
     ).also { r->
         r.instructions = listOf(
             "HEADER-Chicken Marinade",
-            "Combine all the ingredients for Chicken Marinade except ${r.getIngr("rice flour")} and ${r.getIngr("corn starch")}. Cover and marinade for at least an hour or overnight if possible.",
+            "Combine all the ingredients for Chicken Marinade except [${r.getIngr("rice flour")}] and [${r.getIngr("corn starch")}]. Cover and marinade for at least an hour or overnight if possible.",
             "In a heavy bottomed vessel or kadai, heat enough Oil on a medium flame for deep frying.",
-            "Remove the ${r.getIngr("protein")} from the refrigerator 10 minutes prior to frying and add ${r.getIngr("rice flour")} and ${r.getIngr("corn starch")}. Mix well to combine.",
-            "Carefully drop in the ${r.getIngr("protein")} pieces one by one into the hot Oil. Deep fry for 2 – 3 minutes or until bright red in colour and crispy. Remove from Oil and place on a tissue paper lined plate.",
+            "Remove the [${r.getIngr("protein")}] from the refrigerator 10 minutes prior to frying and add [${r.getIngr("rice flour")}] and [${r.getIngr("corn starch")}]. Mix well to combine.",
+            "Carefully drop in the [${r.getIngr("protein")}] pieces one by one into the hot Oil. Deep fry for 2 – 3 minutes or until bright red in colour and crispy. Remove from Oil and place on a tissue paper lined plate.",
             "HEADER-Chicken 65 Fry",
-            "Heat ${r.getIngr("fry oil")} in a saucepan and allow it to heat up. Once hot, add ${r.getIngr("fry garlic")}, ${r.getIngr("fry ginger")} and ${r.getIngr("fry chilies")} and fry lightly over medium flame. Once fragrant, add ${r.getIngr("fry curry leaves")} and saute for a minute.",
-            "Add ${r.getIngr("fry chili powder")} and saute. Add fried ${r.getIngr("protein")} and stir fry on high flame for 1 minute. Remove from the pan and serve hot."
+            "Heat [${r.getIngr("fry oil")}] in a saucepan and allow it to heat up. Once hot, add [${r.getIngr("fry garlic")}], [${r.getIngr("fry ginger")}] and [${r.getIngr("fry chilies")}] and fry lightly over medium flame. Once fragrant, add [${r.getIngr("fry curry leaves")}] and saute for a minute.",
+            "Add [${r.getIngr("fry chili powder")}] and saute. Add fried [${r.getIngr("protein")}] and stir fry on high flame for 1 minute. Remove from the pan and serve hot."
         )
     }
 )

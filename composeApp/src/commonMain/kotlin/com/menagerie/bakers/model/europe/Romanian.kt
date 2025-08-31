@@ -47,14 +47,14 @@ val romanianList = listOf<Recipe>(
         ttt = TTT.TRIED,
     ).also { r -> 
         r.instructions = listOf(
-            "Prepare the Ingredients: Chop the ${r.getIngr("onion")} and roughly chop half of the ${r.getIngr("garlic")}. Slice the remaining garlic.",
-            "Fry the Chicken: In a large pan, heat ${r.getIngr("oil")} over high heat. Season ${r.getIngr("chicken")} with Salt and Pepper. Fry the chicken until golden brown on both sides, about 8-10 minutes. Do not overcrowd the pan.",
-            "Sauté Onions and Garlic: Do not remove the Chicken. Add chopped ${r.getIngr("onion")} and half of the chopped garlic to the pan. Season with a pinch of Salt. Reduce heat to medium-low and sauté until the Onion is translucent, about 5 minutes.",
-            "Deglaze with Wine: Pour ${r.getIngr("wine")} into the pan and cook for 2-3 minutes until the alcohol evaporates.",
-            "Add Tomatoes: Add ${r.getIngr("tomatoes")} and ${r.getIngr("water")} to the pan. If the sauce is too acidic, add a pinch of Sugar.",
+            "Prepare the Ingredients: Chop the [${r.getIngr("onion")}] and roughly chop half of the [${r.getIngr("garlic")}]. Slice the remaining garlic.",
+            "Fry the Chicken: In a large pan, heat [${r.getIngr("oil")}] over high heat. Season [${r.getIngr("chicken")}] with Salt and Pepper. Fry the chicken until golden brown on both sides, about 8-10 minutes. Do not overcrowd the pan.",
+            "Sauté Onions and Garlic: Do not remove the Chicken. Add chopped [${r.getIngr("onion")}] and half of the chopped garlic to the pan. Season with a pinch of Salt. Reduce heat to medium-low and sauté until the Onion is translucent, about 5 minutes.",
+            "Deglaze with Wine: Pour [${r.getIngr("wine")}] into the pan and cook for 2-3 minutes until the alcohol evaporates.",
+            "Add Tomatoes: Add [${r.getIngr("tomatoes")}] and [${r.getIngr("water")}] to the pan. If the sauce is too acidic, add a pinch of Sugar.",
             "Simmer the Stew: Cover the pan and simmer over low heat for 20-30 minutes, or until the chicken is tender. Check for doneness with a fork.",
             "Add Remaining Garlic: Before removing from heat, add sliced garlic to the stew and let it simmer for 1 minute.",
-            "Garnish and Serve: Sprinkle chopped ${r.getIngr("parsley")} over the stew. Serve warm, optionally with a side of sour cream."
+            "Garnish and Serve: Sprinkle chopped [${r.getIngr("parsley")}] over the stew. Serve warm, optionally with a side of sour cream."
         )
     }
 )

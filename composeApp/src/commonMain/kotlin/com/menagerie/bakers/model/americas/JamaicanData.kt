@@ -48,7 +48,7 @@ val jamaicanList = listOf<Recipe>(
    ).also{ r ->
        r.instructions = listOf(
            "Combine all ingredients in a food processor, Blend. ",
-           "Adjust ${r.getIngr("soy sauce")}, ${r.getIngr("vinegar")}, and ${r.getIngr("oil")} ratios accordingly for consistency."
+           "Adjust [${r.getIngr("soy sauce")}], [${r.getIngr("vinegar")}], and [${r.getIngr("oil")}] ratios accordingly for consistency."
        )
    }
 )

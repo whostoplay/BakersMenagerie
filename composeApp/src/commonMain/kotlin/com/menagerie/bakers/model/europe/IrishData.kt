@@ -62,8 +62,8 @@ val irishList = listOf<Recipe>(
         ttt = TTT.TRIED,
     ).also { r ->
         r.instructions = listOf(
-            "Mix ${r.getIngr("eggs")}, with ${r.getIngr("lemon juice")}, and ${r.getIngr("anise")}. Coat the Chicken in this wash.",
-            "Toss the Chicken in the ${r.getIngr("flour")}, shaking off the excess.",
+            "Mix [${r.getIngr("eggs")}], with [${r.getIngr("lemon juice")}], and [${r.getIngr("anise")}]. Coat the Chicken in this wash.",
+            "Toss the Chicken in the [${r.getIngr("flour")}], shaking off the excess.",
             "Deep Fry Chicken at 360\u00b0F for about 6 minutes",
             "Deep Fry The Chips.",
             "Fry Veg in a Wok. Add half the Spice Mix and toss to coat.",

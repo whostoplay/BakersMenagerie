@@ -45,11 +45,11 @@ val georgianList = listOf<Recipe>(
         ttt = TTT.TRIED,
     ).also { r -> 
         r.instructions = listOf(
-            "Pat dry the Chicken pieces and generously season with ${r.getIngr("salt")}.",
-            "Melt ${r.getIngr("fry ghee")} in a heavy-bottomed pan or deep skillet. Heat the Ghee until shimmering.",
-            "Mix the ${r.getIngr("flour")} and ${r.getIngr("rice flour")} in a shallow bowl. Dredge the Chicken pieces in Flour and transfer to the hot skillet. Fry on both sides until the skin is golden brown and crispy, about 5 minutes per side. When the first batch is done, remove from the pan and continue with the rest of the Chicken.",
-            "When all the pieces are fried, wipe the pan clean and melt the remaining ${r.getIngr("sauce ghee")}. Add ${r.getIngr("garlic")} and cook, stirring, for 20 seconds.",
-            "Pour in the ${r.getIngr("milk")} and bring to a simmer. Mix in the ${r.getIngr("spice blend")}. Lower the heat to medium-low and add the fried Chicken pieces.",
+            "Pat dry the Chicken pieces and generously season with [${r.getIngr("salt")}].",
+            "Melt [${r.getIngr("fry ghee")}] in a heavy-bottomed pan or deep skillet. Heat the Ghee until shimmering.",
+            "Mix the [${r.getIngr("flour")}] and [${r.getIngr("rice flour")}] in a shallow bowl. Dredge the Chicken pieces in Flour and transfer to the hot skillet. Fry on both sides until the skin is golden brown and crispy, about 5 minutes per side. When the first batch is done, remove from the pan and continue with the rest of the Chicken.",
+            "When all the pieces are fried, wipe the pan clean and melt the remaining [${r.getIngr("sauce ghee")}]. Add [${r.getIngr("garlic")}] and cook, stirring, for 20 seconds.",
+            "Pour in the [${r.getIngr("milk")}] and bring to a simmer. Mix in the [${r.getIngr("spice blend")}]. Lower the heat to medium-low and add the fried Chicken pieces.",
             "Simmer for 25 minutes until the Chicken is tender and cooked through. If needed, season with more Salt and Freshly Ground Black Pepper."
         )
     }

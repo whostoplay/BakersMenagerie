@@ -42,13 +42,13 @@ val SCPBP = listOf<Recipe>(
        ttt = TTT.TRIED
    ).also{ r -> 
        r.instructions = listOf(
-           "In a Stand Mixer Bowl, Mix Together ${r.getIngr("water")}, ${r.getIngr("yeast")}, and ${r.getIngr("sugar")}. Let Stand until Foamy, about 5 minutes.",
-           "Mix in the ${r.getIngr("butter")}, then slowly add in the ${r.getIngr("flour")} and ${r.getIngr("salt")}. Mix with a Dough Hook on Low for 2-3 Minutes until dough forms. " +
+           "In a Stand Mixer Bowl, Mix Together [${r.getIngr("water")}], [${r.getIngr("yeast")}], and [${r.getIngr("sugar")}]. Let Stand until Foamy, about 5 minutes.",
+           "Mix in the [${r.getIngr("butter")}], then slowly add in the [${r.getIngr("flour")}] and [${r.getIngr("salt")}]. Mix with a Dough Hook on Low for 2-3 Minutes until dough forms. " +
                    "Adjust as necessary with more Water or Flour.",
            "Knead the Dough with the hook on medium for another 5 minutes.",
            "Transfer the Dough to an Oiled Bowl and let rise for 1 hour.",
            "Punch the Dough. Knead for another 2 minutes, then divide into [6] Equal Portions. Shape into a Bun, then cover and let rise another 30 minutes",
-           "Preheat the Oven to 425F. Bring ${r.getIngr("baking soda")} and ${r.getIngr("pretzel bath")} to a Boil.",
+           "Preheat the Oven to 425F. Bring [${r.getIngr("baking soda")}] and [${r.getIngr("pretzel bath")}] to a Boil.",
            "Bathe the Pretzels 30s per side, then arrange on a parchment lined baking tray. Score the top of each.",
            "Top with Course Salt (optional) and Bake for 10-15 minutes.",
        )
@@ -83,8 +83,8 @@ val SCPBP = listOf<Recipe>(
        ttt = TTT.TRIED,
    ).also{ r -> 
        r.instructions = listOf(
-           "Soak ${r.getIngr("chicken")} in ${r.getIngr("milk")} and ${r.getIngr("tobasco")} for 4 hours.",
-           "Mix ${r.getIngr("breadcrumb")}, ${r.getIngr("corn flakes")}, ${r.getIngr("paprika")}, ${r.getIngr("cayenne")}, ${r.getIngr("salt")}, and ${r.getIngr("pepper")} in a large bowl",
+           "Soak [${r.getIngr("chicken")}] in [${r.getIngr("milk")}] and [${r.getIngr("tobasco")}] for 4 hours.",
+           "Mix [${r.getIngr("breadcrumb")}], [${r.getIngr("corn flakes")}], [${r.getIngr("paprika")}], [${r.getIngr("cayenne")}], [${r.getIngr("salt")}], and [${r.getIngr("pepper")}] in a large bowl",
            "Drain Chicken and Dredge in the Breadcrumb Mixture. Return to Buttermilk briefly, then Cover again in Breadcrumb Mixture.",
            "Heat 2 Tbsp of Oil in a large skillet. Fry Chicken in a single layer about 5 minutes per side.",
        )
@@ -121,12 +121,12 @@ val SCPBP = listOf<Recipe>(
        ttt = TTT.TRIED,
    ).also{ r ->
        r.instructions = listOf(
-           "Melt ${r.getIngr("butter")} in a large saucepan over medium. Add ${r.getIngr("onion")} and cook until softened, 2-3 minutes.",
-           "Add ${r.getIngr("flour")} and stir to a Roux. Let it start to Brown, about 2 minutes.",
-           "Whisk in ${r.getIngr("beer")} until Smooth.",
+           "Melt [${r.getIngr("butter")}] in a large saucepan over medium. Add [${r.getIngr("onion")}] and cook until softened, 2-3 minutes.",
+           "Add [${r.getIngr("flour")}] and stir to a Roux. Let it start to Brown, about 2 minutes.",
+           "Whisk in [${r.getIngr("beer")}] until Smooth.",
            "Simmer out the Alcohol, about 5 minutes.",
-           "Add ${r.getIngr("cream")} and ${r.getIngr("garlic")}, and stir frequently as sauce thickens, about 10 minutes.",
-           "Remove from heat, season to taste, and stir in the ${r.getIngr("cheddar")} and ${r.getIngr("swiss")} until completely melted.",
+           "Add [${r.getIngr("cream")}] and [${r.getIngr("garlic")}], and stir frequently as sauce thickens, about 10 minutes.",
+           "Remove from heat, season to taste, and stir in the [${r.getIngr("cheddar")}] and [${r.getIngr("swiss")}] until completely melted.",
        )
    },
    Recipe(
@@ -155,9 +155,9 @@ val SCPBP = listOf<Recipe>(
    ).also{ r -> 
        r.instructions = listOf(
            "Heat Frying Oil.",
-           "Cut ${r.getIngr("onion")} into Crescents.",
-           "Soak Crescents in ${r.getIngr("milk")} for 10 minutes, tossing regularly.",
-           "Drain the Buttermilk and add ${r.getIngr("flour")}, ${r.getIngr("salt")}, ${r.getIngr("pepper")}, tossing Onions until coated.",
+           "Cut [${r.getIngr("onion")}] into Crescents.",
+           "Soak Crescents in [${r.getIngr("milk")}] for 10 minutes, tossing regularly.",
+           "Drain the Buttermilk and add [${r.getIngr("flour")}], [${r.getIngr("salt")}], [${r.getIngr("pepper")}], tossing Onions until coated.",
            "Fry Battered Onions in batches until Golden Brown, about 5-7 minutes."
        )
    },

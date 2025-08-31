@@ -53,7 +53,7 @@ val koreanList = listOf<Recipe>(
         servings = "Makes about 3 Servings",
     ).also { r -> 
         r.instructions = listOf(
-            "Thinly slice the ${r.getIngr("cucumber")}. Sprinkle with ${r.getIngr("salt")} and rest for 20 minutes.",
+            "Thinly slice the [${r.getIngr("cucumber")}]. Sprinkle with [${r.getIngr("salt")}] and rest for 20 minutes.",
             "Drain liquid from Cucumbers, then toss in remaining ingredients.",
         )
     },
@@ -180,7 +180,7 @@ val koreanList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "Cut the Protein into Bite-sized pieces.",
-            "In a bowl, mix ${r.getIngr("soy sauce")}, ${r.getIngr("sugar")}, ${r.getIngr("honey")}, ${r.getIngr("rice wine")}, and ${r.getIngr("pepper")}. Toss the Protein in this mixture; marinate for 30m.",
+            "In a bowl, mix [${r.getIngr("soy sauce")}], [${r.getIngr("sugar")}], [${r.getIngr("honey")}], [${r.getIngr("rice wine")}], and [${r.getIngr("pepper")}]. Toss the Protein in this mixture; marinate for 30m.",
             "Puree all the Fire Sauce ingredients together in a blender. Set Aside.",
             "Heat a wok over medium heat, cooking Protein to just underdone in batches as needed.",
             "Pull the Protein, leaving as much of everything else in the wok as you can. Toss in the Fire Sauce and return all to the wok.",
@@ -228,11 +228,11 @@ val koreanList = listOf<Recipe>(
         r.instructions = listOf(
             "HEADER-Prepare Skewers",
             "Immerse wooden skewers in water for 30 minutes.",
-            "Place ${r.getIngr("protein")} in a bowl. Add ${r.getIngr("rice wine")} and ${r.getIngr("salt")}. Mix well. Set aside until skewers are ready.",
-            "Remove skewers from water and wipe dry. Thread ${r.getIngr("protein")} and ${r.getIngr("green onion")} pieces onto skewers, alternating. Pack tightly.",
+            "Place [${r.getIngr("protein")}] in a bowl. Add [${r.getIngr("rice wine")}] and [${r.getIngr("salt")}]. Mix well. Set aside until skewers are ready.",
+            "Remove skewers from water and wipe dry. Thread [${r.getIngr("protein")}] and [${r.getIngr("green onion")}] pieces onto skewers, alternating. Pack tightly.",
 
             "HEADER-Make Gochujang Sauce",
-            "Combine ${r.getIngr("siracha")}, ${r.getIngr("gochujang")}, ${r.getIngr("honey")}, ${r.getIngr("brown sugar")}, ${r.getIngr("soy sauce")}, ${r.getIngr("sesame oil")}, and ${r.getIngr("garlic")} in a bowl. Mix well.",
+            "Combine [${r.getIngr("siracha")}], [${r.getIngr("gochujang")}], [${r.getIngr("honey")}], [${r.getIngr("brown sugar")}], [${r.getIngr("soy sauce")}], [${r.getIngr("sesame oil")}], and [${r.getIngr("garlic")}] in a bowl. Mix well.",
 
             "HEADER-Cook Skewers",
             "Prep a grill. Place skewers and cook over medium-high heat. After 3 minutes, turn skewers and brush with Gochujang Sauce.",

@@ -73,8 +73,8 @@ val sengaleseList = listOf<Recipe>(
             "Heat an Oven to 400F. Shake off the Protein, reserving the Marinade, and Bake for about 45 minutes (or until cooked through and Golden Brown).",
 
             "HEADER-Curry",
-            "Heat ${r.getIngr("oil")} in a wide pan. Add ${r.getIngr("curry onion")} and the Marinade and cook for a about a minute.",
-            "Add ${r.getIngr("vinegar")}, ${r.getIngr("bay leaf")}, Salt and Pepper as needed, and cook over medium-high until the Sauce is thick and the Onions are carmelised.",
+            "Heat [${r.getIngr("oil")}] in a wide pan. Add [${r.getIngr("curry onion")}] and the Marinade and cook for a about a minute.",
+            "Add [${r.getIngr("vinegar")}], [${r.getIngr("bay leaf")}], Salt and Pepper as needed, and cook over medium-high until the Sauce is thick and the Onions are carmelised.",
             "Add more Lemon Juice as needed, then add the cooked protein, cover and let combine for about 5 minutes.",
             "Serve over Rice or Couscous.",
         )

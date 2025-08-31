@@ -58,8 +58,8 @@ val chineseList = listOf<Recipe>(
     ).also { r ->
         r.instructions = listOf(
             "Cook Wheat Noodles. Drain and set aside.",
-            "Add ${r.getIngr("vinegar")}, ${r.getIngr("honey")}, ${r.getIngr("soy sauce")}, ${r.getIngr("sesame oil")}, ${r.getIngr("lime juice")}, ${r.getIngr("chili-garlic sauce")}, and ${r.getIngr("ginger")} to a bowl and whisk to combine. Set aside.",
-            "In a skillet, add ${r.getIngr("pepper cooking sesame oil")}, ${r.getIngr("bell pepper")}, and cook until peppers are soft, about 5 minutes.",
+            "Add [${r.getIngr("vinegar")}], [${r.getIngr("honey")}], [${r.getIngr("soy sauce")}], [${r.getIngr("sesame oil")}], [${r.getIngr("lime juice")}], ${r.getIngr("chili-garlic sauce")}, and [${r.getIngr("ginger")}] to a bowl and whisk to combine. Set aside.",
+            "In a skillet, add [${r.getIngr("pepper cooking sesame oil")}], [${r.getIngr("bell pepper")}], and cook until peppers are soft, about 5 minutes.",
             "Add the cooked Noodles, Sauce, and cook for about 2 minutes or warmed through. Toss Often until most of the sauce is absorbed.",
             "Garnish with Cilantro, Sesame Seeds, Scallions. Serve",
         )
@@ -114,18 +114,18 @@ val chineseList = listOf<Recipe>(
     ).also { r -> 
         r.instructions = listOf(
             "HEADER-Marinade and Sauce",
-            "Mix ${r.getIngr("soy sauce")}, ${r.getIngr("hoisin")}, ${r.getIngr("rice vinegar")}, ${r.getIngr("chili paste")}, and ${r.getIngr("sesame oil")}.",
-            "Take [2 Tbsp] of the Marinade to mix with the Protein. Add the ${r.getIngr("ginger")} and ${r.getIngr("garlic")} and Marinate for 30 minutes.",
-            "For the rest of the Sauce, add ${r.getIngr("brown sugar")} and ${r.getIngr("sauce cornstarch")}. Mix, and then add ${r.getIngr("broth")}",
+            "Mix [${r.getIngr("soy sauce")}], [${r.getIngr("hoisin")}], [${r.getIngr("rice vinegar")}], [${r.getIngr("chili paste")}], and [${r.getIngr("sesame oil")}].",
+            "Take [2 Tbsp] of the Marinade to mix with the Protein. Add the [${r.getIngr("ginger")}] and [${r.getIngr("garlic")}] and Marinate for 30 minutes.",
+            "For the rest of the Sauce, add [${r.getIngr("brown sugar")}] and [${r.getIngr("sauce cornstarch")}]. Mix, and then add [${r.getIngr("broth")}]",
 
             "HEADER-Protein Fry",
-            "Add ${r.getIngr("protein cornstarch")} into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
+            "Add [${r.getIngr("protein cornstarch")}] into the Marinade and toss to coat. Make sure to separate and fully coat each piece." +
                     " Shake off the excess.",
             "Heat Oil to 350F",
             "Fry Protein until cooked through, and golden brown on the outside",
 
             "HEADER-Stir Fry",
-            "Heat ${r.getIngr("stirfry oil")} in a wok. Add ${r.getIngr("stirfry ginger")}, ${r.getIngr("stirfry garlic")}, and ${r.getIngr("stirfry chili flakes")}.",
+            "Heat [${r.getIngr("stirfry oil")}] in a wok. Add [${r.getIngr("stirfry ginger")}], [${r.getIngr("stirfry garlic")}], and [${r.getIngr("stirfry chili flakes")}].",
             "Add Sauce and bring to a simmer. Stir until it thickens slightly, then add Protein and toss to coat.",
         )
     },
@@ -187,19 +187,19 @@ val chineseList = listOf<Recipe>(
     ).also { r ->
         r.instructions = listOf(
             "HEADER-Marinade",
-            "In a medium bowl, beat ${r.getIngr("egg whites")} until foamy. Add ${r.getIngr("dark soy")}, ${r.getIngr("shaoxing")}, and ${r.getIngr("vodka")}.",
+            "In a medium bowl, beat [${r.getIngr("egg whites")}] until foamy. Add [${r.getIngr("dark soy")}], [${r.getIngr("shaoxing")}], and [${r.getIngr("vodka")}].",
             "Reserve Half of this Mixture.",
-            "To the other half, add ${r.getIngr("baking soda")} and ${r.getIngr("cornstarch")}. Add ${r.getIngr("protein")} and coat thoroughly. Cover and Set Aside.",
+            "To the other half, add [${r.getIngr("baking soda")}] and [${r.getIngr("cornstarch")}]. Add [${r.getIngr("protein")}] and coat thoroughly. Cover and Set Aside.",
 
             "HEADER-Coating",
-            "Combine ${r.getIngr("flour")}, ${r.getIngr("coating cornstarch")}, ${r.getIngr("baking powder")}, and ${r.getIngr("salt")}. Add the reserved Half of the Marinade." +
+            "Combine [${r.getIngr("flour")}], [${r.getIngr("coating cornstarch")}], [${r.getIngr("baking powder")}], and [${r.getIngr("salt")}]. Add the reserved Half of the Marinade." +
                     " Expect Coarse, Mealy clumps.",
             "At this point, begin Heating the Deep Frying Oil, about 350F.",
 
             "HEADER-Sauce",
-            "Combine ${r.getIngr("sauce dark soy")}, ${r.getIngr("sauce shaoxing")}, ${r.getIngr("sauce vinegar")}, ${r.getIngr("stock")}, ${r.getIngr("sugar")}, ${r.getIngr("sesame oil")}, and ${r.getIngr("sauce cornstarch")}." +
+            "Combine [${r.getIngr("sauce dark soy")}], [${r.getIngr("sauce shaoxing")}], [${r.getIngr("sauce vinegar")}], [${r.getIngr("stock")}], [${r.getIngr("sugar")}], [${r.getIngr("sesame oil")}], and [${r.getIngr("sauce cornstarch")}]." +
                     " Set Aside.",
-            "Combine ${r.getIngr("sauce oil")}, ${r.getIngr("sauce garlic")}, ${r.getIngr("sauce ginger")}, and ${r.getIngr("sauce scallions")} in a Wok over medium. Cook for about 3 minutes.",
+            "Combine [${r.getIngr("sauce oil")}], [${r.getIngr("sauce garlic")}], [${r.getIngr("sauce ginger")}], and [${r.getIngr("sauce scallions")}] in a Wok over medium. Cook for about 3 minutes.",
             "Add the Sauce, Stirring until it begins to thicken, about 1 minute, then remove from heat.",
 
             "HEADER-Fry",
@@ -264,11 +264,11 @@ val chineseList = listOf<Recipe>(
             "Combine all ingredients in a bowl and Set Aside.",
 
             "HEADER-Stir Fry",
-            "Combine ${r.getIngr("protein")} with ${r.getIngr("protein cornstarch")}, ${r.getIngr("white pepper")}, and toss to coat. Add ${r.getIngr("protein soy sauce")}, ${r.getIngr("protein shaoxing")}, mix and let Marinate overnight.",
-            "Heat ${r.getIngr("stirfry oil")} in a Wok. Add Peanuts, Stir Frying until Golden, about 40 seconds. Remove and Set Aside.",
-            "Add ${r.getIngr("chiles")} to the Wok, Fry until crispy, about 30 seconds. Remove and Set Aside.",
+            "Combine [${r.getIngr("protein")}] with [${r.getIngr("protein cornstarch")}], [${r.getIngr("white pepper")}], and toss to coat. Add [${r.getIngr("protein soy sauce")}], [${r.getIngr("protein shaoxing")}], mix and let Marinate overnight.",
+            "Heat [${r.getIngr("stirfry oil")}] in a Wok. Add Peanuts, Stir Frying until Golden, about 40 seconds. Remove and Set Aside.",
+            "Add [${r.getIngr("chiles")}] to the Wok, Fry until crispy, about 30 seconds. Remove and Set Aside.",
             "Fry the Protein in Batches until Golden Brown and cooked through, about 3 minutes per batch. Remove and Set Aside.",
-            "Add ${r.getIngr("scallions")}, frying for about 20 seconds. Add ${r.getIngr("ginger")}, then ${r.getIngr("garlic")}, then ${r.getIngr("pepper")}. Return other ingredients" +
+            "Add [${r.getIngr("scallions")}], frying for about 20 seconds. Add [${r.getIngr("ginger")}], then [${r.getIngr("garlic")}], then [${r.getIngr("pepper")}]. Return other ingredients" +
                     " and fry for about 30 seconds.",
             "Add the Sauce and cook until thickened. Serve with Crushed Peanuts and Scallions.",
         )
@@ -316,13 +316,13 @@ val chineseList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Orange Sauce",
-            "Add ${r.getIngr("orange juice")}, ${r.getIngr("sugar")}, ${r.getIngr("rice vinegar")}, ${r.getIngr("soy sauce")}, ${r.getIngr("ginger")}, ${r.getIngr("garlic powder")}, and ${r.getIngr("chili flakes")} to a pot." +
+            "Add [${r.getIngr("orange juice")}], [${r.getIngr("sugar")}], [${r.getIngr("rice vinegar")}], [${r.getIngr("soy sauce")}], [${r.getIngr("ginger")}], [${r.getIngr("garlic powder")}], and [${r.getIngr("chili flakes")}] to a pot." +
                     " Heat over medium for about 3 minutes",
-            "Combine ${r.getIngr("sauce cornstarch")} with ${r.getIngr("water")} to form a paste. Add to Sauce and stir until it thickens. Remove from heat and add ${r.getIngr("orange zest")}.",
+            "Combine [${r.getIngr("sauce cornstarch")}] with [${r.getIngr("water")}] to form a paste. Add to Sauce and stir until it thickens. Remove from heat and add [${r.getIngr("orange zest")}].",
 
             "HEADER-Stir Fry",
             "Heat Oil to 350\u00b0F",
-            "Mix ${r.getIngr("flour")} and ${r.getIngr("cornstarch")} in a shallow bowl with Salt.",
+            "Mix [${r.getIngr("flour")}] and [${r.getIngr("cornstarch")}] in a shallow bowl with Salt.",
             "Dredge Protein in Eggs, then Flour Mixture.",
             "Fry Protein in Batches until Golden Brown and Cooked through",
             "Toss Protein in Orange Sauce and Serve",
@@ -362,11 +362,11 @@ val chineseList = listOf<Recipe>(
         ),
     ).also{ r ->
         r.instructions = listOf(
-            "Cut the Protein into Bite Sized Pieces. Rub with ${r.getIngr("baking soda")} and Set aside for 10 minutes.",
-            "Heat a opt on High with the ${r.getIngr("sesame oil")}. Add the ${r.getIngr("ginger")}, ${r.getIngr("garlic")}, and fry until Aromatic.",
+            "Cut the Protein into Bite Sized Pieces. Rub with [${r.getIngr("baking soda")}] and Set aside for 10 minutes.",
+            "Heat a opt on High with the [${r.getIngr("sesame oil")}]. Add the [${r.getIngr("ginger")}], [${r.getIngr("garlic")}], and fry until Aromatic.",
             "Add in the Protein and toss.",
-            "Add the ${r.getIngr("soy sauce")}, ${r.getIngr("kecap manis")}, ${r.getIngr("shaoxing")} and stir. Cover and lower the heat. Simmer for 5-10 minutes or cooked through.",
-            "Toss with the ${r.getIngr("basil")} and Serve.",
+            "Add the [${r.getIngr("soy sauce")}], [${r.getIngr("kecap manis")}], [${r.getIngr("shaoxing")}] and stir. Cover and lower the heat. Simmer for 5-10 minutes or cooked through.",
+            "Toss with the [${r.getIngr("basil")}] and Serve.",
         )
     },
 
@@ -418,24 +418,24 @@ val chineseList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Marinade",
-            "In a medium bowl, combine the ${r.getIngr("chicken")} with the ${r.getIngr("garlic")}, ${r.getIngr("soy sauce")}, ${r.getIngr("shaoxing")}, ${r.getIngr("sugar")}, ${r.getIngr("five spice")}, ${r.getIngr("white pepper")}, and $${r.getIngr("salt")}. Cover and marinate in the refrigerator for at least 2 hours, or ideally overnight.",
+            "In a medium bowl, combine the [${r.getIngr("chicken")}] with the [${r.getIngr("garlic")}], [${r.getIngr("soy sauce")}], [${r.getIngr("shaoxing")}], [${r.getIngr("sugar")}], [${r.getIngr("five spice")}], [${r.getIngr("white pepper")}], and $[${r.getIngr("salt")}]. Cover and marinate in the refrigerator for at least 2 hours, or ideally overnight.",
 
             "HEADER-Batter",
-            "Make the batter just before frying. In a medium bowl, combine the ${r.getIngr("flour")}, ${r.getIngr("water")}, ${r.getIngr("starch")}, ${r.getIngr("baking powder")}, ${r.getIngr("batter salt")}, and ${r.getIngr("batter pepper")}. Toss this batter mixture into the marinated Chicken.",
+            "Make the batter just before frying. In a medium bowl, combine the [${r.getIngr("flour")}], [${r.getIngr("water")}], [${r.getIngr("starch")}], [${r.getIngr("baking powder")}], [${r.getIngr("batter salt")}], and [${r.getIngr("batter pepper")}]. Toss this batter mixture into the marinated Chicken.",
 
             "HEADER-Basil (Optional)",
-            "If using, wash the ${r.getIngr("basil")}, and run them through a salad spinner to dry them. Thoroughly pat them dry on a kitchen towel to get rid of any lingering moisture (or it may cause splattering in the frying oil). Set aside.",
+            "If using, wash the [${r.getIngr("basil")}], and run them through a salad spinner to dry them. Thoroughly pat them dry on a kitchen towel to get rid of any lingering moisture (or it may cause splattering in the frying oil). Set aside.",
 
             "HEADER-First Fry",
             "Add 2 inches of Vegetable Oil to a medium pot, and bring it to 350°F/175°C over medium heat. You may need to adjust the heat to keep the oil temperature at 350°F/175°C during frying.",
             "First, fry the Basil Leaves until they turn a dark green color. Strain them out and set aside. ",
-            "Coat each piece of battered Chicken in ${r.getIngr("finishing starch")}, and immediately lower it into the 350°F/175°C oil in batches (about a quarter to a third of the Chicken per batch). Do not coat the Chicken ahead of time, or the coating will become soggy. Fry for 1 minute. Remove the Chicken from the oil, set aside, and continue frying subsequent batches, for 1 minute for each batch.",
+            "Coat each piece of battered Chicken in [${r.getIngr("finishing starch")}], and immediately lower it into the 350°F/175°C oil in batches (about a quarter to a third of the Chicken per batch). Do not coat the Chicken ahead of time, or the coating will become soggy. Fry for 1 minute. Remove the Chicken from the oil, set aside, and continue frying subsequent batches, for 1 minute for each batch.",
 
             "HEADER-Second Fry",
             "Now it’s time for the second fry. With the temperature still at 350°F/175°C, fry the batches again (in the same order you initially fried them in)—this time, for 2 minutes, until the pieces float to the surface and are crispy.",
 
             "HEADER-Finish & Serve",
-            "Once the second fry is done, sprinkle with ${r.getIngr("finishing pepper")} to taste, and serve with the Thai Basil Leaves, if using."
+            "Once the second fry is done, sprinkle with [${r.getIngr("finishing pepper")}] to taste, and serve with the Thai Basil Leaves, if using."
         )
     },
 
@@ -499,27 +499,27 @@ val chineseList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Marination",
-            "Chop ${r.getIngr("protein")} into thick pieces and marinate with ${r.getIngr("soy sauce")}, ${r.getIngr("chili sauce")}, ${r.getIngr("pepper")}, and ${r.getIngr("salt")} for 1-2 hours.",
+            "Chop [${r.getIngr("protein")}] into thick pieces and marinate with [${r.getIngr("soy sauce")}], [${r.getIngr("chili sauce")}], [${r.getIngr("pepper")}], and [${r.getIngr("salt")}] for 1-2 hours.",
 
             "HEADER-Fry Protein",
             "In a kadhai, heat sufficient Oil for deep frying.",
-            "In the marinated Protein, add beaten ${r.getIngr("egg")}, ${r.getIngr("cornstarch")}, and ${r.getIngr("flour")}. Mix well.",
+            "In the marinated Protein, add beaten [${r.getIngr("egg")}], [${r.getIngr("cornstarch")}], and [${r.getIngr("flour")}]. Mix well.",
             "Drop few Protein pieces in hot Oil and deep fry them in batches until they turn golden brown in color.",
             "Drain on an absorbent paper and keep aside.",
 
             "HEADER-Burnt Garlic Oil",
-            "In a wok, add Oil, and ${r.getIngr("garlic")} and ${r.getIngr("chiles")}.",
+            "In a wok, add Oil, and [${r.getIngr("garlic")}] and [${r.getIngr("chiles")}].",
             "Once the Garlic and Chilies turn dark in color, off the gas. Drain and discard the Chilies and Garlic.",
 
             "HEADER-Make Sauce",
-            "Now in the same wok or nonstick deep pan, add chopped ${r.getIngr("ginger")} and ${r.getIngr("sauce garlic")} in the prepared Garlic Chile Oil.",
-            "Fry for a minute or two, add ${r.getIngr("onions")} and fry for a minute again until translucent.",
-            "Now add ${r.getIngr("chutney")}, salt, ${r.getIngr("stirfry pepper")}, ${r.getIngr("vinegar")}, ${r.getIngr("sauce soy sauce")}, ${r.getIngr("red chili sauce")}, ${r.getIngr("green chili sauce")}, and ${r.getIngr("sugar")}.",
-            "In a small bowl, dilute ${r.getIngr("cornflour")} in ${r.getIngr("water")} and add to the gravy.",
-            "Once the gravy thickens, add Protein, scallion bulbs, ${r.getIngr("sauce chiles")}, ${r.getIngr("red bell pepper")}, ${r.getIngr("green bell pepper")}, and ${r.getIngr("yellow bell pepper")}. Adjust the seasonings like Salt and Pepper and adjust the sauces too if needed.",
+            "Now in the same wok or nonstick deep pan, add chopped [${r.getIngr("ginger")}] and [${r.getIngr("sauce garlic")}] in the prepared Garlic Chile Oil.",
+            "Fry for a minute or two, add [${r.getIngr("onions")}] and fry for a minute again until translucent.",
+            "Now add [${r.getIngr("chutney")}], salt, [${r.getIngr("stirfry pepper")}], [${r.getIngr("vinegar")}], [${r.getIngr("sauce soy sauce")}], [${r.getIngr("red chili sauce")}], [${r.getIngr("green chili sauce")}], and [${r.getIngr("sugar")}].",
+            "In a small bowl, dilute [${r.getIngr("cornflour")}] in [${r.getIngr("water")}] and add to the gravy.",
+            "Once the gravy thickens, add Protein, scallion bulbs, [${r.getIngr("sauce chiles")}], [${r.getIngr("red bell pepper")}], [${r.getIngr("green bell pepper")}], and [${r.getIngr("yellow bell pepper")}]. Adjust the seasonings like Salt and Pepper and adjust the sauces too if needed.",
 
             "HEADER-Finish & Serve",
-            "Garnish with chopped ${r.getIngr("scallions")}. Transfer to serving dish or bowl, serve hot immediately."
+            "Garnish with chopped [${r.getIngr("scallions")}]. Transfer to serving dish or bowl, serve hot immediately."
         )
     },
 
@@ -573,26 +573,26 @@ val chineseList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Prep",
-            "With a food processor, Blitz the ${r.getIngr("ginger")}, ${r.getIngr("garlic")} and ${r.getIngr("marinade onion")} until it is a fine paste. Reserve 2 tablespoons of this for Browning the ${r.getIngr("onion")} and ${r.getIngr("pepper")} later.",
-            "Cut up the ${r.getIngr("chicken")} into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, ${r.getIngr("kecap manis")}, ${r.getIngr("chili powder")}, ${r.getIngr("black pepper")}, and $${r.getIngr("water")}. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour.",
-            "Chop the ${r.getIngr("pepper")} and remaining ${r.getIngr("onion")} into bite-sized pieces and set aside.",
+            "With a food processor, Blitz the [${r.getIngr("ginger")}], [${r.getIngr("garlic")}] and [${r.getIngr("marinade onion")}] until it is a fine paste. Reserve 2 tablespoons of this for Browning the [${r.getIngr("onion")}] and [${r.getIngr("pepper")}] later.",
+            "Cut up the [${r.getIngr("chicken")}] into small bite-sized 1 inch pieces and Marinate it in a bowl with the Ginger-Garlic-Onion paste, [${r.getIngr("kecap manis")}], [${r.getIngr("chili powder")}], [${r.getIngr("black pepper")}], and $[${r.getIngr("water")}]. (Do not add the Corn Starch yet. We will add that right before we deep fry the Chicken.) Marinate in the fridge for 1 hour.",
+            "Chop the [${r.getIngr("pepper")}] and remaining [${r.getIngr("onion")}] into bite-sized pieces and set aside.",
 
             "HEADER-Sauce",
-            "Chop up the ${r.getIngr("green chiles")} in the slices (keep the seeds) and add it to a small bowl.",
-            "Add in the rest of the ingredients in the sauce ingredient list except the ${r.getIngr("sauce cornstarch")}.",
-            "In a small bowl, mix ${r.getIngr("sauce cornstarch")} with ${r.getIngr("sauce cornstarch water")}, then add it to the sauce and stir to combine.",
+            "Chop up the [${r.getIngr("green chiles")}] in the slices (keep the seeds) and add it to a small bowl.",
+            "Add in the rest of the ingredients in the sauce ingredient list except the [${r.getIngr("sauce cornstarch")}].",
+            "In a small bowl, mix [${r.getIngr("sauce cornstarch")}] with [${r.getIngr("sauce cornstarch water")}], then add it to the sauce and stir to combine.",
             "Set the sauce aside.",
 
             "HEADER-Deep Fry",
-            "Add ${r.getIngr("cornstarch")} to the Chicken and mix until combined and Chicken is coated lightly.",
+            "Add [${r.getIngr("cornstarch")}] to the Chicken and mix until combined and Chicken is coated lightly.",
             "In a wok, frying pan or deep fryer set the oil to 350\u00b0F (177\u00b0C).",
             "When the oil is hot, add the Chicken into the oil to Cook in batches.",
             "Cook the Chicken for about 5-6 minutes and set aside on a plate with paper towel.",
 
             "HEADER-Stir Fry",
             "In a wok, set the stove medium high heat and add 2 tablespoons of oil.",
-            "When the oil is hot, add in the ${r.getIngr("veg mix")} that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes.",
-            "Add in the ${r.getIngr("onion")} and ${r.getIngr("pepper")} chunks and Cook it for about 2 minutes. We want to keep the veggies somewhat crisp still, so do not overcook the Peppers.",
+            "When the oil is hot, add in the [${r.getIngr("veg mix")}] that was reserved from preparation and Cook it until it is toasty and brown. Approximately 1-2 minutes.",
+            "Add in the [${r.getIngr("onion")}] and [${r.getIngr("pepper")}] chunks and Cook it for about 2 minutes. We want to keep the veggies somewhat crisp still, so do not overcook the Peppers.",
             "Give the sauce a quick stir (the Corn Starch likes to settle at the bottom) and add it to the pan.",
             "Keep stirring the sauce until it thickens and becomes thick.",
             "Once the sauce has thickened, turn off the heat.",
@@ -642,11 +642,11 @@ val chineseList = listOf<Recipe>(
     ).also{ r -> 
         r.instructions = listOf(
             "HEADER-Marinade",
-            "In a large bowl, whisk together ${r.getIngr("egg")}, ${r.getIngr("soy sauce")}, ${r.getIngr("baking soda")}, ${r.getIngr("spices")}.",
-            "Add ${r.getIngr("chicken")}, mix together, and let marinade for at least 30 minutes, up to overnight.",
+            "In a large bowl, whisk together [${r.getIngr("egg")}], [${r.getIngr("soy sauce")}], [${r.getIngr("baking soda")}], [${r.getIngr("spices")}].",
+            "Add [${r.getIngr("chicken")}], mix together, and let marinade for at least 30 minutes, up to overnight.",
 
             "HEADER-Dredge",
-            "In another large bowl, combine ${r.getIngr("almond flour")}, ${r.getIngr("flour")}, ${r.getIngr("rice cereal")}, ${r.getIngr("spices")}. Mix together.",
+            "In another large bowl, combine [${r.getIngr("almond flour")}], [${r.getIngr("flour")}], [${r.getIngr("rice cereal")}], [${r.getIngr("spices")}]. Mix together.",
             "Once Chicken is done marinating, take a piece and let excess Marinade drip off. Roll and press into Cereal Mixture, then place onto a plate or baking sheet. Repeat until all Chicken is dredged.",
 
             "HEADER-Fry Chicken",
@@ -656,16 +656,16 @@ val chineseList = listOf<Recipe>(
             "Transfer Chicken to a cooling rack and option to lightly salt. Repeat with the rest of the Chicken, frying in small batches.",
 
             "HEADER-Toast Almonds",
-            "Add ${r.getIngr("almonds")} to a skillet or wok over medium heat. Toast for 5 minutes, stirring often, until lightly golden and fragrant.",
+            "Add [${r.getIngr("almonds")}] to a skillet or wok over medium heat. Toast for 5 minutes, stirring often, until lightly golden and fragrant.",
             "Transfer to a clean bowl and set aside.",
 
             "HEADER-Make Sauce",
-            "In a small bowl, add ${r.getIngr("garlic")}, ${r.getIngr("ginger")}, ${r.getIngr("sauce soy sauce")}, ${r.getIngr("oyster sauce")}, ${r.getIngr("sugar")}, ${r.getIngr("cornstarch")}, ${r.getIngr("broth")}, ${r.getIngr("spices")}.",
+            "In a small bowl, add [${r.getIngr("garlic")}], [${r.getIngr("ginger")}], [${r.getIngr("sauce soy sauce")}], [${r.getIngr("oyster sauce")}], [${r.getIngr("sugar")}], [${r.getIngr("cornstarch")}], [${r.getIngr("broth")}], [${r.getIngr("spices")}].",
             "Whisk until homogenous, then pour into same skillet used for Almonds. Simmer over medium heat for 2-3 minutes, whisking constantly, until dark and thickened.",
 
             "HEADER-Assemble",
-            "If serving immediately, add Chicken, ${r.getIngr("almonds")}, Sauce, and half the ${r.getIngr("green onion")} to the wok or large bowl. Toss until Chicken is evenly coated in Sauce.",
-            "Transfer to serving bowl, top with remaining ${r.getIngr("green onion")}, and serve."
+            "If serving immediately, add Chicken, [${r.getIngr("almonds")}], Sauce, and half the [${r.getIngr("green onion")}] to the wok or large bowl. Toss until Chicken is evenly coated in Sauce.",
+            "Transfer to serving bowl, top with remaining [${r.getIngr("green onion")}], and serve."
         )
     }
 )

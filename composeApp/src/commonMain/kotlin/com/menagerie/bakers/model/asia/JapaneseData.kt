@@ -100,11 +100,11 @@ val japaneseList = listOf<Recipe>(
     ).also { r ->
         r.instructions = listOf(
             "HEADER-Marinade",
-            "In a shallow baking dish large enough to hold the Protein, combine ${r.getIngr("ginger")}, ${r.getIngr("garlic")}, ${r.getIngr("sake")}, ${r.getIngr("soy sauce")}, and ${r.getIngr("sugar")}. Toss ${r.getIngr("protein")} in marinade to coat. Cover and refrigerate for 1 day.",
+            "In a shallow baking dish large enough to hold the Protein, combine [${r.getIngr("ginger")}], [${r.getIngr("garlic")}], [${r.getIngr("sake")}], [${r.getIngr("soy sauce")}], and [${r.getIngr("sugar")}]. Toss [${r.getIngr("protein")}] in marinade to coat. Cover and refrigerate for 1 day.",
 
             "HEADER-First Fry",
             "Heat Oil in a fryer to 350°F (175°C).",
-            "While the oil heats: In a bowl, combine ${r.getIngr("potato starch")}, ${r.getIngr("salt")}, and ${r.getIngr("pepper")}. Coat the Protein.",
+            "While the oil heats: In a bowl, combine [${r.getIngr("potato starch")}], [${r.getIngr("salt")}], and [${r.getIngr("pepper")}]. Coat the Protein.",
             "Gently shake off excess Potato Starch before cooking each piece of Protein. Fry until cooked through, in small batches. Remove from oil and drain on paper towels.",
 
             "HEADER-Second Fry",

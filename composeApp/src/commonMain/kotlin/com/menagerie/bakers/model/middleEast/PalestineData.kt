@@ -53,11 +53,11 @@ val palestineList = listOf<Recipe>(
         ttt = TTT.TRUE
     ).also { r -> 
         r.instructions = listOf(
-            "Boil the Chicken in water with ${r.getIngr("cardamom")} and ${r.getIngr("salt")}.",
-            "Heat Olive Oil in a large pan and saute ${r.getIngr("onions")} with ${r.getIngr("cumin")} ${r.getIngr("salt")},${r.getIngr("spices")}.",
+            "Boil the Chicken in water with [${r.getIngr("cardamom")}] and [${r.getIngr("salt")}].",
+            "Heat Olive Oil in a large pan and saute [${r.getIngr("onions")}] with [${r.getIngr("cumin")}] [${r.getIngr("salt")}],[${r.getIngr("spices")}].",
             "Preheat oven to 475\u00b0F/240\u00b0C",
             "Arrange Chicken on a baking tray. Cover with some Onion, sprinkle with Sumac, and bake for 5 minutes or until browned.",
-            "To Serve, slather Flatbreads with Onions, scatter the rest of the Sumac along with all the ${r.getIngr("pine nuts")} and ${r.getIngr("almonds")}.",
+            "To Serve, slather Flatbreads with Onions, scatter the rest of the Sumac along with all the [${r.getIngr("pine nuts")}] and [${r.getIngr("almonds")}].",
             "Eat with your hands."
         )
     }

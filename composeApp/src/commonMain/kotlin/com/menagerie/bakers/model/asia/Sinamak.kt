@@ -37,9 +37,9 @@ val sinamak = Recipe(
     ttt = TTT.TRIED
 ).also{ r ->
     r.instructions = listOf(
-        "Clean and slice the ${r.getIngr("ginger")} and ${r.getIngr("langkawas")}.",
-        "Combine ${r.getIngr("langkawas")}, ${r.getIngr("ginger")}, ${r.getIngr("garlic")}, ${r.getIngr("peppercorns")}, and ${r.getIngr("chili")} in a long neck bottle (any clean liquor bottle will do).",
-        "Pour the ${r.getIngr("vinegar")} in the bottle then tightly cover it.",
+        "Clean and slice the [${r.getIngr("ginger")}] and [${r.getIngr("langkawas")}].",
+        "Combine [${r.getIngr("langkawas")}], [${r.getIngr("ginger")}], [${r.getIngr("garlic")}], [${r.getIngr("peppercorns")}], and [${r.getIngr("chili")}] in a long neck bottle (any clean liquor bottle will do).",
+        "Pour the [${r.getIngr("vinegar")}] in the bottle then tightly cover it.",
         "Lightly Shake the bottle and store in room temperature for 2 days to allow the spices to blend with the vinegar, the longer you store it, the spicier it becomes.",
         "Serve as condiment with Soy Sauce or Fish Sauce for your grilled and fried dish."
     )

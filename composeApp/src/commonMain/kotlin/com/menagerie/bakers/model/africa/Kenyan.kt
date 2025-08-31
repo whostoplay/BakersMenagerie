@@ -76,29 +76,29 @@ val kenyanList = listOf(
             "HEADER-Marinade",
             //"Finely grate Garlic [3 Cloves]. Cut Lemons [1] in half and squeeze juice through a fine-mesh sieve. Mix in Salt [1 Tsp] and Kashmiri Chile Powder [0.25 Tsp]. ",
             //Lemon portion of the instruction omitted, as listed in the instructions
-            "Finely grate ${r.getIngr("garlic")}. Mix in ${r.getIngr("lemon")}, ${r.getIngr("marinade salt")}, and ${r.getIngr("chile powder")}.",
+            "Finely grate [${r.getIngr("garlic")}]. Mix in [${r.getIngr("lemon")}], [${r.getIngr("marinade salt")}], and [${r.getIngr("chile powder")}].",
             //"Add Chicken Thighs [2.5 lb] and toss to evenly coat. Cover bowl and let sit at room temperature 30 minutes.",
-            "Add ${r.getIngr("chicken")} and toss evenly to coat. Cover bowl and let sit at room temperature for 30 minutes.",
+            "Add [${r.getIngr("chicken")}] and toss evenly to coat. Cover bowl and let sit at room temperature for 30 minutes.",
 
             "HEADER-Curry",
             //"Coarsely chop Onions [1], Tomatoes [1], Green Thai Chiles [2], and Cilantro Leaves [0.25 Cups]. Transfer to a blender or food processor and blend or process until smooth.",
-            "Coarsely chop ${r.getIngr("onion")}, ${r.getIngr("tomato")}, ${r.getIngr("chile")}, and ${r.getIngr("cilantro")}. Transfer to a blender or food processor and blend/process until smooth.",
+            "Coarsely chop [${r.getIngr("onion")}], [${r.getIngr("tomato")}], [${r.getIngr("chile")}], and [${r.getIngr("cilantro")}]. Transfer to a blender or food processor and blend/process until smooth.",
             //"Heat broiler. Heat Extra-Virgin Olive Oil [2 Tbsp] in a high-sided skillet over medium. Add Ground Coriander [0.25 Tsp], Ground Cumin [0.25 Tsp], and Ground Turmeric [0.125 Tsp]. Cook, stirring, until fragrant, about 1 minute.",
-            "Heat broiler. Heat ${r.getIngr("oil")} in a high-sided skilled over medium. Add ${r.getIngr("coriander")}, ${r.getIngr("cumin")}, and ${r.getIngr("tumeric")}. Cook, stirring, until fragrant, about 1 minute.",
+            "Heat broiler. Heat [${r.getIngr("oil")}] in a high-sided skilled over medium. Add [${r.getIngr("coriander")}], [${r.getIngr("cumin")}], and [${r.getIngr("tumeric")}]. Cook, stirring, until fragrant, about 1 minute.",
             //"Pour in purée and add Salt [1.5 Tsp Diamond Crystal or 0.75 Tsp Morton]. Stir to combine and cook, stirring occasionally, until raw onion smell subsides and curry is paste-like in consistency, 15–20 minutes.",
-            "Pour in purée and add ${r.getIngr("curry salt")}. Stir to combine and cook, stirring occasionally, until raw onion smell subsides and curry is paste-like in consistency, 15-20 minutes.",
+            "Pour in purée and add [${r.getIngr("curry salt")}]. Stir to combine and cook, stirring occasionally, until raw onion smell subsides and curry is paste-like in consistency, 15-20 minutes.",
 
             "HEADER-Chicken",
             //"Arrange Chicken on a foil-lined rimmed baking sheet and broil until cooked through, charred in spots, and a thermometer inserted into the thickest parts registers 165°F (74°C), 17–20 minutes.",
             "Arrange chicken on a foil-lined rimmed baking sheet and broil until cooked through, charred in spots, and a thermometer inserted into the thickest pars registers ${SafeTemps.POULTRY.temp}, 17-20 minutes.",
             //"While the Chicken is cooking, shake Coconut Milk [1 13.5-oz. can] to ensure coconut cream is incorporated, then add Coconut Milk to curry and stir well to combine. Curry should be pale yellow.",
-            "While the chicken is cooking, shake the ${r.getIngr("coconut")} to ensure coconut cream is incorporated, then add to curry and stir well to combine. Curry should be pale yellow.",
+            "While the chicken is cooking, shake the [${r.getIngr("coconut")}] to ensure coconut cream is incorporated, then add to curry and stir well to combine. Curry should be pale yellow.",
             //"Bring to a gentle simmer and cook until warm and slightly thickened, 5–10 minutes.",
             "Bring to a gentle simmer and cook until warm and slightly thickened, 5-10 minutes.",
             //"Once Chicken is finished, add Chicken and any juices accumulated on baking sheet to curry and reduce heat to low; mix well to combine. Stirring constantly to prevent curry from breaking, dribble in Heavy Cream [0.25 Cups]. Taste and season with more Salt if needed.",
-            "Once chicken is finished, add chicken and any juices accumulated on baking sheet to curry and reduce heat to low; mix well to combine. Then, stirring constantly to prevent curry from breaking, dribble in ${r.getIngr("cream")} . Taste and season with more salt if needed.",
+            "Once chicken is finished, add chicken and any juices accumulated on baking sheet to curry and reduce heat to low; mix well to combine. Then, stirring constantly to prevent curry from breaking, dribble in [${r.getIngr("cream")}] . Taste and season with more salt if needed.",
             //"Cut remaining Lemon into wedges. Serve Kuku Na Nazi with Basmati Rice and/or some Crusty Bread and Lemon wedges for squeezing over. Top with additional Cilantro to taste."
-            "Serve with ${r.getIngr("side")}, and ${r.getIngr("lemon garnish")}. Top with extra cilantro to taste."
+            "Serve with [${r.getIngr("side")}], and [${r.getIngr("lemon garnish")}]. Top with extra cilantro to taste."
 
         )
     }

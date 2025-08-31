@@ -56,13 +56,13 @@ val brazilianList = listOf<Recipe>(
    ).also{r -> 
        r.instructions = listOf(
            "HEADER-Chicken Boil",
-           "Cover Chicken with the ${r.getIngr("broth")}. Add ${r.getIngr("carrot")}, ${r.getIngr("onion")}, and ${r.getIngr("bay")}.",
+           "Cover Chicken with the [${r.getIngr("broth")}]. Add [${r.getIngr("carrot")}], [${r.getIngr("onion")}], and [${r.getIngr("bay")}].",
            "Boil until Chicken is cooked through. Pull and set aside, straining and reserving the Broth.",
 
            "HEADER-Make Fillings",
-           "Saute the ${r.getIngr("filling onion")} and the ${r.getIngr("garlic")} in ${r.getIngr("butter")}.",
-           "Shred the Chicken. Mix in ${r.getIngr("lime")} and ${r.getIngr("cream cheese")}, and the Garlic-Onion Mixture.",
-           "Combine strained Broth with ${r.getIngr("flour")}, ${r.getIngr("oil")}, Salt and Pepper.",
+           "Saute the [${r.getIngr("filling onion")}] and the [${r.getIngr("garlic")}] in [${r.getIngr("butter")}].",
+           "Shred the Chicken. Mix in [${r.getIngr("lime")}] and [${r.getIngr("cream cheese")}], and the Garlic-Onion Mixture.",
+           "Combine strained Broth with [${r.getIngr("flour")}], [${r.getIngr("oil")}], Salt and Pepper.",
            "In a pan over Medium heat, reduce the dough mixture until dried ever so slightly, pulling away from the walls of the pan.",
            "Chill the Chicken Mixture and the Dough for at least an hour, up to overnight.",
 

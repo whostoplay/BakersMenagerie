@@ -49,11 +49,11 @@ val hungarianList = listOf<Recipe>(
         ttt = TTT.TRIED,
     ).also { r -> 
         r.instructions = listOf(
-            "Heat the ${r.getIngr("pork lard")} in a heavy pot and brown the ${r.getIngr("chicken")} on all sides. Transfer the Chicken to a plate.",
-            "In the same oil, add the ${r.getIngr("onions")} and fry until golden brown. Add the ${r.getIngr("garlic")} and ${r.getIngr("tomatoes")} (and ${r.getIngr("bell pepper")} if using) and fry another 2-3 minutes.",
-            "Remove the pot from the heat and stir in the ${r.getIngr("paprika")}, ${r.getIngr("salt")}, and ${r.getIngr("pepper")}.",
-            "Return the Chicken to the pot and place it back over the heat. Pour in the ${r.getIngr("broth")}. The Chicken should be mostly covered. Bring it to a boil. Cover, reduce the heat to medium-low, and simmer for 40 minutes. Remove the Chicken and transfer to a plate.",
-            "In a small bowl, stir the ${r.getIngr("flour")} into the ${r.getIngr("sour cream")} and ${r.getIngr("whipping cream")} mixture to form a smooth paste. Stir the Cream mixture into the sauce, whisking constantly to prevent lumps. Bring it to a simmer for a couple of minutes until the sauce is thickened. Add Sea Salt and Black Pepper to taste.",
+            "Heat the [${r.getIngr("pork lard")}] in a heavy pot and brown the [${r.getIngr("chicken")}] on all sides. Transfer the Chicken to a plate.",
+            "In the same oil, add the [${r.getIngr("onions")}] and fry until golden brown. Add the [${r.getIngr("garlic")}] and [${r.getIngr("tomatoes")}] (and [${r.getIngr("bell pepper")}] if using) and fry another 2-3 minutes.",
+            "Remove the pot from the heat and stir in the [${r.getIngr("paprika")}], [${r.getIngr("salt")}], and [${r.getIngr("pepper")}].",
+            "Return the Chicken to the pot and place it back over the heat. Pour in the [${r.getIngr("broth")}]. The Chicken should be mostly covered. Bring it to a boil. Cover, reduce the heat to medium-low, and simmer for 40 minutes. Remove the Chicken and transfer to a plate.",
+            "In a small bowl, stir the [${r.getIngr("flour")}] into the [${r.getIngr("sour cream")}] and [${r.getIngr("whipping cream")}] mixture to form a smooth paste. Stir the Cream mixture into the sauce, whisking constantly to prevent lumps. Bring it to a simmer for a couple of minutes until the sauce is thickened. Add Sea Salt and Black Pepper to taste.",
             "Return the Chicken to the sauce and simmer to heat through.",
             "Serve the Chicken Paprikash with Hungarian Nokedli."
         )

@@ -46,7 +46,7 @@ val mexicanList = listOf<Recipe>(
        ttt = TTT.TESTED
    ).also{r -> 
        r.instructions = listOf(
-           "In a bowl, whisk together the ${r.getIngr("crema")}, ${r.getIngr("mayo")}, ${r.getIngr("cilantro")}, ${r.getIngr("garlic")}, ${r.getIngr("chipotle powder")}, ${r.getIngr("lime zest")} and ${r.getIngr("lime juice")}. Taste and season the mixture with Salt if needed. (Crema has a little Salt already, so add extra judiciously.) Set aside.",
+           "In a bowl, whisk together the [${r.getIngr("crema")}], [${r.getIngr("mayo")}], [${r.getIngr("cilantro")}], [${r.getIngr("garlic")}], [${r.getIngr("chipotle powder")}], [${r.getIngr("lime zest")}] and [${r.getIngr("lime juice")}]. Taste and season the mixture with Salt if needed. (Crema has a little Salt already, so add extra judiciously.) Set aside.",
            "Grill the Corn, about 3 minutes per side, until browned",
            "Slather with Crema Mixture, crumbled Cotija, and Chipotle Powder. Serve with Lime Wedges"
        )
@@ -87,11 +87,11 @@ val mexicanList = listOf<Recipe>(
    ).also{ r -> 
        r.instructions = listOf(
            "Bring a pot of salty water to a boil and add the Chicken Breasts. Let the Chicken simmer until cooked through. Skim the foam as it boils.",
-           "While the Chicken cooks, place the ${r.getIngr("tomato")} in a medium saucepan, cover with water, bring to a simmer and cook for 8-10 minutes, until soft.",
-           "Slice the ${r.getIngr("onion")} thinly. Heat the ${r.getIngr("oil")} in a large pan and add the Onions. Cook until soft and translucent for 5-6 minutes.",
-           "In a blender, throw the ${r.getIngr("tomato")}, ${r.getIngr("garlic")}, ${r.getIngr("salt")}, ${r.getIngr("pepper")}, and ${r.getIngr("chiles")}. Blend.",
+           "While the Chicken cooks, place the [${r.getIngr("tomato")}] in a medium saucepan, cover with water, bring to a simmer and cook for 8-10 minutes, until soft.",
+           "Slice the [${r.getIngr("onion")}] thinly. Heat the [${r.getIngr("oil")}] in a large pan and add the Onions. Cook until soft and translucent for 5-6 minutes.",
+           "In a blender, throw the [${r.getIngr("tomato")}], [${r.getIngr("garlic")}], [${r.getIngr("salt")}], [${r.getIngr("pepper")}], and [${r.getIngr("chiles")}]. Blend.",
            "Taste the Salsa for Salt and adjust as necessary.",
-           "Pour the Salsa over ${r.getIngr("onion")}. Add ${r.getIngr("oregano")}, ${r.getIngr("marjoram")}, ${r.getIngr("thyme")}, and ${r.getIngr("pepper")}. Simmer the sauce for 7-8 minutes, stirring occasionally.",
+           "Pour the Salsa over [${r.getIngr("onion")}]. Add [${r.getIngr("oregano")}], [${r.getIngr("marjoram")}], [${r.getIngr("thyme")}], and [${r.getIngr("pepper")}]. Simmer the sauce for 7-8 minutes, stirring occasionally.",
            "Take the Chicken out of the broth, and shred the meat with two forks. Add it to the sauce and mix well.",
            "Serve over fresh, hot toast, with a layer of Refried beans."
        )
