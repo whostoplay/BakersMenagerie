@@ -86,7 +86,7 @@ enum class RecipeAppScreen {
     DetailHistory,
 }
 
-@OptIn(ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalSharedTransitionApi::class)  //This is a test commit comment
 @Composable
 fun App(
     onClose: () -> Unit = {}
