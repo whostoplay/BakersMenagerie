@@ -4,6 +4,8 @@ val tipsTricksAndHelpers = listOf(
     "REMINDER-All Protein Cook Times and Marinade Times refer to their Original Protein (usually Chicken).",
     "REMINDER-When Marinading Tofu or Paneer, be sure not to leave them for too long, or they will fall apart in the marinade. (Overnight Marinades are not recommended).",
     "TIP-Long Term Marinades can be done overnight, but most can also be done the morning of!",
+    "REMINDER-Your Settings can be cleared at any time in the menu.",
+    "TIP-Making a shopping list? Try clicking the Chef Hat to copy straight to your clipboard instead of highlighting!",
     "TIP-A mesh strainer or colander can help with shaking off access coatings.",
     "TIP-Parsley is a great substitute for Cilantro!",
     "TRICK-Use Tongs to transfer long Pasta straight from the pot to the sauce; the extra pasta water will help the sauce stick!",

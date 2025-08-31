@@ -20,7 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.menagerie.bakers.DisplayManager
 import com.menagerie.bakers.Size
+import com.menagerie.bakers.model.Ingredient
 import com.menagerie.bakers.model.Recipe
+import com.menagerie.bakers.util.scaleRecipeServings
 
 
 @Composable
@@ -138,13 +140,13 @@ internal fun LazyListScope.ingredients(
     slider: Float,
     animate: Boolean
 ){
-    itemsIndexed(recipe.ingredients) { index, value ->
+    itemsIndexed(recipe.ingredients.values.toList()) { index, value ->
         AnimateInEffect(
             intervalStart = (index + 1) / (recipe.ingredients.size + 1).toFloat(),
             recipe = recipe,
             animate = animate,
             content = {
-                if (value.startsWith("HEADER-")) {
+                if (value.name.startsWith("HEADER-")) {
                     Column {
                         HorizontalDivider(
                             thickness = 2.dp,
@@ -152,14 +154,14 @@ internal fun LazyListScope.ingredients(
                             modifier = Modifier.padding(top = 16.dp)
                         )
                         Text(
-                            text = value.removePrefix("HEADER-"),
+                            text = value.name.removePrefix("HEADER-"),
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)
                         )
 
                     }
                 } else {
-                    IngredientItem(recipe, scaleRecipeServings(value, slider), index)
+                    IngredientItem(recipe, value.set_scale(slider.toDouble()).toString(), index)
                 }
             }
         )

@@ -27,8 +27,8 @@ data class Recipe(
     val prepTime: Duration = Duration.INFINITE,
     val cookTime: Duration = Duration.INFINITE,
     val servings: String = "Enough",
-    val ingredients: List<String> = listOf(),
-    val instructions: List<String> = listOf(),
+    val ingredients: Map<String,Ingredient> = mapOf(),
+    var instructions: List<String> = listOf(),
     val tags: Map<String, TagType> = mapOf(),
     val image: DrawableResource = Res.drawable._10_strawberries,
     val linkedRecipes : List<Recipe> = listOf(),
@@ -36,5 +36,24 @@ data class Recipe(
     var favourite: Boolean = false,
     var iMadeThis: Boolean = false,
     var ttt: TTT = TTT.TRIED
-)
+
+){
+    /**
+     * Getter for ingredients from the HashMap.
+     * Primarily used to make instantiation of instructions list more readable.
+     *
+     * @param name key of the ingredient you want from the map
+     *
+     * @return a formatted string from the ingredient object with important info
+     */
+    fun getIngr(ingredientKey: String) : String {
+
+        var testValue = this.ingredients[ingredientKey]
+        return if (testValue == null) {
+            "UNDEFINED"
+        } else {
+            testValue.instructionString()
+        }
+    }
+}
 

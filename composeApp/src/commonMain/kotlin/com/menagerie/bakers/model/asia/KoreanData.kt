@@ -7,31 +7,33 @@ import bakersmenagerie.composeapp.generated.resources.Res
 import bakersmenagerie.composeapp.generated.resources._10_strawberries
 import bakersmenagerie.composeapp.generated.resources.dakkochi
 import bakersmenagerie.composeapp.generated.resources.oi_muchim
+import com.menagerie.bakers.model.Ingredient
 import com.menagerie.bakers.model.TTT
+import com.menagerie.bakers.util.DataWithUnit
+import com.menagerie.bakers.util.SafeTemps
+import com.menagerie.bakers.util.Unit
 import kotlin.time.Duration
 
-val koreanList = listOf(
+val koreanList = listOf<Recipe>(
     Recipe(
         title = "Oi Muchim | Spicy Cucumber Salad",
         description = "Cucumbers tossed in Vinegar and Chili Spices.",
-        ingredients = listOf(
+        ingredients = mapOf(
 
-            "HEADER-Brine",
-            "1 Cucumbers",
-            "1 Tsp Salt",
+            "brine header" to Ingredient("HEADER-Brine"),
+            "cucumber" to Ingredient(1.0, "Cucumbers"),
+            "salt" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Salt"),
 
-            "HEADER-Season",
-            "1 Tbsp Gochugaru",
-            "1 Tbsp Scallions, chopped",
-            "1 Tsp Garlic, minced",
-            "1 Tsp Vinegar",
-            "0.5 Tsp Sugar",
-            "1 Tsp Sesame Seeds",
-            "1 Tsp Sesame Oil",
+            "seasoning header" to Ingredient("HEADER-Seasonings"),
+            "gochugaru" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Gochugaru"),
+            "scallions" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Scallions", "chopped"),
+            "garlic" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Garlic", "minced"),
+            "vinegar" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Vinegar"),
+            "sugar" to Ingredient(DataWithUnit(0.5, Unit.TEASPOON), "Sugar"),
+            "sesame seeds" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Sesame Seeds"),
+            "sesame oil" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Sesame Oil"),
         ),
         instructions = listOf(
-            "Thinly slice the Cucumber. Sprinkle with Salt [1 Tsp] and rest for 20 minutes.",
-            "Drain liquid from Cucumbers, then toss in remaining ingredients.",
         ),
         tags = mapOf(
             "Korean" to TagType.CUISINE,
@@ -49,21 +51,26 @@ val koreanList = listOf(
         cookTime = Duration.ZERO,
         prepTime = Duration.parse("30m"),
         servings = "Makes about 3 Servings",
-    ),
+    ).also { r -> 
+        r.instructions = listOf(
+            "Thinly slice the ${r.getIngr("cucumber")}. Sprinkle with ${r.getIngr("salt")} and rest for 20 minutes.",
+            "Drain liquid from Cucumbers, then toss in remaining ingredients.",
+        )
+    },
 
     Recipe(
         title = "Korean Stir Fry Sauce",
         description = "Sweet and Spicy Korean Stir Fry Sauce.",
-        ingredients = listOf(
-            "1.5 Tbsp Gochujang",
-            "2 Tsp Gochugaru",
-            "1 Tbsp Garlic, minced",
-            "1 Tsp Ginger, grated",
-            "2 Tsp Honey",
-            "1 Tbsp Soy",
-            "1 Tbsp Mirin",
-            "1.5 Tsp Brown Sugar",
-            "Juice of 1 Lime",
+        ingredients = mapOf(
+            "gochujang" to Ingredient(DataWithUnit(1.5, Unit.TABLESPOON), "Gochujang"),
+            "gochugaru" to Ingredient(DataWithUnit(2.0, Unit.TEASPOON), "Gochugaru"),
+            "garlic" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Garlic", "minced"),
+            "ginger" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Ginger", "grated"),
+            "honey" to Ingredient(DataWithUnit(2.0, Unit.TEASPOON), "Honey"),
+            "soy sauce" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Soy sauce"),
+            "mirin" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Mirin"),
+            "brown sugar" to Ingredient(DataWithUnit(1.5, Unit.TEASPOON), "Brown Sugar"),
+            "lime" to Ingredient(1.0, "Lime", "juiced")
         ),
         instructions = listOf(
             "Combine ingredients",
@@ -90,19 +97,19 @@ val koreanList = listOf(
     Recipe(
         title = "Bulgolgi",
         description = "Delicious Savory and Spicy (like all Korean food) Korean barbecue",
-        ingredients = listOf(
-            "2 Scallion",
-            "1 Large Onion",
-            "1 lb Protein of choice",
-            "3 Tbsp Gochujang",
-            "1 tsp Gochugaru",
-            "2 Tbsp Soy",
-            "2 Tbsp Mirin",
-            "1.5 Tbsp Sugar",
-            "1 Tbsp Sesame Oil",
-            "1 Tbsp Garlic, minced",
-            "1 Tbsp Ginger, grated",
-            ".25 Tsp Black Pepper"
+        ingredients = mapOf(
+            "scallion" to Ingredient(2.0, "Scallion"),
+            "onion" to Ingredient(1.0, "Onion", "large"), 
+            "protein" to Ingredient(DataWithUnit(1.0, Unit.POUND), "Protein of choice"),
+            "gochujang" to Ingredient(DataWithUnit(3.0, Unit.TABLESPOON), "Gochujang"),
+            "gochugaru" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Gochugaru"),
+            "soy sauce" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Soy sauce"),
+            "mirin" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Mirin"),
+            "sugar" to Ingredient(DataWithUnit(1.5, Unit.TABLESPOON), "Sugar"),
+            "sesame oil" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Sesame Oil"),
+            "garlic" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Garlic", "minced"),
+            "ginger" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Ginger", "grated"),
+            "pepper" to Ingredient(DataWithUnit(0.25, Unit.TEASPOON), "Black Pepper")
         ),
         instructions = listOf(
             "Mix all ingredients except Scallions together. Marinate 1h, up to overnight",
@@ -130,37 +137,29 @@ val koreanList = listOf(
     Recipe(
         title = "Buldak | Fire Chicken",
         description = "Spicy Korean Barbecued Chicken",
-        ingredients = listOf(
+        ingredients = mapOf(
+            "protein header" to Ingredient("HEADER-Barbecue"),
+            "protein" to Ingredient(DataWithUnit(1.0, Unit.POUND), "Protein of Choice", "Originally Chicken"),
+            "soy sauce" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Soy sauce"),
+            "sugar" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Sugar"),
+            "honey" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Honey"),
+            "rice wine" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Rice Wine"),
+            "pepper" to Ingredient("Black Pepper"),
+            "sesame seeds" to Ingredient("Sesame Seeds"),
+            "scallions" to Ingredient(1.0, "Scallions"),
 
-            "HEADER-Barbecue",
-            "1 lb Protein of Choice (Originally Chicken)",
-            "2 Tbsp Soy",
-            "1 Tbsp Sugar",
-            "1 Tbsp Honey",
-            "2 Tbsp Rice Wine",
-            "Black Pepper",
-            "Sesame Seeds",
-            "1 Scallion",
-
-            "HEADER-Fire Sauce",
-            "3 Tbsp Gochugaru",
-            "2 Jalapenos",
-            ".5 Cups Korean Pear",
-            ".25 White Onions",
-            "3 Tbsp Garlic, minced",
-            "2 Tbsp Soy Sauce",
-            "1 Tsp Spicy Yellow Mustard",
-            "1 Tbsp Sesame Oil",
-            "1 Tbsp Honey",
+            "fire sauce header" to Ingredient("HEADER-Fire Sauce"),
+            "sauce gochugaru" to Ingredient(DataWithUnit(3.0, Unit.TABLESPOON), "Gochugaru"),
+            "sauce jalapenos" to Ingredient(2.0, "Jalapenos"),
+            "sauce korean pear" to Ingredient(DataWithUnit(0.5, Unit.CUP), "Korean Pear"),
+            "sauce onions" to Ingredient(0.25, "White Onions"),
+            "sauce garlic" to Ingredient(DataWithUnit(3.0, Unit.TABLESPOON), "Garlic", "minced"),
+            "sauce soy sauce" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Soy Sauce"),
+            "sauce mustard" to Ingredient(DataWithUnit(1.0, Unit.TEASPOON), "Spicy Yellow Mustard"),
+            "sauce sesame oil" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Sesame Oil"),
+            "sauce honey" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Honey"),
         ),
-        instructions = listOf(
-            "Cut the Protein into Bite-sized pieces.",
-            "In a bowl, mix Soy [2 Tbsp], Sugar [1 Tbsp], Honey [1 Tbsp], Rice Wine [2 Tbsp], and Black Pepper. Toss the Protein in this mixture; marinate for 30m.",
-            "Puree all the Fire Sauce ingredients together in a blender. Set Aside.",
-            "Heat a wok over medium heat, cooking Protein to just underdone in batches as needed.",
-            "Pull the Protein, leaving as much of everything else in the wok as you can. Toss in the Fire Sauce and return all to the wok.",
-            "Cook another 3-4 minutes until all are warmed through."
-        ),
+        instructions = listOf(),
         tags = mapOf(
             "Korean" to TagType.CUISINE,
             "Entree" to TagType.COURSE,
@@ -178,7 +177,16 @@ val koreanList = listOf(
         image = Res.drawable.Buldak,
         ttt = TTT.TESTED,
         servings = "Serves 2-3",
-    ),
+    ).also{ r -> 
+        r.instructions = listOf(
+            "Cut the Protein into Bite-sized pieces.",
+            "In a bowl, mix ${r.getIngr("soy sauce")}, ${r.getIngr("sugar")}, ${r.getIngr("honey")}, ${r.getIngr("rice wine")}, and ${r.getIngr("pepper")}. Toss the Protein in this mixture; marinate for 30m.",
+            "Puree all the Fire Sauce ingredients together in a blender. Set Aside.",
+            "Heat a wok over medium heat, cooking Protein to just underdone in batches as needed.",
+            "Pull the Protein, leaving as much of everything else in the wok as you can. Toss in the Fire Sauce and return all to the wok.",
+            "Cook another 3-4 minutes until all are warmed through."
+        )
+    },
 
     Recipe(
         title = "Dakkochi | Korean Chicken Skewers",
@@ -186,35 +194,23 @@ val koreanList = listOf(
         prepTime = Duration.parse("45m"), // 30 mins soak + 15 mins prep
         cookTime = Duration.parse("15m"),
         servings = "Serves 6",
-        ingredients = listOf(
-            "900 g Chicken Breast, bite sized",
-            "290 g Green Onion, long slices",
-            "2 Tbsp Rice Wine",
-            "Fine Sea Salt",
-            "Cooking Oil Spray",
+        ingredients = mapOf(
+            "protein" to Ingredient(DataWithUnit(900.0, Unit.GRAM), "Chicken Breast", "bite sized"),
+            "green onion" to Ingredient(DataWithUnit(290.0, Unit.GRAM), "Green Onion", "long slices"),
+            "rice wine" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Rice Wine"),
+            "salt" to Ingredient("Fine Sea Salt"),
+            "oil" to Ingredient("Cooking Oil Spray"),
 
-            "HEADER-Spicy Gochujang Sauce",
-            "0.25 Cups Sriracha Ketchup",
-            "2 Tbsp Gochujang",
-            "2 Tbsp Honey",
-            "2 Tbsp Dark Brown Sugar",
-            "1 Tbsp Soy Sauce",
-            "2 Tsp Sesame Oil",
-            "0.5 Tsp Garlic, Minced"
+            "sauce header" to Ingredient("HEADER-Spicy Gochujang Sauce"),
+            "siracha" to Ingredient(DataWithUnit(0.25, Unit.CUP), "Sriracha Ketchup"),
+            "gochujang" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Gochujang"),
+            "honey" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Honey"),
+            "brown sugar" to Ingredient(DataWithUnit(2.0, Unit.TABLESPOON), "Dark Brown Sugar"),
+            "soy sauce" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Soy Sauce"),
+            "sesame oil" to Ingredient(DataWithUnit(2.0, Unit.TEASPOON), "Sesame Oil"),
+            "garlic" to Ingredient(DataWithUnit(0.5, Unit.TEASPOON), "Garlic", "Minced")
         ),
         instructions = listOf(
-            "HEADER-Prepare Skewers",
-            "Immerse wooden skewers in water for 30 minutes.",
-            "Place Chicken pieces [900 g] in a bowl. Add Rice Wine [2 Tbsp] and Salt. Mix well. Set aside until skewers are ready.",
-            "Remove skewers from water and wipe dry. Thread Chicken and Green Onion [290 g] pieces onto skewers, alternating. Pack tightly.",
-
-            "HEADER-Make Gochujang Sauce",
-            "Combine Sriracha Ketchup [0.25 cup], Gochujang [2 Tbsp], Honey [2 Tbsp], Brown Sugar [2 Tbsp], Soy Sauce [1 Tbsp], Sesame Oil [2 Tsp], and Garlic [0.5 Tsp] in a bowl. Mix well.",
-
-            "HEADER-Cook Skewers",
-            "Prep a grill. Place skewers and cook over medium-high heat. After 3 minutes, turn skewers and brush with Gochujang Sauce.",
-            "After 2 minutes, reduce heat to medium, turn skewers, and brush with sauce again. Reduce heat to low.",
-            "Continue turning and brushing skewers until Chicken is cooked through and charred to your liking. Serve immediately."
         ),
         tags = mapOf(
             "Korean" to TagType.CUISINE,
@@ -228,5 +224,20 @@ val koreanList = listOf(
         ),
         image = Res.drawable.dakkochi,
         ttt = TTT.TESTED,
-    )
+    ).also{ r -> 
+        r.instructions = listOf(
+            "HEADER-Prepare Skewers",
+            "Immerse wooden skewers in water for 30 minutes.",
+            "Place ${r.getIngr("protein")} in a bowl. Add ${r.getIngr("rice wine")} and ${r.getIngr("salt")}. Mix well. Set aside until skewers are ready.",
+            "Remove skewers from water and wipe dry. Thread ${r.getIngr("protein")} and ${r.getIngr("green onion")} pieces onto skewers, alternating. Pack tightly.",
+
+            "HEADER-Make Gochujang Sauce",
+            "Combine ${r.getIngr("siracha")}, ${r.getIngr("gochujang")}, ${r.getIngr("honey")}, ${r.getIngr("brown sugar")}, ${r.getIngr("soy sauce")}, ${r.getIngr("sesame oil")}, and ${r.getIngr("garlic")} in a bowl. Mix well.",
+
+            "HEADER-Cook Skewers",
+            "Prep a grill. Place skewers and cook over medium-high heat. After 3 minutes, turn skewers and brush with Gochujang Sauce.",
+            "After 2 minutes, reduce heat to medium, turn skewers, and brush with sauce again. Reduce heat to low.",
+            "Continue turning and brushing skewers until Chicken is cooked through and charred to your liking. Serve immediately."
+        )
+    }
 )

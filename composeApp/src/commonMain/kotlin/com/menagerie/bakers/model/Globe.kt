@@ -32,11 +32,11 @@ object Globe {
 
     fun getAllRecipes() : List<Recipe> {
         return EuropeRecipes.getAllRecipes() +
-                AsiaRecipes.getAllRecipes() +
-                NorthAmericaRecipes.getAllRecipes() +
-                SouthAmericaRecipes.getAllRecipes() +
-                MiddleEastRecipes.getAllRecipes() +
-                AfricaRecipes.getAllRecipes()
+               AsiaRecipes.getAllRecipes() +
+               NorthAmericaRecipes.getAllRecipes() +
+               SouthAmericaRecipes.getAllRecipes() +
+               MiddleEastRecipes.getAllRecipes() +
+               AfricaRecipes.getAllRecipes()
     }
 }
 
