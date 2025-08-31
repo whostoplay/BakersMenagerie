@@ -68,7 +68,7 @@ fun InstructionItem(
                 }
 
                 Text(
-                    text = boldBracketedText(scaleRecipeServingsInstructions(steps[index], slider), style.fontSize),
+                    text = scaleRecipeServingsInstructions(steps[index], slider),
                     style = style,
                     modifier = Modifier
                         .fillMaxWidth().fillMaxHeight()

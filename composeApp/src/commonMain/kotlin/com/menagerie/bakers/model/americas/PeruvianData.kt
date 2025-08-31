@@ -55,14 +55,14 @@ val peruvianList = listOf<Recipe>(
        ttt = TTT.TRIED,
    ).also{ r -> 
        r.instructions = listOf(
-           "Cook ${r.getIngr("potatoes")} until tender. Cool, Peel, Quarter, and Set Aside.",
-           "Place ${r.getIngr("bread")} in a bowl. Pour ${r.getIngr("milk")} over to soak. Set Aside.",
+           "Cook [${r.getIngr("potatoes")}] until tender. Cool, Peel, Quarter, and Set Aside.",
+           "Place [${r.getIngr("bread")}] in a bowl. Pour [${r.getIngr("milk")}] over to soak. Set Aside.",
            "Boil and Shred the Protein, if applicable. Reserve Stock.",
 
            "HEADER-Sauce",
-           "Blend ${r.getIngr("pepper")} with ${r.getIngr("oil")} until Smooth. Transfer to a saucepan.",
-           "Add the ${r.getIngr("garlic")} and ${r.getIngr("onion")} to the saucepan. Cook until soft.",
-           "Take the Soaked Bread, ${r.getIngr("walnuts")}, ${r.getIngr("parmesan")}, and Blend until Smooth. Use more Milk, or the Stock, if needed.",
+           "Blend [${r.getIngr("pepper")}] with [${r.getIngr("oil")}] until Smooth. Transfer to a saucepan.",
+           "Add the [${r.getIngr("garlic")}] and [${r.getIngr("onion")}] to the saucepan. Cook until soft.",
+           "Take the Soaked Bread, [${r.getIngr("walnuts")}], [${r.getIngr("parmesan")}], and Blend until Smooth. Use more Milk, or the Stock, if needed.",
            "Add the Onion Mixture to the Blender with the Bread Mixture and Blend.",
 
            "HEADER-Finish & Serve",
