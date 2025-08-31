@@ -8,7 +8,7 @@ import com.menagerie.bakers.util.Unit
  * Ingredient object
  *
  * @author Blizzard Finnegan
- * @since To Be Merged
+ * @since v1.1.0
  */
 class Ingredient(
     var minMeasure : DataWithUnit = DataWithUnit(-1.0,null),
