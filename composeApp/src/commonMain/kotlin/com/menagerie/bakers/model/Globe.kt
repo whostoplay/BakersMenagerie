@@ -5,12 +5,12 @@ import com.menagerie.bakers.model.africa.sengaleseList
 import com.menagerie.bakers.model.americas.SCPBP
 import com.menagerie.bakers.model.americas.americanList
 import com.menagerie.bakers.model.americas.brazilianList
-//import com.menagerie.bakers.model.americas.burntMiso
+import com.menagerie.bakers.model.americas.burntMiso
 import com.menagerie.bakers.model.americas.everythingSeasoning
 import com.menagerie.bakers.model.americas.jamaicanList
 import com.menagerie.bakers.model.americas.mexicanList
 import com.menagerie.bakers.model.americas.peruvianList
-//import com.menagerie.bakers.model.americas.remouladeSauce
+import com.menagerie.bakers.model.americas.remouladeSauce
 import com.menagerie.bakers.model.asia.chineseList
 import com.menagerie.bakers.model.asia.indianList
 import com.menagerie.bakers.model.asia.japaneseList
@@ -32,11 +32,11 @@ object Globe {
 
     fun getAllRecipes() : List<Recipe> {
         return EuropeRecipes.getAllRecipes() +
-        //        AsiaRecipes.getAllRecipes() +
-        //        NorthAmericaRecipes.getAllRecipes() +
-        //        SouthAmericaRecipes.getAllRecipes() +
-                MiddleEastRecipes.getAllRecipes() +
-                AfricaRecipes.getAllRecipes()
+               AsiaRecipes.getAllRecipes() +
+               NorthAmericaRecipes.getAllRecipes() +
+               SouthAmericaRecipes.getAllRecipes() +
+               MiddleEastRecipes.getAllRecipes() +
+               AfricaRecipes.getAllRecipes()
     }
 }
 
@@ -83,40 +83,40 @@ private object AsiaRecipes {
                 laoRecipes
     }
 }
-//
-//private object NorthAmericaRecipes {
-//    private val americanRecipes = americanList
-//    private val mexicanRecipes = mexicanList
-//    private val jamaicanRecipes = jamaicanList
-//
-//      private val SCPBPRecipes = SCPBP
-//    private val everythingRecipe = everythingSeasoning
-//    private val remouladeRecipe = remouladeSauce
-//    private val burntMisoRecipe = burntMiso
-//
-//    fun getAllRecipes() : List<Recipe> {
-//        return americanRecipes +
-//                mexicanRecipes +
-//                SCPBPRecipes +
-//                everythingRecipe +
-//                remouladeRecipe +
-//                jamaicanRecipes +
-//                burntMisoRecipe
-//    }
-//}
-//
-//private object SouthAmericaRecipes {
-//
-//    private val brazilianRecipes = brazilianList
-//    private val peruvianRecipes = peruvianList
-//
-//    fun getAllRecipes() : List<Recipe>
-//    {
-//        return brazilianRecipes +
-//                peruvianRecipes
-//    }
-//}
-//
+
+private object NorthAmericaRecipes {
+    private val americanRecipes = americanList
+    private val mexicanRecipes = mexicanList
+    private val jamaicanRecipes = jamaicanList
+
+      private val SCPBPRecipes = SCPBP
+    private val everythingRecipe = everythingSeasoning
+    private val remouladeRecipe = remouladeSauce
+    private val burntMisoRecipe = burntMiso
+
+    fun getAllRecipes() : List<Recipe> {
+        return americanRecipes +
+                mexicanRecipes +
+                SCPBPRecipes +
+                everythingRecipe +
+                remouladeRecipe +
+                jamaicanRecipes +
+                burntMisoRecipe
+    }
+}
+
+private object SouthAmericaRecipes {
+
+    private val brazilianRecipes = brazilianList
+    private val peruvianRecipes = peruvianList
+
+    fun getAllRecipes() : List<Recipe>
+    {
+        return brazilianRecipes +
+                peruvianRecipes
+    }
+}
+
 private object MiddleEastRecipes {
 
     private val palestineRecipes = palestineList

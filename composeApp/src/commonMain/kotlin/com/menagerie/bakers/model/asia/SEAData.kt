@@ -7,7 +7,6 @@ import bakersmenagerie.composeapp.generated.resources.ayam_kecap
 import bakersmenagerie.composeapp.generated.resources.inasal
 import bakersmenagerie.composeapp.generated.resources.opor_ayam
 import bakersmenagerie.composeapp.generated.resources.satay
-import com.menagerie.bakers.model.Recipe
 import com.menagerie.bakers.model.Ingredient
 import com.menagerie.bakers.model.TTT
 import com.menagerie.bakers.util.DataWithUnit
@@ -28,20 +27,20 @@ val seaList = listOf<Recipe>(
             "protein" to Ingredient(DataWithUnit(1.5, Unit.KILOGRAM), "Protein of Choice", "Originally Chicken"),
             "garlic" to Ingredient(2.0, "Garlic cloves"),
             "protein shallots" to Ingredient(8.0, "Shallots"),
-            "turmeric" to Ingredient(DataWithUnit(1.0, Unit.CENTIMETER), "piece Turmeric Root"),
+            "turmeric" to Ingredient(1.0, "cm piece Turmeric Root"),
             "pepper" to Ingredient(DataWithUnit(0.5, Unit.TEASPOON), "Black Pepper"),
             "coriander" to Ingredient(DataWithUnit(2.0, Unit.TEASPOON), "Coriander"),
             "candlenuts" to Ingredient(4.0, "Candlenuts"),
             "fennel" to Ingredient(DataWithUnit(0.5, Unit.TEASPOON), "Fennel"),
             "cumin" to Ingredient(DataWithUnit(0.5, Unit.TEASPOON), "Cumin"),
-            "ginger" to Ingredient(DataWithUnit(1.5, Unit.CENTIMETER), "piece Ginger Root"),
-            "galangal" to Ingredient(DataWithUnit(3.0, Unit.CENTIMETER), "piece Galangal", "chinese ginger"),
+            "ginger" to Ingredient(1.5, "cm piece Ginger Root"),
+            "galangal" to Ingredient(3.0, "cm piece Galangal", "chinese ginger"),
             "oil" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "neutral oil"),
 
             "gravy header" to Ingredient("HEADER-Gravy"),
             "lemongrass" to Ingredient(1.0, "Stalk Lemon Grass"),
             "cinnamon" to Ingredient(1.0, "Cinnamon Stick"),
-            "anise" to Ingredeint(1.0, "Star Anise"),
+            "anise" to Ingredient(1.0, "Star Anise"),
             "bay" to Ingredient(2.0, "Daun Salam", "Bay Leaves"),
             "thick coconut milk" to Ingredient(DataWithUnit(100.0, Unit.MILLILITER), "Thick Coconut Milk"),
             "thin coconut milk" to Ingredient(DataWithUnit(300.0, Unit.MILLILITER), "Thin Coconut Milk"),

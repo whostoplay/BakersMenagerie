@@ -376,7 +376,7 @@ val chineseList = listOf<Recipe>(
         prepTime = Duration.parse("2h 15m"), // 2 hours marinade + 15 mins prep
         cookTime = Duration.parse("15m"),
         servings = "Serves 4",
-        ingredients = listOf(
+        ingredients = mapOf(
             "chicken header" to Ingredient("HEADER-Chicken & Marinade"),
             "chicken" to Ingredient(DataWithUnit(1.0, Unit.POUND), "Chicken Thighs", "boneless, skinless; cut into 1-inch/2.5cm pieces"),
             "garlic" to Ingredient(DataWithUnit(1.0, Unit.TABLESPOON), "Garlic", "minced"),
@@ -421,7 +421,7 @@ val chineseList = listOf<Recipe>(
             "In a medium bowl, combine the ${r.getIngr("chicken")} with the ${r.getIngr("garlic")}, ${r.getIngr("soy sauce")}, ${r.getIngr("shaoxing")}, ${r.getIngr("sugar")}, ${r.getIngr("five spice")}, ${r.getIngr("white pepper")}, and $${r.getIngr("salt")}. Cover and marinate in the refrigerator for at least 2 hours, or ideally overnight.",
 
             "HEADER-Batter",
-            "Make the batter just before frying. In a medium bowl, combine the ${r.getIngr("flour")}, ${r.getIngr("water")}, ${r.getIngr("starch")}, ${r.getIngr("baking powder")}, ${r.getIngr("batter salt"}, and ${r.getIngr("batter pepper")}. Toss this batter mixture into the marinated Chicken.",
+            "Make the batter just before frying. In a medium bowl, combine the ${r.getIngr("flour")}, ${r.getIngr("water")}, ${r.getIngr("starch")}, ${r.getIngr("baking powder")}, ${r.getIngr("batter salt")}, and ${r.getIngr("batter pepper")}. Toss this batter mixture into the marinated Chicken.",
 
             "HEADER-Basil (Optional)",
             "If using, wash the ${r.getIngr("basil")}, and run them through a salad spinner to dry them. Thoroughly pat them dry on a kitchen towel to get rid of any lingering moisture (or it may cause splattering in the frying oil). Set aside.",
